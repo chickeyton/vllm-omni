@@ -968,17 +968,29 @@ def _project(state: RealtimeProjectionState, event: dict[str, object]) -> list[D
         response_id = event.get("response_id")
         text = event.get("delta", "")
         projection = _response_state(state, response_id)
+        events = []
         if projection is not None and isinstance(text, str) and text:
             projection.text_parts.append(text)
-        events = _ensure_response_text_part_added(state, response_id)
-        events.append(
-            TextDelta(
-                response_id=_str_or_none(response_id),
-                item_id=_response_item_id(state, response_id),
-                content_index=1 if projection is not None and projection.audio_part_added else 0,
-                delta=str(text) if isinstance(text, str) else "",
+        if isinstance(text, str) and text:
+            events.extend(_ensure_response_text_part_added(state, response_id))
+            events.append(
+                TextDelta(
+                    response_id=_str_or_none(response_id),
+                    item_id=_response_item_id(state, response_id),
+                    content_index=1 if projection is not None and projection.audio_part_added else 0,
+                    delta=text,
+                )
             )
-        )
+        if event.get("end_of_turn") is True:
+            events.extend(
+                _realtime_response_terminal_events(
+                    state,
+                    event,
+                    response_id,
+                    status="completed",
+                    status_details={"type": "completed", "reason": event.get("finish_reason") or "stop"},
+                )
+            )
         return events
     if event_type == "response.done":
         response_id = event.get("response_id")

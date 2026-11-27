@@ -143,6 +143,7 @@ from vllm_omni.entrypoints.openai.protocol.images import (
     ImageEditStreamError,
 )
 from vllm_omni.entrypoints.openai.stage_params import (
+    accepts_request_sampling,
     build_stage_sampling_params_list,
     get_default_sampling_params_list,
     merge_llm_sampling_params,
@@ -1613,8 +1614,8 @@ class OmniOpenAIServingChat(OpenAIServingChat, AudioMixin):
     ) -> list[SamplingParams]:
         """Build sampling_params_list using standard OpenAI API parameters.
 
-        For the comprehension stage, starts with YAML defaults and overrides with
-        user-provided request values. For other stages, uses cloned YAML defaults.
+        For comprehension and Thinker decode stages, starts with YAML defaults
+        and overrides with request values. Other stages use cloned YAML defaults.
 
         This approach ensures all YAML defaults (including seed, detokenize, etc.)
         are preserved while allowing users to override specific parameters.
@@ -1626,14 +1627,13 @@ class OmniOpenAIServingChat(OpenAIServingChat, AudioMixin):
             List of SamplingParams, one for each stage.
         """
         default_params_list = self.engine_client.default_sampling_params_list
-        # Without a comprehension stage every stage keeps its YAML defaults.
-        comprehension_idx = self._find_comprehension_stage_index(self.engine_client.stage_configs)
-
+        stage_configs = self.engine_client.stage_configs
         sampling_params_list = []
         for idx, default_params in enumerate(default_params_list):
-            if idx == comprehension_idx:
+            stage_config = stage_configs[idx] if idx < len(stage_configs) else None
+            if accepts_request_sampling(stage_config):
                 params = merge_llm_sampling_params(
-                    default_params, self.engine_client.stage_configs[idx], {}, self._request_sampling_overrides(request)
+                    default_params, stage_config, {}, self._request_sampling_overrides(request)
                 )
                 sampling_params_list.append(params)
             else:

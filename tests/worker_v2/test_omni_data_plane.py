@@ -1159,3 +1159,34 @@ def test_native_perf_tags_survive_deferred_cohort_wire_and_shared_payload(raw_pl
         torch.testing.assert_close(shared.codes.audio, torch.tensor([1, 2]))
     else:
         assert shared == {"codes": {"audio": [1, 2]}, "meta": {"duplex_turn_id": 7, "duplex_epoch": 3}}
+
+
+def test_pd_decode_receives_full_prefix_while_output_remains_streamed(plane):
+    from vllm_omni.core.sched.omni_scheduling_coordinator import uses_full_payload_input_coordinator
+    from vllm_omni.distributed.omni_connectors.utils.config import stage_receives_chunks
+
+    plane.model_config = SimpleNamespace(
+        stage_id=1, async_chunk=True, requires_full_payload_input=True, omni_kv_config={"pd_decode": True}
+    )
+    assert uses_full_payload_input_coordinator(plane.model_config)
+    assert not stage_receives_chunks(plane.model_config)
+    prefix = {"hidden_states": {"layers": {0: torch.ones(2, 4)}}, "meta": {"finished": True}}
+    plane._omni_connector = object()
+    plane._stage_id, plane._model_mode = 1, "ar"
+    plane._get_req_chunk = defaultdict(int)
+    plane._request_ids_mapping = {"internal": "external"}
+    plane._pending_load_reqs = {"internal": SimpleNamespace(payload_sender_info=None)}
+    plane._lock = threading.RLock()
+    plane._local_stage_payload_cache = {}
+    plane._full_payload_pending_broadcast_req_ids = set()
+    plane._send_side_request_payload = {}
+    plane._recv_full_payload_result = lambda *_args: (prefix, 0)
+    plane._recv_async_chunk_result = lambda *_args: pytest.fail("P sends a complete prefix, not async chunks")
+
+    assert plane._poll_single_request("internal")
+    assert plane._full_payload_pending_broadcast_req_ids == {"internal"}
+    plane.register_request(_new_request())
+    plane.pop_local_stage_payload("internal")
+    snapshot = plane._native_requests["internal"].snapshot(include_token_history=True)
+    torch.testing.assert_close(snapshot.stage_input_payload["hidden_states"]["layers"][0], torch.ones(2, 4))
+    assert plane._async_chunk  # D still streams output to Talker.

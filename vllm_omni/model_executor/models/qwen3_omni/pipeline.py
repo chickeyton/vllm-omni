@@ -7,6 +7,8 @@ Stage 1: Talker  — text embeddings → RVQ codec codes
 Stage 2: Code2Wav — RVQ codes → audio waveform
 """
 
+from dataclasses import replace
+
 from transformers import Qwen3OmniMoeConfig
 
 from vllm_omni.config.endpoint_policy import EndpointRestriction, OmniServingCapability
@@ -97,6 +99,7 @@ QWEN3_OMNI_PIPELINE = PipelineConfig(
 
 QWEN3_OMNI_THINKER_ONLY_PIPELINE = PipelineConfig(
     model_type="qwen3_omni_moe_thinker_only",
+    duplex_plugin=QWEN3_OMNI_PIPELINE.duplex_plugin,
     model_arch="Qwen3OmniMoeForConditionalGeneration",
     stages=(
         StagePipelineConfig(
@@ -110,10 +113,92 @@ QWEN3_OMNI_THINKER_ONLY_PIPELINE = PipelineConfig(
             requires_multimodal_data=True,
             hf_config_name="thinker_config",
             engine_output_type="text",
+            supports_native_mrv2_data_plane=True,
+            supports_duplex_mrv2=True,
             sampling_constraints={"detokenize": True},
         ),
     ),
 )
+
+
+QWEN3_OMNI_THINKER_ONLY_PD_PIPELINE = replace(
+    QWEN3_OMNI_THINKER_ONLY_PIPELINE,
+    model_type="qwen3_omni_moe_thinker_only_pd",
+    stages=(
+        replace(
+            QWEN3_OMNI_THINKER_ONLY_PIPELINE.stages[0],
+            thinker_phase="prefill",
+            final_output=False,
+            final_output_type=None,
+        ),
+        replace(
+            QWEN3_OMNI_THINKER_ONLY_PIPELINE.stages[0],
+            stage_id=1,
+            thinker_phase="decode",
+            input_sources=(0,),
+            owns_tokenizer=False,
+        ),
+    ),
+)
+
+
+def _disaggregated_pipeline(*, encoder: bool) -> PipelineConfig:
+    """Opt-in topologies; deployment files only assign resources and transports."""
+    p_id = int(encoder)
+    d_id = p_id + 1
+    thinker, talker, code2wav = QWEN3_OMNI_PIPELINE.stages
+    phases = []
+    if encoder:
+        phases.append(
+            replace(
+                thinker,
+                stage_id=0,
+                thinker_phase="encoder",
+                final_output=False,
+                final_output_type=None,
+                engine_output_type="text",
+                custom_process_next_stage_input_func=None,
+                async_chunk_process_next_stage_input_func=None,
+            )
+        )
+    phases.extend(
+        (
+            replace(
+                thinker,
+                stage_id=p_id,
+                thinker_phase="prefill",
+                input_sources=(0,) if encoder else (),
+                owns_tokenizer=not encoder,
+                final_output=False,
+                final_output_type=None,
+                custom_process_next_stage_input_func=f"{_PROC}.thinker_prefill_payload",
+                async_chunk_process_next_stage_input_func=None,
+            ),
+            replace(
+                thinker,
+                stage_id=d_id,
+                thinker_phase="decode",
+                input_sources=(p_id,),
+                owns_tokenizer=False,
+                requires_full_payload_input=True,
+                omni_kv_config={"pd_decode": True},
+                custom_process_next_stage_input_func=f"{_PROC}.thinker2talker_pd_full_payload",
+                async_chunk_process_next_stage_input_func=f"{_PROC}.thinker2talker_pd_async_chunk",
+            ),
+            replace(talker, stage_id=d_id + 1, input_sources=(d_id,)),
+            replace(code2wav, stage_id=d_id + 2, input_sources=(d_id + 1,)),
+        )
+    )
+    return replace(
+        QWEN3_OMNI_PIPELINE,
+        model_type=f"qwen3_omni_moe_{'epd' if encoder else 'pd'}",
+        stages=tuple(phases),
+        default_deploy_config_name=None,
+    )
+
+
+QWEN3_OMNI_PD_PIPELINE = _disaggregated_pipeline(encoder=False)
+QWEN3_OMNI_EPD_PIPELINE = _disaggregated_pipeline(encoder=True)
 
 
 @pipeline_cfg_resolver(config_type=Qwen3OmniMoeConfig)

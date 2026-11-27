@@ -10,6 +10,8 @@ The thinker -> talker bridge uses ``llm2tts``. The talker -> Code2Wav bridge
 streams request-routed codec chunks.
 """
 
+from dataclasses import replace
+
 from vllm_omni.config.stage_config import (
     PipelineConfig,
     StageExecutionType,
@@ -114,4 +116,73 @@ MINICPMO_4_5_PIPELINE = PipelineConfig(
             requires_full_payload_input=True,
         ),
     ),
+)
+
+
+_NATIVE_PHASE_SCHEDULER = "vllm_omni.core.sched.minicpm_native_phase.MiniCPMNativePhaseScheduler"
+_THINKER, _TALKER, _CODE2WAV = MINICPMO_4_5_PIPELINE.stages
+MINICPMO_4_5_PD_PIPELINE = replace(
+    MINICPMO_4_5_PIPELINE,
+    model_type="minicpmo_4_5_pd",
+    default_deploy_config_name=None,
+    stages=(
+        replace(
+            _THINKER,
+            thinker_phase="prefill",
+            recompute_preemption="fail",
+            final_output=False,
+            final_output_type=None,
+            scheduler_cls=_NATIVE_PHASE_SCHEDULER,
+        ),
+        replace(
+            _THINKER,
+            stage_id=1,
+            thinker_phase="decode",
+            recompute_preemption="fail",
+            input_sources=(0,),
+            owns_tokenizer=False,
+            requires_multimodal_data=False,
+            scheduler_cls=_NATIVE_PHASE_SCHEDULER,
+        ),
+        replace(_TALKER, stage_id=2, input_sources=(1,)),
+        replace(_CODE2WAV, stage_id=3, input_sources=(2,)),
+    ),
+)
+
+MINICPMO_4_5_EPD_PIPELINE = replace(
+    MINICPMO_4_5_PD_PIPELINE,
+    model_type="minicpmo_4_5_epd",
+    stages=(
+        replace(
+            _THINKER,
+            thinker_phase="encoder",
+            final_output=False,
+            final_output_type=None,
+            scheduler_cls=_NATIVE_PHASE_SCHEDULER,
+        ),
+        *(
+            replace(
+                stage,
+                stage_id=stage.stage_id + 1,
+                input_sources=tuple(source + 1 for source in stage.input_sources) or (0,),
+                owns_tokenizer=False,
+            )
+            for stage in MINICPMO_4_5_PD_PIPELINE.stages
+        ),
+    ),
+)
+
+_TEXT_THINKER_ARCH = "MiniCPMO45ThinkerOnlyForConditionalGeneration"
+MINICPMO_4_5_THINKER_ONLY_PIPELINE = replace(
+    MINICPMO_4_5_PIPELINE,
+    model_type="minicpmo_4_5_thinker_only",
+    model_arch=_TEXT_THINKER_ARCH,
+    default_deploy_config_name=None,
+    stages=(replace(_THINKER, model_arch=_TEXT_THINKER_ARCH),),
+)
+MINICPMO_4_5_THINKER_ONLY_PD_PIPELINE = replace(
+    MINICPMO_4_5_PD_PIPELINE,
+    model_type="minicpmo_4_5_thinker_only_pd",
+    model_arch=_TEXT_THINKER_ARCH,
+    stages=tuple(replace(stage, model_arch=_TEXT_THINKER_ARCH) for stage in MINICPMO_4_5_PD_PIPELINE.stages[:2]),
 )

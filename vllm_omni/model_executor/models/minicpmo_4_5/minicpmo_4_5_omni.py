@@ -139,6 +139,7 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
     """
 
     requires_raw_input_tokens = True
+    encoder_phase_skips_transformer = True
     # Set when a drafter (EAGLE-3, DFlash, DSpark) reads Thinker layers.
     _returns_aux_hidden_states = False
     _num_aux_hidden_states = 0
@@ -544,6 +545,16 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
             embeds = input_embeds if input_embeds is not None else self.get_input_embeddings(input_ids)
             return input_ids, embeds, {}
 
+        phase = getattr(self.vllm_config.model_config, "thinker_phase", None)
+        if phase == "decode":
+            return self._native_phase_state.decode_embeddings(
+                str(kwargs["req_id"]), duplex, input_ids, int(token_offset_meta), int(prompt_len_meta)
+            )
+        if phase == "prefill" and "native_duplex_prepared" in duplex:
+            return self._native_phase_state.prefill_encoded_unit(
+                str(kwargs["req_id"]), duplex, input_ids, int(token_offset_meta), int(prompt_len_meta)
+            )
+
         helper = self._duplex_data_plane_helper()
         session_id = str(duplex.get("session_id") or "")
         payload = duplex.get("payload")
@@ -555,6 +566,8 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
         self._commit_minicpmo45_duplex_pending_samples(session_ids={session_id})
         state = self._minicpmo45_duplex_session_state(helper, session_id, duplex)
         req_id = kwargs.get("req_id")
+        if phase in ("encoder", "prefill"):
+            self._native_phase_state.apply_source_feedback(str(req_id), duplex, state)
         if req_id is not None:
             # Own the session from its first append: MRv2 samples no partial
             # prefill row, so a request cancelled mid-prefill never reaches
@@ -599,7 +612,23 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
         except (TypeError, ValueError):
             prompt_len = int(full_req_embeds.shape[0])
         pad_token_id = helper.stage_padding_token_id()
-        if prompt_len > int(full_req_embeds.shape[0]):
+        if phase in ("encoder", "prefill"):
+            full_req_embeds, full_input_token_ids = self._native_phase_state.source_embeddings(
+                duplex,
+                full_req_embeds,
+                full_input_token_ids,
+                prompt_len,
+                replaced=result.get("stage0_window_replaced") is True,
+            )
+            self._native_phase_state.prepare_source(
+                str(req_id),
+                duplex,
+                state,
+                full_req_embeds,
+                full_input_token_ids,
+                unit=result if phase == "encoder" else None,
+            )
+        elif prompt_len > int(full_req_embeds.shape[0]):
             pad_len = prompt_len - int(full_req_embeds.shape[0])
             pad_ids = torch.full(
                 (pad_len,),
@@ -758,6 +787,11 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
         if self.model_stage != "llm":
             return
         infos = [model_intermediate_buffer.get(req_id) for req_id in req_ids]
+        source_requests = {
+            str(info["duplex"].get("session_id") or ""): str(request_id)
+            for request_id, info in zip(req_ids, infos, strict=True)
+            if isinstance(info, dict) and isinstance(info.get("duplex"), dict)
+        }
         duplexes = [info.get("duplex") for info in infos if isinstance(info, dict)]
         appends = [duplex for duplex in duplexes if isinstance(duplex, dict) and duplex.get("data_plane") is True]
         helper = getattr(self, "_minicpmo45_duplex_data_plane_helper", None)
@@ -794,7 +828,10 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
                 kwargs.update(helper.frame_kwargs(duplex, payload))
             except ValueError:
                 continue
-            staged.append((self._minicpmo45_duplex_session_state(helper, session_id, duplex), audio_waveform, kwargs))
+            state = self._minicpmo45_duplex_session_state(helper, session_id, duplex)
+            if getattr(self.vllm_config.model_config, "thinker_phase", None) in ("encoder", "prefill"):
+                self._native_phase_state.apply_source_feedback(source_requests[session_id], duplex, state)
+            staged.append((state, audio_waveform, kwargs))
         if len(staged) >= 2:
             helper.stage_prefill_batch(staged)
 
@@ -805,6 +842,11 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
         at a time: one batch-1 streaming-encoder pass per unit and no shared
         vision-tower call for camera frames.
         """
+        if getattr(self.vllm_config.model_config, "thinker_phase", None) == "decode" or any(
+            isinstance(info.get("duplex"), dict) and "native_duplex_prepared" in info["duplex"] for info in req_infos
+        ):
+            # Native D consumes a prepared tail and never invokes the encoder.
+            return
         buffers = {
             str(info["req_id"]): info
             for info in req_infos
@@ -831,6 +873,11 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
 
             state = _MiniCPMO45Stage0SessionState(session_id=session_id)
             helper.sessions[session_id] = state
+            if (
+                getattr(self.vllm_config.model_config, "thinker_phase", None) == "decode"
+                or "native_duplex_prepared" in duplex
+            ):
+                return state
             session_config = duplex.get("session_config")
             session_config = dict(session_config) if isinstance(session_config, dict) else {}
             runtime_config = duplex.get("runtime_config")
@@ -840,6 +887,12 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
             helper._configure_streaming_processor(state)
             helper._prepare_session_context(state, session_config, runtime_config=runtime_config)
         return state
+
+    @cached_property
+    def _native_phase_state(self):
+        from vllm_omni.model_executor.models.minicpmo_4_5.duplex.native_model import NativeMiniCPMModelState
+
+        return NativeMiniCPMModelState(self)
 
     @staticmethod
     def _minicpmo45_duplex_prefill_kwargs(duplex: dict[str, Any], payload: dict[str, Any]) -> dict[str, Any]:
@@ -932,6 +985,14 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
         2) Talker (model_stage="tts"): native MiniCPMTTS AR → codec deltas.
         """
         if self.model_stage == "llm":
+            if getattr(self.vllm_config.model_config, "thinker_phase", None) == "encoder":
+                # E prepares the native media unit in preprocess. Its internal
+                # one-token acknowledgement must not execute the transformer.
+                return (
+                    torch.zeros_like(inputs_embeds)
+                    if inputs_embeds is not None
+                    else torch.zeros_like(self.get_input_embeddings(input_ids))
+                )
             # Normalize to batched inputs if caller provides 1D/2D unbatched tensors
             # TODO: Remove this hack when NPU supports batched inputs properly
             added_batch_dim = False
@@ -1065,6 +1126,10 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
             "latent_input_ids": input_batch.input_ids[:num_tokens].reshape(-1, 1),
             "latent_positions": input_batch.positions[:num_tokens].reshape(-1, 1),
         }
+        if getattr(self.vllm_config.model_config, "thinker_phase", None) in ("encoder", "prefill") or getattr(
+            self, "thinker_text_only", False
+        ):
+            multimodal_outputs = {}
         if model_intermediate_buffer and any(
             isinstance(info, dict) and info.get("duplex") for info in model_intermediate_buffer
         ):
@@ -1079,6 +1144,11 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
             )
             if completes_prefill.any():
                 multimodal_outputs.update(_duplex_row_outputs(model_intermediate_buffer))
+                if getattr(self, "thinker_text_only", False):
+                    multimodal_outputs["native_unit_sequence"] = [
+                        torch.tensor([info.get("duplex", {}).get("seq", 0)], dtype=torch.long)
+                        for info in model_intermediate_buffer
+                    ]
 
         return OmniOutput(
             text_hidden_states=model_outputs,
@@ -1093,6 +1163,11 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
     def mrv2_custom_sampler(self, sampler: Any) -> tuple[Any, Any] | None:
         if self.model_stage == "tts":
             return self.talker.mrv2_custom_sampler(sampler)
+        if getattr(self.vllm_config.model_config, "thinker_phase", None) in ("encoder", "prefill"):
+            # P's internal stop sample is never a native listen/speak decision.
+            from vllm_omni.model_executor.models.minicpmo_4_5.duplex.native_model import NativePrefillSampler
+
+            return NativePrefillSampler(sampler), None
         if self.model_stage == "llm" and getattr(self.vllm_config.model_config, "session_mode", "turn") == "duplex":
             from vllm_omni.model_executor.models.minicpmo_4_5.duplex.mrv2_sampling import (
                 MiniCPMO45DuplexSampler,
@@ -1192,6 +1267,9 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
         return self.model.compute_logits(hidden_states)
 
     def on_requests_finished(self, finished_req_ids: set[str] | list[str]) -> None:
+        native_state = self.__dict__.get("_native_phase_state")
+        if native_state is not None:
+            native_state.forget(finished_req_ids)
         request_sessions = getattr(self, "_minicpmo45_duplex_request_sessions", None)
         helper = getattr(self, "_minicpmo45_duplex_data_plane_helper", None)
         sessions = getattr(helper, "sessions", None) if helper is not None else None
@@ -1994,3 +2072,14 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
         if self._module_device(self.thinker).type != "cuda":
             return
         self._duplex_data_plane_helper().build_audio_cuda_graph()
+
+
+@MULTIMODAL_REGISTRY.register_processor(
+    MiniCPMO45OmniLLMMultiModalProcessor,
+    info=MiniCPMO45OmniLLMProcessingInfo,
+    dummy_inputs=MiniCPMO45OmniLLMDummyInputsBuilder,
+)
+class MiniCPMO45ThinkerOnlyForConditionalGeneration(MiniCPMO45OmniForConditionalGeneration):
+    """Native Thinker text plus policy metadata, without latent conditioning output."""
+
+    thinker_text_only = True

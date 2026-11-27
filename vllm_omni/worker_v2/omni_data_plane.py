@@ -40,6 +40,7 @@ class _NativeRequestState:
     model_intermediate_buffer: Any = None
     sampling_params: Any = None
     num_computed_tokens: int = 0
+    stage_input_payload: dict[str, Any] | None = None
     resumable: bool = False
     output_token_ids: list[int] = field(default_factory=list)
     finished: bool = False
@@ -99,6 +100,7 @@ class _NativeRequestState:
             _omni_duplex_perf_chunk=perf_chunk,
             sampling_params=self.sampling_params,
             num_computed_tokens=self.num_computed_tokens,
+            stage_input_payload=self.stage_input_payload,
             resumable=self.resumable,
             aborted=self.aborted,
         )
@@ -518,6 +520,16 @@ class OmniRunnerDataPlane(OmniConnectorModelRunnerMixin):
             if payload is None:
                 return None
             delivered = self._copy_payload_structure(payload)
+            # PD output processing consumes the input captures once, after
+            # native KV load has established the first local token boundary.
+            # Keep them on the existing request owner so abort/terminal cleanup
+            # releases them together with the request, including text-only runs.
+            kv_config = getattr(getattr(self, "model_config", None), "omni_kv_config", None) or {}
+            if kv_config.get("pd_decode"):
+                state = self._native_requests.get(req_id)
+                if state is None:
+                    raise RuntimeError(f"PD conditioning received without a native request: {req_id}")
+                state.stage_input_payload = delivered
             external_req_id = self._request_ids_mapping.get(req_id, req_id)
             accumulated = self._send_side_request_payload.get(external_req_id)
             if isinstance(accumulated, dict):

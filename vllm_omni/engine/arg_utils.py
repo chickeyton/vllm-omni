@@ -328,6 +328,7 @@ class OmniEngineArgs(EngineArgs):
 
     stage_id: int = 0
     model_stage: str = "thinker"
+    thinker_phase: Literal["encoder", "prefill", "decode"] | None = None
     model_arch: str | None = None
     engine_output_type: str | None = None
     final_output: bool = False
@@ -668,6 +669,7 @@ class OmniEngineArgs(EngineArgs):
             active_stream_window=self.active_stream_window,
             duplex_max_sessions=self.duplex_max_sessions,
             model_stage=self.model_stage,
+            thinker_phase=self.thinker_phase,
             model_arch=self.model_arch,
             worker_type=self.worker_type,
             scheduling_metadata_adapter=self.scheduling_metadata_adapter,

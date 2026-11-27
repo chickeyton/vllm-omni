@@ -113,7 +113,13 @@ from vllm_omni.model_executor.models.ming_tts.pipeline import (
     MING_TTS_MOE_PIPELINE,
     MING_TTS_PIPELINE,
 )
-from vllm_omni.model_executor.models.minicpmo_4_5.pipeline import MINICPMO_4_5_PIPELINE
+from vllm_omni.model_executor.models.minicpmo_4_5.pipeline import (
+    MINICPMO_4_5_EPD_PIPELINE,
+    MINICPMO_4_5_PD_PIPELINE,
+    MINICPMO_4_5_PIPELINE,
+    MINICPMO_4_5_THINKER_ONLY_PD_PIPELINE,
+    MINICPMO_4_5_THINKER_ONLY_PIPELINE,
+)
 from vllm_omni.model_executor.models.minimax_h3.pipeline import MINIMAX_H3_DECODE_PIPELINE, MINIMAX_H3_PIPELINE
 from vllm_omni.model_executor.models.minimax_music3.pipeline import MINIMAX_MUSIC3_PIPELINE
 from vllm_omni.model_executor.models.moss_tts.pipeline import (
@@ -132,6 +138,9 @@ from vllm_omni.model_executor.models.qwen2_5_omni.pipeline import (
     QWEN2_5_OMNI_THINKER_ONLY_PIPELINE,
 )
 from vllm_omni.model_executor.models.qwen3_omni.pipeline import (
+    QWEN3_OMNI_EPD_PIPELINE,
+    QWEN3_OMNI_PD_PIPELINE,
+    QWEN3_OMNI_THINKER_ONLY_PD_PIPELINE,
     QWEN3_OMNI_THINKER_ONLY_PIPELINE,
     resolve_qwen3_omni_pipeline,
 )
@@ -221,6 +230,10 @@ OMNI_PIPELINES: dict[str, PipelineConfig | PipelineResolverFunc] = {
     "ming_tts": MING_TTS_PIPELINE,
     "ming_tts_moe": MING_TTS_MOE_PIPELINE,
     "minicpmo_4_5": MINICPMO_4_5_PIPELINE,
+    "minicpmo_4_5_pd": MINICPMO_4_5_PD_PIPELINE,
+    "minicpmo_4_5_epd": MINICPMO_4_5_EPD_PIPELINE,
+    "minicpmo_4_5_thinker_only": MINICPMO_4_5_THINKER_ONLY_PIPELINE,
+    "minicpmo_4_5_thinker_only_pd": MINICPMO_4_5_THINKER_ONLY_PD_PIPELINE,
     "minimax_h3_disaggregated": MINIMAX_H3_PIPELINE,
     "minimax_h3_disaggregated_decode": MINIMAX_H3_DECODE_PIPELINE,
     "minimax_music3": MINIMAX_MUSIC3_PIPELINE,
@@ -248,7 +261,10 @@ OMNI_PIPELINES: dict[str, PipelineConfig | PipelineResolverFunc] = {
     "qwen2_5_omni": QWEN2_5_OMNI_PIPELINE,
     "qwen2_5_omni_thinker_only": QWEN2_5_OMNI_THINKER_ONLY_PIPELINE,
     "qwen3_omni_moe": resolve_qwen3_omni_pipeline,
+    "qwen3_omni_moe_epd": QWEN3_OMNI_EPD_PIPELINE,
+    "qwen3_omni_moe_pd": QWEN3_OMNI_PD_PIPELINE,
     "qwen3_omni_moe_thinker_only": QWEN3_OMNI_THINKER_ONLY_PIPELINE,
+    "qwen3_omni_moe_thinker_only_pd": QWEN3_OMNI_THINKER_ONLY_PD_PIPELINE,
     "qwen3_tts": QWEN3_TTS_PIPELINE,
     "qwen3_tts_fused": QWEN3_TTS_FUSED_PIPELINE,
     "step_audio_2": STEP_AUDIO2_PIPELINE,

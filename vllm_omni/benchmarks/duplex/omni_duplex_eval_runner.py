@@ -767,6 +767,7 @@ async def generate_sample(
     extra_body: dict[str, object] | None = None,
     instructions: str | None = DEFAULT_INSTRUCTIONS,
     turn_detection: str = TURN_DETECTION_NONE,
+    required_output_modality: str | None = None,
 ) -> GenerateSampleResult:
     """Generate one sample's timed sentences and collect duplex session metrics.
 
@@ -779,7 +780,12 @@ async def generate_sample(
     and, for proactive-reminder samples, the response carries ``chunks``.
     Metadata written before mix was recorded counts as ``question``. RTD only
     reads sentences, so its bare sentence lists are still reused.
+    Committed, no-VAD latency probes may require ``audio`` or ``text`` output;
+    a listen-only decision then cannot finish their drain. Omit the option for
+    ordinary evaluation samples where listening is a legitimate final outcome.
     """
+    if required_output_modality not in {None, "audio", "text"}:
+        raise ValueError("required_output_modality must be audio, text, or None")
     if pace not in {"realtime", "as-fast-as-possible"}:
         raise ValueError("pace must be realtime or as-fast-as-possible")
     if turn_detection not in TURN_DETECTION_MODES:
@@ -787,10 +793,14 @@ async def generate_sample(
     if mix not in MIX_MODES:
         raise ValueError(f"mix must be one of {MIX_MODES}")
     server_turns = turn_detection == TURN_DETECTION_SERVER_VAD
+    if server_turns and required_output_modality is not None:
+        raise ValueError("required_output_modality requires turn_detection='none'")
     if server_turns and pace != "realtime":
         raise ValueError("server_vad requires pace='realtime' to preserve turn and playback timing")
     output = Path(output_root) / sample.split / f"{sample.id}.json"
     if not defer_artifacts and output.exists() and not overwrite:
+        if required_output_modality is not None:
+            raise ValueError("Response-required probes need a fresh output directory or overwrite=True")
         cached_mix = _cached_response_mix(output)
         if cached_mix != mix:
             raise ValueError(
@@ -902,6 +912,19 @@ async def generate_sample(
                 nonlocal seen_activity, stable_since
                 client.raise_if_reader_stopped()
                 events = client.events.events
+                if required_output_modality is not None:
+                    required_types = (
+                        {"response.audio.delta", "response.output_audio.delta"}
+                        if required_output_modality == "audio"
+                        else {
+                            "response.text.delta",
+                            "response.output_text.delta",
+                            "response.audio_transcript.delta",
+                            "response.output_audio_transcript.delta",
+                        }
+                    )
+                    if not any(event.get("type") in required_types and event.get("delta") for event in events):
+                        return False
                 # The drain wait runs after the commit, where 'none' mode only
                 # streams silence padding; the server's per-unit listens must
                 # not reset the quiet window (see _DRAIN_ACTIVITY).
@@ -1036,6 +1059,8 @@ async def generate_sample(
         "session_stats_errors": session_stats_errors,
         "ref_audio_sha256": prepared.ref_audio_sha256,
     }
+    if required_output_modality is not None:
+        meta["required_output_modality"] = required_output_modality
     from vllm_omni.benchmarks.duplex_session_metrics import collect_duplex_session_metrics
 
     bundle = collect_duplex_session_metrics(

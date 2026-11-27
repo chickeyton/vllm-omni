@@ -533,8 +533,11 @@ class ModelChannel:
                         bound = bind(session.runtime_config, response_id=session.active_response_id)
                         if bound is not None:
                             session.replace_runtime_config(bound)
-                update = session.commit_append(reservation)
-                session.bind_stage_request(stage_id, request_id, fence=fence)
+                update = session.commit_append(reservation, allow_completed_turn=resumable)
+                # The persistent request spans output turns. A previous unit
+                # can finish while submit waits, so keep the accepted fence.
+                bind_fence = session.accepted_fence if resumable else fence
+                session.bind_stage_request(stage_id, request_id, fence=bind_fence)
                 self._ctx.plugin.commit_append_plan(request_id)
             except BaseException:
                 if perf is not None and perf_chunk is not None:
@@ -1537,6 +1540,17 @@ class ModelChannel:
             "end_of_turn": end_of_turn,
             "model_speak": True,
         }
+        # Text-only Thinker output has no audio transcript. Use the frozen
+        # response modalities so a concurrent session update cannot change
+        # the event type halfway through this response.
+        if (
+            model_result.get("output_modality") == "text"
+            and "audio" not in session.response_config.modalities
+            and not audio
+        ):
+            payload["type"] = "response.text.delta"
+            payload["delta"] = payload.pop("text")
+            payload.pop("audio")
         if mark_duration_ms is not None:
             payload["audio_duration_ms"] = mark_duration_ms
         if audio_text_marks:

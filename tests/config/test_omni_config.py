@@ -320,6 +320,24 @@ def test_vllm_omni_config_from_pipeline_config_matches_merge_pipeline_deploy(mod
     pipeline = _resolve_pipeline_or_skip(model_type)
     legacy_deploy = _load_default_deploy(pipeline)
 
+    if pipeline.default_deploy_config_name is None and any(stage.thinker_phase for stage in pipeline.stages):
+        # Phase topologies require an explicit connector deployment. The
+        # structured path rejects a bare topology before worker startup;
+        # valid PD/EPD deployments are exercised in test_thinker_disaggregation.
+        expected = (
+            "Thinker encoder requires EC transfer role ec_producer"
+            if any(stage.thinker_phase == "encoder" for stage in pipeline.stages)
+            and pipeline.model_type != "minicpmo_4_5_epd"
+            else (
+                "Thinker prefill requires NativeDuplexMooncakeConnector with kv_producer"
+                if pipeline.model_type in ("minicpmo_4_5_pd", "minicpmo_4_5_epd", "minicpmo_4_5_thinker_only_pd")
+                else "Thinker prefill requires MooncakeConnector with kv_producer"
+            )
+        )
+        with pytest.raises(ValueError, match=expected):
+            VllmOmniConfig.from_pipeline_config(pipeline)
+        return
+
     try:
         legacy_stages = merge_pipeline_deploy(pipeline, legacy_deploy)
     except ValueError as error:
@@ -1565,6 +1583,7 @@ def test_sub_config_fields_match_structured_scopes():
         "async_chunk",
         "omni_kv_config",
         "kv_transfer_config",
+        "ec_transfer_config",
         "stage_connector",
         "output_connectors",
         "input_connectors",

@@ -1236,6 +1236,7 @@ def _project_omni_stage_engine_args(
     topology = stage_config.stage_pipeline_config
     topology_engine_args = {
         "model_stage": stage_config.model_stage,
+        "thinker_phase": stage_config.thinker_phase,
         "worker_type": stage_config.worker_type,
         "scheduler_cls": stage_config.scheduler_cls,
         "hf_config_name": stage_config.hf_config_name,
@@ -1254,6 +1255,8 @@ def _project_omni_stage_engine_args(
         engine_args["omni_kv_config"] = copy.deepcopy(connector_config.omni_kv_config)
     if connector_config.kv_transfer_config is not None:
         engine_args["kv_transfer_config"] = copy.deepcopy(connector_config.kv_transfer_config)
+    if connector_config.ec_transfer_config is not None:
+        engine_args["ec_transfer_config"] = copy.deepcopy(connector_config.ec_transfer_config)
 
     if is_diffusion:
         engine_args["parallel_config"] = _project_omni_config_fields(

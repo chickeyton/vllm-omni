@@ -506,6 +506,36 @@ def test_request_max_tokens_overrides_yaml_default(mock_engine_client, mock_requ
     assert result[0].max_tokens == 100
 
 
+@pytest.mark.parametrize("encoder", [False, True])
+@pytest.mark.parametrize("stage_form", ["object", "dict"])
+@pytest.mark.parametrize("partial", [None, [], [{}]])
+def test_split_thinker_decode_receives_request_sampling(mock_engine_client, encoder, stage_form, partial):
+    phases = (["encoder"] if encoder else []) + ["prefill", "decode", None, None]
+    stages = [dict(stage_type="llm", is_comprehension=i == 0, thinker_phase=phase) for i, phase in enumerate(phases)]
+    if stage_form == "object":
+        stages = [SimpleNamespace(**stage) for stage in stages]
+    defaults = [SamplingParams(temperature=0.9, max_tokens=16, seed=42) for _ in stages]
+    engine = mock_engine_client
+    engine.stage_configs = stages
+    engine.default_sampling_params_list = defaults
+    serving = build_serving_chat(engine_client=engine)
+    request = ChatCompletionRequest(model="test", messages=[], temperature=0, max_tokens=64, seed=7)
+    result = (
+        serving._build_sampling_params_list_from_request(request)
+        if partial is None
+        else to_sampling_params_list(engine, partial, request_overrides=serving._request_sampling_overrides(request))
+    )
+    for idx in {0, phases.index("decode")}:
+        assert result[idx].temperature == 0
+        assert result[idx].max_tokens == 64
+        assert result[idx].seed == 7
+    for idx in range(len(stages)):
+        assert defaults[idx].temperature == 0.9 and defaults[idx].max_tokens == 16
+        assert result[idx] is not defaults[idx]
+        if idx not in {0, phases.index("decode")}:
+            assert result[idx].temperature == 0.9 and result[idx].max_tokens == 16
+
+
 def test_max_tokens_uses_yaml_default_when_not_specified(mock_engine_client, mock_request):
     """Test that max_tokens falls back to YAML default when not in request."""
     serving_chat = build_serving_chat(engine_client=mock_engine_client)

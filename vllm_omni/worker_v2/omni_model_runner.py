@@ -40,6 +40,7 @@ from vllm_omni.core.sched.duplex_stage_work import perf_chunk_from_buffer
 from vllm_omni.core.sched.omni_scheduling_coordinator import (
     uses_native_mrv2_data_plane,
 )
+from vllm_omni.distributed.omni_connectors.utils.config import stage_receives_full_payload
 from vllm_omni.model_executor.models.interfaces import SupportsMRv2MultiFrameDecode, supports_multi_frame_decode
 from vllm_omni.model_executor.models.output_templates import OmniOutput
 from vllm_omni.platforms import current_omni_platform
@@ -232,10 +233,20 @@ class OmniGPUModelRunner(MRv2PrefixCacheMixin, GPUModelRunner):
                     scheduled_encoder_inputs=scheduled_encoder_inputs,
                 )
             with self.ec_connector.maybe_get_output(scheduler_output) as ec_connector_output:
-                inputs_embeds = self._get_mm_embeddings(
-                    scheduled_encoder_inputs,
-                    input_batch,
-                )
+                if (
+                    getattr(self.model_config, "thinker_phase", None) == "encoder"
+                    and getattr(self.model_config, "session_mode", None) == "turn"
+                    and getattr(self.model, "encoder_phase_skips_transformer", False) is True
+                ):
+                    # E only publishes encoder outputs; it never executes the
+                    # transformer. A shared-storage hit need not remain in its
+                    # local embedding cache after an earlier request is freed.
+                    self.model_state.execute_mm_encoder(scheduled_encoder_inputs)
+                else:
+                    inputs_embeds = self._get_mm_embeddings(
+                        scheduled_encoder_inputs,
+                        input_batch,
+                    )
         if inputs_embeds is not None and not self.model.requires_raw_input_tokens:
             input_ids = None
         return input_ids, inputs_embeds, ec_connector_output
@@ -326,7 +337,7 @@ class OmniGPUModelRunner(MRv2PrefixCacheMixin, GPUModelRunner):
                 continue
             plane.register_request(request_data)
         plane.register_receivers(list(getattr(scheduler_output, "pending_input_registrations", [])))
-        if not getattr(self.model_config, "async_chunk", False):
+        if not getattr(self.model_config, "async_chunk", False) or stage_receives_full_payload(self.model_config):
             plane.recv_full_payload_inputs(scheduler_output)
         natural_terminal_req_ids = set(getattr(scheduler_output, "data_plane_terminal_req_ids", set()))
         aborted_req_ids = set(getattr(scheduler_output, "finished_req_ids", set())).difference(natural_terminal_req_ids)

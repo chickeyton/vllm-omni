@@ -212,6 +212,89 @@ async def test_padding_stops_when_the_drain_finishes() -> None:
     assert len(client.calls) == sent
 
 
+@pytest.mark.parametrize("required_modality", [None, "text", "audio"])
+async def test_response_required_sample_waits_past_an_early_listen(monkeypatch, tmp_path, required_modality):
+    client = _RecordingClient()
+    client.events = RealtimeEventCollector()
+    client.events.add({"type": "session.created", "session": {"capabilities": {}}})
+
+    async def commit():
+        client.events.add({"type": "input_audio_buffer.committed"})
+        client.events.add({"type": "response.listen", "response": {"metadata": {"model_listen": True}}})
+
+    client.commit = commit
+
+    async def drive_drain(check, *, timeout_s, label):
+        assert label == "response.done"
+        if required_modality is None:
+            assert check(), "ordinary evaluation must still accept a legitimate listen"
+            return
+        assert not check(), "an earlier input unit's listen must not end a response-required probe"
+        client.events.add({"type": "response.created", "response": {"id": "r2"}})
+        # A transcript alone must not satisfy an audio-output requirement.
+        client.events.add({"type": "response.output_text.delta", "response_id": "r2", "delta": "hello"})
+        client.events.add({"type": "response.done", "response": {"id": "r2", "status": "completed"}})
+        if required_modality == "audio":
+            assert not check()
+            client.events.add({"type": "response.created", "response": {"id": "r3"}})
+            client.events.add(
+                {
+                    "type": "response.output_audio.delta",
+                    "response_id": "r3",
+                    "delta": base64.b64encode(b"\0\0").decode(),
+                }
+            )
+            assert not check(), "audio arrival alone must not finish an open response"
+            client.events.add({"type": "response.done", "response": {"id": "r3", "status": "completed"}})
+        assert check(), "the completed output-bearing response must satisfy the drain"
+
+    monkeypatch.setattr(runner, "RealtimeDuplexClient", lambda *args, **kwargs: client)
+    monkeypatch.setattr(runner, "wait_for", drive_drain)
+    monkeypatch.setattr(runner, "_COMPLETION_SETTLE_S", 0)
+    result = await runner.generate_sample(
+        _sample(),
+        url="ws://localhost:8000/v1/duplex",
+        model="test-model",
+        ref_audio=None,
+        output_root=tmp_path,
+        prepared=_prepared(),
+        defer_artifacts=True,
+        required_output_modality=required_modality,
+    )
+    assert result.metadata["response_done"] is True
+    assert not result.error
+
+
+async def test_response_required_probe_cannot_reuse_a_cached_listen_only_sample(tmp_path):
+    output = tmp_path / "dev/s1.json"
+    output.parent.mkdir()
+    output.write_text("[]")
+    with pytest.raises(ValueError, match="fresh output directory"):
+        await runner.generate_sample(
+            _sample(),
+            url="ws://localhost:8000/v1/duplex",
+            model="test-model",
+            ref_audio=None,
+            output_root=tmp_path,
+            prepared=_prepared(),
+            required_output_modality="audio",
+        )
+
+
+async def test_response_required_probe_rejects_an_unsupported_vad_drain(tmp_path):
+    with pytest.raises(ValueError, match="requires turn_detection='none'"):
+        await runner.generate_sample(
+            _sample(),
+            url="ws://localhost:8000/v1/duplex",
+            model="test-model",
+            ref_audio=None,
+            output_root=tmp_path,
+            prepared=_prepared(),
+            required_output_modality="audio",
+            turn_detection="server_vad",
+        )
+
+
 async def test_padding_sends_nothing_when_already_stopped() -> None:
     client = _RecordingClient()
     stop = asyncio.Event()

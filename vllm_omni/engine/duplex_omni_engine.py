@@ -100,6 +100,16 @@ class DuplexOmniEngine(AsyncOmniEngine):
         self.plugin.configure_pipeline(pipeline_config)
         self.plugin.configure_server(self.duplex_session_config)
         validate_duplex_replica_policy(self.plugin, self.duplex_session_config)
+        phases = [stage for stage in pipeline_config.stages if stage.thinker_phase is not None]
+        if phases:
+            if self.plugin.capabilities(
+                max_sessions=self.duplex_session_config.max_sessions
+            ).supports_core_resumable_request and pipeline_config.model_type not in (
+                "minicpmo_4_5_pd",
+                "minicpmo_4_5_epd",
+                "minicpmo_4_5_thinker_only_pd",
+            ):
+                raise ValueError("Thinker PD currently supports turn-commit duplex only")
 
     # Any: signature of the ``OmniEngineBase._create_orchestrator`` seam it overrides.
     def _create_orchestrator(self, **orchestrator_kwargs: Any) -> OrchestratorBase:

@@ -2201,7 +2201,7 @@ class OmniARScheduler(OmniSchedulerMixin, VLLMScheduler):
             transfer_params
             and transfer_params.get("do_remote_decode")
             and getattr(getattr(self.vllm_config, "kv_transfer_config", None), "kv_connector", None)
-            == "MooncakeConnector"
+            in ("MooncakeConnector", "NativeDuplexMooncakeConnector")
         )
         if native_transfer and status == RequestStatus.FINISHED_STOPPED:
             request.status = RequestStatus.FINISHED_LENGTH_CAPPED

@@ -1,0 +1,55 @@
+# Experimental Thinker-only E+P -> D on two GPUs, with no audio stages.
+# Uses native attention KV transfer; no Talker conditioning is captured.
+# Set MC_FORCE_TCP=1 for Mooncake builds that otherwise auto-discover RDMA.
+# Match memory utilization to the actual GPU capacity; benchmark uses 2x L20X.
+pipeline: qwen3_omni_moe_thinker_only_pd
+model_runner: v2
+session_mode: duplex
+async_chunk: false
+duplex_session:
+  max_sessions: 32
+  replica_policy: least_sessions
+  max_sessions_per_replica: 32
+stages:
+  - stage_id: 0
+    devices: "0"
+    limit_mm_per_prompt:
+      audio: 4
+      image: 8
+    gpu_memory_utilization: 0.70
+    max_model_len: 4096
+    max_num_batched_tokens: 1024
+    max_num_seqs: 32
+    enable_prefix_caching: false
+    moe_backend: triton
+    compilation_config:
+      custom_ops: ["+rotary_embedding"]
+    default_sampling_params:
+      temperature: 0.0
+      max_tokens: 64
+    kv_transfer_config:
+      kv_connector: MooncakeConnector
+      kv_role: kv_producer
+      kv_connector_extra_config:
+        mooncake_protocol: tcp
+  - stage_id: 1
+    devices: "1"
+    limit_mm_per_prompt:
+      audio: 4
+      image: 8
+    gpu_memory_utilization: 0.70
+    max_model_len: 4096
+    max_num_batched_tokens: 1024
+    max_num_seqs: 32
+    enable_prefix_caching: false
+    moe_backend: triton
+    compilation_config:
+      custom_ops: ["+rotary_embedding"]
+    default_sampling_params:
+      temperature: 0.0
+      max_tokens: 64
+    kv_transfer_config:
+      kv_connector: MooncakeConnector
+      kv_role: kv_consumer
+      kv_connector_extra_config:
+        mooncake_protocol: tcp

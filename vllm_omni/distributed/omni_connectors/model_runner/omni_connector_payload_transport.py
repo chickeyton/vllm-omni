@@ -24,6 +24,7 @@ from vllm_omni.distributed.omni_connectors.model_runner.omni_connector_runtime i
     logger,
     should_accumulate_full_payload_output,
 )
+from vllm_omni.distributed.omni_connectors.utils.config import stage_receives_full_payload
 from vllm_omni.distributed.omni_connectors.utils.serialization import OmniSerializer
 from vllm_omni.outputs import OmniConnectorOutput, SchedulingMetadataUpdate
 from vllm_omni.worker.scheduling_metadata_adapter import DefaultSchedulingMetadataAdapter
@@ -1203,7 +1204,8 @@ class _OmniConnectorPayloadTransportMixin(_OmniConnectorRuntimeMixin):
         if connector is None:
             return False
 
-        if self._async_chunk and self._model_mode != "ar":
+        async_input = self._async_chunk and not stage_receives_full_payload(self._get_model_config())
+        if async_input and self._model_mode != "ar":
             with self._lock:
                 staged_payload = self._local_stage_payload_cache.get(req_id)
                 metadata_in_flight = req_id in self._local_request_metadata
@@ -1228,7 +1230,7 @@ class _OmniConnectorPayloadTransportMixin(_OmniConnectorRuntimeMixin):
             getattr(request, "payload_sender_info", None),
         )
 
-        if self._async_chunk:
+        if async_input:
             result = self._recv_async_chunk_result(
                 connector,
                 from_stage,
@@ -1263,13 +1265,13 @@ class _OmniConnectorPayloadTransportMixin(_OmniConnectorRuntimeMixin):
             )
 
         with self._lock:
-            if self._async_chunk and request is not None and req_id not in self._pending_load_reqs:
+            if async_input and request is not None and req_id not in self._pending_load_reqs:
                 # A connector get can return after cancellation removed its
                 # receiver. Do not recreate delivery state for that request.
                 return False
             self._get_req_chunk[req_id] += 1
 
-        if self._async_chunk:
+        if async_input:
             is_finished = self._payload_finished(payload_data)
             incoming_payload_consumable = self._payload_is_consumable(payload_data)
 
@@ -1343,7 +1345,7 @@ class _OmniConnectorPayloadTransportMixin(_OmniConnectorRuntimeMixin):
                 type(engine_inputs).__name__,
             )
 
-        if publish_ready and self._async_chunk and (payload_consumable or is_finished):
+        if publish_ready and async_input and (payload_consumable or is_finished):
             self.publish_omni_connector_output_to_sink()
         logger.debug("[Stage-%s] Received data for key %s", self._stage_id, connector_get_key)
         return True

@@ -1,0 +1,21 @@
+pipeline: minicpmo_4_5_thinker_only
+model_runner: v2
+session_mode: duplex
+async_chunk: false
+duplex_session:
+  max_sessions: 4
+  replica_policy: least_sessions
+  max_sessions_per_replica: 4
+stages:
+- stage_id: 0
+  devices: 0,1
+  async_chunk: false
+  async_scheduling: false
+  enforce_eager: true
+  attention_backend: TRITON_ATTN
+  enable_prefix_caching: false
+  gpu_memory_utilization: 0.8
+  max_model_len: 16384
+  max_num_batched_tokens: 1024
+  max_num_seqs: 4
+  num_replicas: 2

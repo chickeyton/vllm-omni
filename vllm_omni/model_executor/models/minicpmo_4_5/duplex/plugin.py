@@ -27,6 +27,7 @@ from vllm.multimodal.image import open_image
 from vllm.multimodal.media import MediaConnector
 from vllm.sampling_params import SamplingParams
 
+from vllm_omni.distributed.kv_transfer.native_phase import NATIVE_UNIT_CONTROL_KEY
 from vllm_omni.engine.duplex.config import DuplexCapabilities, DuplexSessionConfig
 from vllm_omni.engine.duplex.contracts import (
     DuplexAppendPlan,
@@ -90,6 +91,8 @@ _DUPLEX_HD_SLICES_PER_BASE_FRAME = 3
 
 PRIVATE_RUNTIME_CONFIG_KEYS = frozenset(
     {
+        NATIVE_UNIT_CONTROL_KEY,
+        "native_duplex_prepared",
         "duplex_stage_sampling_params",
         "duplex_stage_max_tokens",
         "duplex_stage0_max_tokens",
@@ -625,6 +628,27 @@ class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
         # once per model path, off the orchestrator loop.
         self._tokenizers: dict[str, PreTrainedTokenizerBase | None] = {}
         self._tokenizer_lock = asyncio.Lock()
+        self.native_phase_split = False
+
+    def configure_pipeline(self, pipeline_config) -> None:
+        self.native_phase_split = pipeline_config.model_type in (
+            "minicpmo_4_5_pd",
+            "minicpmo_4_5_epd",
+            "minicpmo_4_5_thinker_only_pd",
+        )
+        self.thinker_only = all(stage.model_stage == "llm" for stage in pipeline_config.stages)
+        self.decides_final_stage_output = self.thinker_only
+        self.data_plane.thinker_only = self.thinker_only
+        self.native_phase_count = sum(stage.thinker_phase in ("encoder", "prefill") for stage in pipeline_config.stages)
+
+    def create_native_phase_orchestration(self, orchestrator):
+        if self.native_phase_split:
+            from vllm_omni.model_executor.models.minicpmo_4_5.duplex.native_orchestration import (
+                MiniCPMNativePhaseOrchestration,
+            )
+
+            return MiniCPMNativePhaseOrchestration(orchestrator)
+        return None
 
     async def _tokenizer_for(self, model_config: ModelConfig | None) -> PreTrainedTokenizerBase | None:
         model_path = getattr(model_config, "model", None)
@@ -646,8 +670,9 @@ class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
     ) -> tuple[object, ...]:
         configured: list[object] = []
         for stage_id, default in enumerate(defaults):
-            max_tokens = _coerce_int(_stage_config_value(runtime_config, "duplex_stage_max_tokens", stage_id))
-            raw_overrides = _stage_config_value(runtime_config, "duplex_stage_sampling_params", stage_id)
+            semantic_id = max(0, stage_id - self.native_phase_count) if self.native_phase_split else stage_id
+            max_tokens = _coerce_int(_stage_config_value(runtime_config, "duplex_stage_max_tokens", semantic_id))
+            raw_overrides = _stage_config_value(runtime_config, "duplex_stage_sampling_params", semantic_id)
             overrides = dict(raw_overrides) if isinstance(raw_overrides, dict) else {}
             if not isinstance(default, SamplingParams) or (not overrides and (max_tokens is None or max_tokens <= 0)):
                 configured.append(default)
@@ -703,7 +728,31 @@ class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
         segment_output_metadata: dict[str, object],
         output: object,
     ) -> DuplexOutputDecision | None:
-        if stage_id >= final_stage_id or not segment_finished:
+        if not segment_finished:
+            return None
+
+        if getattr(self, "thinker_only", False) and stage_id == final_stage_id:
+            completion = _first_completion(output)
+            metadata = dict(segment_output_metadata)
+            metadata.update(_multimodal_output(output, completion))
+            if not isinstance(metadata.get("native_unit_token_ids"), list):
+                unit_ids = max(
+                    list(segment_token_ids),
+                    _completion_token_ids(completion),
+                    _coerce_int_list(getattr(completion, "cumulative_token_ids", None)),
+                    key=len,
+                )
+                special = _special_token_ids(metadata)
+                boundaries = {
+                    special.get(key) for key in ("listen_token_id", "chunk_eos_token_id", "chunk_tts_eos_token_id")
+                }
+                start = 0
+                for index, token_id in enumerate(unit_ids[:-1]):
+                    if token_id in boundaries:
+                        start = index + 1
+                metadata["native_unit_token_ids"] = unit_ids[start:]
+            return DuplexOutputDecision(action=DuplexOutputAction.DIRECT_RESPONSE, metadata=metadata)
+        if stage_id >= final_stage_id:
             return None
 
         completion = _first_completion(output)
@@ -715,10 +764,11 @@ class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
             return None
 
         stop_reason = getattr(completion, "stop_reason", None) if completion is not None else None
-        token_ids = _completion_token_ids(completion) or list(segment_token_ids)
+        canonical_ids = _coerce_int_list(output_metadata.get("native_unit_token_ids"))
+        token_ids = canonical_ids or _completion_token_ids(completion) or list(segment_token_ids)
         if _coerce_int(stop_reason) != listen_id and (not token_ids or token_ids[-1] != listen_id):
             return None
-        unit_ids = max(
+        unit_ids = canonical_ids or max(
             (token_ids, _coerce_int_list(getattr(completion, "cumulative_token_ids", None)), list(segment_token_ids)),
             key=len,
         )
@@ -762,6 +812,8 @@ class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
     async def prepare_runtime_config(
         self, config: DuplexSessionConfig, *, model_config: ModelConfig | None
     ) -> dict[str, object]:
+        if getattr(self, "thinker_only", False) and "audio" in config.modalities:
+            raise MiniCPMO45ClientRuntimeConfigError("Thinker-only deployment supports text output only")
         extra_body = dict(config.extra_body)
         if any(key in extra_body for key in ("ref_audio_path", "tts_ref_audio_path")):
             raise MiniCPMO45ClientRuntimeConfigError(
@@ -841,6 +893,8 @@ class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
         config: DuplexSessionConfig,
         current: Mapping[str, object],
     ) -> dict[str, object]:
+        if getattr(self, "thinker_only", False) and "audio" in config.modalities:
+            raise MiniCPMO45ClientRuntimeConfigError("Thinker-only deployment supports text output only")
         runtime_config = deepcopy(dict(current))
         extra_body = dict(config.extra_body)
         requested_window = self._pop_window_config(extra_body)

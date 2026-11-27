@@ -11,7 +11,7 @@ from collections import OrderedDict
 from collections.abc import Callable, Mapping
 from copy import copy
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, ClassVar, cast
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, cast
 
 from vllm.logger import init_logger
 from vllm.pooling_params import PoolingParams
@@ -2105,6 +2105,24 @@ class StagePool:
             # between: the next one starts a fresh batch and sender.
             del self._pending_releases[replica_id]
             del self._release_flushers[replica_id]
+
+    async def native_phase_control(
+        self,
+        replica_id: int,
+        method: Literal["native_phase_export", "native_phase_status", "native_phase_feedback", "native_phase_encode"],
+        request_id: str,
+        unit: bytes | str,
+        *,
+        timeout: float = 10.0,
+    ) -> dict[str, object]:
+        """Query the scheduler owner; worker collective RPC cannot inspect KV pins."""
+        client = self.clients[replica_id]
+        if client is None:
+            raise StageUnavailableError(f"stage {self.stage_id}: native phase replica is unavailable")
+        result = await asyncio.wait_for(client.call_utility_async(method, request_id, unit), timeout=timeout)
+        if not isinstance(result, dict):
+            raise RuntimeError("native phase control returned an invalid scheduler response")
+        return result
 
     async def collective_rpc(
         self,

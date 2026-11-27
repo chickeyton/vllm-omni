@@ -34,6 +34,40 @@ from vllm_omni.worker_v2.omni_model_runner import OmniGPUModelRunner, _runner_as
 pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
 
 
+@pytest.mark.parametrize(
+    "phase,mode,encoder_only_model",
+    [("encoder", "turn", True), ("prefill", "turn", True), ("encoder", "duplex", True), ("encoder", "turn", False)],
+)
+def test_encoder_only_turn_does_not_gather_evicted_external_cache(mocker, phase, mode, encoder_only_model):
+    runner = object.__new__(OmniGPUModelRunner)
+    runner.supports_mm_inputs = runner.is_first_pp_rank = True
+    runner.lora_config = None
+    runner.model_config = SimpleNamespace(thinker_phase=phase, session_mode=mode)
+    runner.model = SimpleNamespace(requires_raw_input_tokens=True, encoder_phase_skips_transformer=encoder_only_model)
+    runner.req_states = object()
+    runner.ec_connector = SimpleNamespace(maybe_get_output=lambda output: nullcontext(None))
+    encoder_only = phase == "encoder" and mode == "turn" and encoder_only_model
+    embeddings = torch.ones(2, 4)
+    prepare = mocker.Mock(return_value=embeddings)
+    if encoder_only:
+        # A producer can hit shared storage after its local embedding was evicted.
+        prepare.side_effect = RuntimeError("Encoder cache miss for externally cached media")
+    runner.model_state = SimpleNamespace(prepare_inputs_embeds=prepare, execute_mm_encoder=mocker.Mock())
+    scheduled = SimpleNamespace(scheduled_encoder_inputs={})
+    batch = SimpleNamespace(input_ids=torch.tensor([0, 0]))
+
+    ids, result, _ = runner._prepare_mm_inputs(scheduled, batch, dummy_run=False)
+
+    assert ids is batch.input_ids
+    if encoder_only:
+        assert result is None
+        runner.model_state.execute_mm_encoder.assert_called_once_with({})
+        prepare.assert_not_called()
+    else:
+        assert result is embeddings
+        prepare.assert_called_once()
+
+
 @pytest.mark.parametrize(("num_reqs", "bucket"), [(2, 2), (3, 4), (4, 4), (5, 8), (6, 8), (7, 8), (8, 8)])
 def test_runner_assisted_decode_pads_to_unified_bucket(num_reqs: int, bucket: int) -> None:
     original = BatchExecutionDescriptor(CUDAGraphMode.NONE, num_reqs, None)

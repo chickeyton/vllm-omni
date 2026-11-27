@@ -107,6 +107,7 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
     ) -> None:
         super().__init__(*args, **kwargs)
         self.plugin = plugin
+        self.native_phase_orchestration = plugin.create_native_phase_orchestration(self)
         self.duplex_session_config = duplex_session_config
         self.replica_placement: DuplexReplicaPlacement | None = None
         admission_limit = None
@@ -257,7 +258,20 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
         stage_metrics: StageRequestStats | None,
         submit_ts: float | None,
     ) -> bool:
-        del replica_id, submit_ts
+        del submit_ts
+        native_phase = getattr(self, "native_phase_orchestration", None)
+        if native_phase is not None:
+            try:
+                if await native_phase.output(stage_id, replica_id, output, req_state):
+                    return True
+            except Exception as exc:
+                if await self._handle_forward_failure(req_state.request_id, stage_id, req_state, exc):
+                    return True
+                raise
+        if self._pd_pair is not None and stage_id in (self._pd_pair[0], self._pd_encoder_stage_id):
+            # Phase acknowledgements must reach generic forwarding, never
+            # public text/tool projection or response completion.
+            return False
         if not isinstance(req_state, DuplexOrchestratorRequestState) or req_state.fence is None:
             return False
         request_id = output.request_id
@@ -545,6 +559,9 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
         if closing_session_ids:
             self.session_manager.finalize_closed_sessions(closing_session_ids)
         for request_id in cleanup_ids:
+            native_phase = getattr(self, "native_phase_orchestration", None)
+            if native_phase is not None:
+                native_phase.forget(request_id)
             self.session_manager.unregister_request(request_id)
         return outputs
 
@@ -759,7 +776,21 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
         return validate
 
     async def submit(self, submission: DuplexStageSubmission) -> DuplexStageSubmissionResult:
+        native_phase = getattr(self, "native_phase_orchestration", None)
+        if native_phase is not None and submission.resumable:
+            submission = await native_phase.prepare(submission)
         context = submission.context
+        params = context.stage_sampling_params
+        if native_phase is not None:
+            params = params.clone()
+            params.max_tokens = params.min_tokens = 1
+            params.ignore_eos = True
+            params.stop = []
+            params.stop_token_ids = []
+        elif self._pd_pair is not None and context.stage_id == self._pd_pair[0]:
+            from vllm_omni.entrypoints.pd_utils import PDDisaggregationMixin
+
+            params = PDDisaggregationMixin._prepare_prefill_sampling_params(context.request_id, params)
         input_guard = nullcontext() if submission.resumable else self._stage_input_submission(context.stage_id)
         async with input_guard as mark_submitting:
             request_state = self.request_states.get(context.request_id)
@@ -774,7 +805,7 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
                 request = build_engine_core_request_from_tokens(
                     request_id=context.request_id,
                     prompt=dict(submission.prompt),
-                    params=context.stage_sampling_params,
+                    params=params,
                     model_config=self.stage_pools[context.stage_id].stage_vllm_config.model_config,
                     resumable=True,
                 )
@@ -799,13 +830,17 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
                     context.request_id,
                     context.stage_id,
                     dict(submission.prompt),
-                    context.stage_sampling_params,
+                    params,
                     resumable=False,
                     **validation,
                 )
                 if self.request_states.get(context.request_id) is not request_state:
                     raise RuntimeError("duplex request cancelled during input preprocessing")
             request.external_req_id = request.request_id
+            if self._pd_pair is not None and context.stage_id in (self._pd_pair[0], self._pd_encoder_stage_id):
+                request_state.pd_prompt_token_ids = (
+                    list(request.prompt_token_ids) if request.prompt_token_ids is not None else []
+                )
             mm_features = getattr(request, "mm_features", None)
             if mm_features is not None:
                 request_state.mm_features = mm_features

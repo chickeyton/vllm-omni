@@ -460,6 +460,7 @@ class StagePipelineConfig:
     # scheduling. The scheduler only receives its typed effects.
     scheduling_metadata_adapter: str | None = None
     extras: dict[str, Any] = field(default_factory=dict)
+    thinker_phase: Literal["encoder", "prefill", "decode"] | None = None
 
 
 @dataclass(frozen=True)
@@ -1491,6 +1492,10 @@ def _build_extras(
 ) -> dict[str, Any]:
     """Assemble ``yaml_extras`` (sampling + connectors + pipeline extras)."""
     extras: dict[str, Any] = {}
+    if ps.thinker_phase is not None:
+        extras["thinker_phase"] = ps.thinker_phase
+        extras["is_prefill_only"] = ps.thinker_phase == "prefill"
+        extras["is_decode_only"] = ps.thinker_phase == "decode"
     sampling = merge_sampling_constraints(
         ds.default_sampling_params if ds is not None else None,
         ps.sampling_constraints,
@@ -1550,7 +1555,10 @@ def _resolve_pipeline_async_chunk_enabled(
 
     has_inter_stage_edges = any(stage.input_sources for stage in pipeline.stages)
     has_next_stage_inps = any(stage.async_chunk_process_next_stage_input_func for stage in pipeline.stages)
-    has_kv_transfer_cfg = any(stage.engine_extras.get("kv_transfer_config") for stage in deploy.stages)
+    thinker_pd = any(stage.thinker_phase == "prefill" for stage in pipeline.stages)
+    has_kv_transfer_cfg = not thinker_pd and any(
+        stage.engine_extras.get("kv_transfer_config") for stage in deploy.stages
+    )
     supports_async_chunk = has_inter_stage_edges and has_next_stage_inps
 
     # If async chunk was set, make sure it's supported if

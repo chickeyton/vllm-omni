@@ -90,6 +90,14 @@ constructed, so downstream consumers see one resolved representation.
 Prebuilt upstream objects retain their type across the structured projection
 boundary.
 
+Encoder transfer follows the same ownership rule: `ec_transfer_config` belongs
+to `stage.connector_config`, is materialized as upstream `ECTransferConfig`,
+and is projected into backend engine arguments. Thinker EPD uses a producer
+on the encoder-only stage and consumers on prefill/decode. Pipeline-owned
+`thinker_phase` identifies the phase independently of deployment resources.
+`tests/config/test_thinker_disaggregation.py` checks topology detection and the
+effective EC configuration at the engine-argument boundary.
+
 Quantization remains on its existing Omni-owned transport contract. This
 reuse step does not adopt upstream `QuantizationConfigArgs`, because the
 current engine-specific quantization split needs to be resolved separately.

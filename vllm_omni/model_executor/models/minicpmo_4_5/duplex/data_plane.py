@@ -46,6 +46,7 @@ class _RequestState:
     pending_audio_without_text: list[dict[str, object]] = field(default_factory=list)
     terminal: bool = False
     turns: dict[int | None, _TurnState] = field(default_factory=dict)
+    text_unit_sequence: int | None = None
 
     def turn(self, turn_id: int | None) -> _TurnState:
         return self.turns.setdefault(turn_id, _TurnState())
@@ -62,6 +63,7 @@ class MiniCPMO45DataPlaneSession(DuplexDataPlane):
     def __init__(self, encode_audio: EncodeAudio) -> None:
         self._encode_audio = encode_audio
         self._requests: dict[str, _RequestState] = {}
+        self.thinker_only = False
 
     def begin_request(self, request_id: str) -> None:
         state = self._requests.setdefault(request_id, _RequestState())
@@ -190,6 +192,8 @@ class MiniCPMO45DataPlaneSession(DuplexDataPlane):
         finished = bool(getattr(output, "finished", False))
         tts_is_last_chunk = _bool_metadata(mm_output, ("tts_is_last_chunk",), default=False)
         token_ids = _completion_token_ids(completion)
+        if self.thinker_only and isinstance(mm_output.get("native_unit_token_ids"), list):
+            token_ids = _coerce_int_list(mm_output["native_unit_token_ids"])
         native_decision = _native_decision(completion, mm_output, token_ids=token_ids, finished=finished)
         if native_decision == "listen":
             listen_result = runtime_result(
@@ -203,6 +207,39 @@ class MiniCPMO45DataPlaneSession(DuplexDataPlane):
             if output_turn_id is not None:
                 listen_result["model_turn_id"] = output_turn_id
             yield listen_result
+            return
+
+        if self.thinker_only:
+            special = _special_token_ids(mm_output)
+            unit_ids = (
+                token_ids
+                if "native_unit_token_ids" in mm_output
+                else max(token_ids, _coerce_int_list(getattr(completion, "cumulative_token_ids", None)), key=len)
+            )
+            boundaries = {
+                special.get(key) for key in ("listen_token_id", "chunk_eos_token_id", "chunk_tts_eos_token_id")
+            }
+            start = 0
+            for index, token_id in enumerate(unit_ids[:-1]):
+                if token_id in boundaries:
+                    start = index + 1
+            turn_end = finished and special.get("turn_eos_token_id") in unit_ids[start:]
+            sequence = _first_metadata_int(mm_output, "native_unit_sequence")
+            if request_state is not None and sequence is not None and request_state.text_unit_sequence != sequence:
+                if not mm_output.get("native_text_cumulative"):
+                    request_state.turn(context.turn_id).sent_segment_text = ""
+                request_state.text_unit_sequence = sequence
+            delta = self.segment_text_delta(request_id, text, turn_id=context.turn_id)
+            if delta or turn_end:
+                yield runtime_result(
+                    stage_role="llm",
+                    is_listen=False,
+                    data_plane_request_id=request_id,
+                    text=delta,
+                    audio_data="",
+                    output_modality="text",
+                    end_of_turn=turn_end,
+                )
             return
 
         raw_audio = next((mm_output[key] for key in ("audio", "model_outputs", "latent") if key in mm_output), None)
@@ -663,7 +700,11 @@ def _native_decision(
     listen_id = special_token_ids.get("listen_token_id")
     if listen_id is None:
         return None
-    unit_ids = max(token_ids, _coerce_int_list(getattr(completion, "cumulative_token_ids", None)), key=len)
+    unit_ids = (
+        token_ids
+        if isinstance(mm_output.get("native_unit_token_ids"), list)
+        else max(token_ids, _coerce_int_list(getattr(completion, "cumulative_token_ids", None)), key=len)
+    )
     if MiniCPMO45DuplexPolicy.speech_unit_closed_by_listen(unit_ids, special_token_ids):
         return None
     stop_reason = getattr(completion, "stop_reason", None) if completion is not None else None

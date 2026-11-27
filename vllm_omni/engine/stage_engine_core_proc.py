@@ -108,6 +108,11 @@ def _release_runner_shm_resources(worker: Any, request_ids: list[str]) -> int:
     return 0 if release is None else release(request_ids)
 
 
+def _native_phase_model_snapshot(worker: Any, request_id: str) -> dict[str, object]:
+    worker = getattr(worker, "worker", worker)
+    return worker.model_runner.model._native_phase_state.snapshot(request_id)
+
+
 def _bind_native_data_plane_ready_sink(model_executor: Any, scheduler: Any) -> bool:
     """Bind the TP1 in-process runner control plane directly to its scheduler."""
     if not isinstance(model_executor, UniProcExecutor):
@@ -160,6 +165,33 @@ class StageEngineCoreProc(EngineCoreProc):
             release_overflowed = getattr(self.scheduler, "release_overflowed_requests", None)
             if release_overflowed is not None:
                 release_overflowed(request)
+
+    def native_phase_export(self, request_id: str, control_bytes: bytes) -> dict[str, object]:
+        """Publish a parked native P checkpoint on the scheduler owner loop."""
+        snapshots = self.model_executor.collective_rpc(_native_phase_model_snapshot, args=(request_id,))
+        if len(snapshots) != 1:
+            raise ValueError("native phase snapshots require one worker")
+        result = self.scheduler.native_phase_export(request_id, control_bytes)
+        snapshots[0]["native_duplex_unit"] = result["control"]
+        return {**result, "prepared": snapshots[0]}
+
+    def native_phase_status(self, request_id: str, transfer_id: str) -> dict[str, object]:
+        return self.scheduler.native_phase_status(request_id, transfer_id)
+
+    def native_phase_encode(self, request_id: str, control_bytes: bytes) -> dict[str, object]:
+        snapshots = self.model_executor.collective_rpc(_native_phase_model_snapshot, args=(request_id,))
+        if len(snapshots) != 1:
+            raise ValueError("native phase snapshots require one worker")
+        result = self.scheduler.native_phase_encode(request_id, control_bytes)
+        snapshots[0]["native_duplex_unit"] = result["control"]
+        return {**result, "prepared": snapshots[0]}
+
+    def native_phase_feedback(self, request_id: str, control_bytes: bytes) -> dict[str, object]:
+        result = self.scheduler.native_phase_feedback(request_id, control_bytes)
+        snapshots = self.model_executor.collective_rpc(_native_phase_model_snapshot, args=(request_id,))
+        if len(snapshots) != 1:
+            raise ValueError("native phase snapshots require one worker")
+        return {**result, **snapshots[0]}
 
     def omni_release_request_resources(self, request_ids: list[str]) -> None:
         """Release this stage's inter-stage transfer resources for *request_ids*.
