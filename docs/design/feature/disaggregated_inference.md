@@ -87,6 +87,29 @@ SharedMemoryConnector for that edge.
 
 ## Relationship with vLLM
 
+### Experimental MiniCPM-o 4.5 Talker P/D
+
+The `minicpmo_4_5_talker_pd_turn_*gpu.yaml` profiles split only Talker;
+Thinker remains combined. Turn requests use stock Mooncake KV transfer.
+The matching `*_duplex_*gpu.yaml` profiles select the segment-aware
+`NativeDuplexMooncakeConnector` and `NativeTalkerPDScheduler`. Native duplex
+must not use the ordinary finish-once request handoff.
+
+For native duplex, each acoustic condition has a request-scoped epoch and
+sequence identity. P parks after computing the condition, pins the source KV
+blocks, and exports a separately leased checkpoint. D imports all but the last
+prompt position and executes P's exact final embedding. Condition state and
+the frozen repetition-penalty history travel with that checkpoint. Before the
+next condition, P recomputes D's scheduler-confirmed codec suffix; sampled but
+uncomputed terminators are excluded. P cannot mutate a leased checkpoint, and
+cancellation cannot drop its extra cache references until transport completion.
+
+These profiles require one replica per P/D stage, TP=1, synchronous scheduling,
+matching cache layouts, no speculation, and disabled prefix caching. The native
+profiles are experimental; successful startup or CPU tests do not establish
+speech correctness or a latency benefit. See the
+[native session contract](../fullduplex.md#native-talker-pd-checkpoints).
+
 vLLM provides specialized distributed mechanisms for specific artifacts:
 
 - KV Transfer (`vllm.distributed.kv_transfer`): optimized for KV caches.

@@ -2106,6 +2106,17 @@ class StagePool:
             del self._pending_releases[replica_id]
             del self._release_flushers[replica_id]
 
+    async def talker_pd_control(self, replica_id: int, method: str, request_id: str, control: bytes | str) -> dict:
+        if method not in {"talker_pd_export", "talker_pd_status", "talker_pd_feedback"}:
+            raise ValueError("unknown native Talker P/D control method")
+        client = self.clients[replica_id]
+        if client is None:
+            raise StageUnavailableError(f"stage {self.stage_id}: native Talker replica unavailable")
+        result = await asyncio.wait_for(client.call_utility_async(method, request_id, control), timeout=30)
+        if not isinstance(result, dict):
+            raise RuntimeError("native Talker control returned an invalid response")
+        return result
+
     async def collective_rpc(
         self,
         replica_id: int,

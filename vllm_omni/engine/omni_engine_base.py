@@ -614,10 +614,14 @@ class OmniEngineBase:
         bootstrap_addr: str | None = None
         try:
             prefill_cfg = self.stage_configs[prefill_idx]
-            ea = getattr(prefill_cfg, "engine_args", None)
-            kv_cfg = getattr(ea, "kv_transfer_config", None) if ea is not None else None
+            kv_cfg = PDDisaggregationMixin._stage_kv_config(prefill_cfg)
             if kv_cfg is not None:
                 port = vllm_envs.VLLM_MOONCAKE_BOOTSTRAP_PORT
+                if getattr(prefill_cfg, "talker_phase", None) == "prefill":
+                    extra = getattr(kv_cfg, "kv_connector_extra_config", None) or {}
+                    # StageRuntimeFactory assigns this producer port to its
+                    # worker environment; the frontend environment can differ.
+                    port = int(extra.get("bootstrap_port", 8998))
                 kv_ip = getattr(kv_cfg, "kv_ip", None) or "127.0.0.1"
                 bootstrap_addr = f"http://{kv_ip}:{port}"
         except Exception as exc:
@@ -639,6 +643,7 @@ class OmniEngineBase:
 
         return {
             "pd_pair": (prefill_idx, decode_idx),
+            "talker": getattr(self.stage_configs[prefill_idx], "talker_phase", None) == "prefill",
             "bootstrap_addr": bootstrap_addr,
             "prefill_engine_id": prefill_engine_id,
         }

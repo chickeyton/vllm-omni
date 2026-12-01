@@ -61,17 +61,20 @@ class PDDisaggregationMixin:
         prefill_by_id: dict[int, int] = {}
         decode_indices: list[int] = []
         for i, stage in enumerate(stage_configs):
-            if getattr(stage, "is_prefill_only", False):
+            phase = getattr(stage, "talker_phase", None)
+            if phase == "prefill" or getattr(stage, "is_prefill_only", False):
                 prefill_by_id[i] = i
                 sid = getattr(stage, "stage_id", i)
                 if sid != i:
                     prefill_by_id[sid] = i
-            if getattr(stage, "is_decode_only", False):
+            if phase == "decode" or getattr(stage, "is_decode_only", False):
                 decode_indices.append(i)
 
         pd_pairs: list[tuple[int, int]] = []
         for j in decode_indices:
-            source_ids = getattr(stage_configs[j], "engine_input_source", [])
+            source_ids = getattr(
+                stage_configs[j], "engine_input_source", getattr(stage_configs[j], "input_sources", [])
+            )
             for src in source_ids:
                 if src in prefill_by_id:
                     pd_pairs.append((prefill_by_id[src], j))
@@ -121,6 +124,14 @@ class PDDisaggregationMixin:
     def _normalize_kv_transfer_params(self, kv_params: Any) -> dict[str, Any] | None:
         return self._to_dict(kv_params)
 
+    @staticmethod
+    def _stage_kv_config(stage: Any) -> Any:
+        connector = getattr(stage, "connector_config", None)
+        if connector is not None:
+            return connector.kv_transfer_config
+        args = getattr(stage, "engine_args", None)
+        return args.get("kv_transfer_config") if isinstance(args, dict) else getattr(args, "kv_transfer_config", None)
+
     def _validate_pd_separation_config(self) -> None:
         """Validate PD stage configurations are consistent."""
         pair = self._get_pd_separation_pair()
@@ -130,10 +141,7 @@ class PDDisaggregationMixin:
         d_stage = self.stage_configs[d_id]
 
         def _get_kv_cfg(stage: Any) -> dict[str, Any]:
-            ea = stage.engine_args
-            cfg = getattr(ea, "kv_transfer_config", None)
-            if cfg is None:
-                cfg = ea.get("kv_transfer_config", None) if hasattr(ea, "get") else None
+            cfg = self._stage_kv_config(stage)
             if cfg is None:
                 raise ValueError(f"Stage-{stage.stage_id} is marked for PD but has no 'kv_transfer_config'")
             cfg_dict = self._kv_cfg_to_dict(cfg)
@@ -151,7 +159,7 @@ class PDDisaggregationMixin:
         if d_role not in ("kv_consumer", "kv_both"):
             raise ValueError(f"Decode stage-{d_id} kv_role must be 'kv_consumer' or 'kv_both', got '{d_role}'")
 
-        d_sources = list(getattr(d_stage, "engine_input_source", []) or [])
+        d_sources = list(getattr(d_stage, "engine_input_source", getattr(d_stage, "input_sources", [])) or [])
         if p_id not in d_sources and p_stage.stage_id not in d_sources:
             raise ValueError(f"Decode stage-{d_id} must list prefill stage-{p_id} in engine_input_source")
 
@@ -168,8 +176,12 @@ class PDDisaggregationMixin:
             if p_val is not None and d_val is not None and p_val != d_val:
                 raise ValueError(f"PD {key} mismatch: prefill='{p_val}', decode='{d_val}'")
 
-        p_tp = getattr(getattr(p_stage, "engine_args", None), "tensor_parallel_size", 1)
-        d_tp = getattr(getattr(d_stage, "engine_args", None), "tensor_parallel_size", 1)
+        p_tp = getattr(
+            getattr(p_stage, "parallel_config", getattr(p_stage, "engine_args", None)), "tensor_parallel_size", 1
+        )
+        d_tp = getattr(
+            getattr(d_stage, "parallel_config", getattr(d_stage, "engine_args", None)), "tensor_parallel_size", 1
+        )
         if p_tp != d_tp:
             raise ValueError(f"PD stages must have matching tensor_parallel_size: prefill={p_tp}, decode={d_tp}")
 
@@ -182,10 +194,7 @@ class PDDisaggregationMixin:
         p_id, _ = pair
         p_stage = self.stage_configs[p_id]
 
-        ea = p_stage.engine_args
-        kv_cfg = getattr(ea, "kv_transfer_config", None)
-        if kv_cfg is None and hasattr(ea, "get"):
-            kv_cfg = ea.get("kv_transfer_config")
+        kv_cfg = self._stage_kv_config(p_stage)
         if kv_cfg is None:
             return None
 
@@ -203,11 +212,16 @@ class PDDisaggregationMixin:
         if "mooncake" in kv_connector.lower():
             bootstrap_port = extra_cfg.get("mooncake_bootstrap_port", _DEFAULT_MOONCAKE_BOOTSTRAP_PORT)
             kv_ip = kv_cfg_dict.get("kv_ip") or "127.0.0.1"
-            info["prefill_bootstrap_addr"] = f"{kv_ip}:{bootstrap_port}"
+            if getattr(p_stage, "talker_phase", None) == "prefill":
+                bootstrap_port = extra_cfg.get("bootstrap_port", 8998)
+                info["prefill_bootstrap_addr"] = f"http://{kv_ip}:{bootstrap_port}"
+            else:
+                info["prefill_bootstrap_addr"] = f"{kv_ip}:{bootstrap_port}"
 
         return info
 
-    def _prepare_prefill_sampling_params(self, req_id: str, sp: "SamplingParams") -> "SamplingParams":
+    @staticmethod
+    def _prepare_prefill_sampling_params(req_id: str, sp: "SamplingParams") -> "SamplingParams":
         sp = sp.clone()
         sp.max_tokens = 1
         if hasattr(sp, "min_tokens"):
@@ -221,7 +235,7 @@ class PDDisaggregationMixin:
         sp.include_stop_str_in_output = False
         if sp.extra_args is None:
             sp.extra_args = {}
-        kv_params = self._normalize_kv_transfer_params(sp.extra_args.get("kv_transfer_params"))
+        kv_params = PDDisaggregationMixin._to_dict(sp.extra_args.get("kv_transfer_params"))
         merged: dict[str, Any] = {}
         if kv_params:
             merged.update(kv_params)

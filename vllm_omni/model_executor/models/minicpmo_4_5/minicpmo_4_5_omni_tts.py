@@ -1833,12 +1833,17 @@ class MiniCPMO45OmniTTSForConditionalGeneration(nn.Module, SupportsPP):
                 close_text=drain_kind == _DRAIN_UNTIL_SILENT,
             )
             if native_duplex:
-                full_embeds = self._build_streaming_recompute_embeddings(
-                    full_embeds,
-                    request_id=request_id,
-                    info_dict=info_dict,
-                    meta=meta if isinstance(meta, Mapping) else {},
-                )
+                if isinstance(meta, Mapping) and "native_talker_pd_prepared" in meta:
+                    full_embeds = self._native_talker_pd_state().restore(
+                        request_id, info_dict, int(info_dict["_omni_prompt_len"])
+                    )
+                else:
+                    full_embeds = self._build_streaming_recompute_embeddings(
+                        full_embeds,
+                        request_id=request_id,
+                        info_dict=info_dict,
+                        meta=meta if isinstance(meta, Mapping) else {},
+                    )
             retained_codes: list[int] = []
             condition_seq = meta.get("streaming_condition_seq") if isinstance(meta, Mapping) else None
             if native_duplex and isinstance(condition_seq, int) and not isinstance(condition_seq, bool):
@@ -1870,7 +1875,18 @@ class MiniCPMO45OmniTTSForConditionalGeneration(nn.Module, SupportsPP):
                     dtype=torch.long,
                     device=self.emb_text.weight.device,
                 )
-                full_embeds = torch.cat([self.emb_text(placeholder_ids), full_embeds], dim=0)
+                prefix_embeds = self.emb_text(placeholder_ids)
+                feedback = meta.get("native_talker_pd_feedback") if isinstance(meta, Mapping) else None
+                if isinstance(feedback, dict) and feedback["accepted_codec_ids"]:
+                    # P has the previous condition KV, but D alone computed
+                    # these accepted codec positions. Recreate their real inputs.
+                    codes = torch.as_tensor(
+                        feedback["accepted_codec_ids"], device=prefix_embeds.device, dtype=torch.long
+                    )
+                    if codes.numel() > prefix_len:
+                        raise ValueError("Talker P codec feedback exceeds its missing prefix span")
+                    prefix_embeds[-codes.numel() :] = self.emb_code[0](codes)
+                full_embeds = torch.cat([prefix_embeds, full_embeds], dim=0)
             embeds = full_embeds[offset : offset + span_len]
             if embeds.shape[0] != span_len:
                 raise ValueError(
@@ -1934,6 +1950,13 @@ class MiniCPMO45OmniTTSForConditionalGeneration(nn.Module, SupportsPP):
                     # the same segment must preserve its finished state.
                     host_state["finished"] = False
                     host_state["condition_seq"] = condition_seq
+            if (
+                isinstance(meta, Mapping)
+                and "native_talker_pd" in meta
+                and "native_talker_pd_prepared" not in meta
+                and offset + span_len == target_len
+            ):
+                self._native_talker_pd_state().capture(request_id, info_dict, embeds)
             empty_codes = torch.empty(0, dtype=torch.long, device="cpu")
             return (
                 input_ids,
@@ -2000,6 +2023,15 @@ class MiniCPMO45OmniTTSForConditionalGeneration(nn.Module, SupportsPP):
             # already read for EOS instead of copying the same token again.
             delta = torch.tensor([[code_id]], dtype=torch.long, device="cpu")
         return input_ids, embeds, {"codes": {"audio": delta}}
+
+    def _native_talker_pd_state(self):
+        from vllm_omni.model_executor.models.minicpmo_4_5.duplex.talker_disaggregation import NativeTalkerModelState
+
+        helper = getattr(self, "_talker_pd_snapshots", None)
+        if helper is None:
+            helper = NativeTalkerModelState(self)
+            self._talker_pd_snapshots = helper
+        return helper
 
     def _decode_codec_id_map(self) -> dict[str, tuple[torch.Tensor, int]]:
         pending = getattr(self, "_decode_codec_ids", None)
@@ -4072,6 +4104,9 @@ class MiniCPMO45OmniTTSForConditionalGeneration(nn.Module, SupportsPP):
         request_generators = getattr(self, "_request_generators", None)
         decode_codec_ids = getattr(self, "_decode_codec_ids", {})
         for request_id in getattr(self, "_deferred_cleanup_ids", ()):
+            snapshots = getattr(self, "_talker_pd_snapshots", None)
+            if snapshots is not None:
+                snapshots.forget(request_id)
             request_audio_states.pop(request_id, None)
             request_condition_states.pop(request_id, None)
             if isinstance(codec_device_states, dict):

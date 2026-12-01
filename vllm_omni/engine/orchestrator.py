@@ -324,6 +324,9 @@ class OrchestratorRequestState:
     mm_processor_kwargs: dict | None = None
     mm_features: list | None = None
     pd_prefill_multimodal_output: dict[str, Any] | None = None
+    # Stage-local conditioning, distinct from the client's stage-0 prompt.
+    # Present only for the Talker P/D path.
+    pd_talker_prompt: dict[str, Any] | None = None
 
     streaming: StreamingInputState = field(default_factory=lambda: StreamingInputState())
 
@@ -429,6 +432,7 @@ class OrchestratorBase:
     _stat_logger: OmniPrometheusStatLogger | None = None
     collect_stage_metrics: bool = True
     tracer: Tracer | None = None
+    _pd_is_talker: bool = False
 
     def __init__(
         self,
@@ -481,6 +485,7 @@ class OrchestratorBase:
         self._pd_kv_params: dict[str, Any] = {}
         if pd_config is not None:
             self._pd_pair = pd_config.get("pd_pair")
+            self._pd_is_talker = bool(pd_config.get("talker", False))
             self._pd_bootstrap_addr = pd_config.get("bootstrap_addr")
             self._pd_prefill_engine_id = pd_config.get("prefill_engine_id")
         self.request_states: dict[str, OrchestratorRequestState] = {}
@@ -2531,6 +2536,25 @@ class OrchestratorBase:
         model_config = getattr(pool.stage_vllm_config, "model_config", None)
         return stage_receives_chunks(model_config)
 
+    async def _queue_native_pd_condition(self, request: EngineCoreRequest, state: OrchestratorRequestState) -> bool:
+        return False
+
+    @staticmethod
+    def _snapshot_talker_pd_prompt(request: EngineCoreRequest) -> dict[str, Any]:
+        """Own the exact acoustic prefill input before its worker can update state."""
+        from vllm_omni.engine.duplex.intermediate import get_tts_handoff
+
+        if getattr(request, "resumable", False):
+            raise ValueError("Talker P/D native streaming requires its stateful condition handoff")
+        ids = request.prompt_token_ids
+        info = getattr(request, "model_intermediate_buffer", None)
+        if ids is None or not isinstance(info, dict):
+            raise ValueError("Talker P/D requires its processed token IDs and conditioning buffer")
+        token_ids, hidden = get_tts_handoff(info)
+        if token_ids is None or hidden is None:
+            raise ValueError("Talker P/D input is missing acoustic conditioning")
+        return {"prompt_token_ids": list(ids), "model_intermediate_buffer": copy.deepcopy(info)}
+
     def _get_stage_input_processor(self, stage_id: int) -> Any:
         processor = self._stage_input_processors.get(stage_id)
         if processor is None:
@@ -2952,9 +2976,21 @@ class OrchestratorBase:
         if sp.extra_args is None:
             sp.extra_args = {}
 
-        # Get KV params captured from the prefill output (must include remote_request_id).
+        # Legacy connectors publish completion metadata. Current Mooncake
+        # publishes by transfer_id and may return no completion payload.
         kv_prefill_params = self._pd_kv_params.pop(req_id, None)
-        if not kv_prefill_params or "remote_request_id" not in kv_prefill_params:
+        if self._pd_is_talker:
+            if not kv_prefill_params:
+                raise RuntimeError("Talker P/D producer did not publish KV transfer metadata")
+            if "remote_request_id" not in kv_prefill_params:
+                if (
+                    kv_prefill_params.get("transfer_id") != f"xfer-{req_id}"
+                    or (kv_prefill_params.get("num_transfer_tokens") or 0) <= 0
+                ):
+                    raise RuntimeError("Talker P/D producer published invalid KV transfer metadata")
+                if not self._pd_bootstrap_addr or not self._pd_prefill_engine_id:
+                    raise RuntimeError("Talker P/D requires the producer bootstrap address and engine identity")
+        elif not kv_prefill_params or "remote_request_id" not in kv_prefill_params:
             raise RuntimeError(
                 f"[Orchestrator][PD] Missing prefill kv_transfer_params.remote_request_id for req={req_id}"
             )
@@ -2969,7 +3005,7 @@ class OrchestratorBase:
         if self._pd_prefill_engine_id:
             decode_kv_params["remote_engine_id"] = self._pd_prefill_engine_id
 
-        # Overlay params from prefill side (includes remote_request_id set by monkey patch).
+        # Preserve connector-provided metadata when using the legacy contract.
         decode_kv_params.update(kv_prefill_params)
 
         # Ensure these flags are set correctly after any overlay.
@@ -3088,6 +3124,10 @@ class OrchestratorBase:
             return
         next_client = next_pool.stage_client
         params = req_state.sampling_params_list[next_logical]
+        if self._pd_pair is not None and next_logical == self._pd_pair[0]:
+            from vllm_omni.entrypoints.pd_utils import PDDisaggregationMixin
+
+            params = PDDisaggregationMixin._prepare_prefill_sampling_params(req_id, params)
         source_outputs = [output]
         next_stage_resumable = is_streaming_session and not is_final_update
         already_submitted = self._next_stage_already_submitted(src_stage_id, req_state)
@@ -3250,7 +3290,7 @@ class OrchestratorBase:
             params = self._build_pd_decode_params(req_id, params)
 
             # Use the original user prompt for the decode stage (not processed embeddings)
-            original_prompt = req_state.prompt
+            original_prompt = req_state.pd_talker_prompt if req_state.pd_talker_prompt is not None else req_state.prompt
             raw_decode_inputs = [original_prompt] if not isinstance(original_prompt, list) else original_prompt
 
             decode_inputs: list[dict[str, Any]] = []
@@ -3273,7 +3313,7 @@ class OrchestratorBase:
                     prompt=decode_input,
                     params=params,
                     model_config=next_pool.stage_vllm_config.model_config,
-                    mm_features=req_state.mm_features,
+                    mm_features=None if req_state.pd_talker_prompt is not None else req_state.mm_features,
                     resumable=next_stage_resumable,
                 )
                 request.external_req_id = request.request_id
@@ -3425,6 +3465,11 @@ class OrchestratorBase:
                         req_id, next_logical, str(exc), release_owners=req_state.session_owned
                     )
                     return
+                if self._pd_pair is not None and next_logical == self._pd_pair[0]:
+                    if self._pd_is_talker:
+                        if await self._queue_native_pd_condition(request, req_state):
+                            continue
+                        req_state.pd_talker_prompt = self._snapshot_talker_pd_prompt(request)
                 request_is_current = self.request_states.get(req_id) is req_state
                 if yielding or not request_is_current:
                     # Not sent from here, so the sender cache must not count its media as delivered.

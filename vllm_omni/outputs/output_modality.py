@@ -151,6 +151,12 @@ _KEY_ACCUMULATION_OVERRIDES: dict[str, TensorAccumulationStrategy] = {
         "embed.embedding",
         "embed.speech_token_len",
         "meta.finished",
+        # Native session identity and condition controls are scalar snapshots.
+        "meta.native_duplex",
+        "meta.duplex_epoch",
+        "meta.duplex_turn_id",
+        "meta.streaming_condition_seq",
+        "meta.turn_end",
         # Per-step speculative span controls are snapshots even when encoded
         # as tensors; they must never concatenate with generated content.
         "meta.decode_span",

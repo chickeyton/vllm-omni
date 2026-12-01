@@ -135,6 +135,19 @@ receive. Native MRV2 async receive uses the built-in adapter and the same
 typed updates; other async-chunk paths remain owned by
 `OmniChunkTransferAdapter`.
 
+## Native condition metadata snapshots
+
+MiniCPM native Talker outputs carry scalar `meta.native_duplex`,
+`meta.duplex_epoch`, `meta.duplex_turn_id`, `meta.streaming_condition_seq`
+and `meta.turn_end` values. They describe the latest condition and use
+replacement semantics in multimodal accumulation. They are not generated
+content rows, including when represented as zero-dimensional tensors.
+Codec content continues to accumulate independently. Both the per-key output
+strategy and metadata partition preserve this distinction; repeated native
+condition outputs must not attempt to concatenate scalar identity/control
+tensors. `tests/engine/test_native_talker_pd.py` covers all five snapshots
+together with accumulating codec content.
+
 ## Candidate invariants
 
 These identifiers are proposals while the document is `draft`.

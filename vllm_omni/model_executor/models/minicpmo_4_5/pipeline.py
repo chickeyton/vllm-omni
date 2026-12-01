@@ -10,6 +10,8 @@ The thinker -> talker bridge uses ``llm2tts``. The talker -> Code2Wav bridge
 streams request-routed codec chunks.
 """
 
+from dataclasses import replace
+
 from vllm_omni.config.stage_config import (
     PipelineConfig,
     StageExecutionType,
@@ -113,5 +115,33 @@ MINICPMO_4_5_PIPELINE = PipelineConfig(
             sampling_constraints={"detokenize": True},
             requires_full_payload_input=True,
         ),
+    ),
+)
+
+
+# Only the acoustic autoregressive stage is split. Stage 0 is the unchanged
+# combined multimodal language model in both the control and this topology.
+_THINKER, _TALKER, _CODE2WAV = MINICPMO_4_5_PIPELINE.stages
+MINICPMO_4_5_TALKER_PD_PIPELINE = replace(
+    MINICPMO_4_5_PIPELINE,
+    model_type="minicpmo_4_5_talker_pd",
+    default_deploy_config_name=None,
+    hf_architectures=(),
+    stages=(
+        _THINKER,
+        replace(
+            _TALKER,
+            talker_phase="prefill",
+            custom_process_next_stage_input_func=None,
+            async_chunk_process_next_stage_input_func=None,
+        ),
+        replace(
+            _TALKER,
+            stage_id=2,
+            talker_phase="decode",
+            input_sources=(1,),
+            custom_process_input_func=None,
+        ),
+        replace(_CODE2WAV, stage_id=3, input_sources=(2,)),
     ),
 )

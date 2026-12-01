@@ -140,6 +140,7 @@ class OmniModelConfig(ModelConfig):
     active_stream_window: int = 0
     duplex_max_sessions: int = 1
     model_stage: str = "thinker"
+    talker_phase: str | None = None
     model_arch: str | None = None
     worker_type: str | None = None
     engine_output_type: str | None = None

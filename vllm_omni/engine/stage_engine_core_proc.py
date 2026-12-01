@@ -108,6 +108,11 @@ def _release_runner_shm_resources(worker: Any, request_ids: list[str]) -> int:
     return 0 if release is None else release(request_ids)
 
 
+def _talker_pd_model_snapshot(worker: Any, request_id: str) -> dict:
+    worker = getattr(worker, "worker", worker)
+    return worker.model_runner.model.native_talker_pd_snapshot(request_id)
+
+
 def _bind_native_data_plane_ready_sink(model_executor: Any, scheduler: Any) -> bool:
     """Bind the TP1 in-process runner control plane directly to its scheduler."""
     if not isinstance(model_executor, UniProcExecutor):
@@ -160,6 +165,19 @@ class StageEngineCoreProc(EngineCoreProc):
             release_overflowed = getattr(self.scheduler, "release_overflowed_requests", None)
             if release_overflowed is not None:
                 release_overflowed(request)
+
+    def talker_pd_export(self, request_id: str, wire: bytes) -> dict:
+        snapshots = self.model_executor.collective_rpc(_talker_pd_model_snapshot, args=(request_id,))
+        if len(snapshots) != 1:
+            raise ValueError("native Talker P/D requires exactly one worker per phase")
+        result = self.scheduler.talker_pd_export(request_id, wire)
+        return {**result, "prepared": snapshots[0]}
+
+    def talker_pd_status(self, request_id: str, transfer_id: str) -> dict:
+        return self.scheduler.talker_pd_status(request_id, transfer_id)
+
+    def talker_pd_feedback(self, request_id: str, wire: bytes) -> dict:
+        return self.scheduler.talker_pd_feedback(request_id, wire)
 
     def omni_release_request_resources(self, request_ids: list[str]) -> None:
         """Release this stage's inter-stage transfer resources for *request_ids*.

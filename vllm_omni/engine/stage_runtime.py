@@ -870,7 +870,10 @@ class StageRuntime:
         replica_vllm_config = copy.deepcopy(stage_vllm_config)
         kv_config = replica_vllm_config.kv_transfer_config
         kv_config.engine_id = f"{kv_config.engine_id}-s{replica_metadata.stage_id}-r{replica_metadata.replica_id}"
-        if kv_config.kv_connector == "MooncakeConnector" and kv_config.kv_role == "kv_producer":
+        if (
+            kv_config.kv_connector in ("MooncakeConnector", "NativeDuplexMooncakeConnector")
+            and kv_config.kv_role == "kv_producer"
+        ):
             extra = kv_config.kv_connector_extra_config
             port = int(extra.get("bootstrap_port", 8998)) + replica_metadata.replica_id
             # Upstream removed KVTransferConfig.kv_ip (f700178f90); fall back

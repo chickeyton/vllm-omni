@@ -495,6 +495,11 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
             return self.get_input_embeddings(input_ids)
         return super().embed_input_ids(input_ids, multimodal_embeddings, is_multimodal=is_multimodal)
 
+    def native_talker_pd_snapshot(self, request_id: str) -> dict:
+        if self.model_stage != "tts" or self.talker is None:
+            raise ValueError("native Talker checkpoint snapshot requires a Talker stage")
+        return self.talker._native_talker_pd_state().snapshot(request_id)
+
     def preprocess(
         self,
         input_ids: torch.Tensor,

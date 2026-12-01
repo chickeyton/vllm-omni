@@ -460,6 +460,7 @@ class StagePipelineConfig:
     # scheduling. The scheduler only receives its typed effects.
     scheduling_metadata_adapter: str | None = None
     extras: dict[str, Any] = field(default_factory=dict)
+    talker_phase: Literal["prefill", "decode"] | None = None
 
 
 @dataclass(frozen=True)
@@ -1550,7 +1551,10 @@ def _resolve_pipeline_async_chunk_enabled(
 
     has_inter_stage_edges = any(stage.input_sources for stage in pipeline.stages)
     has_next_stage_inps = any(stage.async_chunk_process_next_stage_input_func for stage in pipeline.stages)
-    has_kv_transfer_cfg = any(stage.engine_extras.get("kv_transfer_config") for stage in deploy.stages)
+    talker_pd = any(stage.talker_phase == "prefill" for stage in pipeline.stages)
+    has_kv_transfer_cfg = not talker_pd and any(
+        stage.engine_extras.get("kv_transfer_config") for stage in deploy.stages
+    )
     supports_async_chunk = has_inter_stage_edges and has_next_stage_inps
 
     # If async chunk was set, make sure it's supported if

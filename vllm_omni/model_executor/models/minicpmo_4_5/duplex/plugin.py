@@ -613,6 +613,13 @@ def _apply_default_scheduler_policy(
 class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
     """MiniCPM-owned sampling policy, append planning, session state and output projection."""
 
+    def create_stage_dependency(self, orchestrator: object):
+        if not getattr(orchestrator, "_pd_is_talker", False):
+            return None
+        from vllm_omni.model_executor.models.minicpmo_4_5.duplex.talker_orchestration import NativeTalkerPDOrchestration
+
+        return NativeTalkerPDOrchestration(orchestrator)
+
     plugin_id = "minicpmo45"
     private_runtime_config_keys = PRIVATE_RUNTIME_CONFIG_KEYS
     silence_continuation_samples = 16000

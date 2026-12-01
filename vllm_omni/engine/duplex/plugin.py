@@ -47,6 +47,7 @@ if TYPE_CHECKING:
     from vllm_omni.engine.duplex.session.history_calibration import HistoryCalibrationPolicy
     from vllm_omni.engine.duplex.session.history_snapshot import DuplexHistorySnapshot
     from vllm_omni.engine.duplex.session.tool_calls import ToolCallAbandonment, ToolCallOrigin, ToolCallSettlement
+    from vllm_omni.engine.duplex.stage_dependency import DuplexStageDependency
 
 
 logger = init_logger(__name__)
@@ -698,6 +699,10 @@ class DuplexModelPlugin(ABC):
         turn only; vision-follow commits stay off the transcript.
         """
         del stage_id, output, prompt, finished
+        return None
+
+    def create_stage_dependency(self, orchestrator: object) -> DuplexStageDependency | None:
+        """Optional model-owned, nonblocking downstream phase dependency."""
         return None
 
     def plan_partial_stage_output(

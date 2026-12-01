@@ -1832,6 +1832,10 @@ class BaseVllmOmniStageConfig:
         return self.stage_pipeline_config.model_stage
 
     @property
+    def talker_phase(self) -> Literal["prefill", "decode"] | None:
+        return self.stage_pipeline_config.talker_phase
+
+    @property
     def input_sources(self) -> list[int]:
         return list(self.stage_pipeline_config.input_sources)
 
@@ -1860,6 +1864,9 @@ class BaseVllmOmniStageConfig:
     @property
     def scheduler_cls(self) -> str | None:
         async_scheduling = self.scheduler_config.async_scheduling
+        kv = self.connector_config.kv_transfer_config
+        if self.talker_phase is not None and kv is not None and kv.kv_connector == "NativeDuplexMooncakeConnector":
+            return "vllm_omni.core.sched.talker_pd_scheduler.NativeTalkerPDScheduler"
         return self.stage_pipeline_config.scheduler_cls or _resolve_scheduler_path(
             self.stage_pipeline_config.execution_type,
             True if async_scheduling is None else async_scheduling,
@@ -2572,6 +2579,34 @@ class VllmOmniConfig:
             )
             for topology in pipeline_cfg.stages
         )
+        talker_phases = [stage for stage in stage_configs if stage.talker_phase is not None]
+        if talker_phases:
+            expected_connector = (
+                "NativeDuplexMooncakeConnector" if deploy.session_mode == "duplex" else "MooncakeConnector"
+            )
+            if [stage.talker_phase for stage in talker_phases] != ["prefill", "decode"]:
+                raise ValueError("Talker P/D requires exactly one ordered prefill/decode pair")
+            for stage in talker_phases:
+                if stage.model_stage != "tts" or stage.parallel_config.tensor_parallel_size != 1:
+                    raise ValueError("Talker P/D requires tts stages with TP=1")
+                if stage.runtime_config.num_replicas != 1 or stage.scheduler_config.async_scheduling:
+                    raise ValueError("Talker P/D phases require one replica and synchronous scheduling")
+                if stage.speculative_config is not None or stage.cache_config.enable_prefix_caching:
+                    raise ValueError("Talker P/D currently requires speculation and prefix caching disabled")
+                kv = stage.connector_config.kv_transfer_config
+                role = "kv_producer" if stage.talker_phase == "prefill" else "kv_consumer"
+                if kv is None or kv.kv_connector != expected_connector or kv.kv_role != role:
+                    raise ValueError(f"Talker {stage.talker_phase} requires {expected_connector} with {role}")
+            prefill, decode = talker_phases
+            if decode.input_sources != [prefill.stage_id]:
+                raise ValueError("Talker D must consume its prefill stage")
+            for owner, name in (
+                ("model_config", "dtype"),
+                ("cache_config", "cache_dtype"),
+                ("cache_config", "block_size"),
+            ):
+                if getattr(getattr(prefill, owner), name) != getattr(getattr(decode, owner), name):
+                    raise ValueError(f"Talker P/D requires matching {name}")
         if strategy_result is not None:
             from vllm_omni.config.composable_parallel import check_device_layout
 

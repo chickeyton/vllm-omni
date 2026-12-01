@@ -107,6 +107,7 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
     ) -> None:
         super().__init__(*args, **kwargs)
         self.plugin = plugin
+        self.stage_dependency = plugin.create_stage_dependency(self)
         self.duplex_session_config = duplex_session_config
         self.replica_placement: DuplexReplicaPlacement | None = None
         admission_limit = None
@@ -534,6 +535,10 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
                 )
                 cleanup_ids.extend(stale_request_ids)
             cleanup_ids = list(dict.fromkeys(cleanup_ids))
+        dependency = getattr(self, "stage_dependency", None)
+        if dependency is not None:
+            for request_id in cleanup_ids:
+                dependency.forget(request_id)
         try:
             outputs = await super()._cleanup_request_ids(
                 cleanup_ids, abort=abort, release_owners=release_owners, trace_error=trace_error
@@ -912,6 +917,9 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
         req_state: OrchestratorRequestState,
         stage_metrics: Any,
     ) -> None:
+        dependency = getattr(self, "stage_dependency", None)
+        if dependency is not None and await dependency.output(stage_id, replica_id, output, req_state):
+            return
         plan = self.plugin.plan_partial_stage_output(self, stage_id, replica_id, output, req_state)
         deferred: PartialStageForward | None = None
         if plan is not None:
@@ -945,6 +953,13 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
                 replica_id=replica_id,
                 req_state=req_state,
             )
+
+    async def _queue_native_pd_condition(self, request: EngineCoreRequest, state: OrchestratorRequestState) -> bool:
+        dependency = getattr(self, "stage_dependency", None)
+        if dependency is None or not state.session_owned or not state.streaming.enabled:
+            return False
+        await dependency.queue_condition(request, state)
+        return True
 
     async def cleanup(self, request_ids: list[str], *, abort: bool = False) -> None:
         await self._cleanup_request_ids(request_ids, abort=abort)

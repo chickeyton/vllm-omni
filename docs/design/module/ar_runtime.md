@@ -93,6 +93,24 @@ rounded initial weighted value and the same FMA accumulation order. This
 preserves bitwise parity when the compiler inlines attention into sampling,
 including SM89 code generation affected by LLVM SLP reduction reordering.
 
+## Native MiniCPM Talker checkpoints
+
+`NativeTalkerPDScheduler` owns the additional references for native Talker
+checkpoint exports. Export is permitted only for a parked resumable P request
+whose complete prompt has been computed. Each alias retains the actual cache
+group mapping. Transport completion releases its extra references; removing a
+request or dequeuing an export does not. Native alias completion is filtered
+out of upstream request-free notifications.
+
+D replaces its prompt for every condition and re-enters the external-load
+path. It imports N-1 positions, then computes the exact last embedding restored
+from P. Its feedback uses the confirmed computed frontier, excluding output
+placeholders and uncomputed terminators. P validates the prior identity and
+frontier before extending its retained prefix with those codecs. Context
+rollover delegates to the normal native Talker planner. See
+`tests/engine/test_native_talker_pd.py` for identity, lease and dependency
+regressions; model-level GPU validation remains a separate requirement.
+
 ## Qwen3-Omni Talker sampling
 
 The MRv2 Talker adapter follows the selected vLLM sampler's dispatch contract,

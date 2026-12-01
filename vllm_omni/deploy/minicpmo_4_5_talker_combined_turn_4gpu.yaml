@@ -1,0 +1,98 @@
+{
+  "async_chunk": true,
+  "model_runner": "v2",
+  "session_mode": "turn",
+  "duplex_session": {
+    "max_sessions": 40
+  },
+  "connectors": {
+    "shared": {
+      "name": "SharedMemoryConnector",
+      "extra": {
+        "codec_chunk_frames": 25,
+        "codec_left_context_frames": 3,
+        "enable_cfm_graph": false,
+        "enable_code2wav_encoder_graph": false,
+        "enable_hift_graph": false,
+        "cfm_graph_precapture_at_init": false
+      }
+    }
+  },
+  "pipeline": "minicpmo_4_5",
+  "stages": [
+    {
+      "stage_id": 0,
+      "devices": "2",
+      "async_scheduling": false,
+      "enforce_eager": true,
+      "enable_prefix_caching": false,
+      "gpu_memory_utilization": 0.6,
+      "max_num_seqs": 40,
+      "max_model_len": 16384,
+      "max_num_batched_tokens": 16384,
+      "async_chunk": false,
+      "limit_mm_per_prompt": {
+        "image": 8,
+        "video": 0,
+        "audio": 1
+      },
+      "default_sampling_params": {
+        "repetition_penalty": 1.0,
+        "detokenize": true,
+        "temperature": 0.0,
+        "top_k": -1,
+        "seed": 42,
+        "top_p": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    {
+      "stage_id": 1,
+      "devices": "0,1",
+      "async_scheduling": false,
+      "enforce_eager": true,
+      "enable_prefix_caching": false,
+      "gpu_memory_utilization": 0.5,
+      "max_num_seqs": 40,
+      "max_model_len": 4096,
+      "max_num_batched_tokens": 4096,
+      "async_chunk": true,
+      "num_replicas": 2,
+      "output_connectors": {
+        "to_stage_2": "shared"
+      },
+      "default_sampling_params": {
+        "max_tokens": 4096,
+        "top_k": 25,
+        "repetition_penalty": 1.05,
+        "seed": 7,
+        "top_p": 0.85,
+        "temperature": 0.8,
+        "min_tokens": 50,
+        "detokenize": false
+      }
+    },
+    {
+      "stage_id": 2,
+      "devices": "3",
+      "async_scheduling": false,
+      "enforce_eager": true,
+      "enable_prefix_caching": false,
+      "gpu_memory_utilization": 0.5,
+      "max_num_seqs": 40,
+      "max_model_len": 65536,
+      "max_num_batched_tokens": 65536,
+      "async_chunk": true,
+      "input_connectors": {
+        "from_stage_1": "shared"
+      },
+      "default_sampling_params": {
+        "top_p": 1.0,
+        "max_tokens": 65536,
+        "temperature": 0.0,
+        "top_k": -1,
+        "detokenize": true
+      }
+    }
+  ]
+}

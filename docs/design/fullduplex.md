@@ -1167,6 +1167,29 @@ cross-host data path.
 For MiniCPM-o 4.5 on CUDA, keep the deploy profile's native MRv2 runner on all
 three stages when selecting `NixlConnector` for remote payload transfer.
 
+### Native Talker P/D checkpoints
+
+MiniCPM-o 4.5's experimental Talker P/D profiles preserve native streaming
+conditions and keep Thinker combined. The model plugin supplies a stage
+dependency to `DuplexOrchestrator`. It queues conditions in a bounded FIFO per
+persistent request without waiting for D in the Thinker output poll. Only one
+condition per session may be active across P and D. Conditions must advance
+consecutively within an epoch; losing a route or prefix fails the request
+instead of silently restarting its acoustic history.
+
+P emits an internal acknowledgement, consumed by the dependency rather than
+forwarded to Code2Wav. A scheduler-owned checkpoint lease pins its completed KV
+blocks. D imports that checkpoint and restores P's final embedding and local
+condition state, then emits normal native codec chunks to Code2Wav. When D
+parks, its confirmed computed codec suffix feeds the next P condition. The
+existing Talker prompt planner controls append and bounded context rollover.
+
+Request cleanup invalidates the dependency and queued dispatches before stage
+teardown. Leased source cache references survive cancellation until the
+transport reports completion. Stage bindings and session placement remain
+owned by the existing pools; the dependency adds no replica-affinity ledger.
+This is not a Thinker P/D implementation or a session-migration mechanism.
+
 ### Multiple frontends
 
 `--api-server-count K` reuses the existing local multi-API launcher. The parent
