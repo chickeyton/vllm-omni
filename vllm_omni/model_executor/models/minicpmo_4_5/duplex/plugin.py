@@ -629,8 +629,13 @@ class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
         self._tokenizers: dict[str, PreTrainedTokenizerBase | None] = {}
         self._tokenizer_lock = asyncio.Lock()
         self.native_phase_split = False
+        self.encoder_pd_split = False
 
     def configure_pipeline(self, pipeline_config) -> None:
+        self.encoder_pd_split = pipeline_config.model_type in (
+            "minicpmo_4_5_encoder_pd",
+            "minicpmo_4_5_encoder_pd_thinker_only",
+        )
         self.native_phase_split = pipeline_config.model_type in (
             "minicpmo_4_5_pd",
             "minicpmo_4_5_epd",
@@ -641,7 +646,14 @@ class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
         self.data_plane.thinker_only = self.thinker_only
         self.native_phase_count = sum(stage.thinker_phase in ("encoder", "prefill") for stage in pipeline_config.stages)
 
+    def projects_stage_output(self, stage_id: int) -> bool:
+        return self.projects_intermediate_outputs and stage_id == (1 if self.encoder_pd_split else 0)
+
     def create_native_phase_orchestration(self, orchestrator):
+        if self.encoder_pd_split:
+            from vllm_omni.model_executor.models.minicpmo_4_5.duplex.encoder_pd import EncoderPDOrchestration
+
+            return EncoderPDOrchestration(orchestrator)
         if self.native_phase_split:
             from vllm_omni.model_executor.models.minicpmo_4_5.duplex.native_orchestration import (
                 MiniCPMNativePhaseOrchestration,
@@ -670,7 +682,11 @@ class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
     ) -> tuple[object, ...]:
         configured: list[object] = []
         for stage_id, default in enumerate(defaults):
-            semantic_id = max(0, stage_id - self.native_phase_count) if self.native_phase_split else stage_id
+            semantic_id = (
+                max(0, stage_id - self.native_phase_count)
+                if (self.native_phase_split or self.encoder_pd_split)
+                else stage_id
+            )
             max_tokens = _coerce_int(_stage_config_value(runtime_config, "duplex_stage_max_tokens", semantic_id))
             raw_overrides = _stage_config_value(runtime_config, "duplex_stage_sampling_params", semantic_id)
             overrides = dict(raw_overrides) if isinstance(raw_overrides, dict) else {}

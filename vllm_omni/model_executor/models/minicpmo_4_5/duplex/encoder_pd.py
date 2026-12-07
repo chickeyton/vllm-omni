@@ -1,0 +1,180 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+"""Native E -> PD feature handoffs; attention KV never leaves PD."""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import time
+from dataclasses import dataclass, field, replace
+
+from vllm_omni.distributed.kv_transfer.native_phase import NATIVE_UNIT_CONTROL_KEY
+from vllm_omni.distributed.omni_connectors.utils.serialization import OmniSerializer
+from vllm_omni.engine.orchestrator import build_engine_core_request_from_tokens
+from vllm_omni.model_executor.common.request_outputs import first_completion
+from vllm_omni.model_executor.models.minicpmo_4_5.duplex.disaggregation import (
+    NativeAppendIdentity,
+    NativeDecodeFeedback,
+    NativePolicyState,
+    NativePreparedAppend,
+    NativeUnitControl,
+    decode_native_unit,
+    encode_native_unit,
+)
+from vllm_omni.model_executor.models.minicpmo_4_5.duplex.native_model import NATIVE_PREPARED_KEY
+
+
+@dataclass
+class _EncoderUnit:
+    identity: NativeAppendIdentity
+    done: asyncio.Event = field(default_factory=asyncio.Event)
+    committed_tokens: int = 0
+    feedback: NativeDecodeFeedback | None = None
+    policy: NativePolicyState = field(default_factory=NativePolicyState)
+    wire: bytes = b""
+    prompt: dict = field(default_factory=dict)
+    sent: bool = False
+
+
+class EncoderPDOrchestration:
+    """One bounded unit transaction per core request, with no KV lease."""
+
+    def __init__(self, orchestrator) -> None:
+        self.orchestrator = orchestrator
+        self.units: dict[str, _EncoderUnit] = {}
+
+    async def prepare(self, submission):
+        context = submission.context
+        request_id = context.request_id
+        prompt = dict(submission.prompt)
+        buffer = dict(prompt["model_intermediate_buffer"])
+        duplex = dict(buffer["duplex"])
+        unit = self.units.get(request_id)
+        if unit is None:
+            if int(duplex["seq"]) > 1:
+                from vllm_omni.model_executor.models.minicpmo_4_5.duplex.plugin import build_duplex_data_plane_prompt
+
+                initial = build_duplex_data_plane_prompt(
+                    request_id=request_id,
+                    fence=context.fence,
+                    session_config=dict(duplex.get("session_config", context.session_config)),
+                    runtime_config=dict(duplex.get("runtime_config", context.runtime_config)),
+                    seq=1,
+                    turn_seq=int(duplex.get("turn_seq", 1)),
+                    payload=duplex["payload"],
+                    final=bool(duplex.get("final", False)),
+                )
+                prompt["prompt_token_ids"] = initial["prompt_token_ids"]
+                duplex["scheduler_token_budget"] = len(prompt["prompt_token_ids"])
+            unit = _EncoderUnit(NativeAppendIdentity(context.session_id, context.fence.epoch, int(duplex["seq"]), 0))
+            unit.done.set()
+            self.units[request_id] = unit
+        await asyncio.wait_for(unit.done.wait(), timeout=120)
+        if self.units.get(request_id) is not unit or request_id not in self.orchestrator.request_states:
+            raise ValueError("E-PD append was cancelled while waiting for PD")
+        if unit.identity.epoch != context.fence.epoch or unit.identity.sequence != int(duplex["seq"]):
+            raise ValueError("E-PD input sequence or epoch is stale")
+        digest = hashlib.sha256(OmniSerializer.serialize(duplex["payload"])).hexdigest()
+        append = NativePreparedAppend(
+            unit.identity, digest, len(prompt["prompt_token_ids"]), unit.committed_tokens, digest
+        )
+        unit.wire = encode_native_unit(NativeUnitControl(append, unit.feedback, unit.policy))
+        duplex[NATIVE_UNIT_CONTROL_KEY] = unit.wire
+        duplex["session_id"] = f"{context.session_id}:encoder-pd:{context.fence.epoch}"
+        buffer["duplex"] = duplex
+        prompt["model_intermediate_buffer"] = buffer
+        unit.prompt, unit.sent = prompt, False
+        unit.done.clear()
+        return replace(submission, prompt=prompt)
+
+    async def output(self, stage_id: int, replica_id: int, output, request_state) -> bool:
+        request_id = request_state.request_id
+        unit = self.units.get(request_id)
+        if unit is None:
+            return False
+        orch = self.orchestrator
+        terminal = bool(getattr(output, "is_segment_finished", False) or getattr(output, "finished", False))
+        if stage_id == 0:
+            if not terminal or unit.sent:
+                return True
+            result = await orch.stage_pools[0].native_phase_control(
+                replica_id, "native_phase_encode", request_id, unit.wire
+            )
+            actual = decode_native_unit(result["control"])
+            if (actual.append.identity.session_id, actual.append.identity.epoch, actual.append.identity.sequence) != (
+                unit.identity.session_id,
+                unit.identity.epoch,
+                unit.identity.sequence,
+            ):
+                raise ValueError("E-PD encoder returned another unit")
+            if self.units.get(request_id) is not unit or request_id not in orch.request_states:
+                return True
+            unit.wire = result["control"]
+            unit.identity = actual.append.identity
+            prepared = result["prepared"]
+            buffer = dict(unit.prompt["model_intermediate_buffer"])
+            duplex = dict(buffer["duplex"])
+            duplex.update({NATIVE_UNIT_CONTROL_KEY: unit.wire, NATIVE_PREPARED_KEY: prepared})
+            duplex["payload"] = {
+                k: duplex["payload"][k] for k in ("is_speech", "force_listen") if k in duplex["payload"]
+            }
+            buffer["duplex"] = duplex
+            prompt = {
+                "prompt_token_ids": prepared["prompt_token_ids"]
+                if prepared["replaced"]
+                else unit.prompt["prompt_token_ids"],
+                "model_intermediate_buffer": buffer,
+            }
+            params = request_state.sampling_params_list[1].clone()
+            request = build_engine_core_request_from_tokens(
+                request_id=request_id,
+                prompt=prompt,
+                params=params,
+                model_config=orch.stage_pools[1].stage_vllm_config.model_config,
+                resumable=True,
+            )
+            request.external_req_id = request_id
+            await orch._submit_to_stage(
+                request_id,
+                request_state,
+                [request],
+                source_stage_id=0,
+                source_replica_id=replica_id,
+                receiver_stage_id=1,
+                already_submitted=1 in request_state.stage_submit_ts,
+                t_submit_start=time.perf_counter(),
+                pinned_replica_id=orch._session_route(1, request_state),
+            )
+            unit.sent = True
+            return True
+        if stage_id != 1:
+            return False
+        completion = first_completion(output)
+        metadata = dict(getattr(completion, "multimodal_output", None) or {})
+        metadata.update(getattr(output, "multimodal_output", None) or {})
+        metadata.update(native_unit_sequence=unit.identity.sequence, native_text_cumulative=True)
+        if terminal and not unit.done.is_set():
+            result = await orch.stage_pools[1].native_phase_control(
+                replica_id, "native_phase_feedback", request_id, unit.wire
+            )
+            control = decode_native_unit(unit.wire)
+            unit.policy = NativePolicyState(**result["policy"])
+            unit.feedback = NativeDecodeFeedback(
+                unit.identity, tuple(result["accepted_token_ids"]), result["terminator_token_id"], unit.policy
+            )
+            unit.committed_tokens = control.append.prefix_end + len(unit.feedback.accepted_token_ids)
+            unit.identity = replace(unit.identity, sequence=unit.identity.sequence + 1)
+            metadata["native_unit_token_ids"] = list(unit.feedback.accepted_token_ids) + (
+                [unit.feedback.terminator_token_id] if unit.feedback.terminator_token_id is not None else []
+            )
+            unit.done.set()
+        output.multimodal_output = metadata
+        if completion is not None:
+            completion.multimodal_output = metadata
+        return False
+
+    def forget(self, request_id: str) -> None:
+        unit = self.units.pop(request_id, None)
+        if unit is not None:
+            unit.done.set()

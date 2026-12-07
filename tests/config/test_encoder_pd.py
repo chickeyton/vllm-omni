@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+"""E->PD must transfer encoder features without introducing a P/D KV edge."""
+
+from pathlib import Path
+
+import pytest
+
+from vllm_omni.config.omni_config import VllmOmniConfig
+from vllm_omni.config.pipeline_registry import OMNI_PIPELINES
+from vllm_omni.config.stage_config import load_deploy_config
+from vllm_omni.entrypoints.pd_utils import PDDisaggregationMixin
+
+pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
+DEPLOY = Path(__file__).resolve().parents[2] / "vllm_omni/deploy"
+
+
+@pytest.mark.parametrize("mode", ["turn", "duplex"])
+@pytest.mark.parametrize("only", [False, True])
+@pytest.mark.parametrize("split", [False, True])
+def test_encoder_pd_topology_and_transport_contract(mode, only, split):
+    suffix = "thinker_only_2gpu" if only else "full_4gpu"
+    name = f"minicpmo_4_5_encoder_{'split' if split else 'combined'}_{mode}_{suffix}.yaml"
+    deploy = load_deploy_config(DEPLOY / name)
+    pipeline = OMNI_PIPELINES[deploy.pipeline]
+    resolved = VllmOmniConfig.from_pipeline_config(pipeline, user_deploy_config=deploy)
+    stages = list(resolved.stage_configs)
+    assert len(stages) == 1 + int(split) + (0 if only else 2)
+    assert all(not s.cache_config.enable_prefix_caching for s in stages)
+    assert all(s.connector_config.kv_transfer_config is None for s in stages)
+    assert PDDisaggregationMixin.detect_pd_separation_from_stage_configs(stages) is None
+    if split:
+        assert [s.thinker_phase for s in stages[:2]] == ["encoder", "prefill_decode"]
+        assert not stages[0].final_output and stages[1].final_output_type == "text"
+        assert stages[0].runtime_config.devices == "0" and stages[1].runtime_config.devices == "1"
+        if mode == "turn":
+            assert stages[0].connector_config.ec_transfer_config.ec_role == "ec_producer"
+            assert stages[1].connector_config.ec_transfer_config.ec_role == "ec_consumer"
+        else:
+            assert all(s.connector_config.ec_transfer_config is None for s in stages[:2])
+    else:
+        assert stages[0].runtime_config.num_replicas == 2
+    if only:
+        assert all(s.model_stage == "llm" for s in stages)
+    else:
+        assert stages[-2].model_stage == "tts" and stages[-1].model_stage == "code2wav"

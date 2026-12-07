@@ -1835,7 +1835,7 @@ class BaseVllmOmniStageConfig:
         return self.stage_pipeline_config.model_stage
 
     @property
-    def thinker_phase(self) -> Literal["encoder", "prefill", "decode"] | None:
+    def thinker_phase(self) -> Literal["encoder", "prefill", "decode", "prefill_decode"] | None:
         return self.stage_pipeline_config.thinker_phase
 
     @property
@@ -2585,7 +2585,15 @@ class VllmOmniConfig:
         phases = [stage for stage in stage_configs if stage.thinker_phase is not None]
         encoder = next((stage for stage in phases if stage.thinker_phase == "encoder"), None)
         encoder_ec = encoder.connector_config.ec_transfer_config if encoder is not None else None
+        encoder_pd = any(stage.thinker_phase == "prefill_decode" for stage in phases)
+        if encoder_pd and (encoder is None or len(phases) != 2):
+            raise ValueError("E-PD requires exactly an encoder and a combined prefill/decode stage")
         for stage in phases:
+            if encoder_pd:
+                if stage.connector_config.kv_transfer_config is not None:
+                    raise ValueError("E-PD transfers encoder features, not attention KV")
+                if stage.cache_config.enable_prefix_caching or stage.scheduler_config.async_scheduling:
+                    raise ValueError("E-PD requires prefix caching and asynchronous scheduling disabled")
             if stage.parallel_config.tensor_parallel_size != 1 or stage.runtime_config.num_replicas != 1:
                 raise ValueError("Thinker PD currently requires single-replica TP=1 stages")
             if not stage.model_config.use_v2_model_runner:
@@ -2615,7 +2623,11 @@ class VllmOmniConfig:
                         raise ValueError(
                             "native MiniCPM PD requires recompute_preemption: fail to preserve imported history"
                         )
-            if encoder is not None and pipeline_cfg.model_type != "minicpmo_4_5_epd":
+            if (
+                encoder is not None
+                and pipeline_cfg.model_type != "minicpmo_4_5_epd"
+                and not (encoder_pd and stage.model_config.session_mode == "duplex")
+            ):
                 ec = connector.ec_transfer_config
                 expected = "ec_producer" if stage is encoder else "ec_consumer"
                 if encoder_ec is None or ec is None or ec.ec_role != expected:

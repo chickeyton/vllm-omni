@@ -140,7 +140,7 @@ class OmniModelConfig(ModelConfig):
     active_stream_window: int = 0
     duplex_max_sessions: int = 1
     model_stage: str = "thinker"
-    thinker_phase: Literal["encoder", "prefill", "decode"] | None = None
+    thinker_phase: Literal["encoder", "prefill", "decode", "prefill_decode"] | None = None
     model_arch: str | None = None
     worker_type: str | None = None
     engine_output_type: str | None = None

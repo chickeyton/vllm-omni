@@ -199,6 +199,37 @@ def test_prefill_consumes_encoded_unit_without_streaming_audio_or_reference_enco
     helper._prepare_session_context.assert_not_called()
 
 
+def test_combined_pd_consumes_encoder_rows_without_replaying_its_own_generated_tokens(mocker):
+    model = _model(mocker, phase="prefill_decode")
+    native = NativeMiniCPMModelState(model)
+    control = _control()
+    wire = encode_native_unit(control)
+    raw = torch.tensor([[1.0, 2.0, 3.0, 4.0], [5.0, 6.0, 7.0, 8.0]])
+    session_id = "session:encoder-pd:0"
+    state = _MiniCPMO45Stage0SessionState(session_id, generated_tokens=[71, 72])
+    model._duplex_data_plane_helper.return_value.sessions[session_id] = state
+    duplex = {
+        NATIVE_UNIT_CONTROL_KEY: wire,
+        "session_id": session_id,
+        NATIVE_PREPARED_KEY: {
+            NATIVE_UNIT_CONTROL_KEY: wire,
+            "unit_embeddings": pack_handoff_tensor(raw),
+            "unit_token_ids": [80, 81],
+            "replaced": False,
+            "policy": asdict(control.policy),
+            "special_token_ids": {"listen_token_id": 99},
+        },
+    }
+    ids, embeds, _ = native.prefill_encoded_unit("PD", duplex, torch.zeros(5, dtype=torch.long), 5, 10)
+    assert ids.tolist() == [0, 0, 0, 80, 81]
+    torch.testing.assert_close(embeds[-2:], raw)
+    assert state.generated_tokens == [71, 72]
+    assert native.prepared == {}
+    helper = model._duplex_data_plane_helper.return_value
+    helper._configure_streaming_processor.assert_not_called()
+    helper._prepare_session_context.assert_not_called()
+
+
 def test_encoder_acknowledgement_never_executes_the_language_transformer(mocker):
     model = _model(mocker, phase="encoder")
     model.model_stage = "llm"

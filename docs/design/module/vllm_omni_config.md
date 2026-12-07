@@ -98,6 +98,14 @@ on the encoder-only stage and consumers on prefill/decode. Pipeline-owned
 `tests/config/test_thinker_disaggregation.py` checks topology detection and the
 effective EC configuration at the engine-argument boundary.
 
+The experimental MiniCPM-o 4.5 E→PD topology instead pairs `encoder` with
+`prefill_decode`. HTTP uses an EC producer on E and a consumer on PD; native
+duplex uses encoded-unit snapshots and accepted-token feedback. PD owns both
+prefill and decode and keeps its attention cache locally. These deployments
+configure no attention KV connector. See
+[encoder separation](../thinker_encoder_pd.md) and
+`tests/config/test_encoder_pd.py` for the supported topology and profiles.
+
 Quantization remains on its existing Omni-owned transport contract. This
 reuse step does not adopt upstream `QuantizationConfigArgs`, because the
 current engine-specific quantization split needs to be resolved separately.

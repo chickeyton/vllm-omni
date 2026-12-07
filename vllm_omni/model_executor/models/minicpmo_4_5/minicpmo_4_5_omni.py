@@ -550,7 +550,7 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
             return self._native_phase_state.decode_embeddings(
                 str(kwargs["req_id"]), duplex, input_ids, int(token_offset_meta), int(prompt_len_meta)
             )
-        if phase == "prefill" and "native_duplex_prepared" in duplex:
+        if phase in ("prefill", "prefill_decode") and "native_duplex_prepared" in duplex:
             return self._native_phase_state.prefill_encoded_unit(
                 str(kwargs["req_id"]), duplex, input_ids, int(token_offset_meta), int(prompt_len_meta)
             )

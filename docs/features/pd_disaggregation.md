@@ -23,6 +23,22 @@ Qwen3-Omni pipeline.
 
 ## Current design
 
+### MiniCPM-o 4.5 encoder-only separation
+
+The experimental `minicpmo_4_5_encoder_pd` and
+`minicpmo_4_5_encoder_pd_thinker_only` pipelines put the encoder on stage 0
+and combined prefill/decode on stage 1. Unlike the P/D topology below, this
+layout transfers encoded inputs and retains all attention KV on stage 1.
+No KV connector is configured. Turn HTTP uses the EC connector; native
+`/v1/duplex` uses ordered encoded-unit snapshots with accepted-token feedback.
+
+Profiles named `minicpmo_4_5_encoder_{combined,split}_{turn,duplex}_*.yaml`
+compare two complete Thinker replicas against E→PD with the same two-GPU
+Thinker budget. Full profiles add fixed Talker and Code2Wav GPUs. See the
+[E→PD design](../design/thinker_encoder_pd.md) for lifecycle, validation and
+prototype limitations. This variant does not establish production rollover
+or audio-quality parity.
+
 ### Thinker-only duplex deployments
 
 For text output without Talker or Code2Wav, use

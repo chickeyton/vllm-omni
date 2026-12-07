@@ -328,7 +328,7 @@ class OmniEngineArgs(EngineArgs):
 
     stage_id: int = 0
     model_stage: str = "thinker"
-    thinker_phase: Literal["encoder", "prefill", "decode"] | None = None
+    thinker_phase: Literal["encoder", "prefill", "decode", "prefill_decode"] | None = None
     model_arch: str | None = None
     engine_output_type: str | None = None
     final_output: bool = False

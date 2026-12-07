@@ -83,6 +83,16 @@ class MiniCPMNativePhaseScheduler(OmniARScheduler):
             return super()._update_request_as_session(session, update)
         control = decode_native_unit(duplex[NATIVE_UNIT_CONTROL_KEY])
         phase = self.vllm_config.model_config.thinker_phase
+        if phase == "prefill_decode":
+            prepared = duplex.get("native_duplex_prepared")
+            if not isinstance(prepared, dict):
+                raise ValueError("native PD requires encoded features")
+            if prepared.get("replaced") is True:
+                self._release_replaced_streaming_prompt_cache(session)
+                self._replace_streaming_session(session, update)
+                session.max_tokens = update.max_tokens
+                return
+            return OmniARScheduler._update_request_as_session(self, session, update)
         if phase == "decode":
             params = update.sampling_params.extra_args.get("kv_transfer_params")
             if not isinstance(params, dict) or params.get(NATIVE_UNIT_CONTROL_KEY) != duplex[NATIVE_UNIT_CONTROL_KEY]:
@@ -219,10 +229,11 @@ class MiniCPMNativePhaseScheduler(OmniARScheduler):
         request = self.requests.get(request_id)
         if request is None or request.status != RequestStatus.WAITING_FOR_STREAMING_REQ:
             raise ValueError("native decode must park before accepted feedback is read")
-        if (
-            request.kv_transfer_params is None
-            or request.kv_transfer_params.get(NATIVE_UNIT_CONTROL_KEY) != control_bytes
-        ):
+        if self.vllm_config.model_config.thinker_phase == "prefill_decode":
+            wire = (request.model_intermediate_buffer or {}).get("duplex", {}).get(NATIVE_UNIT_CONTROL_KEY)
+        else:
+            wire = (request.kv_transfer_params or {}).get(NATIVE_UNIT_CONTROL_KEY)
+        if wire != control_bytes:
             raise ValueError("native decode feedback belongs to a different unit")
         end = request.num_computed_tokens - request.num_output_placeholders
         if end < request.num_prompt_tokens or end >= len(request._all_token_ids):

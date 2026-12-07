@@ -2537,7 +2537,10 @@ class OrchestratorBase:
 
     def _stage_receives_async_chunks(self, stage_id: int) -> bool:
         """Whether a stage's connector supplies its runtime inputs."""
-        if self._pd_pair is not None and stage_id == self._pd_pair[1]:
+        if (self._pd_pair is not None and stage_id == self._pd_pair[1]) or (
+            getattr(self.stage_pools[stage_id].stage_vllm_config.model_config, "thinker_phase", None)
+            == "prefill_decode"
+        ):
             # D needs the real prompt and native KV descriptor. Never submit
             # an audio-style placeholder in its place during prewarm.
             return False
@@ -3136,7 +3139,8 @@ class OrchestratorBase:
         if self._pd_encoder_stage_id is not None and src_stage_id == self._pd_encoder_stage_id:
             from vllm_omni.entrypoints.pd_utils import PDDisaggregationMixin
 
-            params = PDDisaggregationMixin._prepare_prefill_sampling_params(req_id, params)
+            if getattr(next_pool.stage_vllm_config.model_config, "thinker_phase", None) != "prefill_decode":
+                params = PDDisaggregationMixin._prepare_prefill_sampling_params(req_id, params)
             if req_state.pd_ec_transfer_params is not None:
                 params.extra_args["ec_transfer_params"] = req_state.pd_ec_transfer_params
             if req_state.pd_prompt_token_ids is None:

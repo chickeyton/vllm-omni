@@ -317,6 +317,14 @@ class AsyncOmni(AsyncOmniBase, EngineClient):
                 if isinstance(params, OmniDiffusionSamplingParams) and params.streaming_buffer_seconds is not None:
                     self.validate_streaming_playback_request()
                     req_sp_list[index] = replace(params, streaming_output_ack=True)
+            if any(getattr(stage, "thinker_phase", None) == "prefill_decode" for stage in self.stage_configs):
+                for index, stage in enumerate(self.stage_configs):
+                    if getattr(stage, "thinker_phase", None) == "encoder":
+                        params = req_sp_list[index].clone()
+                        params.max_tokens = params.min_tokens = 1
+                        params.ignore_eos = True
+                        params.stop, params.stop_token_ids = [], []
+                        req_sp_list[index] = params
             pd_pair = self._get_pd_separation_pair()
             if pd_pair is not None:
                 p_id = pd_pair[0]

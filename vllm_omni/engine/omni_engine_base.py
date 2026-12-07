@@ -606,7 +606,19 @@ class OmniEngineBase:
         """
         pd_pair = PDDisaggregationMixin.detect_pd_separation_from_stage_configs(self.stage_configs)
         if pd_pair is None:
-            return None
+            encoder = next(
+                (i for i, stage in enumerate(self.stage_configs) if getattr(stage, "thinker_phase", None) == "encoder"),
+                None,
+            )
+            combined = next(
+                (
+                    i
+                    for i, stage in enumerate(self.stage_configs)
+                    if getattr(stage, "thinker_phase", None) == "prefill_decode"
+                ),
+                None,
+            )
+            return {"encoder_stage_id": encoder} if encoder is not None and combined is not None else None
         prefill_idx, decode_idx = pd_pair
 
         # Extract bootstrap address from prefill stage engine_args

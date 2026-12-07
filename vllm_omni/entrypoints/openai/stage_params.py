@@ -20,9 +20,13 @@ logger = init_logger(__name__)
 def accepts_request_sampling(stage_config: Any) -> bool:
     """Apply text request controls at input admission and Thinker decode."""
     if isinstance(stage_config, Mapping):
-        return bool(stage_config.get("is_comprehension", False) or stage_config.get("thinker_phase") == "decode")
+        return bool(
+            stage_config.get("is_comprehension", False)
+            or stage_config.get("thinker_phase") in ("decode", "prefill_decode")
+        )
     return bool(
-        getattr(stage_config, "is_comprehension", False) or getattr(stage_config, "thinker_phase", None) == "decode"
+        getattr(stage_config, "is_comprehension", False)
+        or getattr(stage_config, "thinker_phase", None) in ("decode", "prefill_decode")
     )
 
 

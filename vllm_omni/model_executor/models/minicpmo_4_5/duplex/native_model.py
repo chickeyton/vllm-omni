@@ -120,7 +120,8 @@ class NativeMiniCPMModelState:
         helper = self.model._duplex_data_plane_helper()
         session_id = str(duplex["session_id"])
         state = self.model._minicpmo45_duplex_session_state(helper, session_id, duplex)
-        self.apply_source_feedback(request_id, duplex, state)
+        if self.model.vllm_config.model_config.thinker_phase != "prefill_decode":
+            self.apply_source_feedback(request_id, duplex, state)
         restore_native_policy(state, NativePolicyState(**prepared["policy"]), control.append.identity.epoch)
         self.model._minicpmo45_duplex_request_session_map()[request_id] = session_id
         raw = unpack_handoff_tensor(prepared["unit_embeddings"])
@@ -129,7 +130,8 @@ class NativeMiniCPMModelState:
         embeds, ids = self.source_embeddings(
             duplex, raw, prepared["unit_token_ids"], prompt_len, replaced=prepared["replaced"]
         )
-        self.prepare_source(request_id, duplex, state, embeds, ids)
+        if self.model.vllm_config.model_config.thinker_phase != "prefill_decode":
+            self.prepare_source(request_id, duplex, state, embeds, ids)
         span = input_ids.numel()
         if offset + span > prompt_len:
             raise ValueError("native P encoded span exceeds the prepared prefix")

@@ -36,6 +36,11 @@ _METADATA_TENSOR_KEYS: frozenset[str] = frozenset(
         "sample_rate",
         "audio_sample_rate",
         "meta.finished",
+        "meta.native_duplex",
+        "meta.duplex_epoch",
+        "meta.duplex_turn_id",
+        "meta.streaming_condition_seq",
+        "meta.turn_end",
         # Speculative span controls describe the latest step, not content
         # rows. committed_token_count is not a request-wide token total.
         "meta.decode_span",

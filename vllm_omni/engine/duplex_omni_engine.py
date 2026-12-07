@@ -108,6 +108,8 @@ class DuplexOmniEngine(AsyncOmniEngine):
                 "minicpmo_4_5_pd",
                 "minicpmo_4_5_epd",
                 "minicpmo_4_5_thinker_only_pd",
+                "minicpmo_4_5_encoder_pd",
+                "minicpmo_4_5_encoder_pd_thinker_only",
             ):
                 raise ValueError("Thinker PD currently supports turn-commit duplex only")
 

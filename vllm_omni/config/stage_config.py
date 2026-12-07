@@ -460,7 +460,7 @@ class StagePipelineConfig:
     # scheduling. The scheduler only receives its typed effects.
     scheduling_metadata_adapter: str | None = None
     extras: dict[str, Any] = field(default_factory=dict)
-    thinker_phase: Literal["encoder", "prefill", "decode"] | None = None
+    thinker_phase: Literal["encoder", "prefill", "decode", "prefill_decode"] | None = None
 
 
 @dataclass(frozen=True)

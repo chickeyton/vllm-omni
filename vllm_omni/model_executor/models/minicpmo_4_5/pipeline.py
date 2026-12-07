@@ -186,3 +186,37 @@ MINICPMO_4_5_THINKER_ONLY_PD_PIPELINE = replace(
     model_arch=_TEXT_THINKER_ARCH,
     stages=tuple(replace(stage, model_arch=_TEXT_THINKER_ARCH) for stage in MINICPMO_4_5_PD_PIPELINE.stages[:2]),
 )
+
+
+# Encoder feature transfer only: prefill and decode share one attention cache.
+MINICPMO_4_5_ENCODER_PD_PIPELINE = replace(
+    MINICPMO_4_5_PIPELINE,
+    model_type="minicpmo_4_5_encoder_pd",
+    default_deploy_config_name=None,
+    stages=(
+        replace(
+            _THINKER,
+            thinker_phase="encoder",
+            final_output=False,
+            final_output_type=None,
+            scheduler_cls=_NATIVE_PHASE_SCHEDULER,
+            sampling_constraints={"max_tokens": 1, "min_tokens": 1, "ignore_eos": True, "detokenize": False},
+        ),
+        replace(
+            _THINKER,
+            stage_id=1,
+            thinker_phase="prefill_decode",
+            input_sources=(0,),
+            owns_tokenizer=False,
+            scheduler_cls=_NATIVE_PHASE_SCHEDULER,
+        ),
+        replace(_TALKER, stage_id=2, input_sources=(1,)),
+        replace(_CODE2WAV, stage_id=3, input_sources=(2,)),
+    ),
+)
+MINICPMO_4_5_ENCODER_PD_THINKER_ONLY_PIPELINE = replace(
+    MINICPMO_4_5_ENCODER_PD_PIPELINE,
+    model_type="minicpmo_4_5_encoder_pd_thinker_only",
+    model_arch=_TEXT_THINKER_ARCH,
+    stages=MINICPMO_4_5_ENCODER_PD_PIPELINE.stages[:2],
+)

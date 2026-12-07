@@ -114,6 +114,8 @@ from vllm_omni.model_executor.models.ming_tts.pipeline import (
     MING_TTS_PIPELINE,
 )
 from vllm_omni.model_executor.models.minicpmo_4_5.pipeline import (
+    MINICPMO_4_5_ENCODER_PD_PIPELINE,
+    MINICPMO_4_5_ENCODER_PD_THINKER_ONLY_PIPELINE,
     MINICPMO_4_5_EPD_PIPELINE,
     MINICPMO_4_5_PD_PIPELINE,
     MINICPMO_4_5_PIPELINE,
@@ -232,6 +234,8 @@ OMNI_PIPELINES: dict[str, PipelineConfig | PipelineResolverFunc] = {
     "minicpmo_4_5": MINICPMO_4_5_PIPELINE,
     "minicpmo_4_5_pd": MINICPMO_4_5_PD_PIPELINE,
     "minicpmo_4_5_epd": MINICPMO_4_5_EPD_PIPELINE,
+    "minicpmo_4_5_encoder_pd": MINICPMO_4_5_ENCODER_PD_PIPELINE,
+    "minicpmo_4_5_encoder_pd_thinker_only": MINICPMO_4_5_ENCODER_PD_THINKER_ONLY_PIPELINE,
     "minicpmo_4_5_thinker_only": MINICPMO_4_5_THINKER_ONLY_PIPELINE,
     "minicpmo_4_5_thinker_only_pd": MINICPMO_4_5_THINKER_ONLY_PD_PIPELINE,
     "minimax_h3_disaggregated": MINIMAX_H3_PIPELINE,
