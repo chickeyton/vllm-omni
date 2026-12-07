@@ -3,6 +3,7 @@
 """Native encoder handoff cancellation and confirmed PD feedback boundaries."""
 
 import asyncio
+from types import SimpleNamespace
 
 import pytest
 from vllm import SamplingParams
@@ -12,6 +13,7 @@ from vllm_omni.core.sched.minicpm_native_phase import MiniCPMNativePhaseSchedule
 from vllm_omni.distributed.kv_transfer.native_phase import NATIVE_UNIT_CONTROL_KEY
 from vllm_omni.engine.duplex.contracts import DuplexFence, DuplexStageRequestContext, DuplexStageSubmission
 from vllm_omni.engine.duplex_orchestrator import DuplexOrchestrator
+from vllm_omni.engine.orchestrator import Orchestrator
 from vllm_omni.model_executor.models.minicpmo_4_5.duplex.encoder_pd import EncoderPDOrchestration
 
 pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
@@ -72,3 +74,168 @@ def test_combined_pd_feedback_uses_confirmed_tokens_without_a_kv_connector(mocke
     scheduler._native_connector.assert_not_called()
     with pytest.raises(ValueError, match="different unit"):
         MiniCPMNativePhaseScheduler.native_phase_feedback(scheduler, "request", b"stale")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("rpc_error", [False, True])
+async def test_close_during_encoder_publication_cannot_forward_to_pd(mocker, rpc_error):
+    orch = mocker.Mock(spec=DuplexOrchestrator)
+    state = SimpleNamespace(request_id="request")
+    orch.request_states = {"request": state}
+    bridge = EncoderPDOrchestration(orch)
+    await bridge.prepare(_submission())
+    entered, release = asyncio.Event(), asyncio.Event()
+
+    async def publish(*args):
+        entered.set()
+        await release.wait()
+        if rpc_error:
+            raise ValueError("native E must park before publishing encoded inputs")
+        return {"control": bridge.units["request"].wire}
+
+    orch.stage_pools = [SimpleNamespace(native_phase_control=publish)]
+    orch._submit_to_stage = mocker.AsyncMock()
+    pending = asyncio.create_task(bridge.output(0, 0, SimpleNamespace(finished=True), state))
+    await entered.wait()
+    cleanup = asyncio.create_task(bridge.begin_cleanup(["request"]))
+    await asyncio.sleep(0)
+    assert not cleanup.done()
+    release.set()
+    assert await pending is True
+    await cleanup
+    orch._submit_to_stage.assert_not_awaited()
+    with pytest.raises(ValueError, match="cancelled"):
+        await bridge.prepare(_submission())
+
+
+@pytest.mark.asyncio
+async def test_cleanup_waits_for_started_input_send_before_worker_abort(mocker):
+    orch = mocker.Mock(spec=DuplexOrchestrator)
+    orch.request_states = {"request": mocker.Mock()}
+    bridge = EncoderPDOrchestration(orch)
+    await bridge.prepare(_submission())
+    entered, release = asyncio.Event(), asyncio.Event()
+    order = []
+
+    async def submit():
+        async with bridge.submission_guard("request"):
+            entered.set()
+            await release.wait()
+            order.append("send")
+
+    async def abort():
+        await bridge.begin_cleanup(["request"])
+        order.append("abort")
+        orch.request_states.pop("request")
+        bridge.forget("request")
+
+    pending = asyncio.create_task(submit())
+    await entered.wait()
+    cleanup = asyncio.create_task(abort())
+    await asyncio.sleep(0)
+    assert not cleanup.done()
+    release.set()
+    await asyncio.gather(pending, cleanup)
+    assert order == ["send", "abort"]
+    assert not bridge.units and not bridge.closing
+    with pytest.raises(ValueError, match="cancelled"):
+        await bridge.prepare(_submission())
+
+
+@pytest.mark.asyncio
+async def test_close_during_pd_feedback_does_not_commit_or_publish_stale_unit(mocker):
+    orch = mocker.Mock(spec=DuplexOrchestrator)
+    state = SimpleNamespace(request_id="request")
+    orch.request_states = {"request": state}
+    bridge = EncoderPDOrchestration(orch)
+    await bridge.prepare(_submission())
+    unit = bridge.units["request"]
+    entered, release = asyncio.Event(), asyncio.Event()
+
+    async def feedback(*args):
+        entered.set()
+        await release.wait()
+        return {"policy": {}, "accepted_token_ids": [20], "terminator_token_id": 99}
+
+    orch.stage_pools = [None, SimpleNamespace(native_phase_control=feedback)]
+    output = SimpleNamespace(finished=True, outputs=[], multimodal_output=None)
+    pending = asyncio.create_task(bridge.output(1, 0, output, state))
+    await entered.wait()
+    cleanup = asyncio.create_task(bridge.begin_cleanup(["request"]))
+    await asyncio.sleep(0)
+    release.set()
+    assert await pending is True
+    await cleanup
+    assert unit.identity.sequence == 1 and unit.feedback is None
+    assert output.multimodal_output is None
+
+
+@pytest.mark.asyncio
+async def test_started_pd_forward_finishes_before_cleanup_can_abort_workers(mocker):
+    orch = mocker.Mock(spec=DuplexOrchestrator)
+    state = SimpleNamespace(
+        request_id="request",
+        sampling_params_list=[SamplingParams(max_tokens=1), SamplingParams(max_tokens=20)],
+        stage_submit_ts={},
+    )
+    orch.request_states = {"request": state}
+    bridge = EncoderPDOrchestration(orch)
+    await bridge.prepare(_submission())
+    unit = bridge.units["request"]
+
+    async def publish(*args):
+        return {"control": unit.wire, "prepared": {"replaced": False}}
+
+    orch.stage_pools = [
+        SimpleNamespace(native_phase_control=publish),
+        SimpleNamespace(stage_vllm_config=SimpleNamespace(model_config=None)),
+    ]
+    mocker.patch(
+        "vllm_omni.model_executor.models.minicpmo_4_5.duplex.encoder_pd.build_engine_core_request_from_tokens",
+        return_value=SimpleNamespace(),
+    )
+    entered, release = asyncio.Event(), asyncio.Event()
+    order = []
+
+    async def forward(*args, **kwargs):
+        entered.set()
+        await release.wait()
+        order.append("forward")
+
+    orch._submit_to_stage = mocker.AsyncMock(side_effect=forward)
+    pending = asyncio.create_task(bridge.output(0, 0, SimpleNamespace(finished=True), state))
+    await entered.wait()
+    cleanup = asyncio.create_task(bridge.begin_cleanup(["request"]))
+    await asyncio.sleep(0)
+    assert not cleanup.done()
+    release.set()
+    assert await pending is True
+    await cleanup
+    order.append("abort")
+    assert order == ["forward", "abort"]
+    orch._submit_to_stage.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("prepared", [False, True])
+async def test_orchestrator_fences_native_sends_before_generic_worker_abort(mocker, prepared):
+    orch = object.__new__(DuplexOrchestrator)
+    orch.request_states = {"request": mocker.Mock()}
+    orch.session_manager = mocker.Mock()
+    bridge = EncoderPDOrchestration(orch)
+    orch.native_phase_orchestration = bridge
+    if prepared:
+        await bridge.prepare(_submission())
+
+    async def cleanup(self, request_ids, **kwargs):
+        assert self is orch and kwargs["abort"] is True
+        assert "request" in bridge.closing
+        with pytest.raises(ValueError, match="cancelled"):
+            await bridge.prepare(_submission())
+        self.request_states.pop("request")
+        return []
+
+    mocker.patch.object(Orchestrator, "_cleanup_request_ids", cleanup)
+    assert await orch._cleanup_request_ids(["request"], abort=True) == []
+    assert not bridge.units and not bridge.closing
+    orch.session_manager.unregister_request.assert_called_once_with("request")

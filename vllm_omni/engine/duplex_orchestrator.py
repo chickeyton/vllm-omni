@@ -549,6 +549,10 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
                 cleanup_ids.extend(stale_request_ids)
             cleanup_ids = list(dict.fromkeys(cleanup_ids))
         try:
+            native_phase = getattr(self, "native_phase_orchestration", None)
+            begin_cleanup = getattr(native_phase, "begin_cleanup", None)
+            if begin_cleanup is not None:
+                await begin_cleanup(cleanup_ids)
             outputs = await super()._cleanup_request_ids(
                 cleanup_ids, abort=abort, release_owners=release_owners, trace_error=trace_error
             )
@@ -791,7 +795,11 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
             from vllm_omni.entrypoints.pd_utils import PDDisaggregationMixin
 
             params = PDDisaggregationMixin._prepare_prefill_sampling_params(context.request_id, params)
-        input_guard = nullcontext() if submission.resumable else self._stage_input_submission(context.stage_id)
+        submission_guard = getattr(native_phase, "submission_guard", None)
+        if submission.resumable:
+            input_guard = submission_guard(context.request_id) if submission_guard is not None else nullcontext()
+        else:
+            input_guard = self._stage_input_submission(context.stage_id)
         async with input_guard as mark_submitting:
             request_state = self.request_states.get(context.request_id)
             if not isinstance(request_state, DuplexOrchestratorRequestState):

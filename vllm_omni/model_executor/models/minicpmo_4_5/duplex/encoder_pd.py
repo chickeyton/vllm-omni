@@ -7,6 +7,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import time
+from contextlib import asynccontextmanager
 from dataclasses import dataclass, field, replace
 
 from vllm_omni.distributed.kv_transfer.native_phase import NATIVE_UNIT_CONTROL_KEY
@@ -35,6 +36,7 @@ class _EncoderUnit:
     wire: bytes = b""
     prompt: dict = field(default_factory=dict)
     sent: bool = False
+    operation: asyncio.Lock = field(default_factory=asyncio.Lock)
 
 
 class EncoderPDOrchestration:
@@ -43,10 +45,42 @@ class EncoderPDOrchestration:
     def __init__(self, orchestrator) -> None:
         self.orchestrator = orchestrator
         self.units: dict[str, _EncoderUnit] = {}
+        self.closing: set[str] = set()
+
+    def _active(self, request_id: str, unit: _EncoderUnit) -> bool:
+        return (
+            request_id not in self.closing
+            and self.units.get(request_id) is unit
+            and request_id in self.orchestrator.request_states
+        )
+
+    @asynccontextmanager
+    async def submission_guard(self, request_id: str):
+        unit = self.units.get(request_id)
+        if unit is None:
+            raise ValueError("E-PD append was cancelled before submission")
+        async with unit.operation:
+            if not self._active(request_id, unit):
+                raise ValueError("E-PD append was cancelled before submission")
+            yield
+
+    async def begin_cleanup(self, request_ids: list[str]) -> None:
+        # Fence new sends before awaiting any worker abort. An already-started
+        # send must finish first so the subsequent abort cannot be overtaken by
+        # a late add_request that recreates a request with no retained prefix.
+        self.closing.update(request_ids)
+        pending = [self.units[rid] for rid in request_ids if rid in self.units]
+        for unit in pending:
+            unit.done.set()
+        for unit in pending:
+            async with unit.operation:
+                pass
 
     async def prepare(self, submission):
         context = submission.context
         request_id = context.request_id
+        if request_id in self.closing or request_id not in self.orchestrator.request_states:
+            raise ValueError("E-PD append was cancelled before preparation")
         prompt = dict(submission.prompt)
         buffer = dict(prompt["model_intermediate_buffer"])
         duplex = dict(buffer["duplex"])
@@ -71,7 +105,7 @@ class EncoderPDOrchestration:
             unit.done.set()
             self.units[request_id] = unit
         await asyncio.wait_for(unit.done.wait(), timeout=120)
-        if self.units.get(request_id) is not unit or request_id not in self.orchestrator.request_states:
+        if not self._active(request_id, unit):
             raise ValueError("E-PD append was cancelled while waiting for PD")
         if unit.identity.epoch != context.fence.epoch or unit.identity.sequence != int(duplex["seq"]):
             raise ValueError("E-PD input sequence or epoch is stale")
@@ -93,6 +127,18 @@ class EncoderPDOrchestration:
         unit = self.units.get(request_id)
         if unit is None:
             return False
+        async with unit.operation:
+            if not self._active(request_id, unit):
+                return True
+            try:
+                return await self._output(stage_id, replica_id, output, request_state, unit)
+            except Exception:
+                if not self._active(request_id, unit):
+                    return True
+                raise
+
+    async def _output(self, stage_id: int, replica_id: int, output, request_state, unit: _EncoderUnit) -> bool:
+        request_id = request_state.request_id
         orch = self.orchestrator
         terminal = bool(getattr(output, "is_segment_finished", False) or getattr(output, "finished", False))
         if stage_id == 0:
@@ -108,7 +154,7 @@ class EncoderPDOrchestration:
                 unit.identity.sequence,
             ):
                 raise ValueError("E-PD encoder returned another unit")
-            if self.units.get(request_id) is not unit or request_id not in orch.request_states:
+            if not self._active(request_id, unit):
                 return True
             unit.wire = result["control"]
             unit.identity = actual.append.identity
@@ -158,6 +204,8 @@ class EncoderPDOrchestration:
             result = await orch.stage_pools[1].native_phase_control(
                 replica_id, "native_phase_feedback", request_id, unit.wire
             )
+            if not self._active(request_id, unit):
+                return True
             control = decode_native_unit(unit.wire)
             unit.policy = NativePolicyState(**result["policy"])
             unit.feedback = NativeDecodeFeedback(
@@ -175,6 +223,7 @@ class EncoderPDOrchestration:
         return False
 
     def forget(self, request_id: str) -> None:
+        self.closing.discard(request_id)
         unit = self.units.pop(request_id, None)
         if unit is not None:
             unit.done.set()
