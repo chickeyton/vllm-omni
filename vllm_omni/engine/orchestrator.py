@@ -3141,6 +3141,11 @@ class OrchestratorBase:
 
             if getattr(next_pool.stage_vllm_config.model_config, "thinker_phase", None) != "prefill_decode":
                 params = PDDisaggregationMixin._prepare_prefill_sampling_params(req_id, params)
+            elif req_state.pd_ec_transfer_params is not None:
+                # Attach the receipt to a private copy without capping PD's
+                # public generation budget at E's one-token acknowledgement.
+                params = params.clone()
+                params.extra_args = dict(params.extra_args or {})
             if req_state.pd_ec_transfer_params is not None:
                 params.extra_args["ec_transfer_params"] = req_state.pd_ec_transfer_params
             if req_state.pd_prompt_token_ids is None:
