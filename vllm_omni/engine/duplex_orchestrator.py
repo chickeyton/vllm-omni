@@ -994,7 +994,12 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
 
     async def abort_requests(self, request_ids: list[str]) -> None:
         if request_ids:
-            await self._abort_request_ids(list(dict.fromkeys(request_ids)))
+            request_ids = list(dict.fromkeys(request_ids))
+            native_phase = getattr(self, "native_phase_orchestration", None)
+            begin_cleanup = getattr(native_phase, "begin_cleanup", None)
+            if begin_cleanup is not None:
+                await begin_cleanup(request_ids)
+            await self._abort_request_ids(request_ids)
 
 
 __all__ = ["DuplexOrchestrator", "DuplexOrchestratorRequestState"]

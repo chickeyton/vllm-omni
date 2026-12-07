@@ -239,3 +239,24 @@ async def test_orchestrator_fences_native_sends_before_generic_worker_abort(mock
     assert await orch._cleanup_request_ids(["request"], abort=True) == []
     assert not bridge.units and not bridge.closing
     orch.session_manager.unregister_request.assert_called_once_with("request")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("prepared", [False, True])
+async def test_direct_stage_port_abort_also_fences_native_sends(mocker, prepared):
+    orch = object.__new__(DuplexOrchestrator)
+    orch.request_states = {"request": mocker.Mock()}
+    bridge = EncoderPDOrchestration(orch)
+    orch.native_phase_orchestration = bridge
+    if prepared:
+        await bridge.prepare(_submission())
+
+    async def abort(request_ids):
+        assert request_ids == ["request"] and "request" in bridge.closing
+        with pytest.raises(ValueError, match="cancelled"):
+            await bridge.prepare(_submission())
+
+    orch._abort_request_ids = mocker.AsyncMock(side_effect=abort)
+    await orch.abort_requests(["request", "request"])
+    orch._abort_request_ids.assert_awaited_once_with(["request"])
+    assert "request" in bridge.closing  # Cleanup, not abort alone, releases ownership.
