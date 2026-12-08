@@ -2746,7 +2746,9 @@ class OrchestratorBase:
             raise StageUnavailableError(f"stage {stage_id} has no serviceable replica to bind")
         return replica_id
 
-    def _scope_stage_mm_cache_to_replica(self, stage_id: int, prompt: Any, replica_id: int) -> Any:
+    def _scope_stage_mm_cache_to_replica(
+        self, stage_id: int, prompt: Any, replica_id: int, request_id: str | None = None
+    ) -> Any:
         """Return the prompt with its multimodal cache keys scoped to ``replica_id``."""
         prompts = prompt if isinstance(prompt, list) else [prompt]
         model_config = getattr(self.stage_pools[stage_id].stage_vllm_config, "model_config", None)
@@ -2761,6 +2763,11 @@ class OrchestratorBase:
             )
             for item in prompts
         ]
+        ec = getattr(self.stage_pools[stage_id].stage_vllm_config, "ec_transfer_config", None)
+        if request_id is not None and getattr(ec, "ec_connector", None) == "ECNixlConnector" and ec.is_ec_producer:
+            from vllm_omni.engine.async_engine_utils import scope_request_mm_uuids
+
+            scoped = [scope_request_mm_uuids(item, request_id) for item in scoped]
         return scoped if isinstance(prompt, list) else scoped[0]
 
     async def _build_entry_stage_request(
@@ -2775,7 +2782,13 @@ class OrchestratorBase:
         """Process a bypassing request's raw prompt with the input processor that also prepares the
         prompts forwarded to this stage, so the stage keeps a single multimodal cache sender."""
         if replica_id is not None:
-            prompt = await asyncio.to_thread(self._scope_stage_mm_cache_to_replica, stage_id, prompt, replica_id)
+            ec = getattr(self.stage_pools[stage_id].stage_vllm_config, "ec_transfer_config", None)
+            if getattr(ec, "ec_connector", None) == "ECNixlConnector":
+                prompt = await asyncio.to_thread(
+                    self._scope_stage_mm_cache_to_replica, stage_id, prompt, replica_id, req_id
+                )
+            else:
+                prompt = await asyncio.to_thread(self._scope_stage_mm_cache_to_replica, stage_id, prompt, replica_id)
         request = await self._process_stage_inputs(
             stage_id,
             request_id=req_id,

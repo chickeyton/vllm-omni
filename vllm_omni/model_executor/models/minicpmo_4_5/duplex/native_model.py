@@ -12,12 +12,18 @@ from typing import TYPE_CHECKING, Any
 import torch
 
 from vllm_omni.distributed.kv_transfer.native_phase import NATIVE_UNIT_CONTROL_KEY
+from vllm_omni.distributed.omni_connectors.utils.gpu_features import (
+    GPU_FEATURE_DESCRIPTOR,
+    GPU_FEATURE_KEY,
+    GPUFeatureTransport,
+)
 from vllm_omni.distributed.omni_connectors.utils.serialization import OmniSerializer
 from vllm_omni.model_executor.models.minicpmo_4_5.duplex.disaggregation import (
     NativePolicyState,
     decode_native_unit,
 )
 from vllm_omni.model_executor.models.minicpmo_4_5.handoff import (
+    ENCODER_GPU_DIRECT,
     ENCODER_LEGACY_BYTES,
     ENCODER_LOOKAHEAD_CONFIG,
     ENCODER_NATIVE_BYTES,
@@ -78,6 +84,15 @@ class NativeMiniCPMModelState:
         self.applied: dict[str, bytes] = {}
         self.encoded: dict[str, tuple[bytes, torch.Tensor]] = {}
         self.lookahead: dict[str, _EncodedLookahead] = {}
+        self.gpu_features: GPUFeatureTransport | None = None
+        self.gpu_feature_keys: dict[str, str] = {}
+
+    def _gpu_features(self, device: torch.device) -> GPUFeatureTransport:
+        if self.gpu_features is None:
+            self.gpu_features = GPUFeatureTransport(
+                device, producer=self.model.vllm_config.model_config.thinker_phase == "encoder"
+            )
+        return self.gpu_features
 
     @staticmethod
     def _lookahead_identity(duplex: dict) -> tuple[tuple[str, int, int], str]:
@@ -158,7 +173,7 @@ class NativeMiniCPMModelState:
 
     def encoder_transport(self) -> str:
         mode = getattr(getattr(self.model, "config", None), ENCODER_TRANSPORT_CONFIG, ENCODER_LEGACY_BYTES)
-        if mode not in (ENCODER_LEGACY_BYTES, ENCODER_NATIVE_BYTES):
+        if mode not in (ENCODER_LEGACY_BYTES, ENCODER_NATIVE_BYTES, ENCODER_GPU_DIRECT):
             raise ValueError(f"unsupported native encoder transport: {mode}")
         return mode
 
@@ -206,7 +221,8 @@ class NativeMiniCPMModelState:
             # Partial prefill chunks share this immutable prepared input.
             # Do not copy the same encoder unit or tail to CPU on each chunk.
             return
-        native_bytes = unit is not None and self.encoder_transport() == ENCODER_NATIVE_BYTES
+        transport = self.encoder_transport() if unit is not None else ENCODER_LEGACY_BYTES
+        native_bytes = unit is not None and transport in (ENCODER_NATIVE_BYTES, ENCODER_GPU_DIRECT)
         self.prepared[request_id] = {
             NATIVE_UNIT_CONTROL_KEY: duplex[NATIVE_UNIT_CONTROL_KEY],
             "prompt_token_ids": list(ids),
@@ -219,12 +235,24 @@ class NativeMiniCPMModelState:
             self.prepared[request_id]["tail_embedding"] = pack_handoff_tensor(embeds[-1:])
         if unit is not None:
             self.prepared[request_id].update(
-                unit_embeddings=(pack_encoder_features if native_bytes else pack_handoff_tensor)(unit["inputs_embeds"]),
                 unit_token_ids=list(unit["input_token_ids"]),
                 replaced=unit.get("stage0_window_replaced") is True,
             )
+            if transport == ENCODER_GPU_DIRECT:
+                features = self._gpu_features(unit["inputs_embeds"].device)
+                previous_key = self.gpu_feature_keys.get(request_id)
+                if previous_key is not None:
+                    features.cleanup(previous_key)
+                key = f"{request_id}:{hashlib.sha256(duplex[NATIVE_UNIT_CONTROL_KEY]).hexdigest()}"
+                descriptor = features.publish(key, unit["inputs_embeds"])
+                self.gpu_feature_keys[request_id] = key
+                self.prepared[request_id].update({GPU_FEATURE_KEY: key, GPU_FEATURE_DESCRIPTOR: descriptor})
+            else:
+                self.prepared[request_id]["unit_embeddings"] = (
+                    pack_encoder_features if native_bytes else pack_handoff_tensor
+                )(unit["inputs_embeds"])
             if native_bytes:
-                self.prepared[request_id][ENCODER_TRANSPORT_KEY] = ENCODER_NATIVE_BYTES
+                self.prepared[request_id][ENCODER_TRANSPORT_KEY] = transport
 
     def prefill_encoded_unit(self, request_id: str, duplex: dict, input_ids, offset: int, prompt_len: int):
         prepared = duplex[NATIVE_PREPARED_KEY]
@@ -242,10 +270,17 @@ class NativeMiniCPMModelState:
         transport = prepared.get(ENCODER_TRANSPORT_KEY, ENCODER_LEGACY_BYTES)
         if transport != self.encoder_transport():
             raise ValueError("native encoder transport disagrees with the PD worker configuration")
-        if transport == ENCODER_NATIVE_BYTES:
+        if transport in (ENCODER_NATIVE_BYTES, ENCODER_GPU_DIRECT):
             cached = self.encoded.get(request_id)
             if cached is None or cached[0] != duplex[NATIVE_UNIT_CONTROL_KEY]:
-                raw = unpack_encoder_features(prepared["unit_embeddings"]).to(device=input_ids.device, dtype=dtype)
+                if transport == ENCODER_GPU_DIRECT:
+                    raw = (
+                        self._gpu_features(input_ids.device)
+                        .receive(prepared[GPU_FEATURE_KEY], prepared[GPU_FEATURE_DESCRIPTOR])
+                        .to(dtype=dtype)
+                    )
+                else:
+                    raw = unpack_encoder_features(prepared["unit_embeddings"]).to(device=input_ids.device, dtype=dtype)
                 self.encoded[request_id] = (duplex[NATIVE_UNIT_CONTROL_KEY], raw)
             else:
                 raw = cached[1]
@@ -312,6 +347,9 @@ class NativeMiniCPMModelState:
             self.prepared.pop(request_id, None)
             self.applied.pop(request_id, None)
             self.encoded.pop(request_id, None)
+            key = self.gpu_feature_keys.pop(request_id, None)
+            if key is not None and self.gpu_features is not None:
+                self.gpu_features.cleanup(key)
             pending = self.lookahead.pop(request_id, None)
             if pending is not None:
                 pending.steps.close()

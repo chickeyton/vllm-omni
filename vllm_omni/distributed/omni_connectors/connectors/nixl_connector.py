@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import inspect
 import math
 import os
 import socket
@@ -76,6 +77,25 @@ class _PendingPayload:
     claims: set[str] = field(default_factory=set)
 
 
+class _SerializedLegacyAgent:
+    """Serialize Python calls when an older NIXL config lacks sync_mode."""
+
+    def __init__(self, agent: Any):
+        self._agent = agent
+        self._lock = threading.RLock()
+
+    def __getattr__(self, name: str) -> Any:
+        method = getattr(self._agent, name)
+        if not callable(method):
+            return method
+
+        def invoke(*args, **kwargs):
+            with self._lock:
+                return method(*args, **kwargs)
+
+        return invoke
+
+
 class NixlConnector(OmniConnectorBase):
     """OmniConnector backed by vLLM's native NIXL wrapper.
 
@@ -121,6 +141,7 @@ class NixlConnector(OmniConnectorBase):
 
         backends = self.config.get("backends", ["UCX"])
         self._backends = list(backends) if isinstance(backends, (list, tuple)) else [str(backends)]
+        legacy_agent = False
         if nixl_agent_config is None:
             agent_config = None
         else:
@@ -128,23 +149,30 @@ class NixlConnector(OmniConnectorBase):
 
             config_module = sys.modules.get(nixl_agent_config.__module__)
             sync_type = getattr(config_module, "nixl_thread_sync_t", nixl_thread_sync_t)
-            sync_mode = sync_type.NIXL_THREAD_SYNC_STRICT
+            parameters = inspect.signature(nixl_agent_config).parameters
+            supports_sync = "sync_mode" in parameters or any(
+                parameter.kind == inspect.Parameter.VAR_KEYWORD for parameter in parameters.values()
+            )
+            sync_options = {"sync_mode": sync_type.NIXL_THREAD_SYNC_STRICT} if supports_sync else {}
+            legacy_agent = not supports_sync
             non_ucx_backends = [backend for backend in self._backends if backend != "UCX"]
             if non_ucx_backends:
                 agent_config = nixl_agent_config(
                     backends=self._backends,
                     capture_telemetry=False,
-                    sync_mode=sync_mode,
+                    **sync_options,
                 )
             else:
                 num_threads = int(self.config.get("num_threads", 4))
                 agent_config = nixl_agent_config(
                     num_threads=num_threads,
                     capture_telemetry=False,
-                    sync_mode=sync_mode,
+                    **sync_options,
                 )
 
         self._agent = NixlWrapper(str(self.config.get("agent_name", uuid.uuid4())), agent_config)
+        if legacy_agent:
+            self._agent = _SerializedLegacyAgent(self._agent)
         self._receive_device = self._parse_device(self.config.get("receive_device"))
         self._default_memory_type = self.config.get("memory_type")
         # The lease bounds how long a ``put`` payload stays registered while it

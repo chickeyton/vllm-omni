@@ -7,6 +7,7 @@ import torch
 from vllm_omni.distributed.omni_connectors.utils.serialization import OmniSerializer
 
 ENCODER_NATIVE_BYTES = "cpu_native"
+ENCODER_GPU_DIRECT = "nixl_gpu"
 ENCODER_LEGACY_BYTES = "cpu_fp32"
 ENCODER_TRANSPORT_CONFIG = "duplex_encoder_transport"
 ENCODER_TRANSPORT_KEY = "encoder_transport"

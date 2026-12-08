@@ -41,6 +41,18 @@ def _iter_multimodal_items(value: Any) -> list[Any]:
     return [value]
 
 
+def scope_request_mm_uuids(prompt: Any, request_id: str) -> Any:
+    """Give single-use GPU feature receipts their own media identities."""
+    if not isinstance(prompt, dict) or not isinstance(prompt.get("multi_modal_uuids"), dict):
+        return prompt
+    scoped = dict(prompt)
+    scoped["multi_modal_uuids"] = {
+        modality: [f"req:{request_id}:{item}" if item is not None else None for item in items]
+        for modality, items in prompt["multi_modal_uuids"].items()
+    }
+    return scoped
+
+
 def scope_stage_replica_mm_uuids(
     prompt: Any,
     *,

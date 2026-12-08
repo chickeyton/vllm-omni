@@ -913,6 +913,15 @@ class OmniARScheduler(OmniSchedulerMixin, VLLMScheduler):
         num_nans_in_logits = model_runner_output.num_nans_in_logits
         kv_connector_output = model_runner_output.kv_connector_output
         ec_connector_output = getattr(model_runner_output, "ec_connector_output", None)
+        if ec_connector_output is not None:
+            from vllm_omni.distributed.omni_connectors.utils.gpu_features import EC_WORKER_METADATA_BEFORE_FINISH
+
+            ec_connector = getattr(self, "ec_connector", None)
+            if getattr(ec_connector, EC_WORKER_METADATA_BEFORE_FINISH, False) is True:
+                # GPU pull receipts need the worker's registered endpoint before
+                # request_finished builds the encoder's downstream descriptor.
+                ec_connector.update_connector_output(ec_connector_output)
+                ec_connector_output = None
         cudagraph_stats: CUDAGraphStat | None = model_runner_output.cudagraph_stats
 
         # Every GPU write enqueued by this and earlier steps has completed, so

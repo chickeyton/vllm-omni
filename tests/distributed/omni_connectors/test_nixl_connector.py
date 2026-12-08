@@ -619,6 +619,24 @@ def test_agent_uses_strict_thread_synchronization(producer):
     assert producer._agent.config["sync_mode"] == "strict"
 
 
+def test_older_cuda_package_without_sync_mode_uses_serialized_agent(nixl_connector_cls, monkeypatch):
+    from vllm.distributed import nixl_utils
+
+    def legacy_config(*, num_threads, capture_telemetry):
+        return {"num_threads": num_threads, "capture_telemetry": capture_telemetry}
+
+    monkeypatch.setattr(nixl_utils, "nixl_agent_config", legacy_config)
+    connector = nixl_connector_cls({"role": "receiver"})
+    try:
+        assert connector._agent._agent.config["num_threads"] == 4
+        assert connector._agent.get_agent_metadata() == connector._agent._agent.get_agent_metadata()
+        from vllm_omni.distributed.omni_connectors.connectors.nixl_connector import _SerializedLegacyAgent
+
+        assert isinstance(connector._agent, _SerializedLegacyAgent)
+    finally:
+        connector.close()
+
+
 def test_handshake_serves_metadata_when_caller_has_none(producer, consumer):
     _, _, published = producer.put("0", "1", "req-1", torch.arange(4, dtype=torch.float32))
 

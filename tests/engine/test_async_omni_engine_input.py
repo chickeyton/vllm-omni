@@ -34,6 +34,17 @@ from vllm_omni.model_executor.stage_input_processors.bagel import ExpandedPrompt
 pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
 
 
+def test_gpu_receipt_uuid_scope_is_per_request_and_does_not_mutate_prompt():
+    from vllm_omni.engine.async_engine_utils import scope_request_mm_uuids
+
+    prompt = {"multi_modal_uuids": {"image": ["same-media", None]}}
+    first = scope_request_mm_uuids(prompt, "first")
+    second = scope_request_mm_uuids(prompt, "second")
+    assert first["multi_modal_uuids"]["image"][0] != second["multi_modal_uuids"]["image"][0]
+    assert first["multi_modal_uuids"]["image"][1] is None
+    assert prompt["multi_modal_uuids"]["image"] == ["same-media", None]
+
+
 class _SyntheticSyncQueueShutDownError(Exception):
     pass
 

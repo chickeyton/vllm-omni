@@ -269,6 +269,36 @@ def test_native_precision_encoder_omits_unused_tail_and_owns_features(mocker):
     assert torch.equal(unpack_encoder_features(snapshot["unit_embeddings"]), torch.ones(2, 4, dtype=torch.bfloat16))
 
 
+def test_gpu_encoder_publishes_descriptor_once_and_fences_cleanup(mocker):
+    from vllm_omni.distributed.omni_connectors.utils.gpu_features import GPU_FEATURE_DESCRIPTOR, GPU_FEATURE_KEY
+    from vllm_omni.model_executor.models.minicpmo_4_5.handoff import ENCODER_GPU_DIRECT
+
+    model = _model(mocker, phase="encoder")
+    model.config = mocker.Mock(duplex_encoder_transport=ENCODER_GPU_DIRECT)
+    native = NativeMiniCPMModelState(model)
+    transport = mocker.Mock()
+    native.gpu_features = transport
+    transport.publish.return_value = {"descriptor_groups": [{"memory_type": "VRAM"}]}
+    wire = encode_native_unit(_control(feedback=False))
+    raw = torch.ones(2, 4)
+    for _ in range(2):
+        native.prepare_source(
+            "E",
+            {NATIVE_UNIT_CONTROL_KEY: wire},
+            _MiniCPMO45Stage0SessionState("s"),
+            raw,
+            [80, 81],
+            unit={"inputs_embeds": raw, "input_token_ids": [80, 81]},
+        )
+    snapshot = native.snapshot("E")
+    assert "unit_embeddings" not in snapshot and "tail_embedding" not in snapshot
+    assert GPU_FEATURE_DESCRIPTOR in snapshot
+    transport.publish.assert_called_once()
+    native.forget(["E"])
+    transport.cleanup.assert_called_once_with(snapshot[GPU_FEATURE_KEY])
+    assert not native.gpu_feature_keys
+
+
 def test_native_precision_pd_caches_partial_chunks_and_releases_at_cleanup(mocker):
     model = _model(mocker, phase="prefill_decode")
     model.config = mocker.Mock(duplex_encoder_transport=ENCODER_NATIVE_BYTES)
