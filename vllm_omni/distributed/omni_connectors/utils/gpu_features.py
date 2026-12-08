@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
 """GPU feature snapshots using the existing NIXL ownership/READ protocol."""
 
+import os
 from typing import Any
 
 import torch
@@ -47,7 +48,12 @@ class GPUFeatureTransport:
         logger.debug("encoder_gpu_publish key=%s device=%s bytes=%d", key, tensor.device, size)
         self.published_units += 1
         if self.published_units == 1:
-            logger.info("encoder_gpu_active role=producer device=%s memory=VRAM feature_bytes=%d", tensor.device, size)
+            logger.info(
+                "encoder_gpu_active role=producer device=%s visible_devices=%s memory=VRAM feature_bytes=%d",
+                tensor.device,
+                os.environ.get("CUDA_VISIBLE_DEVICES", "unset"),
+                size,
+            )
         return descriptor
 
     def receive(self, key: str, descriptor: dict[str, Any]) -> torch.Tensor:
@@ -63,7 +69,12 @@ class GPUFeatureTransport:
         logger.debug("encoder_gpu_receive key=%s device=%s bytes=%d", key, tensor.device, size)
         self.received_units += 1
         if self.received_units == 1:
-            logger.info("encoder_gpu_active role=consumer device=%s memory=VRAM feature_bytes=%d", tensor.device, size)
+            logger.info(
+                "encoder_gpu_active role=consumer device=%s visible_devices=%s memory=VRAM feature_bytes=%d",
+                tensor.device,
+                os.environ.get("CUDA_VISIBLE_DEVICES", "unset"),
+                size,
+            )
         return tensor
 
     @staticmethod

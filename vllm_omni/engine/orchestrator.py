@@ -2763,8 +2763,7 @@ class OrchestratorBase:
             )
             for item in prompts
         ]
-        ec = getattr(self.stage_pools[stage_id].stage_vllm_config, "ec_transfer_config", None)
-        if request_id is not None and getattr(ec, "ec_connector", None) == "ECNixlConnector" and ec.is_ec_producer:
+        if request_id is not None and getattr(model_config, "thinker_phase", None) == "encoder":
             from vllm_omni.engine.async_engine_utils import scope_request_mm_uuids
 
             scoped = [scope_request_mm_uuids(item, request_id) for item in scoped]
@@ -2782,8 +2781,8 @@ class OrchestratorBase:
         """Process a bypassing request's raw prompt with the input processor that also prepares the
         prompts forwarded to this stage, so the stage keeps a single multimodal cache sender."""
         if replica_id is not None:
-            ec = getattr(self.stage_pools[stage_id].stage_vllm_config, "ec_transfer_config", None)
-            if getattr(ec, "ec_connector", None) == "ECNixlConnector":
+            model_config = self.stage_pools[stage_id].stage_vllm_config.model_config
+            if getattr(model_config, "thinker_phase", None) == "encoder":
                 prompt = await asyncio.to_thread(
                     self._scope_stage_mm_cache_to_replica, stage_id, prompt, replica_id, req_id
                 )

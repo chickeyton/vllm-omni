@@ -45,6 +45,27 @@ def test_gpu_receipt_uuid_scope_is_per_request_and_does_not_mutate_prompt():
     assert prompt["multi_modal_uuids"]["image"] == ["same-media", None]
 
 
+@pytest.mark.parametrize("replicas", [1, 2])
+def test_encoder_scope_uses_phase_when_frontend_has_no_ec_connector_config(mocker, replicas):
+    engine = object.__new__(AsyncOmniEngine)
+    engine.model = "encoder"
+    pool = mocker.Mock()
+    pool.stage_type = "llm"
+    pool.is_distributed = False
+    pool.live_num_replicas = replicas
+    pool.stage_vllm_config.model_config.thinker_phase = "encoder"
+    pool.stage_vllm_config.ec_transfer_config = None
+    pool.select_replica_id.return_value = 0
+    engine.stage_pools = [pool]
+    mocker.patch.object(engine, "_resolve_mm_hasher_algorithm", return_value="blake3")
+    mocker.patch("vllm.multimodal.hasher.MultiModalHasher.hash_kwargs", return_value="same-media")
+    prompt = {"multi_modal_data": {"image": "same-image"}}
+    _, first = engine._scope_stage0_multimodal_cache_to_replica("first", prompt)
+    _, second = engine._scope_stage0_multimodal_cache_to_replica("second", prompt)
+    assert first["multi_modal_uuids"]["image"] != second["multi_modal_uuids"]["image"]
+    assert "multi_modal_uuids" not in prompt
+
+
 class _SyntheticSyncQueueShutDownError(Exception):
     pass
 

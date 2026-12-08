@@ -150,6 +150,28 @@ def test_ar_update_from_output_carries_ec_params_to_engine_output() -> None:
     sched._free_request.assert_called_once_with(request)
 
 
+@pytest.mark.parametrize("early", [False, True])
+def test_gpu_ec_worker_metadata_precedes_request_finish_only_when_required(early):
+    from vllm_omni.distributed.omni_connectors.utils.gpu_features import EC_WORKER_METADATA_BEFORE_FINISH
+
+    request = _make_finishing_request()
+    sched = _make_finish_sched(request)
+    sched._update_request_with_output.return_value = ([42], True)
+    connector = MagicMock()
+    setattr(connector, EC_WORKER_METADATA_BEFORE_FINISH, early)
+    sched.ec_connector = connector
+    scheduler_output, model_output = _finish_frame_parts(request)
+    model_output.ec_connector_output = MagicMock()
+
+    def finish(_request):
+        assert connector.update_connector_output.called is early
+        return None, EC_PARAMS
+
+    sched._free_request.side_effect = finish
+    OmniARScheduler.update_from_output(sched, scheduler_output, model_output)
+    connector.update_connector_output.assert_called_once_with(model_output.ec_connector_output)
+
+
 def _finish_frame_parts(request: Request):
     scheduler_output = MagicMock(spec=SchedulerOutput)
     scheduler_output.num_scheduled_tokens = {request.request_id: 1}

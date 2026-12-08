@@ -180,8 +180,8 @@ class AsyncOmniEngine(OmniEngineBase):
             return None, prompt
 
         stage0_pool = stage_pools[0]
-        ec = getattr(getattr(stage0_pool, "stage_vllm_config", None), "ec_transfer_config", None)
-        gpu_encoder = getattr(ec, "ec_connector", None) == "ECNixlConnector"
+        model_config = getattr(getattr(stage0_pool, "stage_vllm_config", None), "model_config", None)
+        encoder_request = getattr(model_config, "thinker_phase", None) == "encoder"
         prompts = prompt if isinstance(prompt, list) else [prompt]
         if not any(isinstance(p, dict) and p.get("multi_modal_data") for p in prompts):
             return None, prompt
@@ -196,7 +196,7 @@ class AsyncOmniEngine(OmniEngineBase):
         # TODO: Currently only supports the ar -> dit process.
         # Future scenarios (e.g., dit -> ar) need to be added, which will require modifications here.
         if stage0_pool.stage_type == "diffusion" or (
-            self._stage_pool_replica_count(stage0_pool) <= 1 and not gpu_encoder
+            self._stage_pool_replica_count(stage0_pool) <= 1 and not encoder_request
         ):
             return None, prompt
 
@@ -222,7 +222,7 @@ class AsyncOmniEngine(OmniEngineBase):
         else:
             replica_id = stage0_pool.select_replica_id(request_id)
 
-        if gpu_encoder:
+        if encoder_request:
             scoped = [
                 self._ensure_stage_replica_mm_uuids(p, stage_id=0, replica_id=replica_id, request_scope=request_id)
                 for p in prompts

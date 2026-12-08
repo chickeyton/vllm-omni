@@ -28,6 +28,9 @@ the workload and supervisor deployment decision are unchanged.
   consumer. This prevents identical concurrent inputs from sharing a single-use
   transfer. It intentionally prevents cross-request encoder cache reuse in this
   experimental profile. PD retains the producer's processed feature identities.
+  Namespace selection uses the encoder phase: frontend lightweight configs may
+  omit EC connector configuration. The CPU encoder control follows the same
+  per-request identity rule for the comparison.
 
 Same-node UCX must provide CUDA IPC and a control transport. The tested
 environment uses `UCX_TLS=tcp,cuda_ipc,cuda_copy,sm,self`; TCP supports control
