@@ -14,11 +14,15 @@ Earlier two-GPU results remain separate; they do not establish a four-GPU result
    retain their selected E/PD workers; individual units are not load-balanced
    independently. Deploy neither Talker nor Code2Wav.
 2. Feature transport: preserve validated tensor values and remove the native
-   CPU-FP32 serialization path. GPU buffers must remain owned until consumption
-   completes; cancellation must fence publication before aborting either worker.
+   CPU-FP32 serialization path. The first contained ablation uses `cpu_native`
+   bytes: preserve BF16/FP16, omit the unused E tail and cache the received unit
+   on PD across partial-prefill chunks. It remains host-staged; it does not
+   establish a GPU-IPC or zero-copy result. Serialized bytes own the snapshot;
+   cancellation fences publication before aborting either worker.
 3. Bounded encoder lookahead: encode future raw media independently of
-   feedback-dependent language-context planning. PD retains language KV and
-   context planning; encoder streaming state remains ordered and session-owned.
+   feedback-dependent language-context planning. PD retains language KV;
+   E must apply confirmed PD feedback before resuming context planning.
+   Encoder streaming state remains ordered and session-owned.
    Stale epochs and cancelled lookahead results must never be consumed.
 
 Each implementation step requires its own correctness gates and frozen source
@@ -45,3 +49,15 @@ Do not update a source snapshot or benchmark client while its workers are loaded
 No tests, worker-count scaling, kernel timings or speedups are implied by these
 profiles alone. GPU correctness and performance evidence belongs in the separate
 local experiment report.
+
+## Native-dtype transport switch
+
+`hf_overrides.duplex_encoder_transport` is `cpu_fp32` by default. Set it to
+`cpu_native` on both E and PD in a native duplex E-PD deployment. The included
+`minicpmo_4_5_encoder_split_duplex_thinker_only_4gpu_native_bytes.yaml` selects
+this ablation. Mismatched worker transport modes fail the request. The legacy
+turn HTTP EC connector and EP-D handoffs keep their existing behavior.
+
+BF16/FP16 feature values are preserved exactly; avoiding their intermediate
+FP32 representation is not a model precision change. Greedy GPU output parity
+and completed-unit correctness remain required before performance acceptance.

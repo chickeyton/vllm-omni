@@ -8,7 +8,12 @@ import torch
 from vllm.v1.serial_utils import MsgpackDecoder, MsgpackEncoder
 
 from vllm_omni.distributed.omni_connectors.utils.serialization import OmniSerializer
-from vllm_omni.model_executor.models.minicpmo_4_5.handoff import pack_handoff_tensor, unpack_handoff_tensor
+from vllm_omni.model_executor.models.minicpmo_4_5.handoff import (
+    pack_encoder_features,
+    pack_handoff_tensor,
+    unpack_encoder_features,
+    unpack_handoff_tensor,
+)
 
 pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
 
@@ -49,3 +54,25 @@ def test_legacy_handoff_values_remain_supported():
 def test_invalid_packed_type_rejected(payload):
     with pytest.raises(ValueError, match="CPU float32 tensor"):
         unpack_handoff_tensor(OmniSerializer.serialize(payload))
+
+
+@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16, torch.float32])
+def test_encoder_features_preserve_dtype_values_and_ownership(dtype):
+    source = torch.linspace(-2, 2, 128, dtype=dtype).reshape(16, 8).t()
+    expected = source.clone()
+    wire = pack_encoder_features(source)
+    received = MsgpackDecoder(dict[str, Any]).decode(MsgpackEncoder().encode({"features": wire}))
+    source.fill_(9)
+    decoded = unpack_encoder_features(received["features"])
+    assert decoded.dtype == dtype
+    assert torch.equal(decoded, expected)
+    decoded.fill_(7)
+    assert torch.equal(unpack_encoder_features(wire), expected)
+    if dtype != torch.float32:
+        assert len(wire) < len(pack_handoff_tensor(expected))
+
+
+@pytest.mark.parametrize("value", [torch.ones(3), torch.ones(2, 4, dtype=torch.int64), "bad"])
+def test_encoder_features_reject_invalid_rows_or_dtypes(value):
+    with pytest.raises(ValueError, match="2D FP16/BF16/FP32"):
+        unpack_encoder_features(OmniSerializer.serialize(value))

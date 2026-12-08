@@ -25,7 +25,13 @@ from vllm_omni.model_executor.models.minicpmo_4_5.duplex.native_model import (
     NativeMiniCPMModelState,
 )
 from vllm_omni.model_executor.models.minicpmo_4_5.duplex.stage0 import _MiniCPMO45Stage0SessionState
-from vllm_omni.model_executor.models.minicpmo_4_5.handoff import pack_handoff_tensor
+from vllm_omni.model_executor.models.minicpmo_4_5.handoff import (
+    ENCODER_NATIVE_BYTES,
+    ENCODER_TRANSPORT_KEY,
+    pack_encoder_features,
+    pack_handoff_tensor,
+    unpack_encoder_features,
+)
 from vllm_omni.model_executor.models.minicpmo_4_5.minicpmo_4_5_omni import MiniCPMO45OmniForConditionalGeneration
 from vllm_omni.model_executor.models.minicpmo_4_5.pipeline import MINICPMO_4_5_EPD_PIPELINE, MINICPMO_4_5_PD_PIPELINE
 
@@ -240,6 +246,63 @@ def test_encoder_acknowledgement_never_executes_the_language_transformer(mocker)
     )
     torch.testing.assert_close(output, torch.zeros_like(embeds))
     model.thinker.assert_not_called()
+
+
+def test_native_precision_encoder_omits_unused_tail_and_owns_features(mocker):
+    model = _model(mocker, phase="encoder")
+    model.config = mocker.Mock(duplex_encoder_transport=ENCODER_NATIVE_BYTES)
+    native = NativeMiniCPMModelState(model)
+    wire = encode_native_unit(_control(feedback=False))
+    raw = torch.ones(2, 4, dtype=torch.bfloat16)
+    native.prepare_source(
+        "E",
+        {NATIVE_UNIT_CONTROL_KEY: wire},
+        _MiniCPMO45Stage0SessionState("s"),
+        raw,
+        [80, 81],
+        unit={"inputs_embeds": raw, "input_token_ids": [80, 81]},
+    )
+    snapshot = native.snapshot("E")
+    assert "tail_embedding" not in snapshot
+    assert snapshot[ENCODER_TRANSPORT_KEY] == ENCODER_NATIVE_BYTES
+    raw.fill_(5)
+    assert torch.equal(unpack_encoder_features(snapshot["unit_embeddings"]), torch.ones(2, 4, dtype=torch.bfloat16))
+
+
+def test_native_precision_pd_caches_partial_chunks_and_releases_at_cleanup(mocker):
+    model = _model(mocker, phase="prefill_decode")
+    model.config = mocker.Mock(duplex_encoder_transport=ENCODER_NATIVE_BYTES)
+    native = NativeMiniCPMModelState(model)
+    wire = encode_native_unit(_control(feedback=False))
+    raw = torch.arange(8, dtype=torch.bfloat16).reshape(2, 4)
+    duplex = {
+        NATIVE_UNIT_CONTROL_KEY: wire,
+        "session_id": "session:encoder-pd:0",
+        NATIVE_PREPARED_KEY: {
+            NATIVE_UNIT_CONTROL_KEY: wire,
+            ENCODER_TRANSPORT_KEY: ENCODER_NATIVE_BYTES,
+            "unit_embeddings": pack_encoder_features(raw),
+            "unit_token_ids": [80, 81],
+            "replaced": False,
+            "policy": asdict(_control(feedback=False).policy),
+            "special_token_ids": {},
+        },
+    }
+    unpack = mocker.spy(
+        __import__(NativeMiniCPMModelState.__module__, fromlist=["unpack_encoder_features"]), "unpack_encoder_features"
+    )
+    first = native.prefill_encoded_unit("PD", duplex, torch.zeros(3, dtype=torch.long), 0, 5)
+    second = native.prefill_encoded_unit("PD", duplex, torch.zeros(2, dtype=torch.long), 3, 5)
+    assert first[0].tolist() == [0, 0, 0]
+    torch.testing.assert_close(second[1], raw.float())
+    assert unpack.call_count == 1
+    native.forget(["PD"])
+    assert not native.encoded
+    native.prefill_encoded_unit("PD", duplex, torch.zeros(2, dtype=torch.long), 3, 5)
+    assert unpack.call_count == 2
+    duplex[NATIVE_PREPARED_KEY].pop(ENCODER_TRANSPORT_KEY)
+    with pytest.raises(ValueError, match="transport disagrees"):
+        native.prefill_encoded_unit("PD", duplex, torch.zeros(2, dtype=torch.long), 3, 5)
 
 
 @pytest.mark.parametrize("mode", ["turn", "duplex"])

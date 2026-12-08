@@ -15,7 +15,16 @@ from vllm_omni.model_executor.models.minicpmo_4_5.duplex.disaggregation import (
     NativePolicyState,
     decode_native_unit,
 )
-from vllm_omni.model_executor.models.minicpmo_4_5.handoff import pack_handoff_tensor, unpack_handoff_tensor
+from vllm_omni.model_executor.models.minicpmo_4_5.handoff import (
+    ENCODER_LEGACY_BYTES,
+    ENCODER_NATIVE_BYTES,
+    ENCODER_TRANSPORT_CONFIG,
+    ENCODER_TRANSPORT_KEY,
+    pack_encoder_features,
+    pack_handoff_tensor,
+    unpack_encoder_features,
+    unpack_handoff_tensor,
+)
 from vllm_omni.worker_v2.omni_sampler import OmniSampler
 
 NATIVE_PREPARED_KEY = "native_duplex_prepared"
@@ -53,6 +62,13 @@ class NativeMiniCPMModelState:
         self.model = model
         self.prepared: dict[str, dict[str, object]] = {}
         self.applied: dict[str, bytes] = {}
+        self.encoded: dict[str, tuple[bytes, torch.Tensor]] = {}
+
+    def encoder_transport(self) -> str:
+        mode = getattr(getattr(self.model, "config", None), ENCODER_TRANSPORT_CONFIG, ENCODER_LEGACY_BYTES)
+        if mode not in (ENCODER_LEGACY_BYTES, ENCODER_NATIVE_BYTES):
+            raise ValueError(f"unsupported native encoder transport: {mode}")
+        return mode
 
     def apply_source_feedback(self, request_id: str, duplex: dict, state) -> None:
         wire = duplex[NATIVE_UNIT_CONTROL_KEY]
@@ -98,19 +114,25 @@ class NativeMiniCPMModelState:
             # Partial prefill chunks share this immutable prepared input.
             # Do not copy the same encoder unit or tail to CPU on each chunk.
             return
+        native_bytes = unit is not None and self.encoder_transport() == ENCODER_NATIVE_BYTES
         self.prepared[request_id] = {
             NATIVE_UNIT_CONTROL_KEY: duplex[NATIVE_UNIT_CONTROL_KEY],
-            "tail_embedding": pack_handoff_tensor(embeds[-1:]),
             "prompt_token_ids": list(ids),
             "policy": asdict(native_policy(state)),
             "special_token_ids": self.model._duplex_data_plane_helper()._special_token_ids(),
         }
+        # E -> PD consumes the complete unit, not a P -> D tail. Avoid a
+        # second host synchronization/copy for an unused tail in this mode.
+        if not native_bytes:
+            self.prepared[request_id]["tail_embedding"] = pack_handoff_tensor(embeds[-1:])
         if unit is not None:
             self.prepared[request_id].update(
-                unit_embeddings=pack_handoff_tensor(unit["inputs_embeds"]),
+                unit_embeddings=(pack_encoder_features if native_bytes else pack_handoff_tensor)(unit["inputs_embeds"]),
                 unit_token_ids=list(unit["input_token_ids"]),
                 replaced=unit.get("stage0_window_replaced") is True,
             )
+            if native_bytes:
+                self.prepared[request_id][ENCODER_TRANSPORT_KEY] = ENCODER_NATIVE_BYTES
 
     def prefill_encoded_unit(self, request_id: str, duplex: dict, input_ids, offset: int, prompt_len: int):
         prepared = duplex[NATIVE_PREPARED_KEY]
@@ -124,9 +146,19 @@ class NativeMiniCPMModelState:
             self.apply_source_feedback(request_id, duplex, state)
         restore_native_policy(state, NativePolicyState(**prepared["policy"]), control.append.identity.epoch)
         self.model._minicpmo45_duplex_request_session_map()[request_id] = session_id
-        raw = unpack_handoff_tensor(prepared["unit_embeddings"])
         dtype = self.model.get_input_embeddings(input_ids[:1]).dtype
-        raw = raw.to(device=input_ids.device, dtype=dtype)
+        transport = prepared.get(ENCODER_TRANSPORT_KEY, ENCODER_LEGACY_BYTES)
+        if transport != self.encoder_transport():
+            raise ValueError("native encoder transport disagrees with the PD worker configuration")
+        if transport == ENCODER_NATIVE_BYTES:
+            cached = self.encoded.get(request_id)
+            if cached is None or cached[0] != duplex[NATIVE_UNIT_CONTROL_KEY]:
+                raw = unpack_encoder_features(prepared["unit_embeddings"]).to(device=input_ids.device, dtype=dtype)
+                self.encoded[request_id] = (duplex[NATIVE_UNIT_CONTROL_KEY], raw)
+            else:
+                raw = cached[1]
+        else:
+            raw = unpack_handoff_tensor(prepared["unit_embeddings"]).to(device=input_ids.device, dtype=dtype)
         embeds, ids = self.source_embeddings(
             duplex, raw, prepared["unit_token_ids"], prompt_len, replaced=prepared["replaced"]
         )
@@ -187,4 +219,5 @@ class NativeMiniCPMModelState:
         for request_id in request_ids:
             self.prepared.pop(request_id, None)
             self.applied.pop(request_id, None)
+            self.encoded.pop(request_id, None)
             getattr(self.model, "_mrv2_sampling_infos", {}).pop(request_id, None)
