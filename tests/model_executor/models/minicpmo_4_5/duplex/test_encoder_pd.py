@@ -342,3 +342,64 @@ async def test_cancel_wakes_lookahead_waiting_for_current_encoder_snapshot(mocke
         await asyncio.wait_for(pending, timeout=1)
     orch._session_route.assert_not_called()
     bridge.forget("request")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("terminal", [False, True])
+async def test_pd_output_continues_during_encoder_lookahead(mocker, terminal):
+    from vllm.outputs import CompletionOutput, RequestOutput
+
+    orch = mocker.Mock(spec=DuplexOrchestrator)
+    state = mocker.Mock(request_id="request")
+    orch.request_states = {"request": state}
+    bridge = EncoderPDOrchestration(orch, lookahead=True)
+    await bridge.prepare(_submission())
+    unit = bridge.units["request"]
+    unit.encoder_ready.set()
+    entered, release = asyncio.Event(), asyncio.Event()
+
+    async def prefetch(*args, **kwargs):
+        entered.set()
+        await release.wait()
+        return {"prefetched": True}
+
+    orch._session_route.return_value = 0
+    orch.stage_pools = [
+        mocker.Mock(native_phase_control=mocker.AsyncMock(side_effect=prefetch)),
+        mocker.Mock(
+            native_phase_control=mocker.AsyncMock(
+                return_value={
+                    "policy": {},
+                    "accepted_token_ids": [20],
+                    "terminator_token_id": 99,
+                }
+            )
+        ),
+    ]
+    second = _submission()
+    second.prompt["model_intermediate_buffer"]["duplex"]["seq"] = 2
+    pending = asyncio.create_task(bridge.prepare(second))
+    await asyncio.wait_for(entered.wait(), timeout=1)
+    completion = CompletionOutput(index=0, text="hello", token_ids=[20], cumulative_logprob=None, logprobs=None)
+    output = RequestOutput(
+        request_id="request",
+        prompt=None,
+        prompt_token_ids=None,
+        prompt_logprobs=None,
+        outputs=[completion],
+        finished=False,
+    )
+    output.is_segment_finished = terminal
+    try:
+        assert await asyncio.wait_for(bridge.output(1, 0, output, state), timeout=1) is False
+        assert output.multimodal_output["native_unit_sequence"] == 1
+        assert unit.done.is_set() is terminal
+        assert not pending.done()  # New context still waits for its raw encoder snapshot.
+        if terminal:
+            assert unit.identity.sequence == 2 and unit.feedback.accepted_token_ids == (20,)
+    finally:
+        release.set()
+        pending.cancel()
+        await asyncio.gather(pending, return_exceptions=True)
+        await bridge.begin_cleanup(["request"])
+        bridge.forget("request")

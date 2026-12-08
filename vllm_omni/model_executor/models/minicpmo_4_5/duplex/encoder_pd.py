@@ -41,6 +41,7 @@ class _EncoderUnit:
     prompt: dict = field(default_factory=dict)
     sent: bool = False
     operation: asyncio.Lock = field(default_factory=asyncio.Lock)
+    prefetch_operation: asyncio.Lock = field(default_factory=asyncio.Lock)
     encoder_ready: asyncio.Event = field(default_factory=asyncio.Event)
     prefetched_units: int = 0
     prefetch_wall_s: float = 0.0
@@ -84,6 +85,8 @@ class EncoderPDOrchestration:
         for unit in pending:
             async with unit.operation:
                 pass
+            async with unit.prefetch_operation:
+                pass
 
     async def prepare(self, submission):
         context = submission.context
@@ -116,7 +119,9 @@ class EncoderPDOrchestration:
             self.units[request_id] = unit
         if self.lookahead and not unit.done.is_set():
             await asyncio.wait_for(unit.encoder_ready.wait(), timeout=120)
-            async with unit.operation:
+            # Fence this GPU RPC for cancellation without holding up PD's
+            # public tokens or terminal feedback on the independent stage.
+            async with unit.prefetch_operation:
                 if not self._active(request_id, unit):
                     raise ValueError("E-PD lookahead was cancelled before encoding")
                 if not unit.done.is_set():

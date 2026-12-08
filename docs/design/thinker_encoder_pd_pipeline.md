@@ -89,6 +89,11 @@ the suspended generator and drops its snapshot. Identity, epoch, sequence and
 payload digest must agree when the result is resumed. A late or different
 payload cannot consume the previous snapshot.
 
+Prefetch has a separate per-request cancellation fence from PD publication.
+Its in-flight encoder RPC must not hold the lock that projects PD text or
+commits terminal feedback; otherwise lookahead can delay the first text token.
+Cleanup fences both operations before aborting workers.
+
 ```mermaid
 sequenceDiagram
   participant E as Encoder GPU
