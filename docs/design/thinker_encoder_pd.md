@@ -36,7 +36,11 @@ Each API and scope has explicit baseline and split YAMLs under
   tokens update E's native unit planner, but must not be appended twice to PD's
   model state. PD never publishes a P→D attention checkpoint.
 - Native unit ordering and epochs are checked before submission. At most one
-  unit is active per core request. Cancellation removes its transaction and
+  language unit is active per core request. The default serial path prepares
+  no later unit until PD feedback. The opt-in
+  [pipeline experiment](thinker_encoder_pd_pipeline.md) can retain one future
+  audio encoder result while keeping its context planner suspended until
+  feedback. Cancellation removes its transaction and
   wakes dependency waiters; stale encoder results cannot submit a replacement.
 - E retains the native window plan. A retained-context rebuild supplies the
   bounded encoded context to PD, which drops and rebuilds its local prefix.

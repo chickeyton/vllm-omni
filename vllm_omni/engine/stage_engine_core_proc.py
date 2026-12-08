@@ -113,6 +113,11 @@ def _native_phase_model_snapshot(worker: Any, request_id: str) -> dict[str, obje
     return worker.model_runner.model._native_phase_state.snapshot(request_id)
 
 
+def _native_encoder_prefetch(worker: Any, request_id: str, duplex_bytes: bytes) -> dict[str, object]:
+    worker = getattr(worker, "worker", worker)
+    return worker.model_runner.model._native_phase_state.prefetch_encoder(request_id, duplex_bytes)
+
+
 def _bind_native_data_plane_ready_sink(model_executor: Any, scheduler: Any) -> bool:
     """Bind the TP1 in-process runner control plane directly to its scheduler."""
     if not isinstance(model_executor, UniProcExecutor):
@@ -192,6 +197,12 @@ class StageEngineCoreProc(EngineCoreProc):
         if len(snapshots) != 1:
             raise ValueError("native phase snapshots require one worker")
         return {**result, **snapshots[0]}
+
+    def native_encoder_prefetch(self, request_id: str, duplex_bytes: bytes) -> dict[str, object]:
+        results = self.model_executor.collective_rpc(_native_encoder_prefetch, args=(request_id, duplex_bytes))
+        if len(results) != 1:
+            raise ValueError("native encoder lookahead requires one worker")
+        return results[0]
 
     def omni_release_request_resources(self, request_ids: list[str]) -> None:
         """Release this stage's inter-stage transfer resources for *request_ids*.

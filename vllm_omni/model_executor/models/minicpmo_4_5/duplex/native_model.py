@@ -5,18 +5,21 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, replace
-from typing import Any
+import hashlib
+from dataclasses import asdict, dataclass, replace
+from typing import TYPE_CHECKING, Any
 
 import torch
 
 from vllm_omni.distributed.kv_transfer.native_phase import NATIVE_UNIT_CONTROL_KEY
+from vllm_omni.distributed.omni_connectors.utils.serialization import OmniSerializer
 from vllm_omni.model_executor.models.minicpmo_4_5.duplex.disaggregation import (
     NativePolicyState,
     decode_native_unit,
 )
 from vllm_omni.model_executor.models.minicpmo_4_5.handoff import (
     ENCODER_LEGACY_BYTES,
+    ENCODER_LOOKAHEAD_CONFIG,
     ENCODER_NATIVE_BYTES,
     ENCODER_TRANSPORT_CONFIG,
     ENCODER_TRANSPORT_KEY,
@@ -27,7 +30,18 @@ from vllm_omni.model_executor.models.minicpmo_4_5.handoff import (
 )
 from vllm_omni.worker_v2.omni_sampler import OmniSampler
 
+if TYPE_CHECKING:
+    from vllm_omni.model_executor.models.minicpmo_4_5.duplex.stage0 import _PrefillSteps
+
 NATIVE_PREPARED_KEY = "native_duplex_prepared"
+
+
+@dataclass
+class _EncodedLookahead:
+    identity: tuple[str, int, int]
+    payload_digest: str
+    steps: _PrefillSteps
+    embeddings: torch.Tensor
 
 
 class NativePrefillSampler(OmniSampler):
@@ -63,6 +77,84 @@ class NativeMiniCPMModelState:
         self.prepared: dict[str, dict[str, object]] = {}
         self.applied: dict[str, bytes] = {}
         self.encoded: dict[str, tuple[bytes, torch.Tensor]] = {}
+        self.lookahead: dict[str, _EncodedLookahead] = {}
+
+    @staticmethod
+    def _lookahead_identity(duplex: dict) -> tuple[tuple[str, int, int], str]:
+        return (
+            (str(duplex["session_id"]), int(duplex["epoch"]), int(duplex["seq"])),
+            hashlib.sha256(OmniSerializer.serialize(duplex["payload"])).hexdigest(),
+        )
+
+    @torch.inference_mode()
+    def prefetch_encoder(self, request_id: str, data: bytes) -> dict[str, object]:
+        """Encode at most the first audio chunk; suspend before context closure.
+
+        Only raw audio work advances here. The generator cannot consume PD's
+        accepted text or terminator until normal preprocessing resumes it.
+        Camera-bearing units keep the normal batched vision path.
+        """
+        if (
+            self.model.vllm_config.model_config.thinker_phase != "encoder"
+            or getattr(self.model.config, ENCODER_LOOKAHEAD_CONFIG, 0) != 1
+        ):
+            raise ValueError("native encoder lookahead is not enabled on this worker")
+        duplex = OmniSerializer.deserialize(data)
+        if not isinstance(duplex, dict) or not isinstance(duplex.get("payload"), dict):
+            raise ValueError("native encoder lookahead requires a duplex payload")
+        identity, digest = self._lookahead_identity(duplex)
+        previous = self.lookahead.get(request_id)
+        if previous is not None:
+            if previous.identity != identity or previous.payload_digest != digest:
+                raise ValueError("native encoder lookahead already owns another unit")
+            return {"prefetched": True, "sequence": identity[2]}
+        payload = duplex["payload"]
+        if payload.get("video_frames") or identity[2] <= 1:
+            return {"prefetched": False, "reason": "camera or initial unit uses normal preprocessing"}
+        helper = self.model._duplex_data_plane_helper()
+        state = helper.sessions.get(identity[0])
+        if state is None or state.prepared_append_identity != (identity[1], identity[2] - 1):
+            raise ValueError("native encoder lookahead requires the immediately preceding prepared unit")
+        audio = helper._decode_audio_payload(payload)
+        if audio is None or not len(audio):
+            return {"prefetched": False, "reason": "no audio"}
+        kwargs = self.model._minicpmo45_duplex_prefill_kwargs(duplex, payload)
+        steps = helper._stage_prefill_steps(state, audio, **kwargs)
+        try:
+            request = next(steps)
+        except StopIteration as stop:
+            # A sub-unit append can buffer PCM without closing a model unit.
+            # Keep that result so normal preprocessing does not buffer it twice.
+            if stop.value.get("success"):
+                raise ValueError("lookahead context planning ran before PD feedback")
+            state.staged_prefill = ((identity[1], identity[2]), stop.value)
+            return {"prefetched": False, "reason": "buffered audio"}
+        try:
+            encoded = helper._stage_audio_embeddings_batch([request])[0]
+            if encoded is None:
+                raise ValueError("native encoder lookahead produced no audio features")
+            # Encoder graph outputs may be reused by another session before PD
+            # completes; this one bounded snapshot must own its GPU storage.
+            encoded = encoded.detach().clone()
+        except BaseException:
+            steps.close()
+            raise
+        self.lookahead[request_id] = _EncodedLookahead(identity, digest, steps, encoded)
+        return {"prefetched": True, "sequence": identity[2]}
+
+    def take_encoder_lookahead(self, request_id: str, duplex: dict) -> dict[str, object] | None:
+        pending = self.lookahead.pop(request_id, None)
+        if pending is None:
+            return None
+        try:
+            identity, digest = self._lookahead_identity(duplex)
+            if pending.identity != identity or pending.payload_digest != digest:
+                raise ValueError("native encoder lookahead belongs to another unit or payload")
+            return self.model._duplex_data_plane_helper()._run_prefill_steps(
+                [pending.steps], initial_embeddings=[pending.embeddings]
+            )[0]
+        finally:
+            pending.steps.close()
 
     def encoder_transport(self) -> str:
         mode = getattr(getattr(self.model, "config", None), ENCODER_TRANSPORT_CONFIG, ENCODER_LEGACY_BYTES)
@@ -220,4 +312,7 @@ class NativeMiniCPMModelState:
             self.prepared.pop(request_id, None)
             self.applied.pop(request_id, None)
             self.encoded.pop(request_id, None)
+            pending = self.lookahead.pop(request_id, None)
+            if pending is not None:
+                pending.steps.close()
             getattr(self.model, "_mrv2_sampling_infos", {}).pop(request_id, None)

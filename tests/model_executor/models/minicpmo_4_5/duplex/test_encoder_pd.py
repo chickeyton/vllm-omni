@@ -3,6 +3,7 @@
 """Native encoder handoff cancellation and confirmed PD feedback boundaries."""
 
 import asyncio
+from dataclasses import replace
 from types import SimpleNamespace
 
 import pytest
@@ -11,6 +12,7 @@ from vllm.v1.request import Request, RequestStatus
 
 from vllm_omni.core.sched.minicpm_native_phase import MiniCPMNativePhaseScheduler
 from vllm_omni.distributed.kv_transfer.native_phase import NATIVE_UNIT_CONTROL_KEY
+from vllm_omni.distributed.omni_connectors.utils.serialization import OmniSerializer
 from vllm_omni.engine.duplex.contracts import DuplexFence, DuplexStageRequestContext, DuplexStageSubmission
 from vllm_omni.engine.duplex_orchestrator import DuplexOrchestrator
 from vllm_omni.engine.orchestrator import Orchestrator
@@ -260,3 +262,83 @@ async def test_direct_stage_port_abort_also_fences_native_sends(mocker, prepared
     await orch.abort_requests(["request", "request"])
     orch._abort_request_ids.assert_awaited_once_with(["request"])
     assert "request" in bridge.closing  # Cleanup, not abort alone, releases ownership.
+
+
+@pytest.mark.asyncio
+async def test_audio_lookahead_starts_before_pd_feedback_but_context_waits(mocker):
+    orch = mocker.Mock(spec=DuplexOrchestrator)
+    orch.request_states = {"request": mocker.Mock()}
+    bridge = EncoderPDOrchestration(orch, lookahead=True)
+    await bridge.prepare(_submission())
+    unit = bridge.units["request"]
+    unit.encoder_ready.set()  # E's immutable snapshot was already forwarded.
+    entered = asyncio.Event()
+
+    async def prefetch(replica, method, request_id, data, **kwargs):
+        assert replica == 1 and method == "native_encoder_prefetch" and request_id == "request"
+        payload = OmniSerializer.deserialize(data)
+        assert payload["seq"] == 2 and payload["session_id"] == "session:encoder-pd:0"
+        assert not unit.done.is_set()
+        entered.set()
+        return {"prefetched": True}
+
+    orch._session_route.return_value = 1
+    orch.stage_pools = [mocker.Mock(native_phase_control=mocker.AsyncMock(side_effect=prefetch))]
+    second = _submission()
+    second.prompt["model_intermediate_buffer"]["duplex"]["seq"] = 2
+    pending = asyncio.create_task(bridge.prepare(second))
+    await asyncio.wait_for(entered.wait(), timeout=1)
+    assert not pending.done() and unit.prefetched_units == 1
+    unit.identity = replace(unit.identity, sequence=2)
+    unit.done.set()  # Confirmed PD feedback makes context planning legal.
+    assert (await pending).prompt["model_intermediate_buffer"]["duplex"]["seq"] == 2
+    bridge.forget("request")
+
+
+@pytest.mark.asyncio
+async def test_cancel_fences_inflight_lookahead_and_releases_parked_prepare(mocker):
+    orch = mocker.Mock(spec=DuplexOrchestrator)
+    orch.request_states = {"request": mocker.Mock()}
+    bridge = EncoderPDOrchestration(orch, lookahead=True)
+    await bridge.prepare(_submission())
+    bridge.units["request"].encoder_ready.set()
+    entered, release = asyncio.Event(), asyncio.Event()
+
+    async def prefetch(*args, **kwargs):
+        entered.set()
+        await release.wait()
+        return {"prefetched": True}
+
+    orch._session_route.return_value = 0
+    orch.stage_pools = [mocker.Mock(native_phase_control=mocker.AsyncMock(side_effect=prefetch))]
+    second = _submission()
+    second.prompt["model_intermediate_buffer"]["duplex"]["seq"] = 2
+    pending = asyncio.create_task(bridge.prepare(second))
+    await asyncio.wait_for(entered.wait(), timeout=1)
+    closing = asyncio.create_task(bridge.begin_cleanup(["request"]))
+    await asyncio.sleep(0)
+    assert not closing.done()
+    release.set()
+    with pytest.raises(ValueError, match="cancelled"):
+        await pending
+    await closing
+    bridge.forget("request")
+    assert not bridge.units and not bridge.closing
+
+
+@pytest.mark.asyncio
+async def test_cancel_wakes_lookahead_waiting_for_current_encoder_snapshot(mocker):
+    orch = mocker.Mock(spec=DuplexOrchestrator)
+    orch.request_states = {"request": mocker.Mock()}
+    bridge = EncoderPDOrchestration(orch, lookahead=True)
+    await bridge.prepare(_submission())
+    second = _submission()
+    second.prompt["model_intermediate_buffer"]["duplex"]["seq"] = 2
+    pending = asyncio.create_task(bridge.prepare(second))
+    await asyncio.sleep(0)
+    assert not pending.done()
+    await bridge.begin_cleanup(["request"])
+    with pytest.raises(ValueError, match="cancelled"):
+        await asyncio.wait_for(pending, timeout=1)
+    orch._session_route.assert_not_called()
+    bridge.forget("request")

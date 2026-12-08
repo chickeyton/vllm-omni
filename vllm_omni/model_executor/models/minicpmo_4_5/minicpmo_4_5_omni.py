@@ -39,6 +39,7 @@ from vllm.v1.outputs import SamplerOutput
 
 from vllm_omni.model_executor.duplex_sampling import DuplexSamplingRow
 from vllm_omni.model_executor.models.minicpmo_4_5.duplex.policy import MiniCPMO45DuplexPolicy
+from vllm_omni.model_executor.models.minicpmo_4_5.handoff import ENCODER_LOOKAHEAD_CONFIG
 from vllm_omni.model_executor.models.minicpmo_4_5.minicpmo_4_5_omni_llm import (
     MiniCPMO45OmniLLMDummyInputsBuilder,
     MiniCPMO45OmniLLMMultiModalProcessor,
@@ -575,7 +576,13 @@ class MiniCPMO45OmniForConditionalGeneration(nn.Module, SupportsMultiModal, Supp
             self._minicpmo45_duplex_request_session_map()[str(req_id)] = session_id
         prefill_kwargs = self._minicpmo45_duplex_prefill_kwargs(duplex, payload)
         seq = prefill_kwargs["seq"]
-        result = helper.take_staged_prefill(state, prefill_kwargs["epoch"], seq)
+        result = (
+            self._native_phase_state.take_encoder_lookahead(str(req_id), duplex)
+            if phase == "encoder" and getattr(self.config, ENCODER_LOOKAHEAD_CONFIG, 0) == 1
+            else None
+        )
+        if result is None:
+            result = helper.take_staged_prefill(state, prefill_kwargs["epoch"], seq)
         if result is None:  # not built by this step's preprocess_batch
             audio_waveform = helper._decode_audio_payload(payload)
             try:

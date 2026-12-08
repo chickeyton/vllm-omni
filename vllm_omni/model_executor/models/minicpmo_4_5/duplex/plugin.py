@@ -652,8 +652,13 @@ class MiniCPMO45DuplexPlugin(DuplexModelPlugin):
     def create_native_phase_orchestration(self, orchestrator):
         if self.encoder_pd_split:
             from vllm_omni.model_executor.models.minicpmo_4_5.duplex.encoder_pd import EncoderPDOrchestration
+            from vllm_omni.model_executor.models.minicpmo_4_5.handoff import ENCODER_LOOKAHEAD_CONFIG
 
-            return EncoderPDOrchestration(orchestrator)
+            hf_config = orchestrator.stage_pools[0].stage_vllm_config.model_config.hf_config
+            lookahead = getattr(hf_config, ENCODER_LOOKAHEAD_CONFIG, 0)
+            if type(lookahead) is not int or lookahead not in (0, 1):
+                raise ValueError("duplex_encoder_lookahead must be 0 or 1")
+            return EncoderPDOrchestration(orchestrator, lookahead=bool(lookahead))
         if self.native_phase_split:
             from vllm_omni.model_executor.models.minicpmo_4_5.duplex.native_orchestration import (
                 MiniCPMNativePhaseOrchestration,

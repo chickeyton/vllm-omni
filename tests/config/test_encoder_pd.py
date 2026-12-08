@@ -70,3 +70,24 @@ def test_encoder_pools_still_reject_tensor_parallel_phase_workers(mode):
             user_deploy_config=deploy,
             cli_overrides={"stage_0_tensor_parallel_size": 2},
         )
+
+
+def test_kv_disaggregated_thinker_still_rejects_multiple_fixed_peers():
+    deploy = load_deploy_config(DEPLOY / "qwen3_omni_duplex_pd.yaml")
+    with pytest.raises(ValueError, match="single-replica"):
+        VllmOmniConfig.from_pipeline_config(
+            OMNI_PIPELINES[deploy.pipeline],
+            user_deploy_config=deploy,
+            cli_overrides={"stage_0_num_replicas": 2},
+        )
+
+
+@pytest.mark.parametrize("suffix,lookahead", [("native_bytes", 0), ("lookahead", 1)])
+def test_native_encoder_experiment_profiles_resolve_transport_switches(suffix, lookahead):
+    deploy = load_deploy_config(DEPLOY / f"minicpmo_4_5_encoder_split_duplex_thinker_only_4gpu_{suffix}.yaml")
+    stages = VllmOmniConfig.from_pipeline_config(
+        OMNI_PIPELINES[deploy.pipeline], user_deploy_config=deploy
+    ).stage_configs
+    assert all(s.model_config.hf_overrides["duplex_encoder_transport"] == "cpu_native" for s in stages)
+    assert stages[0].model_config.hf_overrides.get("duplex_encoder_lookahead", 0) == lookahead
+    assert all(s.runtime_config.num_replicas == 2 and s.connector_config.kv_transfer_config is None for s in stages)

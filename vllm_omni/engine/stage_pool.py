@@ -2109,7 +2109,13 @@ class StagePool:
     async def native_phase_control(
         self,
         replica_id: int,
-        method: Literal["native_phase_export", "native_phase_status", "native_phase_feedback", "native_phase_encode"],
+        method: Literal[
+            "native_phase_export",
+            "native_phase_status",
+            "native_phase_feedback",
+            "native_phase_encode",
+            "native_encoder_prefetch",
+        ],
         request_id: str,
         unit: bytes | str,
         *,

@@ -10,6 +10,8 @@ import time
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field, replace
 
+from vllm.logger import init_logger
+
 from vllm_omni.distributed.kv_transfer.native_phase import NATIVE_UNIT_CONTROL_KEY
 from vllm_omni.distributed.omni_connectors.utils.serialization import OmniSerializer
 from vllm_omni.engine.orchestrator import build_engine_core_request_from_tokens
@@ -25,6 +27,8 @@ from vllm_omni.model_executor.models.minicpmo_4_5.duplex.disaggregation import (
 )
 from vllm_omni.model_executor.models.minicpmo_4_5.duplex.native_model import NATIVE_PREPARED_KEY
 
+logger = init_logger(__name__)
+
 
 @dataclass
 class _EncoderUnit:
@@ -37,13 +41,17 @@ class _EncoderUnit:
     prompt: dict = field(default_factory=dict)
     sent: bool = False
     operation: asyncio.Lock = field(default_factory=asyncio.Lock)
+    encoder_ready: asyncio.Event = field(default_factory=asyncio.Event)
+    prefetched_units: int = 0
+    prefetch_wall_s: float = 0.0
 
 
 class EncoderPDOrchestration:
     """One bounded unit transaction per core request, with no KV lease."""
 
-    def __init__(self, orchestrator) -> None:
+    def __init__(self, orchestrator, *, lookahead: bool = False) -> None:
         self.orchestrator = orchestrator
+        self.lookahead = lookahead
         self.units: dict[str, _EncoderUnit] = {}
         self.closing: set[str] = set()
 
@@ -72,6 +80,7 @@ class EncoderPDOrchestration:
         pending = [self.units[rid] for rid in request_ids if rid in self.units]
         for unit in pending:
             unit.done.set()
+            unit.encoder_ready.set()
         for unit in pending:
             async with unit.operation:
                 pass
@@ -84,6 +93,7 @@ class EncoderPDOrchestration:
         prompt = dict(submission.prompt)
         buffer = dict(prompt["model_intermediate_buffer"])
         duplex = dict(buffer["duplex"])
+        duplex["session_id"] = f"{context.session_id}:encoder-pd:{context.fence.epoch}"
         unit = self.units.get(request_id)
         if unit is None:
             if int(duplex["seq"]) > 1:
@@ -104,6 +114,24 @@ class EncoderPDOrchestration:
             unit = _EncoderUnit(NativeAppendIdentity(context.session_id, context.fence.epoch, int(duplex["seq"]), 0))
             unit.done.set()
             self.units[request_id] = unit
+        if self.lookahead and not unit.done.is_set():
+            await asyncio.wait_for(unit.encoder_ready.wait(), timeout=120)
+            async with unit.operation:
+                if not self._active(request_id, unit):
+                    raise ValueError("E-PD lookahead was cancelled before encoding")
+                if not unit.done.is_set():
+                    if unit.identity.epoch != context.fence.epoch or int(duplex["seq"]) != unit.identity.sequence + 1:
+                        raise ValueError("E-PD lookahead sequence or epoch is stale")
+                    replica_id = self.orchestrator._session_route(0, self.orchestrator.request_states[request_id])
+                    if replica_id is None:
+                        raise ValueError("E-PD lookahead has no pinned encoder replica")
+                    duplex["epoch"] = context.fence.epoch
+                    started = time.perf_counter()
+                    result = await self.orchestrator.stage_pools[0].native_phase_control(
+                        replica_id, "native_encoder_prefetch", request_id, OmniSerializer.serialize(duplex), timeout=120
+                    )
+                    unit.prefetched_units += int(result["prefetched"])
+                    unit.prefetch_wall_s += time.perf_counter() - started
         await asyncio.wait_for(unit.done.wait(), timeout=120)
         if not self._active(request_id, unit):
             raise ValueError("E-PD append was cancelled while waiting for PD")
@@ -115,11 +143,11 @@ class EncoderPDOrchestration:
         )
         unit.wire = encode_native_unit(NativeUnitControl(append, unit.feedback, unit.policy))
         duplex[NATIVE_UNIT_CONTROL_KEY] = unit.wire
-        duplex["session_id"] = f"{context.session_id}:encoder-pd:{context.fence.epoch}"
         buffer["duplex"] = duplex
         prompt["model_intermediate_buffer"] = buffer
         unit.prompt, unit.sent = prompt, False
         unit.done.clear()
+        unit.encoder_ready.clear()
         return replace(submission, prompt=prompt)
 
     async def output(self, stage_id: int, replica_id: int, output, request_state) -> bool:
@@ -193,6 +221,7 @@ class EncoderPDOrchestration:
                 pinned_replica_id=orch._session_route(1, request_state),
             )
             unit.sent = True
+            unit.encoder_ready.set()
             return True
         if stage_id != 1:
             return False
@@ -227,3 +256,11 @@ class EncoderPDOrchestration:
         unit = self.units.pop(request_id, None)
         if unit is not None:
             unit.done.set()
+            unit.encoder_ready.set()
+            if self.lookahead:
+                logger.info(
+                    "native_encoder_lookahead request_id=%s prefetched_units=%d prefetch_rpc_wall_ms=%.3f",
+                    request_id,
+                    unit.prefetched_units,
+                    unit.prefetch_wall_s * 1000,
+                )

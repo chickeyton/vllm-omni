@@ -366,7 +366,9 @@ class MiniCPMO45Stage0DuplexRuntime:
         for (state, _, kwargs), result in zip(appends, self._run_prefill_steps(steps), strict=True):
             state.staged_prefill = ((kwargs.get("epoch"), kwargs["seq"]), result)
 
-    def _run_prefill_steps(self, steps: list[_PrefillSteps]) -> list[dict[str, object]]:
+    def _run_prefill_steps(
+        self, steps: list[_PrefillSteps], *, initial_embeddings: list[torch.Tensor] | None = None
+    ) -> list[dict[str, object]]:
         """Drive prefills to completion, encoding each round's pending units together."""
         results: list[dict[str, object] | None] = [None] * len(steps)
         pending: list[tuple[int, _MiniCPMO45AudioEncodeRequest]] = []
@@ -379,8 +381,14 @@ class MiniCPMO45Stage0DuplexRuntime:
                 return
             pending.append((index, request))
 
+        if initial_embeddings is not None and len(initial_embeddings) != len(steps):
+            raise ValueError("each suspended prefill needs its first encoded tensor")
         for index in range(len(steps)):
-            advance(index, None, first=True)
+            advance(
+                index,
+                None if initial_embeddings is None else initial_embeddings[index],
+                first=initial_embeddings is None,
+            )
         while pending:
             round_, pending = pending, []
             embeds = self._stage_audio_embeddings_batch([request for _, request in round_])

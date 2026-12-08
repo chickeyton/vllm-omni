@@ -61,3 +61,46 @@ turn HTTP EC connector and EP-D handoffs keep their existing behavior.
 BF16/FP16 feature values are preserved exactly; avoiding their intermediate
 FP32 representation is not a model precision change. Greedy GPU output parity
 and completed-unit correctness remain required before performance acceptance.
+
+## Bounded audio lookahead switch
+
+`hf_overrides.duplex_encoder_lookahead` on E accepts `0` (default) or `1`.
+The `..._4gpu_lookahead.yaml` profile combines `cpu_native` transport and one
+audio chunk of lookahead. PD still runs one language unit at a time and owns
+its attention KV; no future text or attention is speculated.
+
+After E publishes unit N's immutable snapshot, preparation of N+1 may issue
+one worker prefetch RPC while PD runs N. The prefill generator stops at its
+first audio-encoding yield. It encodes that chunk into an owned GPU snapshot,
+then remains suspended. After PD feedback arrives, E resumes the same
+generator, closes the previous unit using confirmed text/terminator tokens,
+and finishes the normal context/window plan. A single append containing
+additional processor chunks encodes those remaining chunks on the normal path.
+
+Initial and camera-bearing units retain ordinary preprocessing; the latter
+preserves the existing cross-session vision batching and buffer ownership.
+This limited prefetch RPC also does not batch audio across sessions. Its
+overhead and possible batching tradeoff must be included in the measurements.
+It is not a relocated PD-side context planner or arbitrary-depth pipeline.
+
+Cancellation marks the request closing, wakes both dependency events and
+waits for a started prefetch RPC before aborting workers. Worker cleanup closes
+the suspended generator and drops its snapshot. Identity, epoch, sequence and
+payload digest must agree when the result is resumed. A late or different
+payload cannot consume the previous snapshot.
+
+```mermaid
+sequenceDiagram
+  participant E as Encoder GPU
+  participant PD as PD GPU
+  E->>PD: Unit N features
+  par Language work
+    PD->>PD: Prefill and decode N
+  and Bounded raw-media work
+    E->>E: Encode first audio chunk N+1
+    E->>E: Keep owned snapshot; suspend planner
+  end
+  PD-->>E: Confirmed accepted tokens and policy N
+  E->>E: Resume N+1 context/window plan
+  E->>PD: Unit N+1 features
+```
