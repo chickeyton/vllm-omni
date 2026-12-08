@@ -44,3 +44,29 @@ def test_encoder_pd_topology_and_transport_contract(mode, only, split):
         assert all(s.model_stage == "llm" for s in stages)
     else:
         assert stages[-2].model_stage == "tts" and stages[-1].model_stage == "code2wav"
+
+
+@pytest.mark.parametrize("mode", ["turn", "duplex"])
+@pytest.mark.parametrize("split", [False, True])
+def test_four_gpu_encoder_pools_accept_independent_tp1_replicas(mode, split):
+    deploy = load_deploy_config(
+        DEPLOY / f"minicpmo_4_5_encoder_{'split' if split else 'combined'}_{mode}_thinker_only_4gpu.yaml"
+    )
+    resolved = VllmOmniConfig.from_pipeline_config(OMNI_PIPELINES[deploy.pipeline], user_deploy_config=deploy)
+    stages = resolved.stage_configs
+    assert [s.runtime_config.num_replicas for s in stages] == ([2, 2] if split else [4])
+    assert [s.runtime_config.devices for s in stages] == (["0,1", "2,3"] if split else ["0,1,2,3"])
+    assert all(s.parallel_config.tensor_parallel_size == 1 for s in stages)
+    assert all(s.connector_config.kv_transfer_config is None for s in stages)
+    assert PDDisaggregationMixin.detect_pd_separation_from_stage_configs(stages) is None
+
+
+@pytest.mark.parametrize("mode", ["turn", "duplex"])
+def test_encoder_pools_still_reject_tensor_parallel_phase_workers(mode):
+    deploy = load_deploy_config(DEPLOY / f"minicpmo_4_5_encoder_split_{mode}_thinker_only_4gpu.yaml")
+    with pytest.raises(ValueError, match="TP=1"):
+        VllmOmniConfig.from_pipeline_config(
+            OMNI_PIPELINES[deploy.pipeline],
+            user_deploy_config=deploy,
+            cli_overrides={"stage_0_tensor_parallel_size": 2},
+        )

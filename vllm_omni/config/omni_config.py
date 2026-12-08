@@ -2594,7 +2594,11 @@ class VllmOmniConfig:
                     raise ValueError("E-PD transfers encoder features, not attention KV")
                 if stage.cache_config.enable_prefix_caching or stage.scheduler_config.async_scheduling:
                     raise ValueError("E-PD requires prefix caching and asynchronous scheduling disabled")
-            if stage.parallel_config.tensor_parallel_size != 1 or stage.runtime_config.num_replicas != 1:
+            # E -> PD routes owned feature snapshots/EC receipts through the
+            # ordinary replica pools. Only P -> D uses a single fixed KV peer.
+            if stage.parallel_config.tensor_parallel_size != 1 or (
+                not encoder_pd and stage.runtime_config.num_replicas != 1
+            ):
                 raise ValueError("Thinker PD currently requires single-replica TP=1 stages")
             if not stage.model_config.use_v2_model_runner:
                 raise ValueError("Thinker PD currently requires Model Runner V2")
