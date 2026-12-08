@@ -22,6 +22,8 @@ class GPUFeatureTransport:
         if device.type != "cuda":
             raise ValueError("GPU encoder transport requires a CUDA device")
         self.device = device
+        self.published_units = 0
+        self.received_units = 0
         self.connector = NixlConnector(
             {
                 "role": "sender" if producer else "receiver",
@@ -43,6 +45,9 @@ class GPUFeatureTransport:
             self.connector.cleanup(key)
             raise RuntimeError("encoder feature publication selected non-GPU memory")
         logger.debug("encoder_gpu_publish key=%s device=%s bytes=%d", key, tensor.device, size)
+        self.published_units += 1
+        if self.published_units == 1:
+            logger.info("encoder_gpu_active role=producer device=%s memory=VRAM feature_bytes=%d", tensor.device, size)
         return descriptor
 
     def receive(self, key: str, descriptor: dict[str, Any]) -> torch.Tensor:
@@ -56,6 +61,9 @@ class GPUFeatureTransport:
         if tensor.device != self.device:
             raise ValueError("encoder feature receive did not land on the PD GPU")
         logger.debug("encoder_gpu_receive key=%s device=%s bytes=%d", key, tensor.device, size)
+        self.received_units += 1
+        if self.received_units == 1:
+            logger.info("encoder_gpu_active role=consumer device=%s memory=VRAM feature_bytes=%d", tensor.device, size)
         return tensor
 
     @staticmethod

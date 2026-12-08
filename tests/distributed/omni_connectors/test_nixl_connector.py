@@ -620,7 +620,7 @@ def test_agent_uses_strict_thread_synchronization(producer):
 
 
 def test_older_cuda_package_without_sync_mode_uses_serialized_agent(nixl_connector_cls, monkeypatch):
-    from vllm.distributed import nixl_utils
+    nixl_utils = sys.modules["vllm.distributed.nixl_utils"]
 
     def legacy_config(*, num_threads, capture_telemetry):
         return {"num_threads": num_threads, "capture_telemetry": capture_telemetry}
