@@ -571,11 +571,15 @@ def test_registered_pool_does_not_reuse_claimed_or_pending_spans(producer, consu
     producer._registered_pool_bytes = 1024
     _, _, first = producer.put("0", "1", "a", torch.tensor([1]))
     _, _, second = producer.put("0", "1", "b", torch.tensor([2]))
-    _wait_for_metadata(consumer, "a", first)
+    claim = _wait_for_metadata(consumer, "a", first)
     producer.cleanup("a")
     assert not producer.put("0", "1", "full", torch.tensor([3]))[0]
     actual, _ = consumer.get("0", "1", "a", first)
     assert actual.tolist() == [1]
+    # The metadata-only probe above is a second reader; completing the READ
+    # does not authorize reuse until that independent claim also acknowledges.
+    assert producer._pending["a"].claims == {claim["claim_id"]}
+    assert consumer._notify_transfer_done("a", claim)
     ok, _, third = producer.put("0", "1", "c", torch.tensor([3]))
     assert ok
     assert first["descriptor_groups"][0]["regions"] == third["descriptor_groups"][0]["regions"]
