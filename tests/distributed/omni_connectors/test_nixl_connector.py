@@ -486,6 +486,61 @@ def consumer(nixl_connector_cls):
     connector.close()
 
 
+@pytest.mark.parametrize("retain", [False, True])
+@pytest.mark.usefixtures("reliable_claim_queries")
+def test_streaming_peer_retention_refreshes_metadata_and_releases_on_close(
+    producer, consumer, ownership_copying_agent, monkeypatch, retain
+):
+    consumer._retain_remote_agents = retain
+    imported, removed = [], []
+
+    def add_remote(metadata):
+        imported.append(metadata)
+        return "producer"
+
+    monkeypatch.setattr(consumer._agent, "add_remote_agent", add_remote)
+    monkeypatch.setattr(consumer._agent, "remove_remote_agent", removed.append)
+    for index, tensor in enumerate([torch.arange(3), torch.arange(7)]):
+        metadata_bytes = f"registration-{index}".encode()
+        monkeypatch.setattr(producer._agent, "get_agent_metadata", lambda: metadata_bytes)
+        key = f"stream-{index}"
+        ok, _, metadata = producer.put("0", "1", key, tensor)
+        assert ok
+        actual, _ = consumer.get("0", "1", key, metadata)
+        assert torch.equal(actual, tensor)
+        assert consumer._remote_agents == (["producer"] if retain else [])
+    assert imported == [b"registration-0", b"registration-1"]
+    assert removed == ([] if retain else ["producer", "producer"])
+    consumer.close()
+    assert consumer._remote_agents == []
+    assert removed == (["producer"] if retain else ["producer", "producer"])
+
+
+@pytest.mark.parametrize("retain", [False, True])
+def test_deferred_read_preserves_retained_peer_until_connector_shutdown(
+    consumer, ownership_copying_agent, monkeypatch, retain
+):
+    from vllm_omni.distributed.omni_connectors.connectors.nixl_connector import _DeferredTransfer
+
+    consumer._retain_remote_agents = retain
+    consumer._remote_agents.append("producer")
+    removed = []
+    monkeypatch.setattr(consumer._agent, "remove_remote_agent", removed.append, raising=False)
+    transfer = _DeferredTransfer(tensors=[], remote_agent="producer")
+    consumer._release_deferred_transfer(transfer)
+    assert transfer.remote_agent is None
+    assert removed == ([] if retain else ["producer"])
+    assert consumer._remote_agents == (["producer"] if retain else [])
+    consumer.close()
+    assert removed == ["producer"]
+
+
+@pytest.mark.parametrize("value", ["false", 1, None])
+def test_peer_retention_requires_boolean(nixl_connector_cls, value):
+    with pytest.raises(ValueError, match="must be a boolean"):
+        nixl_connector_cls({"retain_remote_agents": value})
+
+
 @pytest.fixture
 def metadata_receive_timeout(consumer, monkeypatch, mocker):
     """Fail socket receives for claim queries, leaving completion ACKs real."""

@@ -127,6 +127,9 @@ class NixlConnector(OmniConnectorBase):
         self._close_lock = threading.Lock()
         self._close_thread: threading.Thread | None = None
         self._remote_agents: list[str] = []
+        self._retain_remote_agents = self.config.get("retain_remote_agents", False)
+        if type(self._retain_remote_agents) is not bool:
+            raise ValueError("retain_remote_agents must be a boolean")
         self._metrics: dict[str, int] = {
             "puts": 0,
             "gets": 0,
@@ -428,7 +431,12 @@ class NixlConnector(OmniConnectorBase):
             _wait_for_stream_writes(local_tensors)
             if descriptor_groups:
                 remote_agent = self._agent.add_remote_agent(metadata["agent_metadata"])
-                self._remote_agents.append(remote_agent)
+                # Refresh memory metadata on every READ, but keep stable peers
+                # connected for streaming features. Some NIXL/UCX versions leak
+                # endpoints across repeated remove/add cycles.
+                with self._state_lock:
+                    if not self._retain_remote_agents or remote_agent not in self._remote_agents:
+                        self._remote_agents.append(remote_agent)
             for descriptor_group in descriptor_groups:
                 remote_memory_type = descriptor_group["memory_type"]
                 indexed_regions = list(
@@ -513,7 +521,7 @@ class NixlConnector(OmniConnectorBase):
                 self._safe_call(self._agent.release_xfer_handle, xfer_handle)
             for dlist_handle in dlist_handles:
                 self._safe_call(self._agent.release_dlist_handle, dlist_handle)
-            if remote_agent is not None:
+            if remote_agent is not None and not self._retain_remote_agents:
                 self._safe_call(self._agent.remove_remote_agent, remote_agent)
                 if remote_agent in self._remote_agents:
                     self._remote_agents.remove(remote_agent)
@@ -989,14 +997,18 @@ class NixlConnector(OmniConnectorBase):
         transfer.handles = self._release_owned_resources(self._agent.release_xfer_handle, transfer.handles)
         transfer.dlists = self._release_owned_resources(self._agent.release_dlist_handle, transfer.dlists)
         if transfer.remote_agent is not None:
-            try:
-                self._agent.remove_remote_agent(transfer.remote_agent)
-            except Exception:
-                logger.debug("Failed to remove deferred NIXL remote agent", exc_info=True)
-            else:
-                if transfer.remote_agent in self._remote_agents:
-                    self._remote_agents.remove(transfer.remote_agent)
+            if self._retain_remote_agents:
+                # Connector shutdown owns retained peers after all DMA drains.
                 transfer.remote_agent = None
+            else:
+                try:
+                    self._agent.remove_remote_agent(transfer.remote_agent)
+                except Exception:
+                    logger.debug("Failed to remove deferred NIXL remote agent", exc_info=True)
+                else:
+                    if transfer.remote_agent in self._remote_agents:
+                        self._remote_agents.remove(transfer.remote_agent)
+                    transfer.remote_agent = None
         transfer.registrations = self._release_owned_resources(self._agent.deregister_memory, transfer.registrations)
 
     @staticmethod

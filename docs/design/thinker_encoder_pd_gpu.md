@@ -20,6 +20,12 @@ the workload and supervisor deployment decision are unchanged.
 - NIXL's claim/ack protocol protects active reads against producer cleanup.
   Native request cleanup retires its outstanding key; worker shutdown releases
   connector resources. Unclaimed transfers have a bounded 300-second lease.
+- GPU features opt into `retain_remote_agents: true`. Every READ still imports
+  fresh registered-memory metadata, but the remote peer remains connected until
+  connector shutdown after deferred DMA drains. This avoids per-unit remove/add
+  endpoint leaks observed on the installed NIXL/UCX stack. Other NIXL users retain
+  the previous default. Static stage replicas are the tested topology; peer
+  replacement and eviction are not validated by this experiment.
 - HTTP uses `ECNixlConnector`, an adapter to vLLM's encoder-cache interface.
   Worker publication descriptors must be ingested before scheduler request
   completion constructs the downstream EC receipt. Other EC connectors retain

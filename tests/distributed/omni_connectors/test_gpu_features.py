@@ -23,6 +23,12 @@ def _tensor(mocker, device="cuda:0"):
     return tensor
 
 
+def test_gpu_features_opt_into_streaming_peer_retention(mocker):
+    factory = mocker.patch("vllm_omni.distributed.omni_connectors.utils.gpu_features.NixlConnector")
+    GPUFeatureTransport(torch.device("cuda:0"), producer=False)
+    assert factory.call_args.args[0]["retain_remote_agents"] is True
+
+
 def test_publication_passes_cuda_tensor_to_connector_without_serializing_it(connector, mocker):
     transport = GPUFeatureTransport(torch.device("cuda:0"), producer=True)
     tensor = _tensor(mocker)

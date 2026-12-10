@@ -31,6 +31,7 @@ class GPUFeatureTransport:
                 "host": "127.0.0.1",
                 "receive_device": str(device),
                 "lease_seconds": 300,
+                "retain_remote_agents": True,
             }
         )
 
