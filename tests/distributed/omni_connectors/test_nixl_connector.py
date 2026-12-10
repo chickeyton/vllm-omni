@@ -966,6 +966,34 @@ def test_transfer_done_releases_the_producer_buffer(producer, consumer):
     assert producer._agent.registered == []
 
 
+@pytest.mark.parametrize("receiver_arrives", [True, False])
+@pytest.mark.usefixtures("reliable_claim_queries")
+def test_native_encoder_forget_keeps_late_pd_claim_until_ack_or_lease(
+    producer, consumer, ownership_copying_agent, receiver_arrives
+):
+    from vllm_omni.model_executor.models.minicpmo_4_5.duplex.native_model import NativeMiniCPMModelState
+
+    tensor = torch.arange(12, dtype=torch.float32).reshape(3, 4)
+    ok, _, metadata = producer.put("encoder", "prefill_decode", "late-unit", tensor)
+    assert ok
+    native = NativeMiniCPMModelState(types.SimpleNamespace())
+    native.gpu_features = types.SimpleNamespace(cleanup=producer.cleanup)
+    native.gpu_feature_keys["session"] = "late-unit"
+    # Encoder abort arrives before PD's first claim, rather than during DMA.
+    native.forget(["session"])
+    assert not native.gpu_feature_keys
+    assert "late-unit" in producer._published
+    if receiver_arrives:
+        actual, _ = consumer.get("encoder", "prefill_decode", "late-unit", metadata)
+        assert torch.equal(actual, tensor)
+    else:
+        producer._pending["late-unit"].deadline = 0
+        producer._cleanup_expired_pending()
+    assert producer._pending == {}
+    assert producer._published == {}
+    assert producer._registered_descs == []
+
+
 @pytest.mark.parametrize("direct", [False, True])
 def test_ephemeral_ownership_endpoint_supports_metadata_discovery(nixl_connector_cls, direct):
     connector = nixl_connector_cls({"host": "127.0.0.1", "zmq_port": 0})

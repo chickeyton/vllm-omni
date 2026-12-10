@@ -347,9 +347,12 @@ class NativeMiniCPMModelState:
             self.prepared.pop(request_id, None)
             self.applied.pop(request_id, None)
             self.encoded.pop(request_id, None)
-            key = self.gpu_feature_keys.pop(request_id, None)
-            if key is not None and self.gpu_features is not None:
-                self.gpu_features.cleanup(key)
+            # An E abort can be processed while PD is still about to claim
+            # this unit. Request teardown is not a receiver acknowledgement:
+            # withdrawing the publication here can kill an unrelated shared
+            # PD worker. The connector owns the snapshot until READ/ACK, or
+            # the bounded unclaimed lease expires. Its arena bounds retention.
+            self.gpu_feature_keys.pop(request_id, None)
             pending = self.lookahead.pop(request_id, None)
             if pending is not None:
                 pending.steps.close()

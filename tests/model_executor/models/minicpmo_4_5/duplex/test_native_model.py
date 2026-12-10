@@ -269,7 +269,7 @@ def test_native_precision_encoder_omits_unused_tail_and_owns_features(mocker):
     assert torch.equal(unpack_encoder_features(snapshot["unit_embeddings"]), torch.ones(2, 4, dtype=torch.bfloat16))
 
 
-def test_gpu_encoder_publishes_descriptor_once_and_fences_cleanup(mocker):
+def test_gpu_encoder_publishes_once_and_forget_preserves_connector_ownership(mocker):
     from vllm_omni.distributed.omni_connectors.utils.gpu_features import GPU_FEATURE_DESCRIPTOR, GPU_FEATURE_KEY
     from vllm_omni.model_executor.models.minicpmo_4_5.handoff import ENCODER_GPU_DIRECT
 
@@ -295,7 +295,8 @@ def test_gpu_encoder_publishes_descriptor_once_and_fences_cleanup(mocker):
     assert GPU_FEATURE_DESCRIPTOR in snapshot
     transport.publish.assert_called_once()
     native.forget(["E"])
-    transport.cleanup.assert_called_once_with(snapshot[GPU_FEATURE_KEY])
+    assert snapshot[GPU_FEATURE_KEY]
+    transport.cleanup.assert_not_called()
     assert not native.gpu_feature_keys
 
 

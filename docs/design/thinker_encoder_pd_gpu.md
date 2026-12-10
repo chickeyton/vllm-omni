@@ -18,8 +18,13 @@ the workload and supervisor deployment decision are unchanged.
   across partial prefill steps. CPU feature buffers are rejected rather than
   silently used as fallback.
 - NIXL's claim/ack protocol protects active reads against producer cleanup.
-  Native request cleanup retires its outstanding key; worker shutdown releases
-  connector resources. Unclaimed transfers have a bounded 300-second lease.
+  Native request cleanup drops its local key bookkeeping but does not withdraw
+  a published feature: PD can still be about to claim it while the Encoder
+  processes an abort. READ/ACK releases the snapshot; otherwise its unclaimed
+  300-second lease expires. Claimed snapshots remain protected until DMA drains.
+  The fixed-size source arena bounds retained bytes even during cancellation
+  churn; capacity exhaustion is explicit. Worker shutdown releases connector
+  resources after outstanding claims drain.
 - GPU features opt into `retain_remote_agents: true`. Every READ still imports
   fresh registered-memory metadata, but the remote peer remains connected until
   connector shutdown after deferred DMA drains. This avoids per-unit remove/add
