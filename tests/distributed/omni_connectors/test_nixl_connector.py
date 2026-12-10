@@ -541,6 +541,77 @@ def test_peer_retention_requires_boolean(nixl_connector_cls, value):
         nixl_connector_cls({"retain_remote_agents": value})
 
 
+@pytest.mark.parametrize("value", ["4096", None, -512, 511, False])
+def test_registered_pool_size_is_aligned_integer(nixl_connector_cls, value):
+    with pytest.raises(ValueError, match="multiple of 512"):
+        nixl_connector_cls({"registered_pool_bytes": value})
+
+
+@pytest.mark.usefixtures("reliable_claim_queries")
+def test_registered_pool_reuses_registration_for_varying_payload_sizes(producer, consumer, ownership_copying_agent):
+    producer._registered_pool_bytes = 4096
+    consumer._retain_remote_agents = True
+    for index, tensor in enumerate([torch.arange(3), torch.arange(75, dtype=torch.float64), torch.arange(20)]):
+        expected = tensor.clone()
+        key = f"pool-{index}"
+        ok, size, metadata = producer.put("0", "1", key, tensor)
+        assert ok and size == tensor.numel() * tensor.element_size()
+        tensor.fill_(-1)
+        actual, _ = consumer.get("0", "1", key, metadata)
+        assert torch.equal(actual, expected)
+        assert len(producer._agent.registered) == 1
+        assert not producer._pending
+        assert producer._pool_free_regions == [(0, 4096)]
+    producer.close()
+    assert producer._source_pool is None and not producer._agent.registered
+
+
+@pytest.mark.usefixtures("reliable_claim_queries")
+def test_registered_pool_does_not_reuse_claimed_or_pending_spans(producer, consumer, ownership_copying_agent):
+    producer._registered_pool_bytes = 1024
+    _, _, first = producer.put("0", "1", "a", torch.tensor([1]))
+    _, _, second = producer.put("0", "1", "b", torch.tensor([2]))
+    _wait_for_metadata(consumer, "a", first)
+    producer.cleanup("a")
+    assert not producer.put("0", "1", "full", torch.tensor([3]))[0]
+    actual, _ = consumer.get("0", "1", "a", first)
+    assert actual.tolist() == [1]
+    ok, _, third = producer.put("0", "1", "c", torch.tensor([3]))
+    assert ok
+    assert first["descriptor_groups"][0]["regions"] == third["descriptor_groups"][0]["regions"]
+    actual, _ = consumer.get("0", "1", "b", second)
+    assert actual.tolist() == [2]
+    actual, _ = consumer.get("0", "1", "c", third)
+    assert actual.tolist() == [3]
+    assert producer._pool_free_regions == [(0, 1024)]
+
+
+@pytest.mark.usefixtures("reliable_claim_queries")
+def test_registered_pool_survives_close_until_claim_acknowledged(producer, consumer):
+    producer._registered_pool_bytes = 1024
+    _, _, metadata = producer.put("0", "1", "claimed-pool", torch.tensor([7]))
+    claim = _wait_for_metadata(consumer, "claimed-pool", metadata)
+    producer.close()
+    assert producer._source_pool is not None and producer._closing
+    assert consumer._notify_transfer_done("claimed-pool", claim)
+    producer._close_thread.join(timeout=2)
+    assert producer._closed and producer._source_pool is None
+    assert not producer._agent.registered
+
+
+def test_registered_pool_releases_partial_registration_on_failure(producer, monkeypatch):
+    producer._registered_pool_bytes = 1024
+
+    def fail_registration(registration, backends=None):
+        producer._agent.registered.append(registration)
+        raise RuntimeError("registration failed")
+
+    monkeypatch.setattr(producer._agent, "register_memory", fail_registration)
+    assert producer.put("0", "1", "bad-pool", torch.tensor([1])) == (False, 0, None)
+    assert producer._source_pool is None and not producer._pool_free_regions
+    assert not producer._agent.registered and not producer._registered_descs
+
+
 @pytest.fixture
 def metadata_receive_timeout(consumer, monkeypatch, mocker):
     """Fail socket receives for claim queries, leaving completion ACKs real."""

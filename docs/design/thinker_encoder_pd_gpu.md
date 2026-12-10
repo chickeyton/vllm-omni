@@ -26,6 +26,14 @@ the workload and supervisor deployment decision are unchanged.
   endpoint leaks observed on the installed NIXL/UCX stack. Other NIXL users retain
   the previous default. Static stage replicas are the tested topology; peer
   replacement and eviction are not validated by this experiment.
+- GPU feature producers lazily allocate a bounded 4 GiB registered tensor arena
+  on their own device. Each pending key owns an exclusive aligned slice until
+  its claim/ack or unclaimed-lease cleanup completes. The arena registration
+  remains stable across changing unit sizes, avoiding overlapping stale remote
+  registrations on retained peers. Capacity exhaustion is an explicit error,
+  not unbounded allocation or CPU fallback. Shutdown keeps the arena alive
+  while claims exist, then deregisters and releases it. This adds 4 GiB of
+  source VRAM per encoder replica; receivers allocate only each received unit.
 - HTTP uses `ECNixlConnector`, an adapter to vLLM's encoder-cache interface.
   Worker publication descriptors must be ingested before scheduler request
   completion constructs the downstream EC receipt. Other EC connectors retain

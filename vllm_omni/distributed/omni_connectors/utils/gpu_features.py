@@ -32,6 +32,7 @@ class GPUFeatureTransport:
                 "receive_device": str(device),
                 "lease_seconds": 300,
                 "retain_remote_agents": True,
+                "registered_pool_bytes": 4 * 1024**3,
             }
         )
 

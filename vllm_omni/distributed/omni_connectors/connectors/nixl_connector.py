@@ -75,6 +75,7 @@ class _PendingPayload:
     deadline: float
     generation: str = field(default_factory=lambda: uuid.uuid4().hex)
     claims: set[str] = field(default_factory=set)
+    pool_span: tuple[int, int] | None = None
 
 
 class _SerializedLegacyAgent:
@@ -130,6 +131,15 @@ class NixlConnector(OmniConnectorBase):
         self._retain_remote_agents = self.config.get("retain_remote_agents", False)
         if type(self._retain_remote_agents) is not bool:
             raise ValueError("retain_remote_agents must be a boolean")
+        self._registered_pool_bytes = self.config.get("registered_pool_bytes", 0)
+        if (
+            type(self._registered_pool_bytes) is not int
+            or self._registered_pool_bytes < 0
+            or self._registered_pool_bytes % 512
+        ):
+            raise ValueError("registered_pool_bytes must be a nonnegative multiple of 512")
+        self._source_pool: torch.Tensor | None = None
+        self._pool_free_regions: list[tuple[int, int]] = []
         self._metrics: dict[str, int] = {
             "puts": 0,
             "gets": 0,
@@ -287,10 +297,25 @@ class NixlConnector(OmniConnectorBase):
         if self._closed or getattr(self, "_closing", False):
             raise RuntimeError("Cannot put data: NixlConnector is closed")
 
+        pool_span = None
+        pool_owned = False
         try:
             self._cleanup_expired_pending()
             kind = _KIND_TENSORS
-            if self._is_tensor_payload(data):
+            if self._registered_pool_bytes and not isinstance(data, torch.Tensor):
+                raise TypeError("registered tensor pools require a single tensor payload")
+            if self._registered_pool_bytes and data.numel():
+                pooled, pool_span = self._copy_into_source_pool(data)
+                tensors = [pooled]
+                tensor_specs = [
+                    {
+                        "shape": list(pooled.shape),
+                        "dtype": str(pooled.dtype),
+                        "device": str(pooled.device),
+                        "size": pooled.numel() * pooled.element_size(),
+                    }
+                ]
+            elif self._is_tensor_payload(data):
                 tensors, tensor_specs = self._normalize_tensor_payload(data)
             elif self._contains_tensor(data):
                 skeleton, payload_tensors = self._extract_tensor_leaves(data)
@@ -319,9 +344,10 @@ class NixlConnector(OmniConnectorBase):
                 for memory_type, indexed_tensors in grouped_tensors.items():
                     tensor_indices = [tensor_index for tensor_index, _ in indexed_tensors]
                     regions = [self._tensor_region(tensor) for _, tensor in indexed_tensors]
-                    reg_descs = self._agent.get_reg_descs(regions, memory_type)
-                    self._agent.register_memory(reg_descs, backends=self._backends)
-                    registered_descs.append(reg_descs)
+                    if pool_span is None:
+                        reg_descs = self._agent.get_reg_descs(regions, memory_type)
+                        self._agent.register_memory(reg_descs, backends=self._backends)
+                        registered_descs.append(reg_descs)
                     descriptor_groups.append(
                         {
                             "memory_type": memory_type,
@@ -362,17 +388,21 @@ class NixlConnector(OmniConnectorBase):
                     tensors=tensors,
                     registrations=registered_descs,
                     deadline=time.monotonic() + self._lease_seconds,
+                    pool_span=pool_span,
                 )
                 metadata["generation"] = pending.generation
                 self._pending[put_key] = pending
                 if self._serving_handshake:
                     self._published[put_key] = metadata
+                pool_owned = True
             self._lease_wakeup.set()
             self._metrics["puts"] += 1
             self._metrics["bytes_transferred"] += size
             logger.debug("NixlConnector put %s->%s key=%s size=%d", from_stage, to_stage, put_key, size)
             return True, size, metadata
         except Exception:
+            if pool_span is not None and not pool_owned:
+                self._free_source_pool_span(pool_span)
             self._metrics["errors"] += 1
             logger.error("NixlConnector put failed for %s", put_key, exc_info=True)
             return False, 0, None
@@ -549,6 +579,60 @@ class NixlConnector(OmniConnectorBase):
             with self._state_lock:
                 if reg_descs in self._registered_descs:
                     self._registered_descs.remove(reg_descs)
+        if pending.pool_span is not None:
+            self._free_source_pool_span(pending.pool_span)
+            pending.pool_span = None
+
+    def _copy_into_source_pool(self, tensor: torch.Tensor) -> tuple[torch.Tensor, tuple[int, int]]:
+        size = tensor.numel() * tensor.element_size()
+        needed = (size + 511) // 512 * 512
+        if needed > self._registered_pool_bytes:
+            raise ValueError("tensor exceeds registered source pool capacity")
+        with self._state_lock:
+            if self._source_pool is None:
+                pool = torch.empty(self._registered_pool_bytes, dtype=torch.uint8, device=tensor.device)
+                registration = self._agent.get_reg_descs([self._tensor_region(pool)], self._resolve_memory_type(pool))
+                try:
+                    self._agent.register_memory(registration, backends=self._backends)
+                except Exception:
+                    self._safe_call(self._agent.deregister_memory, registration)
+                    raise
+                self._registered_descs.append(registration)
+                self._source_pool = pool
+                self._pool_free_regions = [(0, self._registered_pool_bytes)]
+            if tensor.device != self._source_pool.device:
+                raise ValueError("registered source pool cannot span devices")
+            for index, (start, length) in enumerate(self._pool_free_regions):
+                if length >= needed:
+                    if length == needed:
+                        self._pool_free_regions.pop(index)
+                    else:
+                        self._pool_free_regions[index] = (start + needed, length - needed)
+                    break
+            else:
+                raise BufferError("registered source pool is full; outstanding reads still own its spans")
+            span = (start, needed)
+            try:
+                result = self._source_pool[start : start + size].view(tensor.dtype).view(tensor.shape)
+                result.copy_(tensor.detach())
+            except Exception:
+                self._free_source_pool_span(span)
+                raise
+            return result, span
+
+    def _free_source_pool_span(self, span: tuple[int, int]) -> None:
+        with self._state_lock:
+            regions = sorted([*self._pool_free_regions, span])
+            merged: list[tuple[int, int]] = []
+            for start, length in regions:
+                if merged and start < merged[-1][0] + merged[-1][1]:
+                    raise RuntimeError("registered source pool span released twice")
+                if merged and start == merged[-1][0] + merged[-1][1]:
+                    previous, size = merged.pop()
+                    merged.append((previous, size + length))
+                else:
+                    merged.append((start, length))
+            self._pool_free_regions = merged
 
     def _take_pending(self, request_id: str, expected: _PendingPayload | None = None) -> _PendingPayload | None:
         with self._state_lock:
@@ -633,6 +717,8 @@ class NixlConnector(OmniConnectorBase):
         for reg_descs in list(self._registered_descs):
             self._safe_call(self._agent.deregister_memory, reg_descs)
         self._registered_descs.clear()
+        self._source_pool = None
+        self._pool_free_regions.clear()
 
     def health(self) -> dict[str, Any]:
         return {
