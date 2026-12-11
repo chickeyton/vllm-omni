@@ -994,6 +994,35 @@ def test_native_encoder_forget_keeps_late_pd_claim_until_ack_or_lease(
     assert producer._registered_descs == []
 
 
+@pytest.mark.parametrize("query_timeout_ms", [10, 5000])
+def test_delayed_producer_needs_blocking_query_or_external_retry(
+    producer, consumer, ownership_copying_agent, monkeypatch, query_timeout_ms
+):
+    from vllm_omni.distributed.omni_connectors.connectors.nixl_connector import _GET_META_MSG
+
+    original = producer._handle_handshake_message
+
+    def delayed_query(payload):
+        if payload.startswith(_GET_META_MSG):
+            time.sleep(0.05)
+        return original(payload)
+
+    monkeypatch.setattr(producer, "_handle_handshake_message", delayed_query)
+    consumer._metadata_query_timeout_ms = query_timeout_ms
+    tensor = torch.arange(8, dtype=torch.float32)
+    _, _, metadata = producer.put("encoder", "prefill_decode", "delayed", tensor)
+    received = consumer.get("encoder", "prefill_decode", "delayed", metadata)
+    if query_timeout_ms == 10:
+        assert received is None
+        # A polling caller can retry the same ownership claim. Native PD
+        # cannot treat the first 10 ms miss as a permanent missing feature.
+        consumer._metadata_query_timeout_ms = 5000
+        received = consumer.get("encoder", "prefill_decode", "delayed", metadata)
+    assert received is not None
+    assert torch.equal(received[0], tensor)
+    assert not producer._pending and not producer._published
+
+
 @pytest.mark.parametrize("direct", [False, True])
 def test_ephemeral_ownership_endpoint_supports_metadata_discovery(nixl_connector_cls, direct):
     connector = nixl_connector_cls({"host": "127.0.0.1", "zmq_port": 0})

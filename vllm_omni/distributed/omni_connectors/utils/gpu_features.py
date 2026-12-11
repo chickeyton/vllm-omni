@@ -31,6 +31,11 @@ class GPUFeatureTransport:
                 "host": "127.0.0.1",
                 "receive_device": str(device),
                 "lease_seconds": 300,
+                # Native PD performs a synchronous one-shot READ, unlike EC
+                # polling. A 10 ms discovery query can miss a busy producer
+                # even though its already-published feature remains valid.
+                "handshake_timeout_ms": 5000,
+                "metadata_query_timeout_ms": 5000,
                 "retain_remote_agents": True,
                 "registered_pool_bytes": 4 * 1024**3,
             }

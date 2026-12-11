@@ -25,6 +25,11 @@ the workload and supervisor deployment decision are unchanged.
   The fixed-size source arena bounds retained bytes even during cancellation
   churn; capacity exhaustion is explicit. Worker shutdown releases connector
   resources after outstanding claims drain.
+- Native PD performs a synchronous feature READ rather than an EC polling
+  receive. Its metadata query therefore uses the bounded 5-second handshake
+  budget, rather than NIXL's default 10 ms discovery poll. A busy producer can
+  legitimately answer after 10 ms; a single poll miss must not be treated as a
+  permanently missing feature. Transfer failures still fail visibly.
 - GPU features opt into `retain_remote_agents: true`. Every READ still imports
   fresh registered-memory metadata, but the remote peer remains connected until
   connector shutdown after deferred DMA drains. This avoids per-unit remove/add

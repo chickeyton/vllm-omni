@@ -30,6 +30,13 @@ def test_gpu_features_opt_into_streaming_peer_retention(mocker):
     assert factory.call_args.args[0]["registered_pool_bytes"] > 0
 
 
+def test_native_gpu_read_uses_blocking_metadata_budget(mocker):
+    factory = mocker.patch("vllm_omni.distributed.omni_connectors.utils.gpu_features.NixlConnector")
+    GPUFeatureTransport(torch.device("cuda:0"), producer=False)
+    config = factory.call_args.args[0]
+    assert config["metadata_query_timeout_ms"] == config["handshake_timeout_ms"] == 5000
+
+
 def test_publication_passes_cuda_tensor_to_connector_without_serializing_it(connector, mocker):
     transport = GPUFeatureTransport(torch.device("cuda:0"), producer=True)
     tensor = _tensor(mocker)
