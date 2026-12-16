@@ -8,10 +8,10 @@ import copy
 import os
 import time
 from collections.abc import Callable, Generator
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import suppress
 from dataclasses import dataclass, field
-from threading import Lock
+from threading import BoundedSemaphore, Lock
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 
@@ -34,6 +34,7 @@ _MINICPMO45_OPTIONAL_TOKEN_FIELDS = MiniCPMO45DuplexPolicy.OPTIONAL_TOKEN_FIELDS
 _MINICPMO45_PROCESSOR_LOAD_LOCK = Lock()
 _MINICPMO45_FRAME_POOL_LOCK = Lock()
 _MINICPMO45_FRAME_POOL: ThreadPoolExecutor | None = None
+_EARLY_FRAME_SLOTS = BoundedSemaphore(32)
 
 
 def _optional_int(value: Any) -> int | None:
@@ -1478,7 +1479,70 @@ class MiniCPMO45Stage0DuplexRuntime:
         encoded = self.take_prefetched_vision(duplex)
         if encoded is not None:
             return {"encoded_frames": encoded}
+        frames = payload.get("video_frames")
+        if isinstance(frames, list) and frames:
+            early = self._take_early_frames(self._vision_prefetch_key(duplex), tuple(frames))
+            if early is not None:
+                processed = early.result()
+                encoded = self._encode_processed_vision_batch(processed) if processed else None
+                if encoded is not None:
+                    return {"encoded_frames": encoded}
         return {"video_frames": self._decode_video_frames_payload(payload)}
+
+    def prefetch_vision_cpu(self, duplex: dict[str, Any]) -> bool:
+        """Prepare only CPU patches while the preceding unit is running on PD."""
+        key = self._vision_prefetch_key(duplex)
+        payload = duplex.get("payload")
+        frames = payload.get("video_frames") if isinstance(payload, dict) else None
+        if key is None or not isinstance(frames, list) or not frames:
+            return False
+        pending = getattr(self, "_early_frames", None)
+        if pending is None:
+            self._early_frames = pending = {}
+        if key in pending:
+            if pending[key][0] != tuple(frames):
+                raise ValueError("early vision input changed for the same append")
+            return True
+        pool = _frame_preprocess_pool()
+        if pool is None or len(pending) >= 32 or not _EARLY_FRAME_SLOTS.acquire(blocking=False):
+            return False
+        try:
+            future = pool.submit(self._prepare_vision_payload, tuple(frames))
+        except BaseException:
+            _EARLY_FRAME_SLOTS.release()
+            raise
+        pending[key] = (tuple(frames), future)
+        future.add_done_callback(lambda _: _EARLY_FRAME_SLOTS.release())
+        return True
+
+    def _take_early_frames(
+        self, key: tuple[str, int | None, int] | None, frames: tuple[object, ...]
+    ) -> Future[list[Any] | None] | None:
+        pending = getattr(self, "_early_frames", {}).pop(key, None)
+        if pending is None:
+            return None
+        inputs, future = pending
+        if inputs != frames:
+            future.cancel()
+            raise ValueError("early vision input changed for the same append")
+        return future
+
+    def discard_early_frames(self, session_id: str) -> None:
+        pending = getattr(self, "_early_frames", {})
+        for key in list(pending):
+            if key[0] == session_id:
+                _, future = pending.pop(key)
+                future.cancel()
+
+    def _prepare_vision_payload(self, frames: tuple[object, ...]) -> list[Any] | None:
+        import torch
+
+        try:
+            with torch.device("cpu"):
+                decoded = self._decode_video_frames_payload({"video_frames": list(frames)})
+                return self._preprocess_frames(decoded) if decoded else None
+        except ValueError:
+            return None
 
     @staticmethod
     def _vision_prefetch_key(duplex: dict[str, Any]) -> tuple[str, int | None, int] | None:
@@ -1507,19 +1571,19 @@ class MiniCPMO45Stage0DuplexRuntime:
             return
 
         def preprocess(frames: tuple[object, ...]) -> list[Any] | None:
-            try:
-                decoded = self._decode_video_frames_payload({"video_frames": list(frames)})
-            except ValueError:
-                return None
-            return self._preprocess_frames(decoded) if decoded else None
+            return self._prepare_vision_payload(frames)
 
         pool = _frame_preprocess_pool() if len(jobs) > 1 else None
 
         def start(chunk: list[tuple[Any, tuple[object, ...]]]) -> list[Any]:
-            return [pool.submit(preprocess, frames) if pool is not None else frames for _, frames in chunk]
+            return [
+                self._take_early_frames(key, frames)
+                or (pool.submit(preprocess, frames) if pool is not None else frames)
+                for key, frames in chunk
+            ]
 
         def finish(started: list[Any]) -> list[list[Any] | None]:
-            return [item.result() if pool is not None else preprocess(item) for item in started]
+            return [item.result() if isinstance(item, Future) else preprocess(item) for item in started]
 
         size = self._vision_prefetch_chunk_size()
         chunks = [jobs[begin : begin + size] for begin in range(0, len(jobs), size)]

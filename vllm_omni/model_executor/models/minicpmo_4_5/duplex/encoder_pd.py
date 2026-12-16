@@ -50,11 +50,56 @@ class _EncoderUnit:
 class EncoderPDOrchestration:
     """One bounded unit transaction per core request, with no KV lease."""
 
-    def __init__(self, orchestrator, *, lookahead: bool = False) -> None:
+    def __init__(self, orchestrator, *, lookahead: bool = False, batch_wait_ms: int = 0) -> None:
+        if type(batch_wait_ms) is not int or not 0 <= batch_wait_ms <= 10:
+            raise ValueError("duplex_encoder_batch_wait_ms must be an integer in 0..10")
+        if batch_wait_ms and not lookahead:
+            raise ValueError("encoder batch wait requires lookahead")
         self.orchestrator = orchestrator
         self.lookahead = lookahead
+        self.batch_wait_ms = batch_wait_ms
+        self._prefetch_queues: dict[int, list[tuple[str, bytes, asyncio.Future[dict[str, object]]]]] = {}
+        self._prefetch_tasks: dict[int, asyncio.Task[None]] = {}
         self.units: dict[str, _EncoderUnit] = {}
         self.closing: set[str] = set()
+
+    async def _prefetch(self, replica_id: int, request_id: str, data: bytes) -> dict[str, object]:
+        if not self.batch_wait_ms:
+            return await self.orchestrator.stage_pools[0].native_phase_control(
+                replica_id, "native_encoder_prefetch", request_id, data, timeout=120
+            )
+        future = asyncio.get_running_loop().create_future()
+        self._prefetch_queues.setdefault(replica_id, []).append((request_id, data, future))
+        if replica_id not in self._prefetch_tasks:
+            self._prefetch_tasks[replica_id] = asyncio.create_task(self._flush_prefetch(replica_id))
+        return await asyncio.wait_for(future, timeout=120)
+
+    async def _flush_prefetch(self, replica_id: int) -> None:
+        queue = self._prefetch_queues[replica_id]
+        try:
+            while queue:
+                await asyncio.sleep(self.batch_wait_ms / 1000)
+                batch, queue[:] = queue[:32], queue[32:]
+                batch = [item for item in batch if not item[2].done() and item[0] not in self.closing]
+                if not batch:
+                    continue
+                try:
+                    results = await self.orchestrator.stage_pools[0].native_encoder_prefetch_batch(
+                        replica_id, [(rid, data) for rid, data, _ in batch], timeout=120
+                    )
+                    if len(results) != len(batch):
+                        raise RuntimeError("encoder prefetch result count mismatch")
+                except Exception as exc:
+                    for _, _, future in batch:
+                        if not future.done():
+                            future.set_exception(exc)
+                else:
+                    for (_, _, future), result in zip(batch, results, strict=True):
+                        if not future.done():
+                            future.set_result(result)
+        finally:
+            del self._prefetch_queues[replica_id]
+            del self._prefetch_tasks[replica_id]
 
     def _active(self, request_id: str, unit: _EncoderUnit) -> bool:
         return (
@@ -78,6 +123,10 @@ class EncoderPDOrchestration:
         # send must finish first so the subsequent abort cannot be overtaken by
         # a late add_request that recreates a request with no retained prefix.
         self.closing.update(request_ids)
+        for queue in self._prefetch_queues.values():
+            for rid, _, future in queue:
+                if rid in self.closing and not future.done():
+                    future.set_exception(ValueError("E-PD lookahead was cancelled before encoding"))
         pending = [self.units[rid] for rid in request_ids if rid in self.units]
         for unit in pending:
             unit.done.set()
@@ -132,9 +181,7 @@ class EncoderPDOrchestration:
                         raise ValueError("E-PD lookahead has no pinned encoder replica")
                     duplex["epoch"] = context.fence.epoch
                     started = time.perf_counter()
-                    result = await self.orchestrator.stage_pools[0].native_phase_control(
-                        replica_id, "native_encoder_prefetch", request_id, OmniSerializer.serialize(duplex), timeout=120
-                    )
+                    result = await self._prefetch(replica_id, request_id, OmniSerializer.serialize(duplex))
                     unit.prefetched_units += int(result["prefetched"])
                     unit.prefetch_wall_s += time.perf_counter() - started
         await asyncio.wait_for(unit.done.wait(), timeout=120)

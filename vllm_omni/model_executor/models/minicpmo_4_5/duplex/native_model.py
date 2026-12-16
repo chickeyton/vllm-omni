@@ -37,7 +37,7 @@ from vllm_omni.model_executor.models.minicpmo_4_5.handoff import (
 from vllm_omni.worker_v2.omni_sampler import OmniSampler
 
 if TYPE_CHECKING:
-    from vllm_omni.model_executor.models.minicpmo_4_5.duplex.stage0 import _PrefillSteps
+    from vllm_omni.model_executor.models.minicpmo_4_5.duplex.stage0 import _MiniCPMO45AudioEncodeRequest, _PrefillSteps
 
 NATIVE_PREPARED_KEY = "native_duplex_prepared"
 
@@ -83,9 +83,11 @@ class NativeMiniCPMModelState:
         self.prepared: dict[str, dict[str, object]] = {}
         self.applied: dict[str, bytes] = {}
         self.encoded: dict[str, tuple[bytes, torch.Tensor]] = {}
+        self.materialized: dict[str, tuple[bytes, int, torch.Tensor, list[int]]] = {}
         self.lookahead: dict[str, _EncodedLookahead] = {}
         self.gpu_features: GPUFeatureTransport | None = None
         self.gpu_feature_keys: dict[str, str] = {}
+        self.early_vision_sessions: dict[str, str] = {}
 
     def _gpu_features(self, device: torch.device) -> GPUFeatureTransport:
         if self.gpu_features is None:
@@ -103,6 +105,47 @@ class NativeMiniCPMModelState:
 
     @torch.inference_mode()
     def prefetch_encoder(self, request_id: str, data: bytes) -> dict[str, object]:
+        return self.prefetch_encoder_batch([(request_id, data)])[0]
+
+    @torch.inference_mode()
+    def prefetch_encoder_batch(self, units: list[tuple[str, bytes]]) -> list[dict[str, object]]:
+        """Encode independent sessions together without advancing feedback-dependent context."""
+        if not units or len(units) > 32 or len({rid for rid, _ in units}) != len(units):
+            raise ValueError("encoder prefetch requires 1..32 distinct requests")
+        sessions = [OmniSerializer.deserialize(data)["session_id"] for _, data in units]
+        if len(set(sessions)) != len(sessions):
+            raise ValueError("encoder prefetch requires distinct sessions")
+        results = []
+        pending = []
+        try:
+            for index, (request_id, data) in enumerate(units):
+                prepared = self._prepare_encoder_prefetch(request_id, data)
+                if isinstance(prepared, dict):
+                    results.append(prepared)
+                else:
+                    identity, digest, steps, request = prepared
+                    pending.append((index, request_id, identity, digest, steps, request))
+                    results.append({"prefetched": True, "sequence": identity[2]})
+            if pending:
+                encoded = self.model._duplex_data_plane_helper()._stage_audio_embeddings_batch(
+                    [item[5] for item in pending]
+                )
+                if len(encoded) != len(pending) or any(value is None for value in encoded):
+                    raise ValueError("native encoder lookahead produced incomplete audio features")
+                # Clone every result before publishing any of them: graph-backed outputs
+                # can be reused by a later call, and failures must close all generators.
+                snapshots = [value.detach().clone() for value in encoded]
+                for (_, rid, identity, digest, steps, _), value in zip(pending, snapshots, strict=True):
+                    self.lookahead[rid] = _EncodedLookahead(identity, digest, steps, value)
+        except BaseException:
+            for _, _, _, _, steps, _ in pending:
+                steps.close()
+            raise
+        return results
+
+    def _prepare_encoder_prefetch(
+        self, request_id: str, data: bytes
+    ) -> dict[str, object] | tuple[tuple[str, int, int], str, _PrefillSteps, _MiniCPMO45AudioEncodeRequest]:
         """Encode at most the first audio chunk; suspend before context closure.
 
         Only raw audio work advances here. The generator cannot consume PD's
@@ -124,6 +167,11 @@ class NativeMiniCPMModelState:
                 raise ValueError("native encoder lookahead already owns another unit")
             return {"prefetched": True, "sequence": identity[2]}
         payload = duplex["payload"]
+        if payload.get("video_frames") and getattr(self.model.config, "duplex_early_vision_cpu", False) is True:
+            helper = self.model._duplex_data_plane_helper()
+            if helper.prefetch_vision_cpu(duplex):
+                self.early_vision_sessions[request_id] = identity[0]
+            return {"prefetched": False, "reason": "camera CPU preprocessing queued"}
         if payload.get("video_frames") or identity[2] <= 1:
             return {"prefetched": False, "reason": "camera or initial unit uses normal preprocessing"}
         helper = self.model._duplex_data_plane_helper()
@@ -144,18 +192,7 @@ class NativeMiniCPMModelState:
                 raise ValueError("lookahead context planning ran before PD feedback")
             state.staged_prefill = ((identity[1], identity[2]), stop.value)
             return {"prefetched": False, "reason": "buffered audio"}
-        try:
-            encoded = helper._stage_audio_embeddings_batch([request])[0]
-            if encoded is None:
-                raise ValueError("native encoder lookahead produced no audio features")
-            # Encoder graph outputs may be reused by another session before PD
-            # completes; this one bounded snapshot must own its GPU storage.
-            encoded = encoded.detach().clone()
-        except BaseException:
-            steps.close()
-            raise
-        self.lookahead[request_id] = _EncodedLookahead(identity, digest, steps, encoded)
-        return {"prefetched": True, "sequence": identity[2]}
+        return identity, digest, steps, request
 
     def take_encoder_lookahead(self, request_id: str, duplex: dict) -> dict[str, object] | None:
         pending = self.lookahead.pop(request_id, None)
@@ -286,9 +323,15 @@ class NativeMiniCPMModelState:
                 raw = cached[1]
         else:
             raw = unpack_handoff_tensor(prepared["unit_embeddings"]).to(device=input_ids.device, dtype=dtype)
-        embeds, ids = self.source_embeddings(
-            duplex, raw, prepared["unit_token_ids"], prompt_len, replaced=prepared["replaced"]
-        )
+        cached_input = self.materialized.get(request_id)
+        wire = duplex[NATIVE_UNIT_CONTROL_KEY]
+        if cached_input is None or cached_input[:2] != (wire, prompt_len):
+            embeds, ids = self.source_embeddings(
+                duplex, raw, prepared["unit_token_ids"], prompt_len, replaced=prepared["replaced"]
+            )
+            self.materialized[request_id] = (wire, prompt_len, embeds, ids)
+        else:
+            _, _, embeds, ids = cached_input
         if self.model.vllm_config.model_config.thinker_phase != "prefill_decode":
             self.prepare_source(request_id, duplex, state, embeds, ids)
         span = input_ids.numel()
@@ -344,9 +387,13 @@ class NativeMiniCPMModelState:
 
     def forget(self, request_ids) -> None:
         for request_id in request_ids:
+            session_id = self.early_vision_sessions.pop(request_id, None)
+            if session_id is not None:
+                self.model._duplex_data_plane_helper().discard_early_frames(session_id)
             self.prepared.pop(request_id, None)
             self.applied.pop(request_id, None)
             self.encoded.pop(request_id, None)
+            self.materialized.pop(request_id, None)
             # An E abort can be processed while PD is still about to claim
             # this unit. Request teardown is not a receiver acknowledgement:
             # withdrawing the publication here can kill an unrelated shared

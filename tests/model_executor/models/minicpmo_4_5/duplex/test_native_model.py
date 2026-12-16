@@ -322,15 +322,19 @@ def test_native_precision_pd_caches_partial_chunks_and_releases_at_cleanup(mocke
     unpack = mocker.spy(
         __import__(NativeMiniCPMModelState.__module__, fromlist=["unpack_encoder_features"]), "unpack_encoder_features"
     )
+    materialize = mocker.spy(native, "source_embeddings")
     first = native.prefill_encoded_unit("PD", duplex, torch.zeros(3, dtype=torch.long), 0, 5)
     second = native.prefill_encoded_unit("PD", duplex, torch.zeros(2, dtype=torch.long), 3, 5)
     assert first[0].tolist() == [0, 0, 0]
     torch.testing.assert_close(second[1], raw.float())
     assert unpack.call_count == 1
+    assert materialize.call_count == 1
     native.forget(["PD"])
     assert not native.encoded
+    assert not native.materialized
     native.prefill_encoded_unit("PD", duplex, torch.zeros(2, dtype=torch.long), 3, 5)
     assert unpack.call_count == 2
+    assert materialize.call_count == 2
     duplex[NATIVE_PREPARED_KEY].pop(ENCODER_TRANSPORT_KEY)
     with pytest.raises(ValueError, match="transport disagrees"):
         native.prefill_encoded_unit("PD", duplex, torch.zeros(2, dtype=torch.long), 3, 5)

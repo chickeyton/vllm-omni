@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
 """E->PD must transfer encoder features without introducing a P/D KV edge."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,34 @@ from vllm_omni.entrypoints.pd_utils import PDDisaggregationMixin
 
 pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
 DEPLOY = Path(__file__).resolve().parents[2] / "vllm_omni/deploy"
+
+
+@pytest.mark.parametrize("encoder_gpus,pd_gpus", [([0], [1, 2, 3]), ([0, 1, 2], [3]), ([0, 1], [2, 3])])
+def test_optimized_profiles_resolve_and_keep_pd_settings_matched(tmp_path, encoder_gpus, pd_gpus):
+    from tests.dfx.perf.scripts.build_encoder_pd_profiles import build_profiles
+
+    combined = json.loads((DEPLOY / "minicpmo_4_5_encoder_combined_duplex_thinker_only_4gpu.yaml").read_text())
+    split = json.loads((DEPLOY / "minicpmo_4_5_encoder_split_duplex_thinker_only_4gpu_lookahead.yaml").read_text())
+    profiles = build_profiles(combined, split, encoder_gpus=encoder_gpus, pd_gpus=pd_gpus)
+    assert len(profiles) == 10
+    for variant in ("eager", "eager_batched", "eager_batched_frames", "graphs_batched", "graphs_speculative_batched"):
+        a, b = profiles[f"{variant}_combined"], profiles[f"{variant}_split"]
+        for key in (
+            "enforce_eager",
+            "compilation_config",
+            "speculative_config",
+            "enable_prefix_caching",
+            "async_scheduling",
+        ):
+            assert a["stages"][0].get(key) == b["stages"][1].get(key)
+        assert b["stages"][0]["hf_overrides"]["duplex_encoder_transport"] == "nixl_gpu"
+        for arm in ("combined", "split"):
+            config = profiles[f"{variant}_{arm}"]
+            path = tmp_path / f"{variant}_{arm}.yaml"
+            path.write_text(json.dumps(config))
+            deploy = load_deploy_config(path)
+            resolved = VllmOmniConfig.from_pipeline_config(OMNI_PIPELINES[deploy.pipeline], user_deploy_config=deploy)
+            assert sum(s.runtime_config.num_replicas for s in resolved.stage_configs) == 4
 
 
 @pytest.mark.parametrize("mode", ["turn", "duplex"])

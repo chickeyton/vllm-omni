@@ -118,6 +118,11 @@ def _native_encoder_prefetch(worker: Any, request_id: str, duplex_bytes: bytes) 
     return worker.model_runner.model._native_phase_state.prefetch_encoder(request_id, duplex_bytes)
 
 
+def _native_encoder_prefetch_batch(worker: Any, units: list[tuple[str, bytes]]) -> list[dict[str, object]]:
+    worker = getattr(worker, "worker", worker)
+    return worker.model_runner.model._native_phase_state.prefetch_encoder_batch(units)
+
+
 def _bind_native_data_plane_ready_sink(model_executor: Any, scheduler: Any) -> bool:
     """Bind the TP1 in-process runner control plane directly to its scheduler."""
     if not isinstance(model_executor, UniProcExecutor):
@@ -200,6 +205,12 @@ class StageEngineCoreProc(EngineCoreProc):
 
     def native_encoder_prefetch(self, request_id: str, duplex_bytes: bytes) -> dict[str, object]:
         results = self.model_executor.collective_rpc(_native_encoder_prefetch, args=(request_id, duplex_bytes))
+        if len(results) != 1:
+            raise ValueError("native encoder lookahead requires one worker")
+        return results[0]
+
+    def native_encoder_prefetch_batch(self, units: list[tuple[str, bytes]]) -> list[dict[str, object]]:
+        results = self.model_executor.collective_rpc(_native_encoder_prefetch_batch, args=(units,))
         if len(results) != 1:
             raise ValueError("native encoder lookahead requires one worker")
         return results[0]

@@ -2106,6 +2106,17 @@ class StagePool:
             del self._pending_releases[replica_id]
             del self._release_flushers[replica_id]
 
+    async def native_encoder_prefetch_batch(
+        self, replica_id: int, units: list[tuple[str, bytes]], *, timeout: float = 120.0
+    ) -> list[dict[str, object]]:
+        client = self.clients[replica_id]
+        if client is None:
+            raise StageUnavailableError(f"stage {self.stage_id}: native phase replica is unavailable")
+        result = await asyncio.wait_for(client.call_utility_async("native_encoder_prefetch_batch", units), timeout)
+        if not isinstance(result, list) or len(result) != len(units) or not all(isinstance(r, dict) for r in result):
+            raise RuntimeError("native encoder batch returned invalid results")
+        return result
+
     async def native_phase_control(
         self,
         replica_id: int,

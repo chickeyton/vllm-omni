@@ -108,3 +108,94 @@ def test_lookahead_requires_explicit_worker_enablement(lookahead):
     with pytest.raises(ValueError, match="not enabled"):
         native.prefetch_encoder("E", OmniSerializer.serialize(duplex))
     assert not events
+
+
+def test_batch_encodes_distinct_sessions_once_without_closing_context(lookahead, monkeypatch):
+    native, helper, state, raw, events, duplex = lookahead
+    helper.sessions["other"] = _MiniCPMO45Stage0SessionState("other", prepared_append_identity=(0, 1))
+    other = {**duplex, "session_id": "other"}
+    calls = []
+
+    def encode(requests):
+        calls.append([r.state.session_id for r in requests])
+        return [raw, raw + 1]
+
+    monkeypatch.setattr(helper, "_stage_audio_embeddings_batch", encode)
+    results = native.prefetch_encoder_batch(
+        [("A", OmniSerializer.serialize(duplex)), ("B", OmniSerializer.serialize(other))]
+    )
+    assert all(r["prefetched"] for r in results)
+    assert calls == [["s", "other"]]
+    assert events == ["prepare_audio", "prepare_audio"]
+    state.pending_terminator_token = 77
+    assert native.take_encoder_lookahead("A", duplex)["terminator"] == 77
+    assert "B" in native.lookahead
+    raw.fill_(9)
+    torch.testing.assert_close(native.take_encoder_lookahead("B", other)["inputs_embeds"], torch.full((2, 4), 2.0))
+
+
+def test_batch_failure_closes_all_new_generators(lookahead, monkeypatch):
+    native, helper, _, _, events, duplex = lookahead
+    helper.sessions["other"] = _MiniCPMO45Stage0SessionState("other", prepared_append_identity=(0, 1))
+
+    def fail(requests):
+        raise RuntimeError("batch failed")
+
+    monkeypatch.setattr(helper, "_stage_audio_embeddings_batch", fail)
+    with pytest.raises(RuntimeError, match="batch failed"):
+        native.prefetch_encoder_batch(
+            [
+                ("A", OmniSerializer.serialize(duplex)),
+                ("B", OmniSerializer.serialize({**duplex, "session_id": "other"})),
+            ]
+        )
+    assert events.count("closed") == 2
+    assert not native.lookahead
+
+
+def test_batch_rejects_two_requests_for_one_session_before_advancing_it(lookahead):
+    native, _, _, _, events, duplex = lookahead
+    with pytest.raises(ValueError, match="distinct sessions"):
+        native.prefetch_encoder_batch(
+            [("A", OmniSerializer.serialize(duplex)), ("B", OmniSerializer.serialize(duplex))]
+        )
+    assert not events
+
+
+def test_camera_lookahead_prepares_cpu_only_and_cleans_up(lookahead, monkeypatch):
+    native, helper, _, _, events, duplex = lookahead
+    native.model.config.duplex_early_vision_cpu = True
+    duplex["payload"]["video_frames"] = ["frame"]
+    scheduled = []
+    released = []
+    monkeypatch.setattr(helper, "prefetch_vision_cpu", lambda d: scheduled.append(d) or True)
+    monkeypatch.setattr(helper, "discard_early_frames", released.append)
+    result = native.prefetch_encoder("A", OmniSerializer.serialize(duplex))
+    assert not result["prefetched"]
+    assert scheduled == [duplex] and not events
+    native.forget(["A"])
+    assert released == ["s"] and not native.early_vision_sessions
+
+
+def test_early_frame_preprocessing_is_consumed_once_and_checks_payload(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+
+    import vllm_omni.model_executor.models.minicpmo_4_5.duplex.stage0 as module
+
+    helper = object.__new__(MiniCPMO45Stage0DuplexRuntime)
+    calls = []
+    monkeypatch.setattr(helper, "_prepare_vision_payload", lambda frames: calls.append(frames) or ["patch"])
+    duplex = {"session_id": "s", "epoch": 0, "seq": 2, "payload": {"video_frames": ["frame"]}}
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        monkeypatch.setattr(module, "_frame_preprocess_pool", lambda: pool)
+        assert helper.prefetch_vision_cpu(duplex)
+        assert helper.prefetch_vision_cpu(duplex)
+        future = helper._take_early_frames(("s", 0, 2), ("frame",))
+        assert future.result() == ["patch"]
+        assert helper._take_early_frames(("s", 0, 2), ("frame",)) is None
+        assert calls == [("frame",)]
+        assert helper.prefetch_vision_cpu(duplex)
+        with pytest.raises(ValueError, match="changed"):
+            helper._take_early_frames(("s", 0, 2), ("other",))
+        helper.discard_early_frames("s")
+        assert not helper._early_frames

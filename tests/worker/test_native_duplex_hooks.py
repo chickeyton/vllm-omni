@@ -386,7 +386,10 @@ def test_minicpmo_model_cleans_session_state_when_request_finishes():
     }
 
 
-def test_minicpmo_stage0_routes_duplex_metadata_per_batched_request():
+def test_minicpmo_stage0_routes_duplex_metadata_per_batched_request(mocker):
+    from vllm.config import VllmConfig
+
+    from vllm_omni.config.model import OmniModelConfig
     from vllm_omni.model_executor.models.minicpmo_4_5.minicpmo_4_5_omni import (
         MiniCPMO45OmniForConditionalGeneration,
     )
@@ -405,6 +408,7 @@ def test_minicpmo_stage0_routes_duplex_metadata_per_batched_request():
     torch.nn.Module.__init__(model)
     model.model_stage = "llm"
     model.thinker = _Thinker()
+    model.vllm_config = mocker.Mock(spec=VllmConfig, model_config=mocker.Mock(spec=OmniModelConfig, thinker_phase=None))
     output = model.forward(
         input_ids=torch.tensor([1, 2, 3, 4]),
         positions=torch.arange(4),
