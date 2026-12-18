@@ -2262,3 +2262,16 @@ placeholder out of vocoder input; it does not close the resumable request.
 This filtering does not execute delegated work or supply the external Venus
 memory runtime. The [Realtime-Venus recipe](gh-file:recipes/inclusionAI/Realtime-Venus.md)
 defines the currently exposed serving scope and validation limitations.
+
+## Independent early CPU frame preparation
+
+MiniCPM-o Stage 0 accepts the boolean additional-config option
+`minicpmo_duplex_early_cpu_preprocessing` (default `false`). In native duplex,
+the option enables the existing append-admission CPU frame prefetch hook and
+its CPU-budgeted worker pools even when the encoders remain in the Thinker.
+This does not move GPU encoder work to the CPU or change the unit payload,
+session ownership or language KV placement. Prepared frames remain keyed by
+session, epoch and append sequence. Pending or mismatched futures use the
+existing scheduled fallback, and the pending-work bound remains unchanged.
+Existing platform-specific prefetch activation remains available without the
+option. Turn mode does not register this duplex hook.
