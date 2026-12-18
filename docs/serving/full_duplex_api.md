@@ -240,3 +240,23 @@ behind the `DuplexClient` API. See the
 See the [MiniCPM-o example](https://github.com/vllm-project/vllm-omni/tree/main/examples/online_serving/minicpmo)
 and the [full-duplex runtime design](../design/fullduplex.md)
 for model-specific validation and architecture details.
+
+## MiniCPM-o CPU frame preprocessing
+
+For native MiniCPM-o duplex, Stage 0 can prepare incoming video frames on CPU
+threads before their scheduled model step. Set this independent option in the
+CUDA Stage 0 deployment settings:
+
+```yaml
+additional_config_defaults:
+  minicpmo_duplex_early_cpu_preprocessing: true
+```
+
+The option defaults to `false` and accepts a boolean. It also works with the
+encoders inside the Thinker process. It changes CPU preparation timing, not
+encoder placement, model precision or the API protocol; turn mode is unchanged.
+Early preparation uses a bounded thread pool when the process CPU budget is at
+least four cores. Unfinished, failed or mismatched work falls back to scheduled
+preparation. Existing deployment-specific prefetch behavior remains enabled.
+Measure first-audio latency, throughput, busyRTF and output quality for the
+target workload before enabling it in production.
