@@ -1,0 +1,79 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 48.0,
+      "end": 50.0
+    },
+    {
+      "sentence": ". It's like a stream of light flowing through your heart quietly.",
+      "start": 50.0,
+      "end": 53.0
+    },
+    {
+      "sentence": "The girl playing the violin looks really young and innocent.",
+      "start": 54.0,
+      "end": 57.0
+    },
+    {
+      "sentence": ". She has long hair and wears a blue dress.",
+      "start": 57.0,
+      "end": 59.0
+    },
+    {
+      "sentence": "Her smile feels so pure and bright.",
+      "start": 59.0,
+      "end": 61.029
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 48.0
+    },
+    {
+      "text": " music is very beautiful.",
+      "current_time": 50.0
+    },
+    {
+      "text": " It's like a stream of light flowing",
+      "current_time": 51.0
+    },
+    {
+      "text": " through your heart",
+      "current_time": 52.0
+    },
+    {
+      "text": " quietly.",
+      "current_time": 53.0
+    },
+    {
+      "text": " The girl playing",
+      "current_time": 54.0
+    },
+    {
+      "text": " the violin looks really",
+      "current_time": 55.0
+    },
+    {
+      "text": " young and innocent.",
+      "current_time": 57.0
+    },
+    {
+      "text": " She has long hair and wears a",
+      "current_time": 58.0
+    },
+    {
+      "text": " blue dress. Her",
+      "current_time": 59.0
+    },
+    {
+      "text": " smile feels so",
+      "current_time": 60.0
+    },
+    {
+      "text": " pure and bright.",
+      "current_time": 61.029
+    }
+  ]
+}

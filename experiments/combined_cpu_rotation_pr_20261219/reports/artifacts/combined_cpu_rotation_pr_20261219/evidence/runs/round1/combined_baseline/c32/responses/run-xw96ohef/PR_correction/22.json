@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, no cars behind him.",
+      "start": 87.689,
+      "end": 89.689
+    },
+    {
+      "sentence": ". It's a bunch of bicycles hanging on the wall.",
+      "start": 89.689,
+      "end": 91.689
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, no cars behind",
+      "current_time": 87.689
+    },
+    {
+      "text": " him. It's a bunch of",
+      "current_time": 89.689
+    },
+    {
+      "text": " bicycles hanging on the",
+      "current_time": 90.689
+    },
+    {
+      "text": " wall.",
+      "current_time": 91.689
+    }
+  ]
+}

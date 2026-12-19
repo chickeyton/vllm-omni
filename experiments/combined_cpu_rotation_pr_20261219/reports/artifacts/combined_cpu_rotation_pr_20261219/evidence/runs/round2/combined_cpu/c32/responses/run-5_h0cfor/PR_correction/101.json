@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, her hair is purple.",
+      "start": 36.0,
+      "end": 38.0
+    },
+    {
+      "sentence": ".",
+      "start": 38.0,
+      "end": 38.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, her",
+      "current_time": 36.0
+    },
+    {
+      "text": " hair is",
+      "current_time": 37.0
+    },
+    {
+      "text": " purple.",
+      "current_time": 38.0
+    }
+  ]
+}

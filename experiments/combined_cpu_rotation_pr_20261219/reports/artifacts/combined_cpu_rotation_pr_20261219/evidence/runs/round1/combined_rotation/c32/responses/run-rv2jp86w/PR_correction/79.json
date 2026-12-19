@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, they are facing the teacher attentively.",
+      "start": 7.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ". I guess that's why he is gesturing so much while speaking.",
+      "start": 9.0,
+      "end": 13.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, they",
+      "current_time": 7.0
+    },
+    {
+      "text": " are facing the",
+      "current_time": 8.0
+    },
+    {
+      "text": " teacher attentively.",
+      "current_time": 9.0
+    },
+    {
+      "text": " I",
+      "current_time": 10.0
+    },
+    {
+      "text": " guess that's why he is",
+      "current_time": 11.0
+    },
+    {
+      "text": " gesturing so much while",
+      "current_time": 12.0
+    },
+    {
+      "text": " speaking.",
+      "current_time": 13.0
+    }
+  ]
+}

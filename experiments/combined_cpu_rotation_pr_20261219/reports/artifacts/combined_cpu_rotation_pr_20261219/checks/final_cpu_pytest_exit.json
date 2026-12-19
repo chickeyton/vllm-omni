@@ -1,0 +1,35 @@
+{
+  "head": "0a92d42e57e6170323343894d3ca0beafc656030",
+  "command": [
+    "/workspace/ngngaifai/combined_cpu_rotation_pr_20261219/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-m",
+    "cpu",
+    "-o",
+    "cache_dir=/workspace/ngngaifai/combined_cpu_rotation_pr_20261219/cache/pytest_final_cpu",
+    "tests/core/sched/test_ar_generation_coalescing.py",
+    "tests/core/sched/test_generation_scheduler_atomic_chunk.py",
+    "tests/core/sched/test_generation_scheduler_init.py",
+    "tests/core/sched/test_omni_ar_scheduler_streaming.py",
+    "tests/core/sched/test_minicpmo_terminal_preempt.py",
+    "tests/core/sched/test_minicpmo_terminal_row.py",
+    "tests/model_executor/models/minicpmo_4_5/duplex/test_combined_cpu_prefetch.py",
+    "tests/model_executor/models/minicpmo_4_5/duplex/test_preparation_fallbacks.py",
+    "tests/model_executor/models/minicpmo_4_5/duplex/test_window_wiring.py",
+    "tests/model_executor/models/minicpmo_4_5/test_minicpmo_thinker_output.py",
+    "tests/model_executor/models/minicpmo_4_5/test_streaming_audio_batch.py",
+    "tests/model_executor/models/minicpmo_4_5/test_pipeline.py",
+    "tests/config/test_minicpmo_4_5_duplex_deploy.py"
+  ],
+  "exit_code": 0,
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "HF_HOME": "/workspace/models",
+    "PYTHONPATH": "/workspace/ngngaifai/combined_cpu_rotation_pr_20261219/final_cpu_source",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false"
+  }
+}

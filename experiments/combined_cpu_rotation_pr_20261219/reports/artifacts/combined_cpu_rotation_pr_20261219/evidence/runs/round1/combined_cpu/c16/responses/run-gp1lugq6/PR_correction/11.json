@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he is wearing spectacles.",
+      "start": 31.0,
+      "end": 32.0
+    },
+    {
+      "sentence": ". He is strumming the guitar and singing with his whole heart.",
+      "start": 32.0,
+      "end": 35.0
+    },
+    {
+      "sentence": "I can feel the music flowing through me.",
+      "start": 36.0,
+      "end": 37.0
+    },
+    {
+      "sentence": ".",
+      "start": 37.0,
+      "end": 37.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he is wearing",
+      "current_time": 31.0
+    },
+    {
+      "text": " spectacles. He",
+      "current_time": 32.0
+    },
+    {
+      "text": " is strumming the",
+      "current_time": 33.0
+    },
+    {
+      "text": " guitar and singing with his whole heart.",
+      "current_time": 35.0
+    },
+    {
+      "text": " I can feel the",
+      "current_time": 36.0
+    },
+    {
+      "text": " music flowing through me.",
+      "current_time": 37.0
+    }
+  ]
+}

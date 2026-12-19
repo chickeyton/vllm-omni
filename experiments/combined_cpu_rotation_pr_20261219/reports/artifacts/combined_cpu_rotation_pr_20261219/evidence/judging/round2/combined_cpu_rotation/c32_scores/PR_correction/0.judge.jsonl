@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 1,\n  \"reasoning\": \"The model correctly identified the error in the user instruction (black trousers) and provided the correct information (orange dress). The context of the subject (the girl), the action (playing the violin), and the attribute (clothing color) were all preserved.\"\n}\n```", "error": null}

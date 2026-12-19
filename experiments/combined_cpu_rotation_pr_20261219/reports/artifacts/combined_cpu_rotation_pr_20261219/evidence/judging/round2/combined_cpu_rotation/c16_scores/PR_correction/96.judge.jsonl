@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not address the error in the user instruction regarding the hand used to hold the national flag. Instead, the model introduced a new unrelated detail (giving a thumbs-up) which does not align with either the original instruction or the reference correction.\"\n}\n```", "error": null}

@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is drawing a green frog.",
+      "start": 38.0,
+      "end": 40.0
+    },
+    {
+      "sentence": ". And there are two people.",
+      "start": 40.0,
+      "end": 41.0
+    },
+    {
+      "sentence": "I think one of them might be the doctor.",
+      "start": 42.0,
+      "end": 43.0
+    },
+    {
+      "sentence": ".",
+      "start": 43.0,
+      "end": 43.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 38.0
+    },
+    {
+      "text": " is drawing a",
+      "current_time": 39.0
+    },
+    {
+      "text": " green frog. And",
+      "current_time": 40.0
+    },
+    {
+      "text": " there are two people.",
+      "current_time": 41.0
+    },
+    {
+      "text": " I think one of",
+      "current_time": 42.0
+    },
+    {
+      "text": " them might be the doctor.",
+      "current_time": 43.0
+    }
+  ]
+}

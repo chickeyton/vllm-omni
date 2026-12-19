@@ -1,0 +1,53 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are only two people playing music in the video.",
+      "start": 45.0,
+      "end": 46.0
+    },
+    {
+      "sentence": ". The melody they play is very beautiful, and it's so relaxing to listen to.",
+      "start": 46.0,
+      "end": 51.0
+    },
+    {
+      "sentence": "I think you'll like it too.",
+      "start": 51.0,
+      "end": 52.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are only two people playing music in",
+      "current_time": 45.0
+    },
+    {
+      "text": " the video. The",
+      "current_time": 46.0
+    },
+    {
+      "text": " melody they play",
+      "current_time": 47.0
+    },
+    {
+      "text": " is very beautiful, and",
+      "current_time": 48.0
+    },
+    {
+      "text": " it's",
+      "current_time": 49.0
+    },
+    {
+      "text": " so relaxing to",
+      "current_time": 50.0
+    },
+    {
+      "text": " listen to. I",
+      "current_time": 51.0
+    },
+    {
+      "text": " think you'll like it too.",
+      "current_time": 52.0
+    }
+  ]
+}

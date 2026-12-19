@@ -1,0 +1,18 @@
+{
+  "source": {
+    "candidate": {
+      "head": "2251d36f8eedf3ad3370971e51d28c5e416f672d",
+      "tracked_diff_clean": true
+    }
+  },
+  "owned_workers": [],
+  "owned_reservations": [],
+  "worker_environment_only_overlays_verified": true,
+  "boot_id": "66e4a267-a3fb-4208-9dcf-cedc1e35d977",
+  "serving_arms_attempted": 8,
+  "serving_arms_accepted": 8,
+  "complete_replays": 16,
+  "point_exclusions": {},
+  "judged_points": 16,
+  "public_redaction": "Unrelated GPU reservation details omitted; owned_workers and owned_reservations unchanged."
+}

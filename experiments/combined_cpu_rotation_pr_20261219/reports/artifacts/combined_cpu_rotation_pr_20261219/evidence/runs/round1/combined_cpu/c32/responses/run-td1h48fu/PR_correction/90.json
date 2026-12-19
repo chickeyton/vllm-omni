@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's playing a 12 string guitar.",
+      "start": 3.0,
+      "end": 5.0
+    },
+    {
+      "sentence": ". Look, it's a Yamaha guitar.",
+      "start": 5.0,
+      "end": 7.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's",
+      "current_time": 3.0
+    },
+    {
+      "text": " playing a 12 string",
+      "current_time": 4.0
+    },
+    {
+      "text": " guitar. Look,",
+      "current_time": 5.0
+    },
+    {
+      "text": " it's",
+      "current_time": 6.0
+    },
+    {
+      "text": " a Yamaha guitar.",
+      "current_time": 7.0
+    }
+  ]
+}

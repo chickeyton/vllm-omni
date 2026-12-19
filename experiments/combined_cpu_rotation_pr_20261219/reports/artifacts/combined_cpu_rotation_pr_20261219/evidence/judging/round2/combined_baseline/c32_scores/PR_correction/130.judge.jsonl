@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 1,\n  \"reasoning\": \"The model correctly identified that the man on the left was standing instead of sitting. However, the model did not mention the color of the man's clothing (black) or the fact that he was performing while standing, which were both mentioned in the reference correction.\"\n}\n```", "error": null}

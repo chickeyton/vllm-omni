@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's not wearing a blue shirt.",
+      "start": 75.045,
+      "end": 77.045
+    },
+    {
+      "sentence": ". He is actually wearing a white shirt under his suit jacket.",
+      "start": 77.045,
+      "end": 85.045
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's not",
+      "current_time": 75.045
+    },
+    {
+      "text": " wearing a blue shirt.",
+      "current_time": 77.045
+    },
+    {
+      "text": " He is",
+      "current_time": 79.045
+    },
+    {
+      "text": " actually wearing",
+      "current_time": 80.045
+    },
+    {
+      "text": " a white shirt under",
+      "current_time": 82.045
+    },
+    {
+      "text": " his suit jacket.",
+      "current_time": 85.045
+    }
+  ]
+}

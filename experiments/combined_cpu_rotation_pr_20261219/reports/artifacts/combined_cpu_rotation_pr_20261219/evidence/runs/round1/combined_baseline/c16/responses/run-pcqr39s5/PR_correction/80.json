@@ -1,0 +1,60 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, both of them are wearing black suits and playing the violin with great focus.",
+      "start": 30.0,
+      "end": 34.227
+    },
+    {
+      "sentence": ". It looks like a duet performance or maybe they're practicing together in a rehearsal room.",
+      "start": 34.227,
+      "end": 40.227
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, both of",
+      "current_time": 30.0
+    },
+    {
+      "text": " them are wearing",
+      "current_time": 31.0
+    },
+    {
+      "text": " black suits",
+      "current_time": 32.0
+    },
+    {
+      "text": " and playing",
+      "current_time": 33.0
+    },
+    {
+      "text": " the violin with great focus.",
+      "current_time": 34.227
+    },
+    {
+      "text": " It looks",
+      "current_time": 35.227
+    },
+    {
+      "text": " like a duet performance",
+      "current_time": 36.227
+    },
+    {
+      "text": " or maybe",
+      "current_time": 37.227
+    },
+    {
+      "text": " they're practicing together",
+      "current_time": 38.227
+    },
+    {
+      "text": " in",
+      "current_time": 39.227
+    },
+    {
+      "text": " a rehearsal room.",
+      "current_time": 40.227
+    }
+  ]
+}

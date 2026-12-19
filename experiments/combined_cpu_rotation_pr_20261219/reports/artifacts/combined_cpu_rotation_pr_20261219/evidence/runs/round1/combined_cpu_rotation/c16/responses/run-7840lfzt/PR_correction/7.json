@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, she's not talking right now.",
+      "start": 11.0,
+      "end": 13.0
+    },
+    {
+      "sentence": ". It's the man in gray speaking and that's a gray shirt he's wearing.",
+      "start": 13.0,
+      "end": 16.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, she's",
+      "current_time": 11.0
+    },
+    {
+      "text": " not talking right",
+      "current_time": 12.0
+    },
+    {
+      "text": " now. It's the man in",
+      "current_time": 13.0
+    },
+    {
+      "text": " gray speaking and that's",
+      "current_time": 14.0
+    },
+    {
+      "text": " a gray shirt he's",
+      "current_time": 15.0
+    },
+    {
+      "text": " wearing.",
+      "current_time": 16.0
+    }
+  ]
+}

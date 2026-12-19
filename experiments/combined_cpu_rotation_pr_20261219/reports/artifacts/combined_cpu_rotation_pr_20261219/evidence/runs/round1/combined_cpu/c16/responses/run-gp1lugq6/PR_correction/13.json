@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's not wearing a blue shirt.",
+      "start": 8.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ". He is wearing a white shirt paired with a dark suit.",
+      "start": 9.0,
+      "end": 12.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's not",
+      "current_time": 8.0
+    },
+    {
+      "text": " wearing a blue shirt.",
+      "current_time": 9.0
+    },
+    {
+      "text": " He is wearing a white",
+      "current_time": 10.0
+    },
+    {
+      "text": " shirt paired",
+      "current_time": 11.0
+    },
+    {
+      "text": " with a dark suit.",
+      "current_time": 12.0
+    }
+  ]
+}

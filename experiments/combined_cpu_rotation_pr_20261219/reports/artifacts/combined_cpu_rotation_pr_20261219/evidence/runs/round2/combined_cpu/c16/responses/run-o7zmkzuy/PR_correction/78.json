@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, they all wear black hats and black vests.",
+      "start": 4.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". Look, there are more people around them.",
+      "start": 7.0,
+      "end": 10.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, they",
+      "current_time": 4.0
+    },
+    {
+      "text": " all wear",
+      "current_time": 5.0
+    },
+    {
+      "text": " black hats and",
+      "current_time": 6.0
+    },
+    {
+      "text": " black vests.",
+      "current_time": 7.0
+    },
+    {
+      "text": " Look,",
+      "current_time": 8.0
+    },
+    {
+      "text": " there are",
+      "current_time": 9.0
+    },
+    {
+      "text": " more people around them.",
+      "current_time": 10.0
+    }
+  ]
+}

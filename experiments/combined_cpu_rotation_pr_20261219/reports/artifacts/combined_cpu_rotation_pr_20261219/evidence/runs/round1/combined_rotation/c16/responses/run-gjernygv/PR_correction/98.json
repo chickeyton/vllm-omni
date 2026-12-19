@@ -1,0 +1,24 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the person in the frame is wearing yellow clothes.",
+      "start": 25.0,
+      "end": 26.0
+    },
+    {
+      "sentence": ".",
+      "start": 26.0,
+      "end": 26.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the person in the frame is",
+      "current_time": 25.0
+    },
+    {
+      "text": " wearing yellow clothes.",
+      "current_time": 26.0
+    }
+  ]
+}

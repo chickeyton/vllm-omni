@@ -1,0 +1,82 @@
+{
+  "sentences": [
+    {
+      "sentence": "That's right.",
+      "start": 7.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". The downward one represents heat lost by warm water, and the upward one means heat gained by cold water.",
+      "start": 7.0,
+      "end": 13.0
+    },
+    {
+      "sentence": "Look, there are two bottles of transparent liquid on the table now.",
+      "start": 14.0,
+      "end": 17.0
+    },
+    {
+      "sentence": ". They're labeled as HCl and NaOH respectively.",
+      "start": 17.0,
+      "end": 20.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " That's right. The",
+      "current_time": 7.0
+    },
+    {
+      "text": " downward one represents",
+      "current_time": 8.0
+    },
+    {
+      "text": " heat lost",
+      "current_time": 9.0
+    },
+    {
+      "text": " by warm",
+      "current_time": 10.0
+    },
+    {
+      "text": " water, and the upward",
+      "current_time": 11.0
+    },
+    {
+      "text": " one means heat",
+      "current_time": 12.0
+    },
+    {
+      "text": " gained by cold water.",
+      "current_time": 13.0
+    },
+    {
+      "text": " Look, there",
+      "current_time": 14.0
+    },
+    {
+      "text": " are two bottles of",
+      "current_time": 15.0
+    },
+    {
+      "text": " transparent liquid on the",
+      "current_time": 16.0
+    },
+    {
+      "text": " table now. They're",
+      "current_time": 17.0
+    },
+    {
+      "text": " labeled as HCl",
+      "current_time": 18.0
+    },
+    {
+      "text": " and NaOH",
+      "current_time": 19.0
+    },
+    {
+      "text": " respectively.",
+      "current_time": 20.0
+    }
+  ]
+}

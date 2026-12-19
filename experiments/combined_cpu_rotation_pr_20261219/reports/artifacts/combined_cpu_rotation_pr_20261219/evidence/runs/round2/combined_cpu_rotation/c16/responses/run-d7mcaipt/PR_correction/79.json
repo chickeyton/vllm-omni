@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the four people are sitting facing the man in front.",
+      "start": 7.0,
+      "end": 10.0
+    },
+    {
+      "sentence": ". The scene switches to a close-up of him speaking and gesturing with his hands.",
+      "start": 10.0,
+      "end": 15.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 7.0
+    },
+    {
+      "text": " four people are",
+      "current_time": 8.0
+    },
+    {
+      "text": " sitting facing the",
+      "current_time": 9.0
+    },
+    {
+      "text": " man in front. The",
+      "current_time": 10.0
+    },
+    {
+      "text": " scene switches to",
+      "current_time": 11.0
+    },
+    {
+      "text": " a close-up of him",
+      "current_time": 12.0
+    },
+    {
+      "text": " speaking and gesturing",
+      "current_time": 13.0
+    },
+    {
+      "text": " with his",
+      "current_time": 14.0
+    },
+    {
+      "text": " hands.",
+      "current_time": 15.0
+    }
+  ]
+}

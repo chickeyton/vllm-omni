@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 48.0,
+      "end": 49.0
+    },
+    {
+      "sentence": ". It's like a stream of light flowing through your heart quietly.",
+      "start": 49.0,
+      "end": 53.0
+    },
+    {
+      "sentence": "The girl playing the violin looks so sweet and pure.",
+      "start": 54.0,
+      "end": 56.0
+    },
+    {
+      "sentence": ". I really like her smile.",
+      "start": 56.0,
+      "end": 58.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 48.0
+    },
+    {
+      "text": " music is very beautiful.",
+      "current_time": 49.0
+    },
+    {
+      "text": " It's like a",
+      "current_time": 50.0
+    },
+    {
+      "text": " stream of light flowing through your heart",
+      "current_time": 52.0
+    },
+    {
+      "text": " quietly.",
+      "current_time": 53.0
+    },
+    {
+      "text": " The girl playing",
+      "current_time": 54.0
+    },
+    {
+      "text": " the violin looks so",
+      "current_time": 55.0
+    },
+    {
+      "text": " sweet and pure. I",
+      "current_time": 56.0
+    },
+    {
+      "text": " really like her",
+      "current_time": 57.0
+    },
+    {
+      "text": " smile.",
+      "current_time": 58.0
+    }
+  ]
+}

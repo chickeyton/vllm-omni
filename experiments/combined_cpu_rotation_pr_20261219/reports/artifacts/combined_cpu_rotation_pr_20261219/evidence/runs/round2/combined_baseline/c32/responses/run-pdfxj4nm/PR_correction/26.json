@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she draws a green frog with a red spot on its back and two people.",
+      "start": 39.0,
+      "end": 44.0
+    },
+    {
+      "sentence": ".",
+      "start": 44.0,
+      "end": 44.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 39.0
+    },
+    {
+      "text": " draws a",
+      "current_time": 40.0
+    },
+    {
+      "text": " green frog with",
+      "current_time": 41.0
+    },
+    {
+      "text": " a red spot on its",
+      "current_time": 42.0
+    },
+    {
+      "text": " back and two people.",
+      "current_time": 44.0
+    }
+  ]
+}

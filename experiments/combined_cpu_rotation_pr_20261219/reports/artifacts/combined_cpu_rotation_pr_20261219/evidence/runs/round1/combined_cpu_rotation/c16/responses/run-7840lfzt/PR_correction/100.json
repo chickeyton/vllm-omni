@@ -1,0 +1,46 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, she's really pretty.",
+      "start": 21.0,
+      "end": 21.0
+    },
+    {
+      "sentence": ". Her outfit is colorful.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": "She's wearing a sari with blue and orange patterns.",
+      "start": 23.0,
+      "end": 25.0
+    },
+    {
+      "sentence": ".",
+      "start": 25.0,
+      "end": 25.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, she's really pretty.",
+      "current_time": 21.0
+    },
+    {
+      "text": " Her outfit is colorful.",
+      "current_time": 22.0
+    },
+    {
+      "text": " She's wearing",
+      "current_time": 23.0
+    },
+    {
+      "text": " a sari with blue",
+      "current_time": 24.0
+    },
+    {
+      "text": " and orange patterns.",
+      "current_time": 25.0
+    }
+  ]
+}

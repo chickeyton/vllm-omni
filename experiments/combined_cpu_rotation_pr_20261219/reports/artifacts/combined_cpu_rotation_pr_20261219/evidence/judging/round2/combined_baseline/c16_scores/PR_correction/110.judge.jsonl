@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not correct the color of the clothing worn by the women. Instead, it introduced new information about the type of instruments being played and the setting (outdoors), which was not part of the original instruction or the reference correction.\"\n}\n```", "error": null}

@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "It sounds like a traditional Chinese piece.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ". The melody is flowing and graceful, evoking a sense of tranquility.",
+      "start": 18.0,
+      "end": 22.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " It sounds like a",
+      "current_time": 16.0
+    },
+    {
+      "text": " traditional Chinese",
+      "current_time": 17.0
+    },
+    {
+      "text": " piece. The melody",
+      "current_time": 18.0
+    },
+    {
+      "text": " is flowing and graceful,",
+      "current_time": 19.0
+    },
+    {
+      "text": " evoking",
+      "current_time": 20.0
+    },
+    {
+      "text": " a sense",
+      "current_time": 21.0
+    },
+    {
+      "text": " of tranquility.",
+      "current_time": 22.0
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, the instrument they are playing is not a pipa.",
+      "start": 37.0,
+      "end": 39.0
+    },
+    {
+      "sentence": ". The woman is holding a Ruan, which looks very elegant.",
+      "start": 39.0,
+      "end": 41.101
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, the",
+      "current_time": 37.0
+    },
+    {
+      "text": " instrument they are playing",
+      "current_time": 38.0
+    },
+    {
+      "text": " is not a pipa.",
+      "current_time": 39.0
+    },
+    {
+      "text": " The woman is holding",
+      "current_time": 40.0
+    },
+    {
+      "text": " a Ruan, which looks very elegant.",
+      "current_time": 41.101
+    }
+  ]
+}

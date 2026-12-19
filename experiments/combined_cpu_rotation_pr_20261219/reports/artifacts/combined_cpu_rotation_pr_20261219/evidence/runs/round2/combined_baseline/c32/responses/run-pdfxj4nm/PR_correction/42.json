@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's playing the guzheng, her hands moving gracefully over the strings.",
+      "start": 23.0,
+      "end": 26.0
+    },
+    {
+      "sentence": ". The music is soothing, blending with the serene scenery.",
+      "start": 26.0,
+      "end": 28.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's playing the guzheng,",
+      "current_time": 23.0
+    },
+    {
+      "text": " her hands moving gracefully over the",
+      "current_time": 24.0
+    },
+    {
+      "text": " strings.",
+      "current_time": 26.0
+    },
+    {
+      "text": " The music is soothing, blending with the",
+      "current_time": 27.0
+    },
+    {
+      "text": " serene scenery.",
+      "current_time": 28.0
+    }
+  ]
+}

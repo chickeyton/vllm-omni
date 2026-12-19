@@ -1,0 +1,86 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are only two people playing music in the video, not three.",
+      "start": 44.0,
+      "end": 47.0
+    },
+    {
+      "sentence": ". They're sitting on a red sofa, and they're both strumming their ukuleles rhythmically with their right hands while holding down chords with their left hands.",
+      "start": 47.0,
+      "end": 55.0
+    },
+    {
+      "sentence": "Their performance is indeed very nice.",
+      "start": 56.0,
+      "end": 58.0
+    },
+    {
+      "sentence": ".",
+      "start": 58.0,
+      "end": 58.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are only two",
+      "current_time": 44.0
+    },
+    {
+      "text": " people playing music in",
+      "current_time": 45.0
+    },
+    {
+      "text": " the video, not",
+      "current_time": 46.0
+    },
+    {
+      "text": " three. They're",
+      "current_time": 47.0
+    },
+    {
+      "text": " sitting on a red sofa,",
+      "current_time": 48.0
+    },
+    {
+      "text": " and they're",
+      "current_time": 49.0
+    },
+    {
+      "text": " both strumming",
+      "current_time": 50.0
+    },
+    {
+      "text": " their ukuleles rhythmically",
+      "current_time": 51.0
+    },
+    {
+      "text": " with their",
+      "current_time": 52.0
+    },
+    {
+      "text": " right hands while",
+      "current_time": 53.0
+    },
+    {
+      "text": " holding down chords",
+      "current_time": 54.0
+    },
+    {
+      "text": " with their left hands.",
+      "current_time": 55.0
+    },
+    {
+      "text": " Their performance",
+      "current_time": 56.0
+    },
+    {
+      "text": " is",
+      "current_time": 57.0
+    },
+    {
+      "text": " indeed very nice.",
+      "current_time": 58.0
+    }
+  ]
+}

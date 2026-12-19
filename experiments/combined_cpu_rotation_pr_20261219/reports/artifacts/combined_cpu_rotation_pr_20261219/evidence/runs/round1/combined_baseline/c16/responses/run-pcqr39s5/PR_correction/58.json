@@ -1,0 +1,67 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, it's not five pointed stars.",
+      "start": 7.0,
+      "end": 8.0
+    },
+    {
+      "sentence": ". It's Christmas balls.",
+      "start": 8.0,
+      "end": 9.0
+    },
+    {
+      "sentence": "Look, there are four people sitting on the sofa chatting happily.",
+      "start": 9.0,
+      "end": 12.0
+    },
+    {
+      "sentence": "Now one of them is holding a gift bag.",
+      "start": 13.0,
+      "end": 15.0
+    },
+    {
+      "sentence": ".",
+      "start": 15.0,
+      "end": 15.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, it's not",
+      "current_time": 7.0
+    },
+    {
+      "text": " five pointed stars.",
+      "current_time": 8.0
+    },
+    {
+      "text": " It's Christmas balls. Look,",
+      "current_time": 9.0
+    },
+    {
+      "text": " there are",
+      "current_time": 10.0
+    },
+    {
+      "text": " four people sitting on",
+      "current_time": 11.0
+    },
+    {
+      "text": " the sofa chatting happily.",
+      "current_time": 12.0
+    },
+    {
+      "text": " Now one",
+      "current_time": 13.0
+    },
+    {
+      "text": " of them is holding",
+      "current_time": 14.0
+    },
+    {
+      "text": " a gift bag.",
+      "current_time": 15.0
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is drawing a green frog and two people.",
+      "start": 38.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". The frog has an LSD card in its mouth.",
+      "start": 41.0,
+      "end": 44.0
+    },
+    {
+      "sentence": "Now, she draws some mushrooms next to the frog with colorful flowers.",
+      "start": 44.0,
+      "end": 48.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 38.0
+    },
+    {
+      "text": " is drawing a",
+      "current_time": 39.0
+    },
+    {
+      "text": " green frog and two",
+      "current_time": 40.0
+    },
+    {
+      "text": " people. The frog",
+      "current_time": 41.0
+    },
+    {
+      "text": " has an",
+      "current_time": 42.0
+    },
+    {
+      "text": " LSD card in",
+      "current_time": 43.0
+    },
+    {
+      "text": " its mouth. Now,",
+      "current_time": 44.0
+    },
+    {
+      "text": " she",
+      "current_time": 45.0
+    },
+    {
+      "text": " draws some mushrooms",
+      "current_time": 46.0
+    },
+    {
+      "text": " next to the frog",
+      "current_time": 47.0
+    },
+    {
+      "text": " with colorful flowers.",
+      "current_time": 48.0
+    }
+  ]
+}

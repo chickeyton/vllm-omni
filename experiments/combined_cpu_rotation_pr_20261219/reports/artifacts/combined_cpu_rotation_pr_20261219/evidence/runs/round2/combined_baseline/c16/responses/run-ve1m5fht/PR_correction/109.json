@@ -1,0 +1,61 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, no one is sitting in the car.",
+      "start": 39.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". It's actually a man wearing a white hoodie standing next to the driver of the black car.",
+      "start": 41.0,
+      "end": 46.209
+    },
+    {
+      "sentence": "They seem to be talking with each other.",
+      "start": 46.209,
+      "end": 48.209
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, no",
+      "current_time": 39.0
+    },
+    {
+      "text": " one is sitting",
+      "current_time": 40.0
+    },
+    {
+      "text": " in the car. It's",
+      "current_time": 41.0
+    },
+    {
+      "text": " actually a man",
+      "current_time": 42.0
+    },
+    {
+      "text": " wearing a white",
+      "current_time": 43.0
+    },
+    {
+      "text": " hoodie standing next",
+      "current_time": 44.0
+    },
+    {
+      "text": " to the driver of",
+      "current_time": 45.0
+    },
+    {
+      "text": " the black car. They seem",
+      "current_time": 46.209
+    },
+    {
+      "text": " to be talking with each",
+      "current_time": 47.209
+    },
+    {
+      "text": " other.",
+      "current_time": 48.209
+    }
+  ]
+}

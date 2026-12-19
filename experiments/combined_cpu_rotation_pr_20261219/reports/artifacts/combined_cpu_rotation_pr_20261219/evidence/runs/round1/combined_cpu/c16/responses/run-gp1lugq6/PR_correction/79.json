@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the four people are sitting at their desks attentively listening to the teacher speak.",
+      "start": 7.0,
+      "end": 12.0
+    },
+    {
+      "sentence": ". Now, we can see a close-up of the teacher speaking with hand gestures.",
+      "start": 12.0,
+      "end": 16.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 7.0
+    },
+    {
+      "text": " four people are",
+      "current_time": 8.0
+    },
+    {
+      "text": " sitting at their desks",
+      "current_time": 9.0
+    },
+    {
+      "text": " attentively",
+      "current_time": 10.0
+    },
+    {
+      "text": " listening to the",
+      "current_time": 11.0
+    },
+    {
+      "text": " teacher speak. Now,",
+      "current_time": 12.0
+    },
+    {
+      "text": " we",
+      "current_time": 13.0
+    },
+    {
+      "text": " can see a close-up of the",
+      "current_time": 14.0
+    },
+    {
+      "text": " teacher speaking with",
+      "current_time": 15.0
+    },
+    {
+      "text": " hand gestures.",
+      "current_time": 16.0
+    }
+  ]
+}

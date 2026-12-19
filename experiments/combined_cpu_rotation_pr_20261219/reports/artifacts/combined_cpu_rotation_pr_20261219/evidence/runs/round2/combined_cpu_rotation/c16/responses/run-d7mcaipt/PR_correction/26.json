@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she draws a green frog and two people.",
+      "start": 39.0,
+      "end": 42.0
+    },
+    {
+      "sentence": ".",
+      "start": 42.0,
+      "end": 42.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 39.0
+    },
+    {
+      "text": " draws a",
+      "current_time": 40.0
+    },
+    {
+      "text": " green frog and",
+      "current_time": 41.0
+    },
+    {
+      "text": " two people.",
+      "current_time": 42.0
+    }
+  ]
+}

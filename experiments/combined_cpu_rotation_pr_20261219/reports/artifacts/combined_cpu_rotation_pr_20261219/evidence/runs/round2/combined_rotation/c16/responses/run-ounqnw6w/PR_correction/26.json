@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is drawing a green frog and two people.",
+      "start": 38.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". I think the person with a light bulb above their head might be thinking about something.",
+      "start": 41.0,
+      "end": 45.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 38.0
+    },
+    {
+      "text": " is drawing a",
+      "current_time": 39.0
+    },
+    {
+      "text": " green frog and",
+      "current_time": 40.0
+    },
+    {
+      "text": " two people. I think",
+      "current_time": 41.0
+    },
+    {
+      "text": " the person with a",
+      "current_time": 42.0
+    },
+    {
+      "text": " light bulb above their",
+      "current_time": 43.0
+    },
+    {
+      "text": " head might be thinking",
+      "current_time": 44.0
+    },
+    {
+      "text": " about something.",
+      "current_time": 45.0
+    }
+  ]
+}

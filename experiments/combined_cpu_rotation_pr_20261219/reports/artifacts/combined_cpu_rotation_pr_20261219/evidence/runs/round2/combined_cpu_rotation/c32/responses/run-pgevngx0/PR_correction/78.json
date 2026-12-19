@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, they all wear black vests and hats.",
+      "start": 4.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". The one on the left plays a tuba while the middle one plays a clarinet.",
+      "start": 7.0,
+      "end": 12.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, they",
+      "current_time": 4.0
+    },
+    {
+      "text": " all wear",
+      "current_time": 5.0
+    },
+    {
+      "text": " black vests",
+      "current_time": 6.0
+    },
+    {
+      "text": " and hats.",
+      "current_time": 7.0
+    },
+    {
+      "text": " The one on",
+      "current_time": 8.0
+    },
+    {
+      "text": " the left plays a",
+      "current_time": 9.0
+    },
+    {
+      "text": " tuba while the",
+      "current_time": 10.0
+    },
+    {
+      "text": " middle one plays",
+      "current_time": 11.0
+    },
+    {
+      "text": " a clarinet.",
+      "current_time": 12.0
+    }
+  ]
+}

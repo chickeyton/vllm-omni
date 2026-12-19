@@ -1,0 +1,6 @@
+Ignoring incompatible flashinfer-cubin package (cubins will be downloaded on demand to /home/ngngaifai/.cache/flashinfer/cubins): flashinfer-cubin version (0.6.11.post2) does not match flashinfer version (0.7.3). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+{
+  "cutlass_cute": "/workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cute/__init__.py",
+  "cutlass_version": "4.8.0",
+  "flashinfer": "0.7.3"
+}

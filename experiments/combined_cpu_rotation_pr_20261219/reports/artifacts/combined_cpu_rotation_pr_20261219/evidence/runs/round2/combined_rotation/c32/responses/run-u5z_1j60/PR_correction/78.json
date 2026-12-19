@@ -1,0 +1,77 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, they all wear black vests and white shirts.",
+      "start": 4.0,
+      "end": 8.0
+    },
+    {
+      "sentence": ". The background is filled with greenery, which makes the scene look very natural.",
+      "start": 8.0,
+      "end": 13.0
+    },
+    {
+      "sentence": "They are playing music outdoors, probably entertaining passers-by.",
+      "start": 13.0,
+      "end": 17.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, they",
+      "current_time": 4.0
+    },
+    {
+      "text": " all wear",
+      "current_time": 5.0
+    },
+    {
+      "text": " black",
+      "current_time": 6.0
+    },
+    {
+      "text": " vests and",
+      "current_time": 7.0
+    },
+    {
+      "text": " white shirts.",
+      "current_time": 8.0
+    },
+    {
+      "text": " The",
+      "current_time": 9.0
+    },
+    {
+      "text": " background is filled",
+      "current_time": 10.0
+    },
+    {
+      "text": " with greenery, which",
+      "current_time": 11.0
+    },
+    {
+      "text": " makes the scene look",
+      "current_time": 12.0
+    },
+    {
+      "text": " very natural. They",
+      "current_time": 13.0
+    },
+    {
+      "text": " are playing",
+      "current_time": 14.0
+    },
+    {
+      "text": " music outdoors, probably",
+      "current_time": 15.0
+    },
+    {
+      "text": " entertaining",
+      "current_time": 16.0
+    },
+    {
+      "text": " passers-by.",
+      "current_time": 17.0
+    }
+  ]
+}

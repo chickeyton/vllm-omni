@@ -1,0 +1,16 @@
+{
+  "head": "0a92d42e57e6170323343894d3ca0beafc656030",
+  "base": "b839226cdc4ac480124551552978cebe446741f1",
+  "exit_code": 0,
+  "command": [
+    "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "pre_commit",
+    "run",
+    "--from-ref",
+    "b839226cdc4ac480124551552978cebe446741f1",
+    "--to-ref",
+    "0a92d42e57e6170323343894d3ca0beafc656030"
+  ],
+  "log": "precommit_committed.log"
+}

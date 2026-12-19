@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, no cars.",
+      "start": 49.0,
+      "end": 49.0
+    },
+    {
+      "sentence": ". There are only several bicycles hanging on the wall behind him.",
+      "start": 49.0,
+      "end": 53.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, no cars.",
+      "current_time": 49.0
+    },
+    {
+      "text": " There are only",
+      "current_time": 50.0
+    },
+    {
+      "text": " several bicycles hanging",
+      "current_time": 51.0
+    },
+    {
+      "text": " on the wall behind",
+      "current_time": 52.0
+    },
+    {
+      "text": " him.",
+      "current_time": 53.0
+    }
+  ]
+}

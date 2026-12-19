@@ -1,0 +1,20 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he does wear glasses.",
+      "start": 89.04,
+      "end": 89.04
+    },
+    {
+      "sentence": ".",
+      "start": 89.04,
+      "end": 89.04
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he does wear glasses.",
+      "current_time": 89.04
+    }
+  ]
+}

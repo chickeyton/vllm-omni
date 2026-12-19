@@ -1,0 +1,27 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are actually two people performing on stage, one playing the piano and another playing the guzheng",
+      "start": 16.0,
+      "end": 19.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are actually two people performing on stage,",
+      "current_time": 16.0
+    },
+    {
+      "text": " one playing the",
+      "current_time": 17.0
+    },
+    {
+      "text": " piano and another playing",
+      "current_time": 18.0
+    },
+    {
+      "text": " the guzheng",
+      "current_time": 19.0
+    }
+  ]
+}

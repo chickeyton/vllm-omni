@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, the green frog looks so lively.",
+      "start": 38.0,
+      "end": 40.0
+    },
+    {
+      "sentence": ". And look, there's also a mushroom beside it.",
+      "start": 40.0,
+      "end": 43.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, the",
+      "current_time": 38.0
+    },
+    {
+      "text": " green frog looks",
+      "current_time": 39.0
+    },
+    {
+      "text": " so lively. And",
+      "current_time": 40.0
+    },
+    {
+      "text": " look, there's also",
+      "current_time": 41.0
+    },
+    {
+      "text": " a mushroom beside",
+      "current_time": 42.0
+    },
+    {
+      "text": " it.",
+      "current_time": 43.0
+    }
+  ]
+}

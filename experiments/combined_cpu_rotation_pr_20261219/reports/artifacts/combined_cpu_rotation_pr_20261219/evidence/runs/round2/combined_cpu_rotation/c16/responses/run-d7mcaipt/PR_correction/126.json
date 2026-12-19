@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, the woman on the left is wearing a black jacket.",
+      "start": 32.0,
+      "end": 35.0
+    },
+    {
+      "sentence": ".",
+      "start": 35.0,
+      "end": 35.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, the woman",
+      "current_time": 32.0
+    },
+    {
+      "text": " on the left is",
+      "current_time": 33.0
+    },
+    {
+      "text": " wearing a black",
+      "current_time": 34.0
+    },
+    {
+      "text": " jacket.",
+      "current_time": 35.0
+    }
+  ]
+}

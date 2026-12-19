@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the lady playing the erhu is wearing a white top.",
+      "start": 72.244,
+      "end": 77.244
+    },
+    {
+      "sentence": ".",
+      "start": 77.244,
+      "end": 77.244
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the lady",
+      "current_time": 72.244
+    },
+    {
+      "text": " playing the erhu",
+      "current_time": 74.244
+    },
+    {
+      "text": " is wearing",
+      "current_time": 75.244
+    },
+    {
+      "text": " a white top.",
+      "current_time": 77.244
+    }
+  ]
+}

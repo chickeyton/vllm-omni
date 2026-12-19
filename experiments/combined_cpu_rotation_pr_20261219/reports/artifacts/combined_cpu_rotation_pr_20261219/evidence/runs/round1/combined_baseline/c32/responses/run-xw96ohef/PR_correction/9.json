@@ -1,0 +1,24 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's sitting on a chair.",
+      "start": 78.029,
+      "end": 81.029
+    },
+    {
+      "sentence": ".",
+      "start": 81.029,
+      "end": 81.029
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's",
+      "current_time": 78.029
+    },
+    {
+      "text": " sitting on a chair.",
+      "current_time": 81.029
+    }
+  ]
+}

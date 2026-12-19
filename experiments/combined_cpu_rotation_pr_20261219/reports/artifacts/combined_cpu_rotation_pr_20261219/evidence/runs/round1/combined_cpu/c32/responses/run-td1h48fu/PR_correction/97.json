@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the person singing in focus is wearing a white hat.",
+      "start": 31.0,
+      "end": 33.0
+    },
+    {
+      "sentence": ".",
+      "start": 33.0,
+      "end": 33.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the person singing",
+      "current_time": 31.0
+    },
+    {
+      "text": " in focus is",
+      "current_time": 32.0
+    },
+    {
+      "text": " wearing a white hat.",
+      "current_time": 33.0
+    }
+  ]
+}

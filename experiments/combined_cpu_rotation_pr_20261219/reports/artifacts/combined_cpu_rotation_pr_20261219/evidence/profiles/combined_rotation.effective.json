@@ -1,0 +1,143 @@
+{
+  "engine_arguments": [
+    {
+      "model_arch": "MiniCPMO45OmniForConditionalGeneration",
+      "retains_state_across_chunks": false,
+      "has_downstream_stages": true,
+      "engine_output_type": "latent",
+      "inline_diffusion": false,
+      "trust_remote_code": true,
+      "enable_prefix_caching": false,
+      "active_stream_window": 0,
+      "silence_ban_frames": 0,
+      "tensor_parallel_size": 1,
+      "gpu_memory_utilization": 0.55,
+      "max_num_seqs": 32,
+      "max_num_batched_tokens": 16384,
+      "attention_backend": "TRITON_ATTN",
+      "enforce_eager": false,
+      "compilation_config": {
+        "cudagraph_mode": "FULL"
+      },
+      "renderer_num_workers": 1,
+      "interleave_mm_strings": true,
+      "media_io_kwargs": {
+        "video": {
+          "fps": 1,
+          "num_frames": 128
+        }
+      },
+      "limit_mm_per_prompt": {
+        "image": 64,
+        "audio": 64,
+        "video": 1
+      },
+      "kv_cache_memory_bytes": 38654705664,
+      "speculative_config": {
+        "method": "ngram",
+        "num_speculative_tokens": 7,
+        "prompt_lookup_min": 1,
+        "prompt_lookup_max": 4
+      },
+      "kernel_config": {},
+      "hf_overrides": {
+        "vision_cuda_graph": true,
+        "duplex_overlap_encoders": true
+      },
+      "additional_config": {
+        "ar_default_generation_min_batch_size": 4,
+        "generation_max_wait_ms": 8,
+        "generation_always_wait_target_batch": true,
+        "minicpmo_duplex_early_cpu_preprocessing": false,
+        "minicpmo_duplex_split_prefill_decode": true
+      },
+      "async_chunk": true,
+      "session_mode": "duplex",
+      "duplex_max_sessions": 32,
+      "use_v2_model_runner": true,
+      "supports_native_mrv2_data_plane": true,
+      "supports_duplex_mrv2": true,
+      "supports_live_sessions": false,
+      "requires_full_payload_input": false,
+      "scheduling_metadata_adapter": null,
+      "scheduler_window_policy": "vllm_omni.model_executor.models.minicpmo_4_5.duplex.window_kv.MiniCPMO45SchedulerWindowPolicy",
+      "async_scheduling": true
+    },
+    {
+      "model_arch": "MiniCPMO45OmniForConditionalGeneration",
+      "retains_state_across_chunks": false,
+      "has_downstream_stages": true,
+      "engine_output_type": "latent",
+      "custom_process_next_stage_input_func": "vllm_omni.model_executor.stage_input_processors.minicpmo_4_5_omni.tts2code2wav_async_chunk",
+      "inline_diffusion": false,
+      "trust_remote_code": true,
+      "enable_prefix_caching": false,
+      "active_stream_window": 0,
+      "silence_ban_frames": 0,
+      "gpu_memory_utilization": 0.15,
+      "max_num_seqs": 32,
+      "max_num_batched_tokens": 8192,
+      "max_model_len": 4096,
+      "attention_backend": "FLASH_ATTN",
+      "enforce_eager": false,
+      "async_scheduling": false,
+      "max_logprobs": 0,
+      "kv_cache_memory_bytes": 8589934592,
+      "speculative_config": {
+        "method": "ngram",
+        "num_speculative_tokens": 15,
+        "prompt_lookup_min": 1,
+        "prompt_lookup_max": 1
+      },
+      "additional_config": {
+        "ar_prefill_admission_min_batch": 4,
+        "ar_prefill_admission_max_wait_ms": 100
+      },
+      "hf_overrides": {
+        "duplex_talker_nonterminal_graph": true,
+        "duplex_talker_backbone_graph": true
+      },
+      "async_chunk": true,
+      "session_mode": "duplex",
+      "duplex_max_sessions": 32,
+      "use_v2_model_runner": true,
+      "supports_native_mrv2_data_plane": true,
+      "supports_duplex_mrv2": true,
+      "supports_live_sessions": false,
+      "requires_full_payload_input": false,
+      "scheduling_metadata_adapter": null,
+      "skip_mm_profiling": true
+    },
+    {
+      "model_arch": "MiniCPMO45Code2Wav",
+      "retains_state_across_chunks": true,
+      "has_downstream_stages": false,
+      "engine_output_type": "audio",
+      "inline_diffusion": false,
+      "trust_remote_code": true,
+      "enable_prefix_caching": false,
+      "active_stream_window": 0,
+      "silence_ban_frames": 0,
+      "gpu_memory_utilization": 0.15,
+      "max_num_seqs": 64,
+      "max_num_batched_tokens": 65536,
+      "max_model_len": 65536,
+      "enforce_eager": true,
+      "enable_chunked_prefill": false,
+      "additional_config": {
+        "generation_min_batch_size": "auto",
+        "generation_max_wait_ms": 25
+      },
+      "async_chunk": true,
+      "session_mode": "duplex",
+      "duplex_max_sessions": 32,
+      "use_v2_model_runner": true,
+      "supports_native_mrv2_data_plane": true,
+      "supports_duplex_mrv2": true,
+      "supports_live_sessions": false,
+      "requires_full_payload_input": true,
+      "scheduling_metadata_adapter": null,
+      "skip_mm_profiling": true
+    }
+  ]
+}

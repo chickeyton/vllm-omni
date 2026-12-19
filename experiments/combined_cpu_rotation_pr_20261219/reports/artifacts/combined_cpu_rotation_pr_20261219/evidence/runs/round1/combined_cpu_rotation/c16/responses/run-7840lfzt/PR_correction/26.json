@@ -1,0 +1,90 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is drawing a green frog and two people.",
+      "start": 38.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". The person holding the mirror seems to be looking into it, reflecting self-exploration.",
+      "start": 41.0,
+      "end": 45.0
+    },
+    {
+      "sentence": "Then there are two people beside the frog, likely symbolizing scientists or medical professionals.",
+      "start": 46.0,
+      "end": 53.271
+    },
+    {
+      "sentence": ".",
+      "start": 53.271,
+      "end": 53.271
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 38.0
+    },
+    {
+      "text": " is drawing a",
+      "current_time": 39.0
+    },
+    {
+      "text": " green frog and two",
+      "current_time": 40.0
+    },
+    {
+      "text": " people. The person",
+      "current_time": 41.0
+    },
+    {
+      "text": " holding the",
+      "current_time": 42.0
+    },
+    {
+      "text": " mirror seems to",
+      "current_time": 43.0
+    },
+    {
+      "text": " be looking into it, reflecting",
+      "current_time": 44.0
+    },
+    {
+      "text": " self-exploration.",
+      "current_time": 45.0
+    },
+    {
+      "text": " Then",
+      "current_time": 46.0
+    },
+    {
+      "text": " there",
+      "current_time": 47.0
+    },
+    {
+      "text": " are two people beside",
+      "current_time": 48.0
+    },
+    {
+      "text": " the frog,",
+      "current_time": 49.0
+    },
+    {
+      "text": " likely symbolizing",
+      "current_time": 50.0
+    },
+    {
+      "text": " scientists",
+      "current_time": 51.0
+    },
+    {
+      "text": " or",
+      "current_time": 52.0
+    },
+    {
+      "text": " medical professionals.",
+      "current_time": 53.271
+    }
+  ]
+}

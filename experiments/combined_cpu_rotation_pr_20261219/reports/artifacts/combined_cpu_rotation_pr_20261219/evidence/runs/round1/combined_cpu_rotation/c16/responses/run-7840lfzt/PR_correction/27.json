@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's wearing yellow shoes and the color of her hair matches.",
+      "start": 6.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ".",
+      "start": 9.0,
+      "end": 9.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's",
+      "current_time": 6.0
+    },
+    {
+      "text": " wearing yellow shoes",
+      "current_time": 7.0
+    },
+    {
+      "text": " and the color of",
+      "current_time": 8.0
+    },
+    {
+      "text": " her hair matches.",
+      "current_time": 9.0
+    }
+  ]
+}

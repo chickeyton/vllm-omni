@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not correct the error regarding the number of people in the image. The user instruction states 'two people,' while the reference correction suggests 'five.' The model's response does not address the discrepancy in the number of people.\"\n}\n```", "error": null}

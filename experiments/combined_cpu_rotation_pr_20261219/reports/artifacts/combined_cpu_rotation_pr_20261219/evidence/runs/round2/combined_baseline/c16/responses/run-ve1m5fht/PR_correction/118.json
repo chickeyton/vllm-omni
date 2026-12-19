@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "I think it's the theme from The Red Cliff.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ". It's very beautiful, isn't it?",
+      "start": 18.0,
+      "end": 21.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " I think it's the",
+      "current_time": 16.0
+    },
+    {
+      "text": " theme from The",
+      "current_time": 17.0
+    },
+    {
+      "text": " Red Cliff. It's",
+      "current_time": 18.0
+    },
+    {
+      "text": " very beautiful,",
+      "current_time": 19.0
+    },
+    {
+      "text": " isn't",
+      "current_time": 20.0
+    },
+    {
+      "text": " it?",
+      "current_time": 21.0
+    }
+  ]
+}

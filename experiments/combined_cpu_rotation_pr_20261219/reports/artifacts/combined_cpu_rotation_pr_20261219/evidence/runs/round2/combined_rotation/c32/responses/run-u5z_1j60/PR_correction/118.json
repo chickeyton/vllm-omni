@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "I agree, the melody is familiar.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ". The performance feels very refined and professional.",
+      "start": 18.0,
+      "end": 21.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " I agree, the",
+      "current_time": 16.0
+    },
+    {
+      "text": " melody is",
+      "current_time": 17.0
+    },
+    {
+      "text": " familiar. The",
+      "current_time": 18.0
+    },
+    {
+      "text": " performance feels",
+      "current_time": 19.0
+    },
+    {
+      "text": " very refined and",
+      "current_time": 20.0
+    },
+    {
+      "text": " professional.",
+      "current_time": 21.0
+    }
+  ]
+}

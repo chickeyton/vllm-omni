@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is talking in front of the camera.",
+      "start": 18.0,
+      "end": 20.0
+    },
+    {
+      "sentence": ". There are some tools behind her.",
+      "start": 20.0,
+      "end": 22.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 18.0
+    },
+    {
+      "text": " is talking in front",
+      "current_time": 19.0
+    },
+    {
+      "text": " of the camera. There",
+      "current_time": 20.0
+    },
+    {
+      "text": " are some",
+      "current_time": 21.0
+    },
+    {
+      "text": " tools behind her.",
+      "current_time": 22.0
+    }
+  ]
+}

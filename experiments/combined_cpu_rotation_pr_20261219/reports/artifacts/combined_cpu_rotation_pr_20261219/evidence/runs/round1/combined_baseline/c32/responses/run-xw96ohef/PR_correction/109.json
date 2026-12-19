@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, no one is sitting in the car.",
+      "start": 39.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". It's a man in black who just got into the driver's seat and started talking to the man in white.",
+      "start": 41.0,
+      "end": 45.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, no",
+      "current_time": 39.0
+    },
+    {
+      "text": " one is sitting",
+      "current_time": 40.0
+    },
+    {
+      "text": " in the car. It's",
+      "current_time": 41.0
+    },
+    {
+      "text": " a man in black who just",
+      "current_time": 42.0
+    },
+    {
+      "text": " got into the driver's",
+      "current_time": 43.0
+    },
+    {
+      "text": " seat and started talking",
+      "current_time": 44.0
+    },
+    {
+      "text": " to the man in white.",
+      "current_time": 45.0
+    }
+  ]
+}

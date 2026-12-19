@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it's really pretty.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". She just put on a wig cap under the wig and now she's combing her hair to make sure it looks natural.",
+      "start": 36.0,
+      "end": 40.575
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it's really",
+      "current_time": 35.0
+    },
+    {
+      "text": " pretty. She just",
+      "current_time": 36.0
+    },
+    {
+      "text": " put on a wig",
+      "current_time": 37.0
+    },
+    {
+      "text": " cap under the wig and",
+      "current_time": 38.0
+    },
+    {
+      "text": " now she's combing",
+      "current_time": 39.0
+    },
+    {
+      "text": " her hair to make sure it looks natural.",
+      "current_time": 40.575
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model's response only addresses the color of the man's clothing but does not mention his posture or the fact that he is performing while standing. The correct response should include all three aspects mentioned in the reference correction.\"\n}\n```", "error": null}

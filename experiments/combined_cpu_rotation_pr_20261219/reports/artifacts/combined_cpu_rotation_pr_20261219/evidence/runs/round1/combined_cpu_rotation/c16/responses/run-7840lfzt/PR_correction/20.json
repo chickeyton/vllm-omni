@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, he is wearing a ring on his right hand.",
+      "start": 9.0,
+      "end": 11.0
+    },
+    {
+      "sentence": ". There's also an American flag pin on his left lapel",
+      "start": 11.0,
+      "end": 15.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, he",
+      "current_time": 9.0
+    },
+    {
+      "text": " is wearing a",
+      "current_time": 10.0
+    },
+    {
+      "text": " ring on his right hand. There's",
+      "current_time": 11.0
+    },
+    {
+      "text": " also an",
+      "current_time": 12.0
+    },
+    {
+      "text": " American flag pin",
+      "current_time": 13.0
+    },
+    {
+      "text": " on his left",
+      "current_time": 14.0
+    },
+    {
+      "text": " lapel",
+      "current_time": 15.0
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, they all wear black vests and white shirts.",
+      "start": 4.0,
+      "end": 8.0
+    },
+    {
+      "sentence": ". The contrast is striking.",
+      "start": 8.0,
+      "end": 10.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, they",
+      "current_time": 4.0
+    },
+    {
+      "text": " all wear",
+      "current_time": 5.0
+    },
+    {
+      "text": " black",
+      "current_time": 6.0
+    },
+    {
+      "text": " vests and",
+      "current_time": 7.0
+    },
+    {
+      "text": " white shirts.",
+      "current_time": 8.0
+    },
+    {
+      "text": " The",
+      "current_time": 9.0
+    },
+    {
+      "text": " contrast is striking.",
+      "current_time": 10.0
+    }
+  ]
+}

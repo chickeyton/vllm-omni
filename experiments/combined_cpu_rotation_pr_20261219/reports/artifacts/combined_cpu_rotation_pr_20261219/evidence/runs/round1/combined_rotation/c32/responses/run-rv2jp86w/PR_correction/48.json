@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, this is a motorcycle that's parked.",
+      "start": 25.0,
+      "end": 26.0
+    },
+    {
+      "sentence": ". It looks really cool too.",
+      "start": 26.0,
+      "end": 29.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, this is a",
+      "current_time": 25.0
+    },
+    {
+      "text": " motorcycle that's parked.",
+      "current_time": 26.0
+    },
+    {
+      "text": " It looks",
+      "current_time": 27.0
+    },
+    {
+      "text": " really cool too.",
+      "current_time": 29.0
+    }
+  ]
+}

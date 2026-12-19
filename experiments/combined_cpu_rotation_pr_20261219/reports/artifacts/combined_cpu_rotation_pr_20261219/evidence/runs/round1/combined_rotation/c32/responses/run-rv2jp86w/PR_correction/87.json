@@ -1,0 +1,70 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, they are playing American football.",
+      "start": 3.0,
+      "end": 5.0
+    },
+    {
+      "sentence": ". The player in red is running with the ball, and his teammates are waiting to celebrate a touchdown.",
+      "start": 5.0,
+      "end": 10.0
+    },
+    {
+      "sentence": "They embrace each other and cheer together.",
+      "start": 11.0,
+      "end": 13.0
+    },
+    {
+      "sentence": ".",
+      "start": 13.0,
+      "end": 13.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, they",
+      "current_time": 3.0
+    },
+    {
+      "text": " are playing American",
+      "current_time": 4.0
+    },
+    {
+      "text": " football. The",
+      "current_time": 5.0
+    },
+    {
+      "text": " player in",
+      "current_time": 6.0
+    },
+    {
+      "text": " red is running with the ball,",
+      "current_time": 7.0
+    },
+    {
+      "text": " and his teammates",
+      "current_time": 8.0
+    },
+    {
+      "text": " are waiting to",
+      "current_time": 9.0
+    },
+    {
+      "text": " celebrate a touchdown.",
+      "current_time": 10.0
+    },
+    {
+      "text": " They embrace",
+      "current_time": 11.0
+    },
+    {
+      "text": " each other and cheer",
+      "current_time": 12.0
+    },
+    {
+      "text": " together.",
+      "current_time": 13.0
+    }
+  ]
+}

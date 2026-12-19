@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, the girl with her hair tied up and playing an instrument is wearing a pink short-sleeved shirt.",
+      "start": 51.0,
+      "end": 57.0
+    },
+    {
+      "sentence": ".",
+      "start": 57.0,
+      "end": 57.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, the",
+      "current_time": 51.0
+    },
+    {
+      "text": " girl with her",
+      "current_time": 52.0
+    },
+    {
+      "text": " hair tied up and",
+      "current_time": 53.0
+    },
+    {
+      "text": " playing an instrument is",
+      "current_time": 54.0
+    },
+    {
+      "text": " wearing a",
+      "current_time": 55.0
+    },
+    {
+      "text": " pink short-sleeved",
+      "current_time": 56.0
+    },
+    {
+      "text": " shirt.",
+      "current_time": 57.0
+    }
+  ]
+}

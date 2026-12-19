@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she's very colorful in her attire.",
+      "start": 21.0,
+      "end": 23.0
+    },
+    {
+      "sentence": ". It looks like a traditional dress.",
+      "start": 23.0,
+      "end": 24.0
+    },
+    {
+      "sentence": "She's standing in the kitchen right now, with some utensils visible behind her.",
+      "start": 25.0,
+      "end": 30.0
+    },
+    {
+      "sentence": ".",
+      "start": 30.0,
+      "end": 30.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she's very",
+      "current_time": 21.0
+    },
+    {
+      "text": " colorful in",
+      "current_time": 22.0
+    },
+    {
+      "text": " her attire. It looks",
+      "current_time": 23.0
+    },
+    {
+      "text": " like a traditional dress.",
+      "current_time": 24.0
+    },
+    {
+      "text": " She's",
+      "current_time": 25.0
+    },
+    {
+      "text": " standing in the",
+      "current_time": 26.0
+    },
+    {
+      "text": " kitchen right now, with",
+      "current_time": 27.0
+    },
+    {
+      "text": " some utensils visible",
+      "current_time": 28.0
+    },
+    {
+      "text": " behind",
+      "current_time": 29.0
+    },
+    {
+      "text": " her.",
+      "current_time": 30.0
+    }
+  ]
+}

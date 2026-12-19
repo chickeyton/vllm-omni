@@ -1,0 +1,11 @@
+{
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "GPU-712b0057-e00a-8705-40e1-6ef88f1426c1",
+    "CUDA_MPS_PIPE_DIRECTORY": "/dev/shm/ngngaifai-pr17-mps-142ziinp/pipe",
+    "CUDA_MPS_LOG_DIRECTORY": "/workspace/ngngaifai/combined_cpu_rotation_pr_20261219/runs/round2/combined_cpu/mps_logs"
+  },
+  "root": "/dev/shm/ngngaifai-pr17-mps-142ziinp",
+  "pid": 1108774,
+  "time": 1797706490.700285,
+  "mode": "harness-owned"
+}

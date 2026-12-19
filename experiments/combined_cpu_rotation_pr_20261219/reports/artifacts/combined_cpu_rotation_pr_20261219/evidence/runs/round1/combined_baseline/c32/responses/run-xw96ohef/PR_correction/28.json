@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's actually wearing a blue dress.",
+      "start": 51.417,
+      "end": 55.417
+    },
+    {
+      "sentence": ".",
+      "start": 55.417,
+      "end": 55.417
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's actually",
+      "current_time": 51.417
+    },
+    {
+      "text": " wearing a",
+      "current_time": 53.417
+    },
+    {
+      "text": " blue dress.",
+      "current_time": 55.417
+    }
+  ]
+}

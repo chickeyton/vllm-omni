@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's playing a pipa.",
+      "start": 13.0,
+      "end": 14.0
+    },
+    {
+      "sentence": ". It's an ancient Chinese string instrument.",
+      "start": 14.0,
+      "end": 16.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's playing",
+      "current_time": 13.0
+    },
+    {
+      "text": " a pipa.",
+      "current_time": 14.0
+    },
+    {
+      "text": " It's an ancient Chinese",
+      "current_time": 15.0
+    },
+    {
+      "text": " string instrument.",
+      "current_time": 16.0
+    }
+  ]
+}

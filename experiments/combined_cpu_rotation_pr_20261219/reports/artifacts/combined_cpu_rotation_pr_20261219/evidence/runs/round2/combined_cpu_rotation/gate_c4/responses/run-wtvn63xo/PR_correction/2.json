@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the exterior of this yacht is white.",
+      "start": 6.0,
+      "end": 8.0
+    },
+    {
+      "sentence": ". Look, a man and woman are standing in front of the sea, engaged in conversation with each other.",
+      "start": 8.0,
+      "end": 14.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the exterior",
+      "current_time": 6.0
+    },
+    {
+      "text": " of this yacht",
+      "current_time": 7.0
+    },
+    {
+      "text": " is white. Look,",
+      "current_time": 8.0
+    },
+    {
+      "text": " a",
+      "current_time": 9.0
+    },
+    {
+      "text": " man and woman are standing",
+      "current_time": 10.0
+    },
+    {
+      "text": " in front of the sea, engaged",
+      "current_time": 11.0
+    },
+    {
+      "text": " in conversation",
+      "current_time": 12.0
+    },
+    {
+      "text": " with each",
+      "current_time": 13.0
+    },
+    {
+      "text": " other.",
+      "current_time": 14.0
+    }
+  ]
+}

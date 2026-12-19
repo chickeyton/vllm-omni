@@ -1,0 +1,242 @@
+[
+  {
+    "path": "runs/round1/combined_baseline/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "bytes": 193920
+  },
+  {
+    "path": "runs/round1/combined_baseline/gate_c1/audio_artifacts/collector0/response0_chunk0000.wav",
+    "sample_rate_hz": 24000,
+    "frames": 18240,
+    "bytes": 36480
+  },
+  {
+    "path": "runs/round1/combined_baseline/gate_c1/audio_artifacts/collector0/response0_chunk0001.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round1/combined_baseline/gate_c1/audio_artifacts/collector0/response0_chunk0002.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round1/combined_baseline/gate_c1/audio_artifacts/collector0/response0_chunk0003.wav",
+    "sample_rate_hz": 24000,
+    "frames": 30720,
+    "bytes": 61440
+  },
+  {
+    "path": "runs/round1/combined_cpu/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_rate_hz": 24000,
+    "frames": 80640,
+    "bytes": 161280
+  },
+  {
+    "path": "runs/round1/combined_cpu/gate_c1/audio_artifacts/collector0/response0_chunk0000.wav",
+    "sample_rate_hz": 24000,
+    "frames": 8640,
+    "bytes": 17280
+  },
+  {
+    "path": "runs/round1/combined_cpu/gate_c1/audio_artifacts/collector0/response0_chunk0001.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round1/combined_cpu/gate_c1/audio_artifacts/collector0/response0_chunk0002.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round1/combined_cpu/gate_c1/audio_artifacts/collector0/response0_chunk0003.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round1/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "bytes": 193920
+  },
+  {
+    "path": "runs/round1/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0000.wav",
+    "sample_rate_hz": 24000,
+    "frames": 18240,
+    "bytes": 36480
+  },
+  {
+    "path": "runs/round1/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0001.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round1/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0002.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round1/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0003.wav",
+    "sample_rate_hz": 24000,
+    "frames": 30720,
+    "bytes": 61440
+  },
+  {
+    "path": "runs/round1/combined_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "bytes": 193920
+  },
+  {
+    "path": "runs/round1/combined_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0000.wav",
+    "sample_rate_hz": 24000,
+    "frames": 18240,
+    "bytes": 36480
+  },
+  {
+    "path": "runs/round1/combined_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0001.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round1/combined_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0002.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round1/combined_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0003.wav",
+    "sample_rate_hz": 24000,
+    "frames": 30720,
+    "bytes": 61440
+  },
+  {
+    "path": "runs/round2/combined_baseline/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "bytes": 193920
+  },
+  {
+    "path": "runs/round2/combined_baseline/gate_c1/audio_artifacts/collector0/response0_chunk0000.wav",
+    "sample_rate_hz": 24000,
+    "frames": 18240,
+    "bytes": 36480
+  },
+  {
+    "path": "runs/round2/combined_baseline/gate_c1/audio_artifacts/collector0/response0_chunk0001.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round2/combined_baseline/gate_c1/audio_artifacts/collector0/response0_chunk0002.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round2/combined_baseline/gate_c1/audio_artifacts/collector0/response0_chunk0003.wav",
+    "sample_rate_hz": 24000,
+    "frames": 30720,
+    "bytes": 61440
+  },
+  {
+    "path": "runs/round2/combined_cpu/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "bytes": 193920
+  },
+  {
+    "path": "runs/round2/combined_cpu/gate_c1/audio_artifacts/collector0/response0_chunk0000.wav",
+    "sample_rate_hz": 24000,
+    "frames": 18240,
+    "bytes": 36480
+  },
+  {
+    "path": "runs/round2/combined_cpu/gate_c1/audio_artifacts/collector0/response0_chunk0001.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round2/combined_cpu/gate_c1/audio_artifacts/collector0/response0_chunk0002.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round2/combined_cpu/gate_c1/audio_artifacts/collector0/response0_chunk0003.wav",
+    "sample_rate_hz": 24000,
+    "frames": 30720,
+    "bytes": 61440
+  },
+  {
+    "path": "runs/round2/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "bytes": 193920
+  },
+  {
+    "path": "runs/round2/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0000.wav",
+    "sample_rate_hz": 24000,
+    "frames": 18240,
+    "bytes": 36480
+  },
+  {
+    "path": "runs/round2/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0001.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round2/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0002.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round2/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0003.wav",
+    "sample_rate_hz": 24000,
+    "frames": 30720,
+    "bytes": 61440
+  },
+  {
+    "path": "runs/round2/combined_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_rate_hz": 24000,
+    "frames": 80640,
+    "bytes": 161280
+  },
+  {
+    "path": "runs/round2/combined_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0000.wav",
+    "sample_rate_hz": 24000,
+    "frames": 8640,
+    "bytes": 17280
+  },
+  {
+    "path": "runs/round2/combined_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0001.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round2/combined_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0002.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  },
+  {
+    "path": "runs/round2/combined_rotation/gate_c1/audio_artifacts/collector0/response0_chunk0003.wav",
+    "sample_rate_hz": 24000,
+    "frames": 24000,
+    "bytes": 48000
+  }
+]

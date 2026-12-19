@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "I agree, the melody is familiar.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ". The four performers are in sync with each other, creating a beautiful sound.",
+      "start": 18.0,
+      "end": 22.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " I agree, the",
+      "current_time": 16.0
+    },
+    {
+      "text": " melody is",
+      "current_time": 17.0
+    },
+    {
+      "text": " familiar. The four",
+      "current_time": 18.0
+    },
+    {
+      "text": " performers are in",
+      "current_time": 19.0
+    },
+    {
+      "text": " sync with each other,",
+      "current_time": 20.0
+    },
+    {
+      "text": " creating",
+      "current_time": 21.0
+    },
+    {
+      "text": " a beautiful sound.",
+      "current_time": 22.0
+    }
+  ]
+}

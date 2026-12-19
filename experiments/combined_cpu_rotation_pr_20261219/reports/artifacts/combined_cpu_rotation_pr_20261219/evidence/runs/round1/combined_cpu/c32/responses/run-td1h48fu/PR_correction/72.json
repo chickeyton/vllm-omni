@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, it's red.",
+      "start": 8.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ". Look, the man is riding out of a parking lot now.",
+      "start": 9.0,
+      "end": 12.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, it's",
+      "current_time": 8.0
+    },
+    {
+      "text": " red. Look,",
+      "current_time": 9.0
+    },
+    {
+      "text": " the man",
+      "current_time": 10.0
+    },
+    {
+      "text": " is riding out of",
+      "current_time": 11.0
+    },
+    {
+      "text": " a parking lot now.",
+      "current_time": 12.0
+    }
+  ]
+}

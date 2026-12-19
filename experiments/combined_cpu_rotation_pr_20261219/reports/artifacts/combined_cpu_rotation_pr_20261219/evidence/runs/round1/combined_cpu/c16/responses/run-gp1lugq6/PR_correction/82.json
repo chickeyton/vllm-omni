@@ -1,0 +1,49 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it's really pretty.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". But she just put on a wig cap first.",
+      "start": 36.0,
+      "end": 38.0
+    },
+    {
+      "sentence": "Then she puts on the wig and now she's styling her hairline.",
+      "start": 38.0,
+      "end": 41.575
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it's",
+      "current_time": 35.0
+    },
+    {
+      "text": " really pretty. But she",
+      "current_time": 36.0
+    },
+    {
+      "text": " just put on a",
+      "current_time": 37.0
+    },
+    {
+      "text": " wig cap first. Then",
+      "current_time": 38.0
+    },
+    {
+      "text": " she puts on the",
+      "current_time": 39.0
+    },
+    {
+      "text": " wig and now she's styling her",
+      "current_time": 40.575
+    },
+    {
+      "text": " hairline.",
+      "current_time": 41.575
+    }
+  ]
+}

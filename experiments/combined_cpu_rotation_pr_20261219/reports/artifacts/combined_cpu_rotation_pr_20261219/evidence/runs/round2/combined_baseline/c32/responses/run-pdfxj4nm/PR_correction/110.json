@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, they are playing string instruments outdoors.",
+      "start": 25.0,
+      "end": 26.0
+    },
+    {
+      "sentence": ". They play very well.",
+      "start": 26.0,
+      "end": 27.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, they are playing",
+      "current_time": 25.0
+    },
+    {
+      "text": " string instruments outdoors. They",
+      "current_time": 26.0
+    },
+    {
+      "text": " play very well.",
+      "current_time": 27.0
+    }
+  ]
+}

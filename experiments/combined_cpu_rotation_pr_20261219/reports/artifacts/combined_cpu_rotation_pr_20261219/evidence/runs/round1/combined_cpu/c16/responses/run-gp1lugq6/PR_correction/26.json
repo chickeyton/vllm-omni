@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is drawing a green frog and two people.",
+      "start": 38.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". I guess they are doctors.",
+      "start": 41.0,
+      "end": 42.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 38.0
+    },
+    {
+      "text": " is drawing a",
+      "current_time": 39.0
+    },
+    {
+      "text": " green frog and two",
+      "current_time": 40.0
+    },
+    {
+      "text": " people. I guess",
+      "current_time": 41.0
+    },
+    {
+      "text": " they are doctors.",
+      "current_time": 42.0
+    }
+  ]
+}

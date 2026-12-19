@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the dog wearing red vest is running fast.",
+      "start": 21.0,
+      "end": 23.0
+    },
+    {
+      "sentence": ". The dog's movement is very powerful.",
+      "start": 23.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the dog wearing red vest is",
+      "current_time": 21.0
+    },
+    {
+      "text": " running fast. The dog's movement is",
+      "current_time": 23.0
+    },
+    {
+      "text": " very powerful.",
+      "current_time": 24.0
+    }
+  ]
+}

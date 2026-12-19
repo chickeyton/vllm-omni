@@ -1,0 +1,4601 @@
+{
+  "duplex_request_metrics": [
+    {
+      "sample_id": "0",
+      "split": "PR_correction",
+      "session_id": "0",
+      "request_index": 0,
+      "response_id": "resp-duplex-12af4440f8864e3ab613239bfe0d8bed-0-4a94c453",
+      "source": "server_request_start_and_client_receive",
+      "measurement_origin": {
+        "ttft": "accepted native-append start to first non-empty text output; pending turns keep the latest append before first output, so overlapping user speech shortens TTFT",
+        "ttfp": "accepted native-append start to first audio output; pending turns keep the latest append before first output, so overlapping user speech shortens TTFP",
+        "tpot": "Stage-0 engine mean time per output token",
+        "rtf": "response.created client receive to last audio packet divided by emitted audio duration"
+      },
+      "ttft_ms": 271.5992294251919,
+      "ttfp_ms": 271.5992294251919,
+      "audio_generation_ms": 2993.372,
+      "audio_duration_ms": 3320.0,
+      "response_created_to_first_text_ms": 0.198,
+      "response_created_to_first_audio_ms": 0.174,
+      "tpot_ms": 34.57760837461267,
+      "client_ttfp_ms": 279.047,
+      "client_audio_generation_ms": 3272.245,
+      "client_measurement_origin": {
+        "ttfp": "last input_audio_buffer.append client send before this response.created receive (after the previous response.created receive or after_s) to first audio packet",
+        "rtf": "last input_audio_buffer.append client send before this response.created receive (after the previous response.created receive or after_s) to last audio packet divided by emitted audio duration"
+      },
+      "rtf": 0.901618,
+      "client_rtf": 0.985616,
+      "stages": {
+        "0": {
+          "source": "engine_stage_metrics",
+          "output_unit_type": "text",
+          "output_token_count": 18,
+          "ttft_ms": 64.46552276611328,
+          "tpot_ms": 34.57760837461267,
+          "itls_ms": [
+            25.536272674798965,
+            59.76560339331627,
+            25.41610598564148,
+            9.894173592329025,
+            13.584893196821213,
+            25.787092745304108,
+            61.40953674912453,
+            27.002058923244476,
+            27.381233870983124,
+            63.17119672894478,
+            31.74450621008873,
+            12.70328089594841,
+            31.58234804868698,
+            69.10821422934532
+          ],
+          "inter_token_interval_ms": {
+            "count": 14,
+            "mean": 34.578,
+            "p50": 27.002,
+            "p95": 69.108,
+            "max": 69.108
+          }
+        },
+        "1": {
+          "source": "engine_stage_metrics",
+          "output_unit_type": "stream",
+          "output_unit_count": 84,
+          "ttfc_ms": 245.7137107849121,
+          "tpop_ms": 0.01305692336138557,
+          "icls_ms": [],
+          "inter_chunk_interval_ms": {
+            "count": 0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "stage0_tokens": {
+        "source": "engine_stage_metrics",
+        "output_unit_type": "text",
+        "output_token_count": 18,
+        "ttft_ms": 64.46552276611328,
+        "tpot_ms": 34.57760837461267,
+        "itls_ms": [
+          25.536272674798965,
+          59.76560339331627,
+          25.41610598564148,
+          9.894173592329025,
+          13.584893196821213,
+          25.787092745304108,
+          61.40953674912453,
+          27.002058923244476,
+          27.381233870983124,
+          63.17119672894478,
+          31.74450621008873,
+          12.70328089594841,
+          31.58234804868698,
+          69.10821422934532
+        ],
+        "inter_token_interval_ms": {
+          "count": 14,
+          "mean": 34.578,
+          "p50": 27.002,
+          "p95": 69.108,
+          "max": 69.108
+        }
+      },
+      "stage_metrics": {
+        "0": {
+          "num_tokens_in": 5802,
+          "num_tokens_out": 18,
+          "stage_gen_time_ms": 741.6082173585892,
+          "postprocess_time_ms": 0.0,
+          "audio_duration_s": 0.0,
+          "image_pixels": 0,
+          "output_unit_count": 18,
+          "serving_time_to_first_output_ms": 92.26632118225098,
+          "vllm_ttft_ms": 64.46552276611328,
+          "inter_output_latencies_ms": [
+            26.819229125976562,
+            60.25290489196777,
+            25.00152587890625,
+            7.436990737915039,
+            13.612747192382812,
+            26.935815811157227,
+            66.21980667114258,
+            22.62115478515625,
+            26.291847229003906,
+            63.58051300048828,
+            31.592130661010742,
+            10.096073150634766,
+            33.128976821899414,
+            69.01812553405762
+          ],
+          "inter_output_latency_ms": 34.471988677978516,
+          "vllm_itls_ms": [
+            25.536272674798965,
+            59.76560339331627,
+            25.41610598564148,
+            9.894173592329025,
+            13.584893196821213,
+            25.787092745304108,
+            61.40953674912453,
+            27.002058923244476,
+            27.381233870983124,
+            63.17119672894478,
+            31.74450621008873,
+            12.70328089594841,
+            31.58234804868698,
+            69.10821422934532
+          ],
+          "vllm_itl_ms": 34.57760837461267,
+          "vllm_tpot_ms": 34.57760837461267,
+          "stage_id": 0,
+          "final_output_type": null,
+          "finish_reason": "stop",
+          "rx_transfer_bytes": 0,
+          "rx_decode_time_ms": 0.0,
+          "rx_in_flight_time_ms": 0.0,
+          "audio_frames": 0,
+          "audio_sample_rate": 0,
+          "denoise_step_latency_ms": 0.0,
+          "output_unit_type": "text",
+          "image_time_to_first_output_ms": 0.0,
+          "time_per_output_unit_ms": 51.18238925933838,
+          "orchestrator_dispatch_wait_ms": 0.13479217886924744,
+          "orchestrator_dispatch_wait_max_ms": 0.051897019147872925,
+          "orchestrator_dispatch_batches": 3
+        },
+        "1": {
+          "num_tokens_in": 0,
+          "num_tokens_out": 84,
+          "stage_gen_time_ms": 216.43002703785896,
+          "postprocess_time_ms": 0.0,
+          "audio_duration_s": 0.0,
+          "image_pixels": 0,
+          "output_unit_count": 84,
+          "serving_time_to_first_output_ms": 245.7137107849121,
+          "vllm_ttft_ms": 44.60716247558594,
+          "inter_output_latencies_ms": [],
+          "inter_output_latency_ms": 0.0,
+          "vllm_itls_ms": [],
+          "vllm_itl_ms": 0.0,
+          "stage_id": 1,
+          "final_output_type": null,
+          "finish_reason": "stop",
+          "rx_transfer_bytes": 0,
+          "rx_decode_time_ms": 0.0,
+          "rx_in_flight_time_ms": 0.0,
+          "audio_frames": 0,
+          "audio_sample_rate": 0,
+          "denoise_step_latency_ms": 0.0,
+          "output_unit_type": "stream",
+          "image_time_to_first_output_ms": 0.0,
+          "time_per_output_unit_ms": 0.01305692336138557,
+          "orchestrator_dispatch_wait_ms": 0.03279373049736023,
+          "orchestrator_dispatch_wait_max_ms": 0.03279373049736023,
+          "orchestrator_dispatch_batches": 1
+        }
+      },
+      "busy_rtf": 0.541638,
+      "stall_ratio": 0.054152,
+      "server_generation_ms": 1798.238,
+      "server_turn_span_ms": 1978.021,
+      "server_stall_ms": 179.784,
+      "server_audio_ms": 3320.0,
+      "server_stats_final": true,
+      "server_missing_stage_ids": [],
+      "server_stage_ids": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "sample_id": "2",
+      "split": "PR_correction",
+      "session_id": "2",
+      "request_index": 0,
+      "response_id": "resp-duplex-ebdcfafb6c8c4dbba8ad66ceae53e060-0-ca0ea602",
+      "source": "server_request_start_and_client_receive",
+      "measurement_origin": {
+        "ttft": "accepted native-append start to first non-empty text output; pending turns keep the latest append before first output, so overlapping user speech shortens TTFT",
+        "ttfp": "accepted native-append start to first audio output; pending turns keep the latest append before first output, so overlapping user speech shortens TTFP",
+        "tpot": "Stage-0 engine mean time per output token",
+        "rtf": "response.created client receive to last audio packet divided by emitted audio duration"
+      },
+      "ttft_ms": 281.2870889902115,
+      "ttfp_ms": 281.2870889902115,
+      "audio_generation_ms": 3984.756,
+      "audio_duration_ms": 4720.0,
+      "response_created_to_first_text_ms": 0.267,
+      "response_created_to_first_audio_ms": 0.2,
+      "tpot_ms": 26.989056542515755,
+      "client_ttfp_ms": 289.287,
+      "client_audio_generation_ms": 4273.843,
+      "client_measurement_origin": {
+        "ttfp": "last input_audio_buffer.append client send before this response.created receive (after the previous response.created receive or after_s) to first audio packet",
+        "rtf": "last input_audio_buffer.append client send before this response.created receive (after the previous response.created receive or after_s) to last audio packet divided by emitted audio duration"
+      },
+      "rtf": 0.844228,
+      "client_rtf": 0.905475,
+      "stages": {
+        "0": {
+          "source": "engine_stage_metrics",
+          "output_unit_type": "text",
+          "output_token_count": 25,
+          "ttft_ms": 61.8128776550293,
+          "tpot_ms": 26.989056542515755,
+          "itls_ms": [
+            59.95459854602814,
+            22.8177011013031,
+            11.090762913227081,
+            13.415951281785965,
+            13.38452473282814,
+            61.39076128602028,
+            22.968698292970657,
+            13.574011623859406,
+            13.37353140115738,
+            57.43672698736191,
+            23.086722940206528,
+            11.0282301902771,
+            13.41724768280983,
+            13.363689184188843,
+            58.60535055398941,
+            23.244518786668777,
+            9.872175753116608,
+            13.39598000049591,
+            60.91019883751869,
+            23.449748754501343
+          ],
+          "inter_token_interval_ms": {
+            "count": 20,
+            "mean": 26.989,
+            "p50": 13.574,
+            "p95": 60.91,
+            "max": 61.391
+          }
+        },
+        "1": {
+          "source": "engine_stage_metrics",
+          "output_unit_type": "stream",
+          "output_unit_count": 120,
+          "ttfc_ms": 254.33969497680664,
+          "tpop_ms": 0.010895729064941406,
+          "icls_ms": [],
+          "inter_chunk_interval_ms": {
+            "count": 0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "stage0_tokens": {
+        "source": "engine_stage_metrics",
+        "output_unit_type": "text",
+        "output_token_count": 25,
+        "ttft_ms": 61.8128776550293,
+        "tpot_ms": 26.989056542515755,
+        "itls_ms": [
+          59.95459854602814,
+          22.8177011013031,
+          11.090762913227081,
+          13.415951281785965,
+          13.38452473282814,
+          61.39076128602028,
+          22.968698292970657,
+          13.574011623859406,
+          13.37353140115738,
+          57.43672698736191,
+          23.086722940206528,
+          11.0282301902771,
+          13.41724768280983,
+          13.363689184188843,
+          58.60535055398941,
+          23.244518786668777,
+          9.872175753116608,
+          13.39598000049591,
+          60.91019883751869,
+          23.449748754501343
+        ],
+        "inter_token_interval_ms": {
+          "count": 20,
+          "mean": 26.989,
+          "p50": 13.574,
+          "p95": 60.91,
+          "max": 61.391
+        }
+      },
+      "stage_metrics": {
+        "0": {
+          "num_tokens_in": 3500,
+          "num_tokens_out": 25,
+          "stage_gen_time_ms": 865.8755607903004,
+          "postprocess_time_ms": 0.0,
+          "audio_duration_s": 0.0,
+          "image_pixels": 0,
+          "output_unit_count": 25,
+          "serving_time_to_first_output_ms": 123.24857711791992,
+          "vllm_ttft_ms": 61.8128776550293,
+          "inter_output_latencies_ms": [
+            61.06257438659668,
+            22.62568473815918,
+            9.562253952026367,
+            13.354778289794922,
+            13.41867446899414,
+            62.49237060546875,
+            22.832632064819336,
+            11.92784309387207,
+            13.330221176147461,
+            58.32552909851074,
+            22.764205932617188,
+            9.443283081054688,
+            13.287067413330078,
+            13.50545883178711,
+            60.0433349609375,
+            22.83191680908203,
+            8.222579956054688,
+            13.384342193603516,
+            62.380075454711914,
+            24.67966079711914
+          ],
+          "inter_output_latency_ms": 26.973724365234375,
+          "vllm_itls_ms": [
+            59.95459854602814,
+            22.8177011013031,
+            11.090762913227081,
+            13.415951281785965,
+            13.38452473282814,
+            61.39076128602028,
+            22.968698292970657,
+            13.574011623859406,
+            13.37353140115738,
+            57.43672698736191,
+            23.086722940206528,
+            11.0282301902771,
+            13.41724768280983,
+            13.363689184188843,
+            58.60535055398941,
+            23.244518786668777,
+            9.872175753116608,
+            13.39598000049591,
+            60.91019883751869,
+            23.449748754501343
+          ],
+          "vllm_itl_ms": 26.989056542515755,
+          "vllm_tpot_ms": 26.989056542515755,
+          "stage_id": 0,
+          "final_output_type": null,
+          "finish_reason": "stop",
+          "rx_transfer_bytes": 0,
+          "rx_decode_time_ms": 0.0,
+          "rx_in_flight_time_ms": 0.0,
+          "audio_frames": 0,
+          "audio_sample_rate": 0,
+          "denoise_step_latency_ms": 0.0,
+          "output_unit_type": "text",
+          "image_time_to_first_output_ms": 0.0,
+          "time_per_output_unit_ms": 43.63727569580078,
+          "orchestrator_dispatch_wait_ms": 0.13802945613861084,
+          "orchestrator_dispatch_wait_max_ms": 0.058881938457489014,
+          "orchestrator_dispatch_batches": 3
+        },
+        "1": {
+          "num_tokens_in": 0,
+          "num_tokens_out": 120,
+          "stage_gen_time_ms": 299.4747571647167,
+          "postprocess_time_ms": 0.0,
+          "audio_duration_s": 0.0,
+          "image_pixels": 0,
+          "output_unit_count": 120,
+          "serving_time_to_first_output_ms": 254.33969497680664,
+          "vllm_ttft_ms": 69.57149505615234,
+          "inter_output_latencies_ms": [],
+          "inter_output_latency_ms": 0.0,
+          "vllm_itls_ms": [],
+          "vllm_itl_ms": 0.0,
+          "stage_id": 1,
+          "final_output_type": null,
+          "finish_reason": "stop",
+          "rx_transfer_bytes": 0,
+          "rx_decode_time_ms": 0.0,
+          "rx_in_flight_time_ms": 0.0,
+          "audio_frames": 0,
+          "audio_sample_rate": 0,
+          "denoise_step_latency_ms": 0.0,
+          "output_unit_type": "stream",
+          "image_time_to_first_output_ms": 0.0,
+          "time_per_output_unit_ms": 0.010895729064941406,
+          "orchestrator_dispatch_wait_ms": 0.02745911478996277,
+          "orchestrator_dispatch_wait_max_ms": 0.02745911478996277,
+          "orchestrator_dispatch_batches": 1
+        }
+      },
+      "busy_rtf": 0.264628,
+      "stall_ratio": 0.114698,
+      "server_generation_ms": 1249.044,
+      "server_turn_span_ms": 1790.419,
+      "server_stall_ms": 541.375,
+      "server_audio_ms": 4720.0,
+      "server_stats_final": true,
+      "server_missing_stage_ids": [],
+      "server_stage_ids": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "sample_id": "3",
+      "split": "PR_correction",
+      "session_id": "3",
+      "request_index": 0,
+      "response_id": "resp-duplex-8f9b31b3e59941e992bcae2901527df1-0-a1a142c8",
+      "source": "server_request_start_and_client_receive",
+      "measurement_origin": {
+        "ttft": "accepted native-append start to first non-empty text output; pending turns keep the latest append before first output, so overlapping user speech shortens TTFT",
+        "ttfp": "accepted native-append start to first audio output; pending turns keep the latest append before first output, so overlapping user speech shortens TTFP",
+        "tpot": "Stage-0 engine mean time per output token",
+        "rtf": "response.created client receive to last audio packet divided by emitted audio duration"
+      },
+      "ttft_ms": 309.56466868519783,
+      "ttfp_ms": 309.56466868519783,
+      "audio_generation_ms": 2392.622,
+      "audio_duration_ms": 2400.0,
+      "response_created_to_first_text_ms": 0.233,
+      "response_created_to_first_audio_ms": 0.2,
+      "tpot_ms": 12.371861562132835,
+      "client_ttfp_ms": 319.265,
+      "client_audio_generation_ms": 2711.687,
+      "client_measurement_origin": {
+        "ttfp": "last input_audio_buffer.append client send before this response.created receive (after the previous response.created receive or after_s) to first audio packet",
+        "rtf": "last input_audio_buffer.append client send before this response.created receive (after the previous response.created receive or after_s) to last audio packet divided by emitted audio duration"
+      },
+      "rtf": 0.996926,
+      "client_rtf": 1.12987,
+      "stages": {
+        "0": {
+          "source": "engine_stage_metrics",
+          "output_unit_type": "text",
+          "output_token_count": 12,
+          "ttft_ms": 112.39194869995117,
+          "tpot_ms": 12.371861562132835,
+          "itls_ms": [
+            11.34517416357994,
+            13.596642762422562,
+            12.250903993844986,
+            12.265514582395554,
+            12.248102575540543,
+            12.339849025011063,
+            12.361589819192886,
+            12.286502867937088,
+            11.372435837984085,
+            13.651899993419647
+          ],
+          "inter_token_interval_ms": {
+            "count": 10,
+            "mean": 12.372,
+            "p50": 12.266,
+            "p95": 13.652,
+            "max": 13.652
+          }
+        },
+        "1": {
+          "source": "engine_stage_metrics",
+          "output_unit_type": "stream",
+          "output_unit_count": 59,
+          "ttfc_ms": 293.7791347503662,
+          "tpop_ms": 0.005133450031280518,
+          "icls_ms": [],
+          "inter_chunk_interval_ms": {
+            "count": 0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "stage0_tokens": {
+        "source": "engine_stage_metrics",
+        "output_unit_type": "text",
+        "output_token_count": 12,
+        "ttft_ms": 112.39194869995117,
+        "tpot_ms": 12.371861562132835,
+        "itls_ms": [
+          11.34517416357994,
+          13.596642762422562,
+          12.250903993844986,
+          12.265514582395554,
+          12.248102575540543,
+          12.339849025011063,
+          12.361589819192886,
+          12.286502867937088,
+          11.372435837984085,
+          13.651899993419647
+        ],
+        "inter_token_interval_ms": {
+          "count": 10,
+          "mean": 12.372,
+          "p50": 12.266,
+          "p95": 13.652,
+          "max": 13.652
+        }
+      },
+      "stage_metrics": {
+        "0": {
+          "num_tokens_in": 3375,
+          "num_tokens_out": 12,
+          "stage_gen_time_ms": 353.63084077835083,
+          "postprocess_time_ms": 0.0,
+          "audio_duration_s": 0.0,
+          "image_pixels": 0,
+          "output_unit_count": 12,
+          "serving_time_to_first_output_ms": 123.6109733581543,
+          "vllm_ttft_ms": 112.39194869995117,
+          "inter_output_latencies_ms": [
+            7.844209671020508,
+            13.574600219726562,
+            14.420032501220703,
+            12.600183486938477,
+            9.676218032836914,
+            14.954090118408203,
+            9.752035140991211,
+            15.323638916015625,
+            8.004188537597656,
+            13.787031173706055
+          ],
+          "inter_output_latency_ms": 11.993622779846191,
+          "vllm_itls_ms": [
+            11.34517416357994,
+            13.596642762422562,
+            12.250903993844986,
+            12.265514582395554,
+            12.248102575540543,
+            12.339849025011063,
+            12.361589819192886,
+            12.286502867937088,
+            11.372435837984085,
+            13.651899993419647
+          ],
+          "vllm_itl_ms": 12.371861562132835,
+          "vllm_tpot_ms": 12.371861562132835,
+          "stage_id": 0,
+          "final_output_type": null,
+          "finish_reason": "stop",
+          "rx_transfer_bytes": 0,
+          "rx_decode_time_ms": 0.0,
+          "rx_in_flight_time_ms": 0.0,
+          "audio_frames": 0,
+          "audio_sample_rate": 0,
+          "denoise_step_latency_ms": 0.0,
+          "output_unit_type": "text",
+          "image_time_to_first_output_ms": 0.0,
+          "time_per_output_unit_ms": 10.970354080200195,
+          "orchestrator_dispatch_wait_ms": 0.10694190859794617,
+          "orchestrator_dispatch_wait_max_ms": 0.04538893699645996,
+          "orchestrator_dispatch_batches": 3
+        },
+        "1": {
+          "num_tokens_in": 0,
+          "num_tokens_out": 59,
+          "stage_gen_time_ms": 160.968367010355,
+          "postprocess_time_ms": 0.0,
+          "audio_duration_s": 0.0,
+          "image_pixels": 0,
+          "output_unit_count": 59,
+          "serving_time_to_first_output_ms": 293.7791347503662,
+          "vllm_ttft_ms": 77.10957527160645,
+          "inter_output_latencies_ms": [],
+          "inter_output_latency_ms": 0.0,
+          "vllm_itls_ms": [],
+          "vllm_itl_ms": 0.0,
+          "stage_id": 1,
+          "final_output_type": null,
+          "finish_reason": "stop",
+          "rx_transfer_bytes": 0,
+          "rx_decode_time_ms": 0.0,
+          "rx_in_flight_time_ms": 0.0,
+          "audio_frames": 0,
+          "audio_sample_rate": 0,
+          "denoise_step_latency_ms": 0.0,
+          "output_unit_type": "stream",
+          "image_time_to_first_output_ms": 0.0,
+          "time_per_output_unit_ms": 0.005133450031280518,
+          "orchestrator_dispatch_wait_ms": 0.029649585485458374,
+          "orchestrator_dispatch_wait_max_ms": 0.029649585485458374,
+          "orchestrator_dispatch_batches": 1
+        }
+      },
+      "busy_rtf": 1.289891,
+      "stall_ratio": 0.219707,
+      "server_generation_ms": 3095.738,
+      "server_turn_span_ms": 3623.035,
+      "server_stall_ms": 527.298,
+      "server_audio_ms": 2400.0,
+      "server_stats_final": true,
+      "server_missing_stage_ids": [],
+      "server_stage_ids": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "sample_id": "4",
+      "split": "PR_correction",
+      "session_id": "4",
+      "request_index": 0,
+      "response_id": "resp-duplex-520d2e536dc64ffc83602fb4f3ed3986-0-9c738958",
+      "source": "server_request_start_and_client_receive",
+      "measurement_origin": {
+        "ttft": "accepted native-append start to first non-empty text output; pending turns keep the latest append before first output, so overlapping user speech shortens TTFT",
+        "ttfp": "accepted native-append start to first audio output; pending turns keep the latest append before first output, so overlapping user speech shortens TTFP",
+        "tpot": "Stage-0 engine mean time per output token",
+        "rtf": "response.created client receive to last audio packet divided by emitted audio duration"
+      },
+      "ttft_ms": 1.0840818285942078,
+      "ttfp_ms": 1.0840818285942078,
+      "audio_generation_ms": 1178.874,
+      "audio_duration_ms": 3600.0,
+      "response_created_to_first_text_ms": 0.241,
+      "response_created_to_first_audio_ms": 0.212,
+      "tpot_ms": 12.482913977959576,
+      "client_ttfp_ms": 10.656,
+      "client_audio_generation_ms": 1189.317,
+      "client_measurement_origin": {
+        "ttfp": "last input_audio_buffer.append client send before this response.created receive (after the previous response.created receive or after_s) to first audio packet",
+        "rtf": "last input_audio_buffer.append client send before this response.created receive (after the previous response.created receive or after_s) to last audio packet divided by emitted audio duration"
+      },
+      "rtf": 0.327465,
+      "client_rtf": 0.330366,
+      "stages": {
+        "0": {
+          "source": "engine_stage_metrics",
+          "output_unit_type": "text",
+          "output_token_count": 21,
+          "ttft_ms": 70.60599327087402,
+          "tpot_ms": 12.482913977959576,
+          "itls_ms": [
+            11.159434914588928,
+            13.681672513484955,
+            12.659236788749695,
+            12.601777911186218,
+            12.749530375003815,
+            12.761488556861877,
+            9.932667016983032,
+            13.447370380163193,
+            13.500921428203583,
+            13.478070497512817,
+            9.912166744470596,
+            12.217044830322266,
+            13.484824448823929,
+            13.440415263175964,
+            13.48228007555008,
+            9.993337094783783,
+            13.707298785448074
+          ],
+          "inter_token_interval_ms": {
+            "count": 17,
+            "mean": 12.483,
+            "p50": 12.761,
+            "p95": 13.707,
+            "max": 13.707
+          }
+        },
+        "1": {
+          "source": "engine_stage_metrics",
+          "output_unit_type": "stream",
+          "output_unit_count": 91,
+          "ttfc_ms": 225.74281692504883,
+          "tpop_ms": 0.00827842288547092,
+          "icls_ms": [],
+          "inter_chunk_interval_ms": {
+            "count": 0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "stage0_tokens": {
+        "source": "engine_stage_metrics",
+        "output_unit_type": "text",
+        "output_token_count": 21,
+        "ttft_ms": 70.60599327087402,
+        "tpot_ms": 12.482913977959576,
+        "itls_ms": [
+          11.159434914588928,
+          13.681672513484955,
+          12.659236788749695,
+          12.601777911186218,
+          12.749530375003815,
+          12.761488556861877,
+          9.932667016983032,
+          13.447370380163193,
+          13.500921428203583,
+          13.478070497512817,
+          9.912166744470596,
+          12.217044830322266,
+          13.484824448823929,
+          13.440415263175964,
+          13.48228007555008,
+          9.993337094783783,
+          13.707298785448074
+        ],
+        "inter_token_interval_ms": {
+          "count": 17,
+          "mean": 12.483,
+          "p50": 12.761,
+          "p95": 13.707,
+          "max": 13.707
+        }
+      },
+      "stage_metrics": {
+        "0": {
+          "num_tokens_in": 4222,
+          "num_tokens_out": 21,
+          "stage_gen_time_ms": 508.31566378474236,
+          "postprocess_time_ms": 0.0,
+          "audio_duration_s": 0.0,
+          "image_pixels": 0,
+          "output_unit_count": 21,
+          "serving_time_to_first_output_ms": 81.52365684509277,
+          "vllm_ttft_ms": 70.60599327087402,
+          "inter_output_latencies_ms": [
+            7.925748825073242,
+            15.302181243896484,
+            10.94365119934082,
+            12.662410736083984,
+            12.668371200561523,
+            13.780593872070312,
+            9.358644485473633,
+            13.210535049438477,
+            13.567924499511719,
+            13.450145721435547,
+            11.282205581665039,
+            10.196447372436523,
+            13.376712799072266,
+            13.516902923583984,
+            15.121221542358398,
+            9.352684020996094,
+            13.607025146484375
+          ],
+          "inter_output_latency_ms": 12.313141542322496,
+          "vllm_itls_ms": [
+            11.159434914588928,
+            13.681672513484955,
+            12.659236788749695,
+            12.601777911186218,
+            12.749530375003815,
+            12.761488556861877,
+            9.932667016983032,
+            13.447370380163193,
+            13.500921428203583,
+            13.478070497512817,
+            9.912166744470596,
+            12.217044830322266,
+            13.484824448823929,
+            13.440415263175964,
+            13.48228007555008,
+            9.993337094783783,
+            13.707298785448074
+          ],
+          "vllm_itl_ms": 12.482913977959576,
+          "vllm_tpot_ms": 12.482913977959576,
+          "stage_id": 0,
+          "final_output_type": null,
+          "finish_reason": "stop",
+          "rx_transfer_bytes": 0,
+          "rx_decode_time_ms": 0.0,
+          "rx_in_flight_time_ms": 0.0,
+          "audio_frames": 0,
+          "audio_sample_rate": 0,
+          "denoise_step_latency_ms": 0.0,
+          "output_unit_type": "text",
+          "image_time_to_first_output_ms": 0.0,
+          "time_per_output_unit_ms": 11.553764343261719,
+          "orchestrator_dispatch_wait_ms": 0.11401623487472534,
+          "orchestrator_dispatch_wait_max_ms": 0.043973326683044434,
+          "orchestrator_dispatch_batches": 3
+        },
+        "1": {
+          "num_tokens_in": 0,
+          "num_tokens_out": 91,
+          "stage_gen_time_ms": 242.46007949113846,
+          "postprocess_time_ms": 0.0,
+          "audio_duration_s": 0.0,
+          "image_pixels": 0,
+          "output_unit_count": 91,
+          "serving_time_to_first_output_ms": 225.74281692504883,
+          "vllm_ttft_ms": 76.4620304107666,
+          "inter_output_latencies_ms": [],
+          "inter_output_latency_ms": 0.0,
+          "vllm_itls_ms": [],
+          "vllm_itl_ms": 0.0,
+          "stage_id": 1,
+          "final_output_type": null,
+          "finish_reason": "stop",
+          "rx_transfer_bytes": 0,
+          "rx_decode_time_ms": 0.0,
+          "rx_in_flight_time_ms": 0.0,
+          "audio_frames": 0,
+          "audio_sample_rate": 0,
+          "denoise_step_latency_ms": 0.0,
+          "output_unit_type": "stream",
+          "image_time_to_first_output_ms": 0.0,
+          "time_per_output_unit_ms": 0.00827842288547092,
+          "orchestrator_dispatch_wait_ms": 0.025395303964614868,
+          "orchestrator_dispatch_wait_max_ms": 0.025395303964614868,
+          "orchestrator_dispatch_batches": 1
+        }
+      },
+      "busy_rtf": 0.93418,
+      "stall_ratio": 0.152289,
+      "server_generation_ms": 3363.049,
+      "server_turn_span_ms": 3911.291,
+      "server_stall_ms": 548.242,
+      "server_audio_ms": 3600.0,
+      "server_stats_final": true,
+      "server_missing_stage_ids": [],
+      "server_stage_ids": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "duplex_session_metrics": [
+    {
+      "sample_id": "0",
+      "split": "PR_correction",
+      "session_id": "0",
+      "audio_turn_count": 1,
+      "ttft_ms": {
+        "count": 1,
+        "mean": 271.599,
+        "p50": 271.599,
+        "p99": 271.599
+      },
+      "ttfp_ms": {
+        "count": 1,
+        "mean": 271.599,
+        "p50": 271.599,
+        "p99": 271.599
+      },
+      "rtf": {
+        "count": 1,
+        "mean": 0.901618,
+        "p50": 0.901618,
+        "p99": 0.901618
+      },
+      "client_ttfp_ms": {
+        "count": 1,
+        "mean": 279.047,
+        "p50": 279.047,
+        "p99": 279.047
+      },
+      "client_rtf": {
+        "count": 1,
+        "mean": 0.985616,
+        "p50": 0.985616,
+        "p99": 0.985616
+      },
+      "busy_rtf": {
+        "count": 1,
+        "mean": 0.541638,
+        "p50": 0.541638,
+        "p99": 0.541638
+      },
+      "stall_ratio": {
+        "count": 1,
+        "mean": 0.054152,
+        "p50": 0.054152,
+        "p99": 0.054152
+      },
+      "server_stats_final_count": 1,
+      "tpot_ms": {
+        "count": 1,
+        "mean": 34.578,
+        "p50": 34.578,
+        "p99": 34.578
+      },
+      "stages": {
+        "0": {
+          "ttft_ms": {
+            "count": 1,
+            "mean": 64.466,
+            "p50": 64.466,
+            "p99": 64.466
+          },
+          "tpot_ms": {
+            "count": 1,
+            "mean": 34.578,
+            "p50": 34.578,
+            "p99": 34.578
+          }
+        },
+        "1": {
+          "ttfc_ms": {
+            "count": 1,
+            "mean": 245.714,
+            "p50": 245.714,
+            "p99": 245.714
+          },
+          "tpop_ms": {
+            "count": 1,
+            "mean": 0.013,
+            "p50": 0.013,
+            "p99": 0.013
+          }
+        }
+      },
+      "stream_ttft_ms": 15299.437,
+      "stream_ttfp_ms": 15299.413,
+      "stream_rtf": 5.509823,
+      "stream_audio_generation_ms": 18292.611,
+      "stream_audio_duration_ms": 3320.0,
+      "stream_measurement_origin": {
+        "ttft": "input stream start to first non-empty text delta",
+        "ttfp": "input stream start to first audio packet",
+        "rtf": "input stream start-to-last-audio receive time divided by total emitted audio duration; includes concurrent realtime input"
+      },
+      "server_stats": {
+        "dropped_turns": 0,
+        "dropped_spans": 0,
+        "stages": [
+          {
+            "stage_id": 0
+          },
+          {
+            "stage_id": 1
+          },
+          {
+            "stage_id": 2
+          }
+        ],
+        "turns": [
+          {
+            "epoch": 0,
+            "turn_id": 0,
+            "late_spans": 0,
+            "final": true,
+            "status": "done",
+            "response_ids": [
+              "resp-duplex-12af4440f8864e3ab613239bfe0d8bed-0-4a94c453"
+            ],
+            "chunks": [
+              {
+                "seq": 1,
+                "turn_seq": 1,
+                "submitted_ns": 43122206,
+                "done_ns": 122957043,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        47319709,
+                        75637334
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "turn_seq": 2,
+                "submitted_ns": 1046963550,
+                "done_ns": 1103413162,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        1051079150,
+                        52334012
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "turn_seq": 3,
+                "submitted_ns": 2039388412,
+                "done_ns": 2098035795,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        2043315817,
+                        54719978
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "turn_seq": 4,
+                "submitted_ns": 3040236611,
+                "done_ns": 3098152725,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        3044254001,
+                        53898724
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 5,
+                "turn_seq": 5,
+                "submitted_ns": 4038638274,
+                "done_ns": 4098050899,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        4042691095,
+                        55359804
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 6,
+                "turn_seq": 6,
+                "submitted_ns": 5037872772,
+                "done_ns": 5096899138,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        5041812204,
+                        55086934
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 7,
+                "turn_seq": 7,
+                "submitted_ns": 6037895068,
+                "done_ns": 6097174144,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        6041723542,
+                        55450602
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 8,
+                "turn_seq": 8,
+                "submitted_ns": 7040851876,
+                "done_ns": 7099828617,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        7045427059,
+                        54401558
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 9,
+                "turn_seq": 9,
+                "submitted_ns": 8042920594,
+                "done_ns": 8102533494,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        8047025524,
+                        55507970
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 10,
+                "turn_seq": 10,
+                "submitted_ns": 9043561858,
+                "done_ns": 9105217656,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        9047717472,
+                        57500184
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 11,
+                "turn_seq": 11,
+                "submitted_ns": 10046008692,
+                "done_ns": 10106748779,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        10050188607,
+                        56560172
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 12,
+                "turn_seq": 12,
+                "submitted_ns": 11048627079,
+                "done_ns": 11107638580,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        11052773098,
+                        54865482
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 13,
+                "turn_seq": 13,
+                "submitted_ns": 12048855840,
+                "done_ns": 12110461401,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        12053030035,
+                        57431366
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 14,
+                "turn_seq": 14,
+                "submitted_ns": 13047737098,
+                "done_ns": 13110737122,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        13051704055,
+                        59033067
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 15,
+                "turn_seq": 15,
+                "submitted_ns": 14045179348,
+                "done_ns": 14107990164,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        14049140228,
+                        58849936
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 16,
+                "turn_seq": 16,
+                "submitted_ns": 15041003435,
+                "done_ns": 15312237673,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        15045063619,
+                        59691783
+                      ],
+                      [
+                        15107661230,
+                        22625734
+                      ],
+                      [
+                        15133203825,
+                        56849865
+                      ],
+                      [
+                        15192892162,
+                        22576792
+                      ],
+                      [
+                        15218164664,
+                        7196317
+                      ],
+                      [
+                        15231791989,
+                        7154252
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        15245017705,
+                        9552786
+                      ],
+                      [
+                        15254860102,
+                        32086724
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        15289728866,
+                        22508807
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 17,
+                "turn_seq": 17,
+                "submitted_ns": 16042092557,
+                "done_ns": 16299188687,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        16046182893,
+                        57887373
+                      ],
+                      [
+                        16106909560,
+                        22945128
+                      ],
+                      [
+                        16134591657,
+                        56673028
+                      ],
+                      [
+                        16195403127,
+                        22862106
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        16227708248,
+                        11019391
+                      ],
+                      [
+                        16239000904,
+                        19223531
+                      ],
+                      [
+                        16258574347,
+                        18713522
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        16279724925,
+                        19463762
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 18,
+                "turn_seq": 18,
+                "submitted_ns": 17041831384,
+                "done_ns": 17311385581,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        17045957987,
+                        56946481
+                      ],
+                      [
+                        17107020077,
+                        23261995
+                      ],
+                      [
+                        17136810557,
+                        56654074
+                      ],
+                      [
+                        17197640545,
+                        27556679
+                      ],
+                      [
+                        17230483522,
+                        7416007
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        17244526272,
+                        10015340
+                      ],
+                      [
+                        17254891732,
+                        18691306
+                      ],
+                      [
+                        17273880852,
+                        18209687
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        17294316016,
+                        17069565
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 19,
+                "turn_seq": 19,
+                "submitted_ns": 18040282005,
+                "done_ns": 18302439455,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        18044329857,
+                        57499530
+                      ],
+                      [
+                        18104658475,
+                        28751112
+                      ],
+                      [
+                        18140442334,
+                        62075659
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        18211544948,
+                        9950841
+                      ],
+                      [
+                        18221789078,
+                        39998204
+                      ],
+                      [
+                        18262036495,
+                        17268577
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        18281234763,
+                        21204692
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "audio": [
+              {
+                "emitted_ns": 15314295665,
+                "duration_ms": 360.0,
+                "response_id": "resp-duplex-12af4440f8864e3ab613239bfe0d8bed-0-4a94c453"
+              },
+              {
+                "emitted_ns": 16301714634,
+                "duration_ms": 1000.0,
+                "response_id": "resp-duplex-12af4440f8864e3ab613239bfe0d8bed-0-4a94c453"
+              },
+              {
+                "emitted_ns": 17313321680,
+                "duration_ms": 1000.0,
+                "response_id": "resp-duplex-12af4440f8864e3ab613239bfe0d8bed-0-4a94c453"
+              },
+              {
+                "emitted_ns": 18304759954,
+                "duration_ms": 960.0,
+                "response_id": "resp-duplex-12af4440f8864e3ab613239bfe0d8bed-0-4a94c453"
+              }
+            ]
+          },
+          {
+            "epoch": 0,
+            "turn_id": 1,
+            "late_spans": 0,
+            "final": false,
+            "status": "open",
+            "response_ids": [],
+            "chunks": [
+              {
+                "seq": 20,
+                "turn_seq": 1,
+                "submitted_ns": 19039552289,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        19043525829,
+                        63053587
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 21,
+                "turn_seq": 2,
+                "submitted_ns": 20038474728,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        20042614602,
+                        67818667
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 22,
+                "turn_seq": 3,
+                "submitted_ns": 21039489458,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        21043879772,
+                        65452089
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 23,
+                "turn_seq": 4,
+                "submitted_ns": 22040335718,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        22044318398,
+                        66701844
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 24,
+                "turn_seq": 5,
+                "submitted_ns": 23038651741,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        23042982533,
+                        68025272
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 25,
+                "turn_seq": 6,
+                "submitted_ns": 24040746141,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        24044736428,
+                        66741391
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 26,
+                "turn_seq": 7,
+                "submitted_ns": 25038392429,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        25042534441,
+                        67987915
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 27,
+                "turn_seq": 8,
+                "submitted_ns": 26038781099,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        26064323811,
+                        153123581
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 28,
+                "turn_seq": 9,
+                "submitted_ns": 27038748372,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        27042176793,
+                        65461564
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 29,
+                "turn_seq": 10,
+                "submitted_ns": 28038825712,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        28042208527,
+                        64454591
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 30,
+                "turn_seq": 11,
+                "submitted_ns": 29041427832,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        29045505917,
+                        59884052
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 31,
+                "turn_seq": 12,
+                "submitted_ns": 30059232301,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        30061619341,
+                        24025128
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 32,
+                "turn_seq": 13,
+                "submitted_ns": 30061862479,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        30088497137,
+                        22556675
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 33,
+                "turn_seq": 14,
+                "submitted_ns": 31060650947,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        31063022868,
+                        26668186
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 34,
+                "turn_seq": 15,
+                "submitted_ns": 32062377723,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        32066367453,
+                        24227856
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "audio": []
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "2",
+      "split": "PR_correction",
+      "session_id": "2",
+      "audio_turn_count": 1,
+      "ttft_ms": {
+        "count": 1,
+        "mean": 281.287,
+        "p50": 281.287,
+        "p99": 281.287
+      },
+      "ttfp_ms": {
+        "count": 1,
+        "mean": 281.287,
+        "p50": 281.287,
+        "p99": 281.287
+      },
+      "rtf": {
+        "count": 1,
+        "mean": 0.844228,
+        "p50": 0.844228,
+        "p99": 0.844228
+      },
+      "client_ttfp_ms": {
+        "count": 1,
+        "mean": 289.287,
+        "p50": 289.287,
+        "p99": 289.287
+      },
+      "client_rtf": {
+        "count": 1,
+        "mean": 0.905475,
+        "p50": 0.905475,
+        "p99": 0.905475
+      },
+      "busy_rtf": {
+        "count": 1,
+        "mean": 0.264628,
+        "p50": 0.264628,
+        "p99": 0.264628
+      },
+      "stall_ratio": {
+        "count": 1,
+        "mean": 0.114698,
+        "p50": 0.114698,
+        "p99": 0.114698
+      },
+      "server_stats_final_count": 1,
+      "tpot_ms": {
+        "count": 1,
+        "mean": 26.989,
+        "p50": 26.989,
+        "p99": 26.989
+      },
+      "stages": {
+        "0": {
+          "ttft_ms": {
+            "count": 1,
+            "mean": 61.813,
+            "p50": 61.813,
+            "p99": 61.813
+          },
+          "tpot_ms": {
+            "count": 1,
+            "mean": 26.989,
+            "p50": 26.989,
+            "p99": 26.989
+          }
+        },
+        "1": {
+          "ttfc_ms": {
+            "count": 1,
+            "mean": 254.34,
+            "p50": 254.34,
+            "p99": 254.34
+          },
+          "tpop_ms": {
+            "count": 1,
+            "mean": 0.011,
+            "p50": 0.011,
+            "p99": 0.011
+          }
+        }
+      },
+      "stream_ttft_ms": 5319.419,
+      "stream_ttfp_ms": 5319.352,
+      "stream_rtf": 1.971167,
+      "stream_audio_generation_ms": 9303.908,
+      "stream_audio_duration_ms": 4720.0,
+      "stream_measurement_origin": {
+        "ttft": "input stream start to first non-empty text delta",
+        "ttfp": "input stream start to first audio packet",
+        "rtf": "input stream start-to-last-audio receive time divided by total emitted audio duration; includes concurrent realtime input"
+      },
+      "server_stats": {
+        "dropped_turns": 0,
+        "dropped_spans": 0,
+        "stages": [
+          {
+            "stage_id": 0
+          },
+          {
+            "stage_id": 1
+          },
+          {
+            "stage_id": 2
+          }
+        ],
+        "turns": [
+          {
+            "epoch": 0,
+            "turn_id": 0,
+            "late_spans": 0,
+            "final": true,
+            "status": "done",
+            "response_ids": [
+              "resp-duplex-ebdcfafb6c8c4dbba8ad66ceae53e060-0-ca0ea602"
+            ],
+            "chunks": [
+              {
+                "seq": 1,
+                "turn_seq": 1,
+                "submitted_ns": 44981453,
+                "done_ns": 180742464,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        57279467,
+                        123462997
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "turn_seq": 2,
+                "submitted_ns": 1064818279,
+                "done_ns": 1207160874,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        1117934115,
+                        89226759
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "turn_seq": 3,
+                "submitted_ns": 2063180216,
+                "done_ns": 2150368294,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        2096831545,
+                        53536749
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "turn_seq": 4,
+                "submitted_ns": 3052836934,
+                "done_ns": 3109800316,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        3091514337,
+                        18285979
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 5,
+                "turn_seq": 5,
+                "submitted_ns": 4056436865,
+                "done_ns": 4144908110,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        4091552857,
+                        53355253
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 6,
+                "turn_seq": 6,
+                "submitted_ns": 5050268175,
+                "done_ns": 5330502119,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        5092810595,
+                        18890320
+                      ],
+                      [
+                        5117274597,
+                        54383865
+                      ],
+                      [
+                        5174526872,
+                        19946211
+                      ],
+                      [
+                        5198436966,
+                        7124921
+                      ],
+                      [
+                        5211959587,
+                        7018225
+                      ],
+                      [
+                        5225407039,
+                        6954902
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        5237719453,
+                        9458133
+                      ],
+                      [
+                        5247453182,
+                        36434929
+                      ],
+                      [
+                        5284115349,
+                        20614881
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        5307974762,
+                        22527357
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 7,
+                "turn_seq": 7,
+                "submitted_ns": 6049045190,
+                "done_ns": 6294730555,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        6092855702,
+                        19392426
+                      ],
+                      [
+                        6118498941,
+                        55139912
+                      ],
+                      [
+                        6176474109,
+                        20132876
+                      ],
+                      [
+                        6203049095,
+                        7129858
+                      ],
+                      [
+                        6216565600,
+                        6986624
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        6228831682,
+                        9601931
+                      ],
+                      [
+                        6238664543,
+                        18591341
+                      ],
+                      [
+                        6257464159,
+                        18245170
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        6277639091,
+                        17091464
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 8,
+                "turn_seq": 8,
+                "submitted_ns": 7046054515,
+                "done_ns": 7299909542,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        7090557900,
+                        19509563
+                      ],
+                      [
+                        7115467900,
+                        52030436
+                      ],
+                      [
+                        7170311716,
+                        20270495
+                      ],
+                      [
+                        7194516751,
+                        7092572
+                      ],
+                      [
+                        7208016146,
+                        7009739
+                      ],
+                      [
+                        7221352868,
+                        7036804
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        7233601702,
+                        9610487
+                      ],
+                      [
+                        7243521319,
+                        18561956
+                      ],
+                      [
+                        7262397457,
+                        18307936
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        7282641771,
+                        17267771
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 9,
+                "turn_seq": 9,
+                "submitted_ns": 8048783199,
+                "done_ns": 8284813734,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        8093227808,
+                        19623148
+                      ],
+                      [
+                        8117057069,
+                        54399207
+                      ],
+                      [
+                        8174276759,
+                        20423539
+                      ],
+                      [
+                        8197387304,
+                        7183280
+                      ],
+                      [
+                        8210924761,
+                        7041496
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        8223225283,
+                        9897391
+                      ],
+                      [
+                        8233531917,
+                        18440653
+                      ],
+                      [
+                        8252223705,
+                        18184087
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        8274545728,
+                        10268006
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 10,
+                "turn_seq": 10,
+                "submitted_ns": 9048876103,
+                "done_ns": 9312764372,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        9097252739,
+                        19875413
+                      ],
+                      [
+                        9122118091,
+                        55919239
+                      ],
+                      [
+                        9180859663,
+                        20626796
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        9210688830,
+                        10109728
+                      ],
+                      [
+                        9221103225,
+                        45383511
+                      ],
+                      [
+                        9266756969,
+                        23526415
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        9294853051,
+                        17911321
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "audio": [
+              {
+                "emitted_ns": 5333164150,
+                "duration_ms": 640.0,
+                "response_id": "resp-duplex-ebdcfafb6c8c4dbba8ad66ceae53e060-0-ca0ea602"
+              },
+              {
+                "emitted_ns": 6296621170,
+                "duration_ms": 1000.0,
+                "response_id": "resp-duplex-ebdcfafb6c8c4dbba8ad66ceae53e060-0-ca0ea602"
+              },
+              {
+                "emitted_ns": 7301763756,
+                "duration_ms": 1000.0,
+                "response_id": "resp-duplex-ebdcfafb6c8c4dbba8ad66ceae53e060-0-ca0ea602"
+              },
+              {
+                "emitted_ns": 8286748316,
+                "duration_ms": 1000.0,
+                "response_id": "resp-duplex-ebdcfafb6c8c4dbba8ad66ceae53e060-0-ca0ea602"
+              },
+              {
+                "emitted_ns": 9315110377,
+                "duration_ms": 1080.0,
+                "response_id": "resp-duplex-ebdcfafb6c8c4dbba8ad66ceae53e060-0-ca0ea602"
+              }
+            ]
+          },
+          {
+            "epoch": 0,
+            "turn_id": 1,
+            "late_spans": 0,
+            "final": false,
+            "status": "open",
+            "response_ids": [],
+            "chunks": [
+              {
+                "seq": 11,
+                "turn_seq": 1,
+                "submitted_ns": 10051080971,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        10099962867,
+                        21651831
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 12,
+                "turn_seq": 2,
+                "submitted_ns": 11053356736,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        11101462860,
+                        24504715
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 13,
+                "turn_seq": 3,
+                "submitted_ns": 12058133479,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        12102974730,
+                        62904531
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 14,
+                "turn_seq": 4,
+                "submitted_ns": 13057315657,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        13105118264,
+                        64007997
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 15,
+                "turn_seq": 5,
+                "submitted_ns": 14049869012,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        14105054096,
+                        62765165
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 16,
+                "turn_seq": 6,
+                "submitted_ns": 15047601544,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        15102812984,
+                        24315440
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 17,
+                "turn_seq": 7,
+                "submitted_ns": 16044248811,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        16098271219,
+                        22625734
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 18,
+                "turn_seq": 8,
+                "submitted_ns": 17045028407,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        17097519549,
+                        22945128
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 19,
+                "turn_seq": 9,
+                "submitted_ns": 18050579405,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        18097630066,
+                        23261995
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 20,
+                "turn_seq": 10,
+                "submitted_ns": 19048939279,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        19095268464,
+                        28751112
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 21,
+                "turn_seq": 11,
+                "submitted_ns": 20047663360,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        20102583530,
+                        78651895
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 22,
+                "turn_seq": 12,
+                "submitted_ns": 21044191755,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        21106489447,
+                        30578415
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 23,
+                "turn_seq": 13,
+                "submitted_ns": 22046607789,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        22105328392,
+                        32590839
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 24,
+                "turn_seq": 14,
+                "submitted_ns": 23046674906,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        23107085071,
+                        75448995
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 25,
+                "turn_seq": 15,
+                "submitted_ns": 24044996998,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        24104648439,
+                        78789482
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 26,
+                "turn_seq": 16,
+                "submitted_ns": 25050722700,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        25105106275,
+                        77312028
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 27,
+                "turn_seq": 17,
+                "submitted_ns": 26976314853,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        26980984924,
+                        68479395
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 28,
+                "turn_seq": 18,
+                "submitted_ns": 26979396710,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        27054933800,
+                        153123581
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 29,
+                "turn_seq": 19,
+                "submitted_ns": 27977686237,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        27988054750,
+                        32601142
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 30,
+                "turn_seq": 20,
+                "submitted_ns": 28978340619,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        28980546853,
+                        23055262
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "audio": []
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "3",
+      "split": "PR_correction",
+      "session_id": "3",
+      "audio_turn_count": 1,
+      "ttft_ms": {
+        "count": 1,
+        "mean": 309.565,
+        "p50": 309.565,
+        "p99": 309.565
+      },
+      "ttfp_ms": {
+        "count": 1,
+        "mean": 309.565,
+        "p50": 309.565,
+        "p99": 309.565
+      },
+      "rtf": {
+        "count": 1,
+        "mean": 0.996926,
+        "p50": 0.996926,
+        "p99": 0.996926
+      },
+      "client_ttfp_ms": {
+        "count": 1,
+        "mean": 319.265,
+        "p50": 319.265,
+        "p99": 319.265
+      },
+      "client_rtf": {
+        "count": 1,
+        "mean": 1.12987,
+        "p50": 1.12987,
+        "p99": 1.12987
+      },
+      "busy_rtf": {
+        "count": 1,
+        "mean": 1.289891,
+        "p50": 1.289891,
+        "p99": 1.289891
+      },
+      "stall_ratio": {
+        "count": 1,
+        "mean": 0.219707,
+        "p50": 0.219707,
+        "p99": 0.219707
+      },
+      "server_stats_final_count": 1,
+      "tpot_ms": {
+        "count": 1,
+        "mean": 12.372,
+        "p50": 12.372,
+        "p99": 12.372
+      },
+      "stages": {
+        "0": {
+          "ttft_ms": {
+            "count": 1,
+            "mean": 112.392,
+            "p50": 112.392,
+            "p99": 112.392
+          },
+          "tpot_ms": {
+            "count": 1,
+            "mean": 12.372,
+            "p50": 12.372,
+            "p99": 12.372
+          }
+        },
+        "1": {
+          "ttfc_ms": {
+            "count": 1,
+            "mean": 293.779,
+            "p50": 293.779,
+            "p99": 293.779
+          },
+          "tpop_ms": {
+            "count": 1,
+            "mean": 0.005,
+            "p50": 0.005,
+            "p99": 0.005
+          }
+        }
+      },
+      "stream_ttft_ms": 19340.111,
+      "stream_ttfp_ms": 19340.078,
+      "stream_rtf": 9.055208,
+      "stream_audio_generation_ms": 21732.5,
+      "stream_audio_duration_ms": 2400.0,
+      "stream_measurement_origin": {
+        "ttft": "input stream start to first non-empty text delta",
+        "ttfp": "input stream start to first audio packet",
+        "rtf": "input stream start-to-last-audio receive time divided by total emitted audio duration; includes concurrent realtime input"
+      },
+      "server_stats": {
+        "dropped_turns": 0,
+        "dropped_spans": 0,
+        "stages": [
+          {
+            "stage_id": 0
+          },
+          {
+            "stage_id": 1
+          },
+          {
+            "stage_id": 2
+          }
+        ],
+        "turns": [
+          {
+            "epoch": 0,
+            "turn_id": 0,
+            "late_spans": 0,
+            "final": true,
+            "status": "done",
+            "response_ids": [
+              "resp-duplex-8f9b31b3e59941e992bcae2901527df1-0-a1a142c8"
+            ],
+            "chunks": [
+              {
+                "seq": 1,
+                "turn_seq": 1,
+                "submitted_ns": 36637664,
+                "done_ns": 138519279,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        87681867,
+                        50837412
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "turn_seq": 2,
+                "submitted_ns": 1037521547,
+                "done_ns": 1097539971,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        1045965332,
+                        51574639
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "turn_seq": 3,
+                "submitted_ns": 2039504785,
+                "done_ns": 2196637522,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        2080652101,
+                        115985421
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "turn_seq": 4,
+                "submitted_ns": 3039472046,
+                "done_ns": 3103274776,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        3048890911,
+                        54383865
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 5,
+                "turn_seq": 5,
+                "submitted_ns": 4035989899,
+                "done_ns": 4105255167,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        4050115255,
+                        55139912
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 6,
+                "turn_seq": 6,
+                "submitted_ns": 5034614339,
+                "done_ns": 5099114650,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        5047084214,
+                        52030436
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 7,
+                "turn_seq": 7,
+                "submitted_ns": 6038267407,
+                "done_ns": 6103072590,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        6048673383,
+                        54399207
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 8,
+                "turn_seq": 8,
+                "submitted_ns": 7039656032,
+                "done_ns": 7109653644,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        7053734405,
+                        55919239
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 9,
+                "turn_seq": 9,
+                "submitted_ns": 8040525642,
+                "done_ns": 8112658505,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        8058604838,
+                        54053667
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 10,
+                "turn_seq": 10,
+                "submitted_ns": 9038380003,
+                "done_ns": 9112815306,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        9060426112,
+                        52389194
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 11,
+                "turn_seq": 11,
+                "submitted_ns": 10022157704,
+                "done_ns": 10097495575,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        10034591044,
+                        62904531
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 12,
+                "turn_seq": 12,
+                "submitted_ns": 11031902218,
+                "done_ns": 11100742575,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        11036734578,
+                        64007997
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 13,
+                "turn_seq": 13,
+                "submitted_ns": 12031752421,
+                "done_ns": 12099435575,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        12036670410,
+                        62765165
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 14,
+                "turn_seq": 14,
+                "submitted_ns": 13034995921,
+                "done_ns": 13135775453,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        13061759304,
+                        74016149
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 15,
+                "turn_seq": 15,
+                "submitted_ns": 14047230054,
+                "done_ns": 14112279993,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        14055430128,
+                        56849865
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 16,
+                "turn_seq": 16,
+                "submitted_ns": 15042179235,
+                "done_ns": 15113490988,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        15056817960,
+                        56673028
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 17,
+                "turn_seq": 17,
+                "submitted_ns": 16045432002,
+                "done_ns": 16115690934,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        16059036860,
+                        56654074
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 18,
+                "turn_seq": 18,
+                "submitted_ns": 17043689609,
+                "done_ns": 17124744296,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        17062668637,
+                        62075659
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 19,
+                "turn_seq": 19,
+                "submitted_ns": 18040929390,
+                "done_ns": 18257086083,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        18118257005,
+                        138829078
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 20,
+                "turn_seq": 20,
+                "submitted_ns": 19040974454,
+                "done_ns": 19349724750,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        19073136282,
+                        79028880
+                      ],
+                      [
+                        19156147793,
+                        7358954
+                      ],
+                      [
+                        19169907897,
+                        7195239
+                      ],
+                      [
+                        19182222804,
+                        7131406
+                      ],
+                      [
+                        19194492239,
+                        7127432
+                      ],
+                      [
+                        19206731166,
+                        7136345
+                      ],
+                      [
+                        19219013770,
+                        7194083
+                      ],
+                      [
+                        19231380541,
+                        7188829
+                      ],
+                      [
+                        19243697893,
+                        7157921
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        19260670340,
+                        10232540
+                      ],
+                      [
+                        19271197599,
+                        36809434
+                      ],
+                      [
+                        19308280941,
+                        26599735
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        19337493081,
+                        12231669
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 21,
+                "turn_seq": 21,
+                "submitted_ns": 20039657738,
+                "done_ns": 21739497829,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        20077430569,
+                        75585552
+                      ],
+                      [
+                        20157045211,
+                        7338522
+                      ],
+                      [
+                        20170755403,
+                        7280489
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        20184657138,
+                        9762154
+                      ],
+                      [
+                        20194758472,
+                        35838845
+                      ],
+                      [
+                        20230863853,
+                        35695785
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        20269142567,
+                        1470355262
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 22,
+                "turn_seq": 22,
+                "submitted_ns": 21022118719,
+                "done_ns": 21114150380,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        21038701385,
+                        75448995
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "audio": [
+              {
+                "emitted_ns": 19352200064,
+                "duration_ms": 840.0,
+                "response_id": "resp-duplex-8f9b31b3e59941e992bcae2901527df1-0-a1a142c8"
+              },
+              {
+                "emitted_ns": 21742078199,
+                "duration_ms": 1560.0,
+                "response_id": "resp-duplex-8f9b31b3e59941e992bcae2901527df1-0-a1a142c8"
+              }
+            ]
+          },
+          {
+            "epoch": 0,
+            "turn_id": 1,
+            "late_spans": 0,
+            "final": false,
+            "status": "open",
+            "response_ids": [],
+            "chunks": [
+              {
+                "seq": 23,
+                "turn_seq": 1,
+                "submitted_ns": 22029954862,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        22036264753,
+                        78789482
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 24,
+                "turn_seq": 2,
+                "submitted_ns": 23029653957,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        23036722589,
+                        77312028
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 25,
+                "turn_seq": 3,
+                "submitted_ns": 24031286308,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        24036776584,
+                        60973770
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 26,
+                "turn_seq": 4,
+                "submitted_ns": 25041825152,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        25064244129,
+                        75429566
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 27,
+                "turn_seq": 5,
+                "submitted_ns": 26044226972,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        26047798555,
+                        64552302
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 28,
+                "turn_seq": 6,
+                "submitted_ns": 27043060271,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        27046649849,
+                        63425508
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 29,
+                "turn_seq": 7,
+                "submitted_ns": 28044175108,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        28048014681,
+                        65618071
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 30,
+                "turn_seq": 8,
+                "submitted_ns": 29043828629,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        29047310224,
+                        59993853
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 31,
+                "turn_seq": 9,
+                "submitted_ns": 30058138776,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        30060246038,
+                        22635890
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 32,
+                "turn_seq": 10,
+                "submitted_ns": 30060589767,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        30085557467,
+                        21936533
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 33,
+                "turn_seq": 11,
+                "submitted_ns": 31059439856,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        31061388773,
+                        27179493
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 34,
+                "turn_seq": 12,
+                "submitted_ns": 32060466787,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        32062707177,
+                        25260532
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "audio": []
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "4",
+      "split": "PR_correction",
+      "session_id": "4",
+      "audio_turn_count": 1,
+      "ttft_ms": {
+        "count": 1,
+        "mean": 1.084,
+        "p50": 1.084,
+        "p99": 1.084
+      },
+      "ttfp_ms": {
+        "count": 1,
+        "mean": 1.084,
+        "p50": 1.084,
+        "p99": 1.084
+      },
+      "rtf": {
+        "count": 1,
+        "mean": 0.327465,
+        "p50": 0.327465,
+        "p99": 0.327465
+      },
+      "client_ttfp_ms": {
+        "count": 1,
+        "mean": 10.656,
+        "p50": 10.656,
+        "p99": 10.656
+      },
+      "client_rtf": {
+        "count": 1,
+        "mean": 0.330366,
+        "p50": 0.330366,
+        "p99": 0.330366
+      },
+      "busy_rtf": {
+        "count": 1,
+        "mean": 0.93418,
+        "p50": 0.93418,
+        "p99": 0.93418
+      },
+      "stall_ratio": {
+        "count": 1,
+        "mean": 0.152289,
+        "p50": 0.152289,
+        "p99": 0.152289
+      },
+      "server_stats_final_count": 1,
+      "tpot_ms": {
+        "count": 1,
+        "mean": 12.483,
+        "p50": 12.483,
+        "p99": 12.483
+      },
+      "stages": {
+        "0": {
+          "ttft_ms": {
+            "count": 1,
+            "mean": 70.606,
+            "p50": 70.606,
+            "p99": 70.606
+          },
+          "tpot_ms": {
+            "count": 1,
+            "mean": 12.483,
+            "p50": 12.483,
+            "p99": 12.483
+          }
+        },
+        "1": {
+          "ttfc_ms": {
+            "count": 1,
+            "mean": 225.743,
+            "p50": 225.743,
+            "p99": 225.743
+          },
+          "tpop_ms": {
+            "count": 1,
+            "mean": 0.008,
+            "p50": 0.008,
+            "p99": 0.008
+          }
+        }
+      },
+      "stream_ttft_ms": 12045.37,
+      "stream_ttfp_ms": 12045.341,
+      "stream_rtf": 3.673334,
+      "stream_audio_generation_ms": 13224.002,
+      "stream_audio_duration_ms": 3600.0,
+      "stream_measurement_origin": {
+        "ttft": "input stream start to first non-empty text delta",
+        "ttfp": "input stream start to first audio packet",
+        "rtf": "input stream start-to-last-audio receive time divided by total emitted audio duration; includes concurrent realtime input"
+      },
+      "server_stats": {
+        "dropped_turns": 0,
+        "dropped_spans": 0,
+        "stages": [
+          {
+            "stage_id": 0
+          },
+          {
+            "stage_id": 1
+          },
+          {
+            "stage_id": 2
+          }
+        ],
+        "turns": [
+          {
+            "epoch": 0,
+            "turn_id": 0,
+            "late_spans": 0,
+            "final": true,
+            "status": "done",
+            "response_ids": [
+              "resp-duplex-520d2e536dc64ffc83602fb4f3ed3986-0-9c738958"
+            ],
+            "chunks": [
+              {
+                "seq": 1,
+                "turn_seq": 1,
+                "submitted_ns": 22339927,
+                "done_ns": 825427253,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        26381075,
+                        799046178
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 2,
+                "turn_seq": 2,
+                "submitted_ns": 1028171826,
+                "done_ns": 1101812475,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        1051263297,
+                        50549178
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 3,
+                "turn_seq": 3,
+                "submitted_ns": 2029906470,
+                "done_ns": 2128230885,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        2039004126,
+                        89226759
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 4,
+                "turn_seq": 4,
+                "submitted_ns": 3035087608,
+                "done_ns": 3127972976,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        3077135564,
+                        50837412
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 5,
+                "turn_seq": 5,
+                "submitted_ns": 4046673096,
+                "done_ns": 4107972907,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        4089766402,
+                        18206505
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 6,
+                "turn_seq": 6,
+                "submitted_ns": 5048338321,
+                "done_ns": 5186091219,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        5070105798,
+                        115985421
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 7,
+                "turn_seq": 7,
+                "submitted_ns": 6056044623,
+                "done_ns": 6115543094,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        6095596883,
+                        19946211
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 8,
+                "turn_seq": 8,
+                "submitted_ns": 7052840531,
+                "done_ns": 7117676996,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        7097544120,
+                        20132876
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 9,
+                "turn_seq": 9,
+                "submitted_ns": 8052673126,
+                "done_ns": 8111652222,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        8091381727,
+                        20270495
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 10,
+                "turn_seq": 10,
+                "submitted_ns": 9056051231,
+                "done_ns": 9115770309,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        9095346770,
+                        20423539
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 11,
+                "turn_seq": 11,
+                "submitted_ns": 10052717072,
+                "done_ns": 12050832251,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        10101929674,
+                        20626796
+                      ],
+                      [
+                        10126544759,
+                        7170071
+                      ],
+                      [
+                        10140126422,
+                        7269229
+                      ],
+                      [
+                        10152523466,
+                        7531979
+                      ],
+                      [
+                        10165174571,
+                        7482441
+                      ],
+                      [
+                        10177808050,
+                        7599124
+                      ],
+                      [
+                        10190558715,
+                        7609299
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        10211717515,
+                        9716101
+                      ],
+                      [
+                        10221707361,
+                        36941311
+                      ],
+                      [
+                        10258941316,
+                        19449582
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        10281823901,
+                        1769008350
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 12,
+                "turn_seq": 12,
+                "submitted_ns": 11052603360,
+                "done_ns": 12069419568,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        11104929740,
+                        21356215
+                      ],
+                      [
+                        11128962354,
+                        7254289
+                      ],
+                      [
+                        11142548382,
+                        7116394
+                      ],
+                      [
+                        11156062658,
+                        7102229
+                      ],
+                      [
+                        11169528246,
+                        7114157
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        11182807115,
+                        9630727
+                      ],
+                      [
+                        11192733479,
+                        18432963
+                      ],
+                      [
+                        11211415788,
+                        18203149
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        12052145356,
+                        17274212
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 13,
+                "turn_seq": 13,
+                "submitted_ns": 12052352136,
+                "done_ns": 12262279846,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        12105061167,
+                        20499354
+                      ],
+                      [
+                        12128211724,
+                        7258709
+                      ],
+                      [
+                        12140557009,
+                        7130735
+                      ],
+                      [
+                        12154053625,
+                        7119137
+                      ],
+                      [
+                        12167554328,
+                        7058407
+                      ],
+                      [
+                        12180996497,
+                        7098521
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        12195915564,
+                        9659559
+                      ],
+                      [
+                        12205877754,
+                        18463350
+                      ],
+                      [
+                        12224578183,
+                        18072450
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        12244185832,
+                        18094014
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 14,
+                "turn_seq": 14,
+                "submitted_ns": 13037679393,
+                "done_ns": 13229383738,
+                "complete": true,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        13091110732,
+                        20941567
+                      ],
+                      [
+                        13114741262,
+                        7302099
+                      ],
+                      [
+                        13128515288,
+                        7235013
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 1,
+                    "spans": [
+                      [
+                        13141645282,
+                        9759406
+                      ],
+                      [
+                        13151663483,
+                        36626187
+                      ],
+                      [
+                        13188540226,
+                        18584113
+                      ]
+                    ]
+                  },
+                  {
+                    "stage_id": 2,
+                    "spans": [
+                      [
+                        13209540711,
+                        19843027
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "audio": [
+              {
+                "emitted_ns": 12054995970,
+                "duration_ms": 600.0,
+                "response_id": "resp-duplex-520d2e536dc64ffc83602fb4f3ed3986-0-9c738958"
+              },
+              {
+                "emitted_ns": 12074370672,
+                "duration_ms": 1000.0,
+                "response_id": "resp-duplex-520d2e536dc64ffc83602fb4f3ed3986-0-9c738958"
+              },
+              {
+                "emitted_ns": 12264165923,
+                "duration_ms": 1000.0,
+                "response_id": "resp-duplex-520d2e536dc64ffc83602fb4f3ed3986-0-9c738958"
+              },
+              {
+                "emitted_ns": 13231464891,
+                "duration_ms": 1000.0,
+                "response_id": "resp-duplex-520d2e536dc64ffc83602fb4f3ed3986-0-9c738958"
+              }
+            ]
+          },
+          {
+            "epoch": 0,
+            "turn_id": 1,
+            "late_spans": 0,
+            "final": false,
+            "status": "open",
+            "response_ids": [],
+            "chunks": [
+              {
+                "seq": 15,
+                "turn_seq": 1,
+                "submitted_ns": 14044283894,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        14094320069,
+                        21058876
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 16,
+                "turn_seq": 2,
+                "submitted_ns": 15042286323,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        15093022367,
+                        21060133
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 17,
+                "turn_seq": 3,
+                "submitted_ns": 16044378128,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        16051213001,
+                        74016149
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 18,
+                "turn_seq": 4,
+                "submitted_ns": 17058717938,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        17104572162,
+                        22576792
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 19,
+                "turn_seq": 5,
+                "submitted_ns": 18055755698,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        18107083127,
+                        22862106
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 20,
+                "turn_seq": 6,
+                "submitted_ns": 19056197901,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        19109320545,
+                        27556679
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 21,
+                "turn_seq": 7,
+                "submitted_ns": 20052618914,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        20117025742,
+                        28895975
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 22,
+                "turn_seq": 8,
+                "submitted_ns": 21051765556,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        21107710702,
+                        138829078
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 23,
+                "turn_seq": 9,
+                "submitted_ns": 22052479937,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        22062589979,
+                        79028880
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 24,
+                "turn_seq": 10,
+                "submitted_ns": 23048471122,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        23066884266,
+                        75585552
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 25,
+                "turn_seq": 11,
+                "submitted_ns": 24037989739,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        24107682766,
+                        29019597
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 26,
+                "turn_seq": 12,
+                "submitted_ns": 25043141527,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        25108644266,
+                        30041831
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 27,
+                "turn_seq": 13,
+                "submitted_ns": 26032059505,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        26107604220,
+                        28130381
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 28,
+                "turn_seq": 14,
+                "submitted_ns": 26034519876,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        26139719919,
+                        27433227
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 29,
+                "turn_seq": 15,
+                "submitted_ns": 27033637591,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        27091340689,
+                        29013976
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "seq": 30,
+                "turn_seq": 16,
+                "submitted_ns": 28034432121,
+                "done_ns": null,
+                "complete": false,
+                "truncated": false,
+                "stage_work": [
+                  {
+                    "stage_id": 0,
+                    "spans": [
+                      [
+                        28053697826,
+                        75429566
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "audio": []
+          }
+        ]
+      }
+    }
+  ],
+  "duplex_stream_ttft_ms": {
+    "count": 4,
+    "mean": 13001.084,
+    "p50": 12045.37,
+    "p99": 19340.111
+  },
+  "duplex_stream_ttfp_ms": {
+    "count": 4,
+    "mean": 13001.046,
+    "p50": 12045.341,
+    "p99": 19340.078
+  },
+  "duplex_stream_rtf": {
+    "count": 4,
+    "mean": 5.052383,
+    "p50": 3.673334,
+    "p99": 9.055208
+  },
+  "num_duplex_response_ttft_ms_samples": 4,
+  "mean_duplex_response_ttft_ms": 215.884,
+  "median_duplex_response_ttft_ms": 271.599,
+  "p99_duplex_response_ttft_ms": 309.565,
+  "num_duplex_response_ttfp_ms_samples": 4,
+  "mean_duplex_response_ttfp_ms": 215.884,
+  "median_duplex_response_ttfp_ms": 271.599,
+  "p99_duplex_response_ttfp_ms": 309.565,
+  "num_duplex_client_ttfp_ms_samples": 4,
+  "mean_duplex_client_ttfp_ms": 224.564,
+  "median_duplex_client_ttfp_ms": 279.047,
+  "p99_duplex_client_ttfp_ms": 319.265,
+  "num_duplex_client_rtf_samples": 4,
+  "mean_duplex_client_rtf": 0.837832,
+  "median_duplex_client_rtf": 0.905475,
+  "p99_duplex_client_rtf": 1.12987,
+  "num_duplex_busy_rtf_samples": 4,
+  "mean_duplex_busy_rtf": 0.757584,
+  "median_duplex_busy_rtf": 0.541638,
+  "p99_duplex_busy_rtf": 1.289891,
+  "num_duplex_stall_ratio_samples": 4,
+  "mean_duplex_stall_ratio": 0.135212,
+  "median_duplex_stall_ratio": 0.114698,
+  "p99_duplex_stall_ratio": 0.219707
+}

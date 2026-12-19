@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, it's a man speaking right now.",
+      "start": 11.0,
+      "end": 13.0
+    },
+    {
+      "sentence": ". He's wearing a gray shirt with blue sleeves and seems to be answering questions.",
+      "start": 13.0,
+      "end": 18.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, it's",
+      "current_time": 11.0
+    },
+    {
+      "text": " a man speaking",
+      "current_time": 12.0
+    },
+    {
+      "text": " right now. He's",
+      "current_time": 13.0
+    },
+    {
+      "text": " wearing a",
+      "current_time": 14.0
+    },
+    {
+      "text": " gray shirt with",
+      "current_time": 15.0
+    },
+    {
+      "text": " blue sleeves and",
+      "current_time": 16.0
+    },
+    {
+      "text": " seems to",
+      "current_time": 17.0
+    },
+    {
+      "text": " be answering questions.",
+      "current_time": 18.0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the first one is red.",
+      "start": 23.0,
+      "end": 26.0
+    },
+    {
+      "sentence": ". The second one's green and the third one's blue.",
+      "start": 26.0,
+      "end": 27.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the first one is",
+      "current_time": 23.0
+    },
+    {
+      "text": " red. The second one's green and the third one's",
+      "current_time": 26.0
+    },
+    {
+      "text": " blue.",
+      "current_time": 27.0
+    }
+  ]
+}

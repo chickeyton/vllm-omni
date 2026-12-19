@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it looks so festive and joyful.",
+      "start": 7.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ". The family is sitting together, sharing laughter, creating warm memories.",
+      "start": 9.0,
+      "end": 13.0
+    },
+    {
+      "sentence": "It's truly the spirit of Christmas.",
+      "start": 14.0,
+      "end": 16.0
+    },
+    {
+      "sentence": ".",
+      "start": 16.0,
+      "end": 16.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it",
+      "current_time": 7.0
+    },
+    {
+      "text": " looks so festive",
+      "current_time": 8.0
+    },
+    {
+      "text": " and joyful. The",
+      "current_time": 9.0
+    },
+    {
+      "text": " family is",
+      "current_time": 10.0
+    },
+    {
+      "text": " sitting together, sharing",
+      "current_time": 11.0
+    },
+    {
+      "text": " laughter, creating",
+      "current_time": 12.0
+    },
+    {
+      "text": " warm memories.",
+      "current_time": 13.0
+    },
+    {
+      "text": " It's",
+      "current_time": 14.0
+    },
+    {
+      "text": " truly the spirit",
+      "current_time": 15.0
+    },
+    {
+      "text": " of Christmas.",
+      "current_time": 16.0
+    }
+  ]
+}

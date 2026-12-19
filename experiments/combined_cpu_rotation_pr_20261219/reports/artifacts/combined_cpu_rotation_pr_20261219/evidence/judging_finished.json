@@ -1,0 +1,53 @@
+{
+  "time": 1797712118.34726,
+  "status": {
+    "round1/combined_cpu_rotation/c16": {
+      "accepted": true
+    },
+    "round1/combined_cpu_rotation/c32": {
+      "accepted": true
+    },
+    "round1/combined_cpu/c16": {
+      "accepted": true
+    },
+    "round1/combined_cpu/c32": {
+      "accepted": true
+    },
+    "round1/combined_rotation/c16": {
+      "accepted": true
+    },
+    "round1/combined_rotation/c32": {
+      "accepted": true
+    },
+    "round1/combined_baseline/c16": {
+      "accepted": true
+    },
+    "round1/combined_baseline/c32": {
+      "accepted": true
+    },
+    "round2/combined_cpu_rotation/c16": {
+      "accepted": true
+    },
+    "round2/combined_cpu_rotation/c32": {
+      "accepted": true
+    },
+    "round2/combined_cpu/c16": {
+      "accepted": true
+    },
+    "round2/combined_cpu/c32": {
+      "accepted": true
+    },
+    "round2/combined_rotation/c16": {
+      "accepted": true
+    },
+    "round2/combined_rotation/c32": {
+      "accepted": true
+    },
+    "round2/combined_baseline/c16": {
+      "accepted": true
+    },
+    "round2/combined_baseline/c32": {
+      "accepted": true
+    }
+  }
+}

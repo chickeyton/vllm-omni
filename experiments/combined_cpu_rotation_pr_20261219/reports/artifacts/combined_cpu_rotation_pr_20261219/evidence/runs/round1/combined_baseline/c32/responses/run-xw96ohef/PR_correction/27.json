@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's wearing yellow shoes and her socks are striped.",
+      "start": 66.889,
+      "end": 71.889
+    },
+    {
+      "sentence": ".",
+      "start": 71.889,
+      "end": 71.889
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's",
+      "current_time": 66.889
+    },
+    {
+      "text": " wearing yellow shoes",
+      "current_time": 68.889
+    },
+    {
+      "text": " and her socks are",
+      "current_time": 70.889
+    },
+    {
+      "text": " striped.",
+      "current_time": 71.889
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "I don't know the name of it, but this is definitely classical music.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ". The atmosphere is very solemn and elegant.",
+      "start": 18.0,
+      "end": 22.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " I don't know the name of",
+      "current_time": 16.0
+    },
+    {
+      "text": " it, but this is",
+      "current_time": 17.0
+    },
+    {
+      "text": " definitely classical music.",
+      "current_time": 18.0
+    },
+    {
+      "text": " The atmosphere",
+      "current_time": 19.0
+    },
+    {
+      "text": " is very",
+      "current_time": 20.0
+    },
+    {
+      "text": " solemn and",
+      "current_time": 21.0
+    },
+    {
+      "text": " elegant.",
+      "current_time": 22.0
+    }
+  ]
+}

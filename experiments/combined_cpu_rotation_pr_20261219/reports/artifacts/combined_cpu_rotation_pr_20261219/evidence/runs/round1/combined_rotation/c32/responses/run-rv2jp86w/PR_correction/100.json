@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, she's got a real cheerful vibe going.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". She's standing in the kitchen now.",
+      "start": 22.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, she's got a real",
+      "current_time": 21.0
+    },
+    {
+      "text": " cheerful vibe going.",
+      "current_time": 22.0
+    },
+    {
+      "text": " She's standing in",
+      "current_time": 23.0
+    },
+    {
+      "text": " the kitchen now.",
+      "current_time": 24.0
+    }
+  ]
+}

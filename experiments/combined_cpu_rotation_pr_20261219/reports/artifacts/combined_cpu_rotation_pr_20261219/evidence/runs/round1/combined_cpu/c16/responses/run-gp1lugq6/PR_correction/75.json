@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the referee in white pants is blowing the whistle to start.",
+      "start": 13.0,
+      "end": 16.0
+    },
+    {
+      "sentence": ".",
+      "start": 16.0,
+      "end": 16.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the referee",
+      "current_time": 13.0
+    },
+    {
+      "text": " in white",
+      "current_time": 14.0
+    },
+    {
+      "text": " pants is blowing the",
+      "current_time": 15.0
+    },
+    {
+      "text": " whistle to start.",
+      "current_time": 16.0
+    }
+  ]
+}

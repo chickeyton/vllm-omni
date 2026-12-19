@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are actually two people performing on stage.",
+      "start": 15.0,
+      "end": 16.0
+    },
+    {
+      "sentence": ". One is playing the piano, and another is playing a string instrument.",
+      "start": 16.0,
+      "end": 20.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are actually two people performing on",
+      "current_time": 15.0
+    },
+    {
+      "text": " stage.",
+      "current_time": 16.0
+    },
+    {
+      "text": " One is playing the",
+      "current_time": 17.0
+    },
+    {
+      "text": " piano, and",
+      "current_time": 18.0
+    },
+    {
+      "text": " another is playing",
+      "current_time": 19.0
+    },
+    {
+      "text": " a string instrument.",
+      "current_time": 20.0
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she looks quite sad.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ".",
+      "start": 22.0,
+      "end": 22.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she looks quite",
+      "current_time": 21.0
+    },
+    {
+      "text": " sad.",
+      "current_time": 22.0
+    }
+  ]
+}

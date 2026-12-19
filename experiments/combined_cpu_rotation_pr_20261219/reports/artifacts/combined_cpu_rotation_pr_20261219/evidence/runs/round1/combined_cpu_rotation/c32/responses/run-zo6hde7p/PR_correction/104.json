@@ -1,0 +1,58 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he is playing music outside.",
+      "start": 24.0,
+      "end": 25.0
+    },
+    {
+      "sentence": ". The background scenery looks very beautiful.",
+      "start": 25.0,
+      "end": 27.0
+    },
+    {
+      "sentence": "He's playing the cello right now.",
+      "start": 27.0,
+      "end": 29.0
+    },
+    {
+      "sentence": "I can hear that sound of the string instrument clearly.",
+      "start": 29.0,
+      "end": 31.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he is playing music",
+      "current_time": 24.0
+    },
+    {
+      "text": " outside. The",
+      "current_time": 25.0
+    },
+    {
+      "text": " background scenery looks",
+      "current_time": 26.0
+    },
+    {
+      "text": " very beautiful. He's",
+      "current_time": 27.0
+    },
+    {
+      "text": " playing the",
+      "current_time": 28.0
+    },
+    {
+      "text": " cello right now. I",
+      "current_time": 29.0
+    },
+    {
+      "text": " can hear that sound of",
+      "current_time": 30.0
+    },
+    {
+      "text": " the string instrument clearly.",
+      "current_time": 31.0
+    }
+  ]
+}

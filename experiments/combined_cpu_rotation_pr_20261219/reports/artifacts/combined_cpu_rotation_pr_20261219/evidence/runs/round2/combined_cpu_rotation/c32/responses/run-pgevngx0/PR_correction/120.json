@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the person on the left is playing a violin The one in the middle is playing an accordion and the man on the right is playing a banjo.",
+      "start": 28.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ".",
+      "start": 36.0,
+      "end": 36.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the person on",
+      "current_time": 28.0
+    },
+    {
+      "text": " the left is playing",
+      "current_time": 29.0
+    },
+    {
+      "text": " a violin",
+      "current_time": 30.0
+    },
+    {
+      "text": " The one",
+      "current_time": 31.0
+    },
+    {
+      "text": " in the middle is",
+      "current_time": 32.0
+    },
+    {
+      "text": " playing an accordion and",
+      "current_time": 33.0
+    },
+    {
+      "text": " the man",
+      "current_time": 34.0
+    },
+    {
+      "text": " on the right is",
+      "current_time": 35.0
+    },
+    {
+      "text": " playing a banjo.",
+      "current_time": 36.0
+    }
+  ]
+}

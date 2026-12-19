@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not correct the error regarding the hand where the ring is worn. Instead, it added new information about the man speaking into a microphone and people protesting, which is not related to the original instruction or the reference correction.\"\n}\n```", "error": null}

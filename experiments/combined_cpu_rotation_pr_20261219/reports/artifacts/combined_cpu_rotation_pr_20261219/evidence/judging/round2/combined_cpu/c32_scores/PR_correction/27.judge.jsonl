@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 1,\n  \"reasoning\": \"The model correctly identified the error in the user instruction that the red-haired girl was wearing red shoes instead of yellow shoes. The model also preserved the correct context by mentioning the color of her hair as red, which was consistent with the reference correction.\"\n}\n```", "error": null}

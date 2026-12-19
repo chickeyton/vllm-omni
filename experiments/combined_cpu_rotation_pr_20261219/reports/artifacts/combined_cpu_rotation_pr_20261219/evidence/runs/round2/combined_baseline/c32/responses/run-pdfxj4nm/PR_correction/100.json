@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, she looks like she's really happy.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". I think she's just enjoying herself right now.",
+      "start": 22.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, she looks like",
+      "current_time": 21.0
+    },
+    {
+      "text": " she's really happy. I",
+      "current_time": 22.0
+    },
+    {
+      "text": " think she's just enjoying",
+      "current_time": 23.0
+    },
+    {
+      "text": " herself right now.",
+      "current_time": 24.0
+    }
+  ]
+}

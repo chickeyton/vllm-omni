@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "It sounds familiar, doesn't it?",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": "? I think the combination of traditional Chinese instruments and piano always brings back memories.",
+      "start": 18.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " It sounds familiar,",
+      "current_time": 16.0
+    },
+    {
+      "text": " doesn't",
+      "current_time": 17.0
+    },
+    {
+      "text": " it? I think the",
+      "current_time": 18.0
+    },
+    {
+      "text": " combination of traditional",
+      "current_time": 19.0
+    },
+    {
+      "text": " Chinese",
+      "current_time": 20.0
+    },
+    {
+      "text": " instruments and",
+      "current_time": 21.0
+    },
+    {
+      "text": " piano always",
+      "current_time": 22.0
+    },
+    {
+      "text": " brings back",
+      "current_time": 23.0
+    },
+    {
+      "text": " memories.",
+      "current_time": 24.0
+    }
+  ]
+}

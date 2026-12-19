@@ -1,0 +1,61 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she draws a green frog with an LSD card.",
+      "start": 70.271,
+      "end": 75.271
+    },
+    {
+      "sentence": ". And two people are standing behind it.",
+      "start": 75.271,
+      "end": 78.271
+    },
+    {
+      "sentence": "Look, there's also a colorful eye above the frog now.",
+      "start": 78.271,
+      "end": 83.271
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 70.271
+    },
+    {
+      "text": " draws a",
+      "current_time": 72.271
+    },
+    {
+      "text": " green frog with",
+      "current_time": 73.271
+    },
+    {
+      "text": " an LSD card. And two",
+      "current_time": 75.271
+    },
+    {
+      "text": " people are standing",
+      "current_time": 76.271
+    },
+    {
+      "text": " behind it. Look,",
+      "current_time": 78.271
+    },
+    {
+      "text": " there's",
+      "current_time": 79.271
+    },
+    {
+      "text": " also a colorful",
+      "current_time": 80.271
+    },
+    {
+      "text": " eye above the frog",
+      "current_time": 81.271
+    },
+    {
+      "text": " now.",
+      "current_time": 83.271
+    }
+  ]
+}

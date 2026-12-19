@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 1,\n  \"reasoning\": \"The model correctly identified the error in the user instruction that the wig was described as 'straight' when it is actually 'wavy'. The model provided the correct information without introducing any additional irrelevant details.\"\n}\n```", "error": null}

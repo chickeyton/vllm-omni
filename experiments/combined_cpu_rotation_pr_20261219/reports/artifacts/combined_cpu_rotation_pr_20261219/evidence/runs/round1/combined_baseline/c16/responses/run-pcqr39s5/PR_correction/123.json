@@ -1,0 +1,61 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the man on the left is playing a smaller ukulele that's red.",
+      "start": 38.0,
+      "end": 41.217
+    },
+    {
+      "sentence": ". The one on the right is playing a larger guitar with a lighter yellowish brown color.",
+      "start": 41.217,
+      "end": 45.217
+    },
+    {
+      "sentence": "They look different in size and color too.",
+      "start": 45.217,
+      "end": 47.217
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the man",
+      "current_time": 38.0
+    },
+    {
+      "text": " on the left is",
+      "current_time": 39.0
+    },
+    {
+      "text": " playing a smaller ukulele",
+      "current_time": 40.0
+    },
+    {
+      "text": " that's red. The one on",
+      "current_time": 41.217
+    },
+    {
+      "text": " the right is playing a",
+      "current_time": 42.217
+    },
+    {
+      "text": " larger guitar with",
+      "current_time": 43.217
+    },
+    {
+      "text": " a lighter yellowish",
+      "current_time": 44.217
+    },
+    {
+      "text": " brown color. They",
+      "current_time": 45.217
+    },
+    {
+      "text": " look different in",
+      "current_time": 46.217
+    },
+    {
+      "text": " size and color too.",
+      "current_time": 47.217
+    }
+  ]
+}

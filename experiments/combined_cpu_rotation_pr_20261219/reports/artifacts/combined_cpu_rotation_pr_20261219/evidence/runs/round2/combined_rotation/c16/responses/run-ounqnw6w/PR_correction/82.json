@@ -1,0 +1,62 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it's really pretty.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". But she just put on a wig cap and is starting to adjust the wig now.",
+      "start": 36.0,
+      "end": 40.575
+    },
+    {
+      "sentence": "Look, there's some kind of tool in her hand.",
+      "start": 40.575,
+      "end": 42.575
+    },
+    {
+      "sentence": "She's using it to adjust the wig.",
+      "start": 42.575,
+      "end": 43.575
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it's",
+      "current_time": 35.0
+    },
+    {
+      "text": " really pretty. But she",
+      "current_time": 36.0
+    },
+    {
+      "text": " just put on a",
+      "current_time": 37.0
+    },
+    {
+      "text": " wig cap and is starting",
+      "current_time": 38.0
+    },
+    {
+      "text": " to adjust the wig",
+      "current_time": 39.0
+    },
+    {
+      "text": " now. Look, there's some",
+      "current_time": 40.575
+    },
+    {
+      "text": " kind of tool in her",
+      "current_time": 41.575
+    },
+    {
+      "text": " hand. She's using it",
+      "current_time": 42.575
+    },
+    {
+      "text": " to adjust the wig.",
+      "current_time": 43.575
+    }
+  ]
+}

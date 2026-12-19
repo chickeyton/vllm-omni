@@ -1,0 +1,17 @@
+{
+  "owned": [
+    {
+      "name": "nvidia-cuda-mps-control",
+      "create_time": 1797708314.49,
+      "pid": 1307407
+    },
+    {
+      "name": "nvidia-cuda-mps-server",
+      "create_time": 1797708531.15,
+      "pid": 1313705
+    }
+  ],
+  "survivors": [],
+  "errors": [],
+  "root": "/dev/shm/ngngaifai-pr17-mps-ii515inm"
+}

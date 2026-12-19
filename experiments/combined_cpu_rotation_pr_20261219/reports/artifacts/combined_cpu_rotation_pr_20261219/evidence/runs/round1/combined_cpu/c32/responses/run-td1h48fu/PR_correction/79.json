@@ -1,0 +1,82 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the four people are sitting at their desks attentively listening to the man's lecture.",
+      "start": 7.0,
+      "end": 12.0
+    },
+    {
+      "sentence": ". He is explaining something with hand gestures and facial expressions.",
+      "start": 12.0,
+      "end": 16.0
+    },
+    {
+      "sentence": "It seems like he is trying to make his points clearer for everyone.",
+      "start": 17.0,
+      "end": 20.0
+    },
+    {
+      "sentence": ".",
+      "start": 20.0,
+      "end": 20.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 7.0
+    },
+    {
+      "text": " four people are",
+      "current_time": 8.0
+    },
+    {
+      "text": " sitting at their desks",
+      "current_time": 9.0
+    },
+    {
+      "text": " attentively",
+      "current_time": 10.0
+    },
+    {
+      "text": " listening to the",
+      "current_time": 11.0
+    },
+    {
+      "text": " man's lecture. He",
+      "current_time": 12.0
+    },
+    {
+      "text": " is explaining something",
+      "current_time": 13.0
+    },
+    {
+      "text": " with hand",
+      "current_time": 14.0
+    },
+    {
+      "text": " gestures and",
+      "current_time": 15.0
+    },
+    {
+      "text": " facial expressions.",
+      "current_time": 16.0
+    },
+    {
+      "text": " It seems",
+      "current_time": 17.0
+    },
+    {
+      "text": " like he is trying",
+      "current_time": 18.0
+    },
+    {
+      "text": " to make his points",
+      "current_time": 19.0
+    },
+    {
+      "text": " clearer for everyone.",
+      "current_time": 20.0
+    }
+  ]
+}

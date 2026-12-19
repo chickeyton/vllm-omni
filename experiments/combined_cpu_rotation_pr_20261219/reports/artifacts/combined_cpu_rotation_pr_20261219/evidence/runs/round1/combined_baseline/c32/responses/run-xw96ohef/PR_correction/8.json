@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she is applying yellow paint on the canvas.",
+      "start": 81.151,
+      "end": 87.151
+    },
+    {
+      "sentence": ".",
+      "start": 87.151,
+      "end": 87.151
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she",
+      "current_time": 81.151
+    },
+    {
+      "text": " is applying yellow",
+      "current_time": 83.151
+    },
+    {
+      "text": " paint on",
+      "current_time": 85.151
+    },
+    {
+      "text": " the canvas.",
+      "current_time": 87.151
+    }
+  ]
+}

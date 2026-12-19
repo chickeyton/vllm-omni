@@ -1,0 +1,11 @@
+{
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "GPU-712b0057-e00a-8705-40e1-6ef88f1426c1",
+    "CUDA_MPS_PIPE_DIRECTORY": "/dev/shm/ngngaifai-pr17-mps-ozs9j6l1/pipe",
+    "CUDA_MPS_LOG_DIRECTORY": "/workspace/ngngaifai/combined_cpu_rotation_pr_20261219/runs/round1/combined_rotation/mps_logs"
+  },
+  "root": "/dev/shm/ngngaifai-pr17-mps-ozs9j6l1",
+  "pid": 4064129,
+  "time": 1797699082.2821174,
+  "mode": "harness-owned"
+}

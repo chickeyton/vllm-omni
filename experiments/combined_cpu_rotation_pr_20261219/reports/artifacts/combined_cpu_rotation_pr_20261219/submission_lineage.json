@@ -1,0 +1,14 @@
+{
+  "measured_commit": "2251d36f8eedf3ad3370971e51d28c5e416f672d",
+  "submission_head": "0a92d42e57e6170323343894d3ca0beafc656030",
+  "changed_paths": [
+    "tests/model_executor/models/minicpmo_4_5/duplex/test_combined_cpu_prefetch.py"
+  ],
+  "all_tracked_runtime_sources_byte_identical": true,
+  "identical_git_objects": {
+    "vllm_omni": "d6931d6fe6699b406ef02b807550a35749757c10",
+    "requirements": "f31fbadfe4824c1e81328c687fa74de32c7d3fd5",
+    "pyproject.toml": "6f4060de10a56efbb90c253ad9f98322f43a9416"
+  },
+  "reason": "Test-only fixture cleanup after the measured runtime revision was frozen. All tracked runtime/configuration sources are byte-identical. Final CPU checks use an isolated checkout through PYTHONPATH with the measured editable venv; its distribution-version metadata remains tied to the measured ancestor. Git HEAD and actual module origin are checked separately."
+}

@@ -1,0 +1,70 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, only two of them are wearing glasses.",
+      "start": 5.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". The man in the middle and the one on the left.",
+      "start": 7.0,
+      "end": 9.0
+    },
+    {
+      "sentence": "Look, there is a close-up shot showing some data charts now.",
+      "start": 9.0,
+      "end": 13.0
+    },
+    {
+      "sentence": "Someone points at it with their finger.",
+      "start": 13.0,
+      "end": 15.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, only two of",
+      "current_time": 5.0
+    },
+    {
+      "text": " them are wearing",
+      "current_time": 6.0
+    },
+    {
+      "text": " glasses. The man",
+      "current_time": 7.0
+    },
+    {
+      "text": " in the middle and the",
+      "current_time": 8.0
+    },
+    {
+      "text": " one on the left. Look,",
+      "current_time": 9.0
+    },
+    {
+      "text": " there is",
+      "current_time": 10.0
+    },
+    {
+      "text": " a close-up shot showing",
+      "current_time": 11.0
+    },
+    {
+      "text": " some data",
+      "current_time": 12.0
+    },
+    {
+      "text": " charts now. Someone",
+      "current_time": 13.0
+    },
+    {
+      "text": " points at it with",
+      "current_time": 14.0
+    },
+    {
+      "text": " their finger.",
+      "current_time": 15.0
+    }
+  ]
+}

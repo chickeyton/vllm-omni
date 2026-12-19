@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he is playing music outdoors.",
+      "start": 24.0,
+      "end": 25.0
+    },
+    {
+      "sentence": ". There's a house behind him and mountains in the distance.",
+      "start": 25.0,
+      "end": 28.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he is playing music",
+      "current_time": 24.0
+    },
+    {
+      "text": " outdoors. There's",
+      "current_time": 25.0
+    },
+    {
+      "text": " a house behind",
+      "current_time": 26.0
+    },
+    {
+      "text": " him and mountains in",
+      "current_time": 27.0
+    },
+    {
+      "text": " the distance.",
+      "current_time": 28.0
+    }
+  ]
+}

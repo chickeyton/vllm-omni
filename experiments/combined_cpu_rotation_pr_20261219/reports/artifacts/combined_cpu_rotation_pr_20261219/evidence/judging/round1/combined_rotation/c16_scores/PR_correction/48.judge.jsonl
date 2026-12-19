@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 1,\n  \"reasoning\": \"The model correctly identified the error in the user instruction that the motorcycle is currently moving when it is actually parked. The model also preserved the correct context by mentioning that the motorcycle looks sleek and stylish, which aligns with the reference correction.\"\n}\n```", "error": null}

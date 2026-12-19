@@ -1,0 +1,61 @@
+[2026-12-20 00:24:21.921 Other 96824] Startup
+[2026-12-20 00:24:21.921 Other 96824] Connecting to control daemon on socket: /dev/shm/ngngaifai-pr17-mps-a3s2h4pa/pipe/control
+[2026-12-20 00:24:21.921 Other 96824] Initializing server process
+[2026-12-20 00:24:22.037 Server 96824] Creating server context on device 0 (NVIDIA L20X)
+[2026-12-20 00:24:22.141 Server 96824] Created anonymous shared memory region mps.shm.1006.96824
+[2026-12-20 00:24:22.141 Server 96824] CUDA MPS Server for Linux/Unix. Binary version: 12080
+[2026-12-20 00:24:22.141 Server 96824] Display Driver version: 570
+[2026-12-20 00:24:22.141 Server 96824] Active Threads Percentage set to 100.0
+[2026-12-20 00:24:22.141 Server 96824] Server Priority set to 0
+[2026-12-20 00:24:22.141 Server 96824] Server has started
+[2026-12-20 00:24:22.141 Server 96824] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-20 00:24:22.142 Server 96824] Client {PID: 95687, Context ID: 0} connected
+[2026-12-20 00:24:22.142 Server 96824] Creating worker thread for client {PID: 95687, Context ID: 0}
+[2026-12-20 00:24:57.492 Server 96824] Received new client request for {PID: 95687, Context ID: 0}
+[2026-12-20 00:24:57.492 Server 96824] Client {PID: 95687, Context ID: 1} connected
+[2026-12-20 00:24:57.492 Server 96824] Creating worker thread for client {PID: 95687, Context ID: 1}
+[2026-12-20 00:24:57.492 Server 96824] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-20 00:24:57.492 Server 96824] Status of client {PID: 95687, Context ID: 1} is ACTIVE
+[2026-12-20 00:27:23.789 Server 96824] Received new client request for {PID: 95687, Context ID: 1}
+[2026-12-20 00:27:23.789 Server 96824] Client {PID: 100806, Context ID: 0} connected
+[2026-12-20 00:27:23.789 Server 96824] Creating worker thread for client {PID: 100806, Context ID: 0}
+[2026-12-20 00:27:58.961 Server 96824] Received new client request for {PID: 100806, Context ID: 0}
+[2026-12-20 00:27:58.989 Server 96824] Client {PID: 100806, Context ID: 1} connected
+[2026-12-20 00:27:58.989 Server 96824] Creating worker thread for client {PID: 100806, Context ID: 1}
+[2026-12-20 00:27:58.989 Server 96824] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-20 00:27:58.989 Server 96824] Status of client {PID: 100806, Context ID: 1} is ACTIVE
+[2026-12-20 00:29:56.891 Server 96824] Received new client request for {PID: 100806, Context ID: 1}
+[2026-12-20 00:29:56.891 Server 96824] Client {PID: 105114, Context ID: 0} connected
+[2026-12-20 00:29:56.891 Server 96824] Creating worker thread for client {PID: 105114, Context ID: 0}
+[2026-12-20 00:30:31.263 Server 96824] Received new client request for {PID: 105114, Context ID: 0}
+[2026-12-20 00:30:31.263 Server 96824] Client {PID: 105114, Context ID: 1} connected
+[2026-12-20 00:30:31.264 Server 96824] Creating worker thread for client {PID: 105114, Context ID: 1}
+[2026-12-20 00:30:31.264 Server 96824] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-20 00:30:31.264 Server 96824] Status of client {PID: 105114, Context ID: 1} is ACTIVE
+[2026-12-20 00:32:00.970 Server 96824] Received new client request for {PID: 105114, Context ID: 1}
+[2026-12-20 00:32:00.971 Server 96824] Client {PID: 108919, Context ID: 0} connected
+[2026-12-20 00:32:00.971 Server 96824] Creating worker thread for client {PID: 108919, Context ID: 0}
+[2026-12-20 00:32:35.597 Server 96824] Received new client request for {PID: 108919, Context ID: 0}
+[2026-12-20 00:32:35.597 Server 96824] Client {PID: 108919, Context ID: 1} connected
+[2026-12-20 00:32:35.597 Server 96824] Creating worker thread for client {PID: 108919, Context ID: 1}
+[2026-12-20 00:32:35.597 Server 96824] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-20 00:32:35.597 Server 96824] Status of client {PID: 108919, Context ID: 1} is ACTIVE
+[2026-12-20 00:51:10.989 Server 96824] Server failed to recevie command with status 806, assuming client {PID: 108919, Context ID: 1} exit
+[2026-12-20 00:51:10.989 Server 96824] Client {PID: 108919, Context ID: 1} exiting. Number of active client contexts is 3.
+[2026-12-20 00:51:11.010 Server 96824] Server failed to recevie command with status 806, assuming client {PID: 108919, Context ID: 0} exit
+[2026-12-20 00:51:11.010 Server 96824] Client process 108919 disconnected
+[2026-12-20 00:51:11.519 Server 96824] Server failed to recevie command with status 806, assuming client {PID: 100806, Context ID: 1} exit
+[2026-12-20 00:51:11.519 Server 96824] Client {PID: 100806, Context ID: 1} exiting. Number of active client contexts is 2.
+[2026-12-20 00:51:11.539 Server 96824] Server failed to recevie command with status 806, assuming client {PID: 100806, Context ID: 0} exit
+[2026-12-20 00:51:11.539 Server 96824] Client process 100806 disconnected
+[2026-12-20 00:51:11.960 Server 96824] Server failed to recevie command with status 806, assuming client {PID: 95687, Context ID: 1} exit
+[2026-12-20 00:51:11.960 Server 96824] Client {PID: 95687, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-20 00:51:11.981 Server 96824] Server failed to recevie command with status 806, assuming client {PID: 95687, Context ID: 0} exit
+[2026-12-20 00:51:11.981 Server 96824] Client process 95687 disconnected
+[2026-12-20 00:51:16.972 Server 96824] Server failed to recevie command with status 806, assuming client {PID: 105114, Context ID: 1} exit
+[2026-12-20 00:51:16.972 Server 96824] Client {PID: 105114, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-20 00:51:16.991 Server 96824] Server failed to recevie command with status 806, assuming client {PID: 105114, Context ID: 0} exit
+[2026-12-20 00:51:16.991 Server 96824] Client process 105114 disconnected
+[2026-12-20 00:51:20.996 Server 96824] Server has been notified to shutdown
+[2026-12-20 00:51:20.996 Server 96824] Waiting for current clients to finish
+[2026-12-20 00:51:20.996 Server 96824] Exiting

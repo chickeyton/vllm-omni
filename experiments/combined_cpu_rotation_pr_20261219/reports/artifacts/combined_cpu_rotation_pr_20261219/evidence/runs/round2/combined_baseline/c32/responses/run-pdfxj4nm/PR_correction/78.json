@@ -1,0 +1,86 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, they all wear black vests and white shirts.",
+      "start": 4.0,
+      "end": 8.0
+    },
+    {
+      "sentence": ". The background is filled with greenery, creating a nice natural atmosphere.",
+      "start": 8.0,
+      "end": 13.0
+    },
+    {
+      "sentence": "And look, there's another person walking by in the background now.",
+      "start": 14.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ".",
+      "start": 18.0,
+      "end": 18.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, they",
+      "current_time": 4.0
+    },
+    {
+      "text": " all wear",
+      "current_time": 5.0
+    },
+    {
+      "text": " black",
+      "current_time": 6.0
+    },
+    {
+      "text": " vests and",
+      "current_time": 7.0
+    },
+    {
+      "text": " white shirts.",
+      "current_time": 8.0
+    },
+    {
+      "text": " The",
+      "current_time": 9.0
+    },
+    {
+      "text": " background is filled",
+      "current_time": 10.0
+    },
+    {
+      "text": " with greenery, creating",
+      "current_time": 11.0
+    },
+    {
+      "text": " a",
+      "current_time": 12.0
+    },
+    {
+      "text": " nice natural atmosphere.",
+      "current_time": 13.0
+    },
+    {
+      "text": " And",
+      "current_time": 14.0
+    },
+    {
+      "text": " look, there's",
+      "current_time": 15.0
+    },
+    {
+      "text": " another person",
+      "current_time": 16.0
+    },
+    {
+      "text": " walking by in",
+      "current_time": 17.0
+    },
+    {
+      "text": " the background now.",
+      "current_time": 18.0
+    }
+  ]
+}

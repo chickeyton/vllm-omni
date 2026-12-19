@@ -1,0 +1,58 @@
+{
+  "sentences": [
+    {
+      "sentence": "I don't know the name of it, but I do recognize it.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ". It's really beautiful music.",
+      "start": 18.0,
+      "end": 19.0
+    },
+    {
+      "sentence": "The sound is so smooth and elegant.",
+      "start": 20.0,
+      "end": 23.0
+    },
+    {
+      "sentence": ".",
+      "start": 23.0,
+      "end": 23.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " I don't know the name of",
+      "current_time": 16.0
+    },
+    {
+      "text": " it, but I do",
+      "current_time": 17.0
+    },
+    {
+      "text": " recognize it. It's",
+      "current_time": 18.0
+    },
+    {
+      "text": " really beautiful music.",
+      "current_time": 19.0
+    },
+    {
+      "text": " The",
+      "current_time": 20.0
+    },
+    {
+      "text": " sound is",
+      "current_time": 21.0
+    },
+    {
+      "text": " so smooth and",
+      "current_time": 22.0
+    },
+    {
+      "text": " elegant.",
+      "current_time": 23.0
+    }
+  ]
+}

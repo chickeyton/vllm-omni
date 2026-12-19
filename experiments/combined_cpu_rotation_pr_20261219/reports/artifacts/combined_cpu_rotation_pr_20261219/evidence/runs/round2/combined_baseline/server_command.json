@@ -1,0 +1,21 @@
+[
+  "/workspace/ngngaifai/combined_cpu_rotation_pr_20261219/.venv/bin/python",
+  "-m",
+  "vllm_omni.entrypoints.cli.main",
+  "serve",
+  "/workspace/models/MiniCPM-o-4_5",
+  "--omni",
+  "--served-model-name",
+  "openbmb/MiniCPM-o-4_5",
+  "--trust-remote-code",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "19982",
+  "--stage-init-timeout",
+  "1800",
+  "--init-timeout",
+  "2400",
+  "--deploy-config",
+  "/workspace/ngngaifai/combined_cpu_rotation_pr_20261219/runs/round2/combined_baseline/deploy_runtime.yaml"
+]

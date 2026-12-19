@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's not.",
+      "start": 28.0,
+      "end": 28.0
+    },
+    {
+      "sentence": ". She's wearing a white top and black pants.",
+      "start": 28.0,
+      "end": 31.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's not. She's wearing a",
+      "current_time": 28.0
+    },
+    {
+      "text": " white top",
+      "current_time": 29.0
+    },
+    {
+      "text": " and black",
+      "current_time": 30.0
+    },
+    {
+      "text": " pants.",
+      "current_time": 31.0
+    }
+  ]
+}

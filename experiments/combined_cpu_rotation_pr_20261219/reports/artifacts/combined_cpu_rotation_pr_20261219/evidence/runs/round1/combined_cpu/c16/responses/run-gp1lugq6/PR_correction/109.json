@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, he is really handsome and his expression looks very nice too.",
+      "start": 38.0,
+      "end": 42.0
+    },
+    {
+      "sentence": ".",
+      "start": 42.0,
+      "end": 42.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, he",
+      "current_time": 38.0
+    },
+    {
+      "text": " is really handsome",
+      "current_time": 39.0
+    },
+    {
+      "text": " and his",
+      "current_time": 40.0
+    },
+    {
+      "text": " expression looks very",
+      "current_time": 41.0
+    },
+    {
+      "text": " nice too.",
+      "current_time": 42.0
+    }
+  ]
+}

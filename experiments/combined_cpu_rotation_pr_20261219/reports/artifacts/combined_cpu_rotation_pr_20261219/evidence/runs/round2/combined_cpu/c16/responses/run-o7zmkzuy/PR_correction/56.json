@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she's wearing red lipstick which is quite noticeable.",
+      "start": 21.0,
+      "end": 23.0
+    },
+    {
+      "sentence": ".",
+      "start": 23.0,
+      "end": 23.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she's wearing",
+      "current_time": 21.0
+    },
+    {
+      "text": " red lipstick",
+      "current_time": 22.0
+    },
+    {
+      "text": " which is quite noticeable.",
+      "current_time": 23.0
+    }
+  ]
+}

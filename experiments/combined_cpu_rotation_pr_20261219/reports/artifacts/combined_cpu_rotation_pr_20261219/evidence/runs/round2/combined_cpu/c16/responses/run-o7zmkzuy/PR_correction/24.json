@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, he's not sitting.",
+      "start": 25.0,
+      "end": 26.0
+    },
+    {
+      "sentence": ". He's squatting, standing and moving his body continuously.",
+      "start": 26.0,
+      "end": 29.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, he's not",
+      "current_time": 25.0
+    },
+    {
+      "text": " sitting. He's squatting,",
+      "current_time": 26.0
+    },
+    {
+      "text": " standing and",
+      "current_time": 27.0
+    },
+    {
+      "text": " moving his",
+      "current_time": 28.0
+    },
+    {
+      "text": " body continuously.",
+      "current_time": 29.0
+    }
+  ]
+}

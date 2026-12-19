@@ -1,0 +1,53 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, no no.",
+      "start": 39.0,
+      "end": 40.0
+    },
+    {
+      "sentence": ". The man sitting in the car is wearing a black top.",
+      "start": 40.0,
+      "end": 43.0
+    },
+    {
+      "sentence": "The man in white standing outside is talking to him.",
+      "start": 43.0,
+      "end": 46.209
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, no",
+      "current_time": 39.0
+    },
+    {
+      "text": " no. The man",
+      "current_time": 40.0
+    },
+    {
+      "text": " sitting in",
+      "current_time": 41.0
+    },
+    {
+      "text": " the car is wearing a",
+      "current_time": 42.0
+    },
+    {
+      "text": " black top. The",
+      "current_time": 43.0
+    },
+    {
+      "text": " man in white standing",
+      "current_time": 44.0
+    },
+    {
+      "text": " outside is",
+      "current_time": 45.0
+    },
+    {
+      "text": " talking to him.",
+      "current_time": 46.209
+    }
+  ]
+}

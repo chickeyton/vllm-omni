@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the man wearing glasses looks particularly scholarly and elegant.",
+      "start": 30.0,
+      "end": 33.0
+    },
+    {
+      "sentence": ". The two of them are playing in perfect harmony, it's really beautiful to watch.",
+      "start": 33.0,
+      "end": 37.227
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the man wearing",
+      "current_time": 30.0
+    },
+    {
+      "text": " glasses looks",
+      "current_time": 31.0
+    },
+    {
+      "text": " particularly scholarly",
+      "current_time": 32.0
+    },
+    {
+      "text": " and elegant.",
+      "current_time": 33.0
+    },
+    {
+      "text": " The two of them are playing in",
+      "current_time": 34.227
+    },
+    {
+      "text": " perfect harmony, it's",
+      "current_time": 35.227
+    },
+    {
+      "text": " really beautiful to",
+      "current_time": 36.227
+    },
+    {
+      "text": " watch.",
+      "current_time": 37.227
+    }
+  ]
+}

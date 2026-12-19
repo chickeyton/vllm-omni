@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "607c2033b7cb732c9b94dffb17d5a55009933351aeebde8165509b4387b0f737",
+  "files_verified": 8360,
+  "final_audit_passed": true,
+  "source_commit": "2251d36f8eedf3ad3370971e51d28c5e416f672d",
+  "fresh_timed_sessions": 1920,
+  "playable_generated_wav_files": 40,
+  "all_timed_sessions_with_audio": true,
+  "audio_coverage": {
+    "16/combined_baseline": {
+      "sessions": 240,
+      "with_audio": 240
+    },
+    "16/combined_cpu": {
+      "sessions": 240,
+      "with_audio": 240
+    },
+    "32/combined_baseline": {
+      "sessions": 240,
+      "with_audio": 240
+    },
+    "32/combined_cpu": {
+      "sessions": 240,
+      "with_audio": 240
+    },
+    "16/combined_rotation": {
+      "sessions": 240,
+      "with_audio": 240
+    },
+    "16/combined_cpu_rotation": {
+      "sessions": 240,
+      "with_audio": 240
+    },
+    "32/combined_rotation": {
+      "sessions": 240,
+      "with_audio": 240
+    },
+    "32/combined_cpu_rotation": {
+      "sessions": 240,
+      "with_audio": 240
+    }
+  }
+}

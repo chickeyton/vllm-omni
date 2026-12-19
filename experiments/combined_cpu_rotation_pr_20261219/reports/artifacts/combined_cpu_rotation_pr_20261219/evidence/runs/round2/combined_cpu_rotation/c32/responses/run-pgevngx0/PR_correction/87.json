@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, they are playing an American football game.",
+      "start": 3.0,
+      "end": 5.0
+    },
+    {
+      "sentence": ". The players in white uniforms are trying to score points against the team in red uniform.",
+      "start": 5.0,
+      "end": 10.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, they are",
+      "current_time": 3.0
+    },
+    {
+      "text": " playing an American",
+      "current_time": 4.0
+    },
+    {
+      "text": " football game. The",
+      "current_time": 5.0
+    },
+    {
+      "text": " players in",
+      "current_time": 6.0
+    },
+    {
+      "text": " white uniforms are trying",
+      "current_time": 7.0
+    },
+    {
+      "text": " to score",
+      "current_time": 8.0
+    },
+    {
+      "text": " points against the",
+      "current_time": 9.0
+    },
+    {
+      "text": " team in red uniform.",
+      "current_time": 10.0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not address the error in the user instruction regarding the wig being straight when it is actually wavy. The model instead focused on the color of the wig, which was not the issue mentioned in the user instruction.\"\n}\n```", "error": null}

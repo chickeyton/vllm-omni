@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she's wearing red lipstick and seems very cheerful.",
+      "start": 21.0,
+      "end": 24.0
+    },
+    {
+      "sentence": ". Her smile is really infectious.",
+      "start": 24.0,
+      "end": 26.103
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she's wearing",
+      "current_time": 21.0
+    },
+    {
+      "text": " red lipstick",
+      "current_time": 22.0
+    },
+    {
+      "text": " and seems very",
+      "current_time": 23.0
+    },
+    {
+      "text": " cheerful. Her",
+      "current_time": 24.0
+    },
+    {
+      "text": " smile is",
+      "current_time": 25.0
+    },
+    {
+      "text": " really infectious.",
+      "current_time": 26.103
+    }
+  ]
+}
