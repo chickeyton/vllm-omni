@@ -2275,3 +2275,20 @@ session, epoch and append sequence. Pending or mismatched futures use the
 existing scheduled fallback, and the pending-work bound remains unchanged.
 Existing platform-specific prefetch activation remains available without the
 option. Turn mode does not register this duplex hook.
+
+## Local P/D phase rotation with either encoder placement
+
+The boolean Stage 0 additional-config option
+`minicpmo_duplex_split_prefill_decode` defaults to `false`. It applies only
+to the MiniCPM-o 4.5 native-duplex Thinker. When enabled, ready prefill and
+decode requests run in separate local scheduler steps. Model weights and
+language KV remain in the same PD worker. The encoder can stay in the
+Thinker or use the existing colocated encoder child; encoder placement and
+CPU frame preprocessing remain separate options.
+
+This integration ports the local rotation scheduler and its regression tests
+from PR #11806 onto the independent CPU-prefetch implementation based on
+PR #11995. It does not port the encoder-staging mechanism. The planned CUDA
+comparison holds the model, GPU budget, workload and serving capacity fixed
+and compares three explicit configurations; performance and quality of the
+new combined stack require GPU validation.

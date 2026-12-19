@@ -272,3 +272,20 @@ least four cores. Unfinished, failed or mismatched work falls back to scheduled
 preparation. Existing deployment-specific prefetch behavior remains enabled.
 Measure first-audio latency, throughput, busyRTF and output quality for the
 target workload before enabling it in production.
+
+## MiniCPM-o local P/D rotation
+
+In native duplex, the Stage 0 CUDA deployment can additionally set:
+
+```yaml
+additional_config_defaults:
+  minicpmo_duplex_early_cpu_preprocessing: true
+  minicpmo_duplex_split_prefill_decode: true
+```
+
+The second option rotates prefill and decode batches inside the existing
+Thinker/PD worker; it creates no additional P or D service and requires no
+KV transfer. It defaults to `false`. The encoder-placement option remains
+independent. Encoder staging is not included in this integration. Validate
+correction quality as well as busyRTF, first-audio latency and throughput
+before recommending this experimental combination.
