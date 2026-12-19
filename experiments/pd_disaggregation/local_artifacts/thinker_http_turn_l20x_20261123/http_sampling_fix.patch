@@ -1,0 +1,148 @@
+diff --git a/tests/entrypoints/openai_api/test_serving_chat_sampling_params.py b/tests/entrypoints/openai_api/test_serving_chat_sampling_params.py
+index 4ac8faa8f..c83374b93 100644
+--- a/tests/entrypoints/openai_api/test_serving_chat_sampling_params.py
++++ b/tests/entrypoints/openai_api/test_serving_chat_sampling_params.py
+@@ -506,6 +506,39 @@ def test_request_max_tokens_overrides_yaml_default(mock_engine_client, mock_requ
+     assert result[0].max_tokens == 100
+ 
+ 
++@pytest.mark.parametrize("encoder", [False, True])
++@pytest.mark.parametrize("stage_form", ["object", "dict"])
++@pytest.mark.parametrize("partial", [None, [], [{}]])
++def test_split_thinker_decode_receives_request_sampling(mock_engine_client, encoder, stage_form, partial):
++    phases = (["encoder"] if encoder else []) + ["prefill", "decode", None, None]
++    stages = [
++        dict(stage_type="llm", is_comprehension=i == 0, thinker_phase=phase)
++        for i, phase in enumerate(phases)
++    ]
++    if stage_form == "object":
++        stages = [SimpleNamespace(**stage) for stage in stages]
++    defaults = [SamplingParams(temperature=0.9, max_tokens=16, seed=42) for _ in stages]
++    engine = mock_engine_client
++    engine.stage_configs = stages
++    engine.default_sampling_params_list = defaults
++    serving = build_serving_chat(engine_client=engine)
++    request = ChatCompletionRequest(model="test", messages=[], temperature=0, max_tokens=64, seed=7)
++    result = (
++        serving._build_sampling_params_list_from_request(request)
++        if partial is None
++        else to_sampling_params_list(engine, partial, request_overrides=serving._request_sampling_overrides(request))
++    )
++    for idx in {0, phases.index("decode")}:
++        assert result[idx].temperature == 0
++        assert result[idx].max_tokens == 64
++        assert result[idx].seed == 7
++    for idx in range(len(stages)):
++        assert defaults[idx].temperature == 0.9 and defaults[idx].max_tokens == 16
++        assert result[idx] is not defaults[idx]
++        if idx not in {0, phases.index("decode")}:
++            assert result[idx].temperature == 0.9 and result[idx].max_tokens == 16
++
++
+ def test_max_tokens_uses_yaml_default_when_not_specified(mock_engine_client, mock_request):
+     """Test that max_tokens falls back to YAML default when not in request."""
+     serving_chat = build_serving_chat(engine_client=mock_engine_client)
+diff --git a/vllm_omni/entrypoints/openai/serving_chat.py b/vllm_omni/entrypoints/openai/serving_chat.py
+index eb5f2d90d..72593f178 100644
+--- a/vllm_omni/entrypoints/openai/serving_chat.py
++++ b/vllm_omni/entrypoints/openai/serving_chat.py
+@@ -143,6 +143,7 @@ from vllm_omni.entrypoints.openai.protocol.images import (
+     ImageEditStreamError,
+ )
+ from vllm_omni.entrypoints.openai.stage_params import (
++    accepts_request_sampling,
+     build_stage_sampling_params_list,
+     get_default_sampling_params_list,
+     merge_llm_sampling_params,
+@@ -1613,8 +1614,8 @@ class OmniOpenAIServingChat(OpenAIServingChat, AudioMixin):
+     ) -> list[SamplingParams]:
+         """Build sampling_params_list using standard OpenAI API parameters.
+ 
+-        For the comprehension stage, starts with YAML defaults and overrides with
+-        user-provided request values. For other stages, uses cloned YAML defaults.
++        For comprehension and Thinker decode stages, starts with YAML defaults
++        and overrides with request values. Other stages use cloned YAML defaults.
+ 
+         This approach ensures all YAML defaults (including seed, detokenize, etc.)
+         are preserved while allowing users to override specific parameters.
+@@ -1626,14 +1627,13 @@ class OmniOpenAIServingChat(OpenAIServingChat, AudioMixin):
+             List of SamplingParams, one for each stage.
+         """
+         default_params_list = self.engine_client.default_sampling_params_list
+-        # Without a comprehension stage every stage keeps its YAML defaults.
+-        comprehension_idx = self._find_comprehension_stage_index(self.engine_client.stage_configs)
+-
++        stage_configs = self.engine_client.stage_configs
+         sampling_params_list = []
+         for idx, default_params in enumerate(default_params_list):
+-            if idx == comprehension_idx:
++            stage_config = stage_configs[idx] if idx < len(stage_configs) else None
++            if accepts_request_sampling(stage_config):
+                 params = merge_llm_sampling_params(
+-                    default_params, self.engine_client.stage_configs[idx], {}, self._request_sampling_overrides(request)
++                    default_params, stage_config, {}, self._request_sampling_overrides(request)
+                 )
+                 sampling_params_list.append(params)
+             else:
+diff --git a/vllm_omni/entrypoints/openai/stage_params.py b/vllm_omni/entrypoints/openai/stage_params.py
+index 65ebe1ae8..578da72d9 100644
+--- a/vllm_omni/entrypoints/openai/stage_params.py
++++ b/vllm_omni/entrypoints/openai/stage_params.py
+@@ -17,6 +17,15 @@ from vllm_omni.inputs.data import OmniDiffusionSamplingParams, OmniSamplingParam
+ logger = init_logger(__name__)
+ 
+ 
++def accepts_request_sampling(stage_config: Any) -> bool:
++    """Apply text request controls at input admission and Thinker decode."""
++    if isinstance(stage_config, Mapping):
++        return bool(stage_config.get("is_comprehension", False) or stage_config.get("thinker_phase") == "decode")
++    return bool(
++        getattr(stage_config, "is_comprehension", False) or getattr(stage_config, "thinker_phase", None) == "decode"
++    )
++
++
+ def clone_sampling_params(params: OmniSamplingParams) -> OmniSamplingParams:
+     """Clone request sampling params without sharing mutable request state."""
+     if hasattr(params, "clone"):
+@@ -107,7 +116,8 @@ def to_sampling_params_list(
+     """Convert request dicts to stage-typed sampling params objects.
+ 
+     Partial LLM dictionaries inherit deploy defaults, then ``request_overrides``
+-    (explicit top-level request parameters) on the comprehension stage. Explicit stage fields win.
++    (explicit top-level request parameters) on comprehension and Thinker decode
++    stages. Explicit stage fields win.
+     Video sessions set ``merge_llm_defaults=False`` so provided stage dicts
+     use constructor defaults instead, preserving their replacement semantics.
+ 
+@@ -148,12 +158,11 @@ def to_sampling_params_list(
+             raise ValueError(f"Invalid sampling params: {sampling_params}")
+     for idx in range(len(final_sampling_params_list), len(stage_configs)):
+         stage_config = stage_configs[idx]
+-        is_comprehension = (
+-            stage_config.get("is_comprehension", False)
+-            if isinstance(stage_config, Mapping)
+-            else getattr(stage_config, "is_comprehension", False)
+-        )
+-        if request_overrides is not None and is_comprehension and get_stage_type(stage_config) != "diffusion":
++        if (
++            request_overrides is not None
++            and accepts_request_sampling(stage_config)
++            and get_stage_type(stage_config) != "diffusion"
++        ):
+             default = default_params_list[idx] if idx < len(default_params_list) else SamplingParams()
+             final_sampling_params_list.append(merge_llm_sampling_params(default, stage_config, {}, request_overrides))
+         elif idx < len(default_params_list):
+@@ -189,12 +198,7 @@ def merge_llm_sampling_params(
+             for name in SamplingParams.__struct_fields__
+             if not name.startswith("_") and name != "output_text_buffer_length"
+         }
+-    is_comprehension = (
+-        stage_config.get("is_comprehension", False)
+-        if isinstance(stage_config, Mapping)
+-        else getattr(stage_config, "is_comprehension", False)
+-    )
+-    if request_overrides is not None and is_comprehension:
++    if request_overrides is not None and accepts_request_sampling(stage_config):
+         merged.update(request_overrides)
+     extra_args = merged.get("extra_args")
+     merged.update(overrides)

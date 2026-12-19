@@ -437,6 +437,21 @@ async def test_append_submits_the_resumable_stage0_request_and_counts_it_running
     assert counter.value == 0
 
 
+@pytest.mark.asyncio
+async def test_native_pd_submission_retains_numpy_prompt_positions() -> None:
+    orchestrator, clients, rpc_q, _ = _build(stages=2)
+    orchestrator._pd_pair = (0, 1)
+    await _open(orchestrator, rpc_q)
+    try:
+        await _submit(orchestrator, _append_audio())
+        assert len(clients[0].add_request_calls) == 1
+        request = clients[0].add_request_calls[0][0]
+        assert isinstance(request.prompt_token_ids, np.ndarray)
+        assert orchestrator.request_states[request.request_id].pd_prompt_token_ids == request.prompt_token_ids.tolist()
+    finally:
+        await _close(orchestrator, rpc_q)
+
+
 @pytest.fixture
 def ephemeral_submissions(mocker):
     orchestrator, clients, _, _ = _build(stages=2)

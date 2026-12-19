@@ -44,9 +44,23 @@ def get_stage_connector_role(model_config: Any) -> str | None:
     return None
 
 
+def stage_receives_full_payload(model_config: Any) -> bool:
+    """Full input can precede streamed output, as on a PD decode stage."""
+    pd_decode = (getattr(model_config, "omni_kv_config", None) or {}).get("pd_decode", False)
+    return bool(
+        (getattr(model_config, "stage_id", 0) or 0) > 0
+        and getattr(model_config, "requires_full_payload_input", False)
+        and (not getattr(model_config, "async_chunk", False) or pd_decode)
+    )
+
+
 def stage_receives_chunks(model_config: Any) -> bool:
     """Whether connector chunks, rather than the orchestrator, feed a stage."""
-    return bool(getattr(model_config, "async_chunk", True)) and get_stage_connector_role(model_config) != "sender"
+    return (
+        bool(getattr(model_config, "async_chunk", True))
+        and not stage_receives_full_payload(model_config)
+        and get_stage_connector_role(model_config) != "sender"
+    )
 
 
 def stage_sends_async_output(model_config: Any) -> bool:

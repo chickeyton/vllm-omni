@@ -1,0 +1,15 @@
+{
+  "profiles": [
+    "eager_combined",
+    "eager_split",
+    "eager_batched_combined",
+    "eager_batched_split",
+    "eager_batched_frames_combined",
+    "eager_batched_frames_split",
+    "graphs_batched_combined",
+    "graphs_batched_split",
+    "graphs_speculative_batched_combined",
+    "graphs_speculative_batched_split"
+  ],
+  "gpu_tests_run": false
+}

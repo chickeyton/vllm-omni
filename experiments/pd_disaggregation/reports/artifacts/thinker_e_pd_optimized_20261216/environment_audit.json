@@ -1,0 +1,37 @@
+{
+  "parent_pid": 1997253,
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "2,3",
+    "VIRTUAL_ENV": "/workspace/ngngaifai/epd_test/.venv",
+    "HF_HOME": "/workspace/models",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "UCX_TLS": "tcp,cuda_ipc,cuda_copy,sm,self",
+    "UCX_NET_DEVICES": null,
+    "UCX_TCP_CM_REUSEADDR": "y",
+    "LD_LIBRARY_PATH": "/workspace/ngngaifai/.venv/lib/python3.12/site-packages/nvidia/cu13/lib:",
+    "PYTHONPATH": "/workspace/ngngaifai/encoder_pd_optimized_20261216/runtime",
+    "PYTORCH_CUDA_ALLOC_CONF": null
+  },
+  "python": "/workspace/ngngaifai/epd_test/.venv/bin/python",
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.0",
+    "mooncake-transfer-engine": "0.3.10.post2"
+  },
+  "model_metadata_sha256": {
+    "config.json": "b0c03cf9f0cfc1178ade50e4ba62727ca7a77aa6a6a71eda6668d8f289e96c1d",
+    "tokenizer_config.json": "cb1325fdb3b0b9f38b64607399d3e163fbe32bf49c273c229755a0dbce83f813",
+    "generation_config.json": "cf29e6aecb72503bd220cccb6d86bde84a9f57e77c741dedb8670036106e2119",
+    "model.safetensors.index.json": "e578de05a95804bb15237a6fd7c236414e0160cd76751da82c9f7f0d134596e7"
+  },
+  "gpu": "index, name, uuid, driver_version, memory.total [MiB]\n0, NVIDIA L20X, GPU-15bcd737-c479-4024-0cba-1fb1e633bb74, 570.133.20, 143771 MiB\n1, NVIDIA L20X, GPU-8adca4c3-0cee-c825-e344-70b082f0aa56, 570.133.20, 143771 MiB\n2, NVIDIA L20X, GPU-e7921766-67c6-bc17-6df1-eca427957832, 570.133.20, 143771 MiB\n3, NVIDIA L20X, GPU-712b0057-e00a-8705-40e1-6ef88f1426c1, 570.133.20, 143771 MiB\n",
+  "boot_id": "66e4a267-a3fb-4208-9dcf-cedc1e35d977",
+  "harness_sha256": {
+    "run_suite.py": "254f5b76700c610cfb39f20a77f084c362319cc1dd98a377267602a8c47cdc49",
+    "launch.sh": "899334d266e4453da770b7355b4dd80429bf097660bc8e65bb5b15cb5c09369f",
+    "bench_native05.py": "6bcb40e57b7e67da4f539366826512bf92ceb86ff728c1887a9b1df10d211819",
+    "bench_http_gpu02.py": "9df9e97adc8cb298b8254452e82b649068fedc9c9a88bb5f9cdcee1c7c5b196b"
+  }
+}

@@ -504,6 +504,83 @@ def _get_streaming_codec_delta_len(
 # =========================
 
 
+def thinker_prefill_payload(
+    transfer_manager: Any, pooling_output: dict[str, Any] | None, request: Any
+) -> dict[str, Any] | None:
+    """Carry prompt captures to D independently of native attention KV."""
+    if getattr(request, "aborted", False):
+        return None
+    if pooling_output is None:
+        raise RuntimeError(f"Missing PD prompt capture for {request.request_id}")
+    embedding_idx = _get_embedding_layer_index()
+    hidden_idx = _get_accept_hidden_layer_index(transfer_manager)
+    prompt_len = len(request.prompt_token_ids)
+    layers = {}
+    for index in (embedding_idx, hidden_idx):
+        tensor = pooling_output.get(f"hidden_states.layer_{index}")
+        if not isinstance(tensor, torch.Tensor) or tensor.reshape(-1, tensor.shape[-1]).shape[0] < prompt_len:
+            raise RuntimeError(f"Incomplete PD prompt capture for {request.request_id}, layer {index}")
+        layers[index] = tensor.reshape(-1, tensor.shape[-1])[:prompt_len]
+    return {"hidden_states": {"layers": layers}, "meta": {"finished": True}}
+
+
+def _merge_pd_prompt_captures(multimodal_output: dict[str, Any], request: Any) -> dict[str, Any]:
+    """Merge only rows skipped by D's native remote-prefill load."""
+    prefix = getattr(request, "stage_input_payload", None)
+    if prefix is None:
+        raise RuntimeError(f"Missing PD prompt conditioning for {request.request_id}")
+    if not prefix:
+        return multimodal_output
+    prefix_layers = prefix["hidden_states"]["layers"]
+    local_start = request.num_computed_tokens
+    local_hs = multimodal_output.get("hidden_states", {})
+    local_layers = local_hs.get("layers", {})
+    merged_layers = dict(local_layers)
+    for index, cached in prefix_layers.items():
+        key = index if index in local_layers else str(index)
+        current = local_layers.get(key)
+        if not isinstance(current, torch.Tensor):
+            raise RuntimeError(f"Missing local PD conditioning layer {index} for {request.request_id}")
+        current = current.reshape(-1, current.shape[-1])
+        cached = cached.reshape(-1, cached.shape[-1])
+        if not 0 <= local_start <= cached.shape[0] or current.shape[-1] != cached.shape[-1]:
+            raise RuntimeError(f"Invalid PD conditioning boundary {local_start} for {request.request_id}")
+        merged_layers[key] = torch.cat((cached[:local_start].to(current), current), dim=0)
+    logger.info(
+        "[PD] request=%s restored_prefix_tokens=%d prompt_tokens=%d",
+        request.request_id,
+        local_start,
+        len(request.prompt_token_ids),
+    )
+    # Consume only after validating every layer. Snapshots share this request's
+    # payload identity; subsequent decode steps must not prepend it again.
+    prefix.clear()
+    return {**multimodal_output, "hidden_states": {**local_hs, "layers": merged_layers}}
+
+
+def thinker2talker_pd_async_chunk(
+    transfer_manager: Any,
+    multimodal_output: dict[str, Any],
+    request: Any,
+    is_finished: bool = False,
+    new_token_ids: Iterable[int] | None = None,
+) -> OmniPayloadStruct | None:
+    if multimodal_output:
+        multimodal_output = _merge_pd_prompt_captures(multimodal_output, request)
+    return thinker2talker_async_chunk(
+        transfer_manager, multimodal_output, request, is_finished=is_finished, new_token_ids=new_token_ids
+    )
+
+
+def thinker2talker_pd_full_payload(
+    transfer_manager: Any, pooling_output: dict[str, Any], request: Any
+) -> OmniPayload | None:
+    from vllm_omni.data_entry_keys import flatten_payload, unflatten_payload
+
+    merged = _merge_pd_prompt_captures(unflatten_payload(pooling_output), request)
+    return thinker2talker_full_payload(transfer_manager, flatten_payload(merged), request)
+
+
 def thinker2talker_async_chunk(
     transfer_manager: Any,
     multimodal_output: OmniPayload | dict[str, Any],

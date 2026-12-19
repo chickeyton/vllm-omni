@@ -144,9 +144,10 @@ def test_aborted_held_tokens_are_dropped_only_without_terminal_notification(noti
     assert sched._held_token_ids == ({"req-1": [11]} if notify_client else {})
 
 
-def test_native_mooncake_finish_uses_confirmed_token_boundary() -> None:
+@pytest.mark.parametrize("connector_name", ["MooncakeConnector", "NativeDuplexMooncakeConnector"])
+def test_native_mooncake_finish_uses_confirmed_token_boundary(connector_name) -> None:
     sched = _make_scheduler(chunk_transfer_adapter=None)
-    sched.vllm_config = SimpleNamespace(kv_transfer_config=SimpleNamespace(kv_connector="MooncakeConnector"))
+    sched.vllm_config = SimpleNamespace(kv_transfer_config=SimpleNamespace(kv_connector=connector_name))
     observed = {}
 
     def connector_finished(request):

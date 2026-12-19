@@ -376,17 +376,17 @@ class DuplexSessionRunner:
             return True
         decision: DuplexOutputDecision | None = None
         project = False
-        if stage_id < context.final_stage_id:
+        if stage_id < context.final_stage_id or self.plugin.decides_final_stage_output:
             decision = self.model.decide_output(stage_id, output, context)
             # Optional mid-pipeline projection: client sees this stage; TTS still runs.
-            if decision is None:
+            if decision is None and stage_id < context.final_stage_id:
                 project = self.model.project_intermediate_output(stage_id, output, context)
         if self.session.capabilities.supports_concurrent_turn_requests and self.model.release_concurrent_turn_requests(
             stage_id, output, context
         ):
             self.run.concurrent_turn_requests_released = True
         consume = decision is not None or stage_id >= context.final_stage_id
-        project_intermediate = self.plugin.projects_intermediate_outputs and stage_id == 0
+        project_intermediate = self.plugin.projects_stage_output(stage_id)
         project_output = consume or project or project_intermediate
         if not project_output:
             # Stage0 text without a direct decision feeds the TTS stage as before.

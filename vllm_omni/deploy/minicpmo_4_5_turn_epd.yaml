@@ -1,0 +1,98 @@
+pipeline: minicpmo_4_5_epd
+model_runner: v2
+session_mode: turn
+async_chunk: true
+connectors:
+  shared:
+    name: SharedMemoryConnector
+    extra:
+      codec_chunk_frames: 25
+      codec_left_context_frames: 3
+      enable_cfm_graph: false
+      enable_hift_graph: false
+      enable_code2wav_encoder_graph: false
+      cfm_graph_precapture_at_init: false
+stages:
+- stage_id: 0
+  devices: '0'
+  async_chunk: false
+  async_scheduling: false
+  enforce_eager: true
+  attention_backend: TRITON_ATTN
+  enable_prefix_caching: false
+  gpu_memory_utilization: 0.28
+  max_model_len: 16384
+  max_num_batched_tokens: 1024
+  max_num_seqs: 4
+  ec_transfer_config:
+    ec_connector: ECExampleConnector
+    ec_role: ec_producer
+    ec_connector_extra_config:
+      shared_storage_path: ./minicpm_encoder_cache
+- stage_id: 1
+  devices: '0'
+  async_chunk: false
+  async_scheduling: false
+  enforce_eager: true
+  attention_backend: TRITON_ATTN
+  enable_prefix_caching: false
+  gpu_memory_utilization: 0.3
+  max_model_len: 16384
+  max_num_batched_tokens: 1024
+  max_num_seqs: 4
+  kv_transfer_config:
+    kv_connector: NativeDuplexMooncakeConnector
+    kv_connector_module_path: vllm_omni.distributed.kv_transfer.native_mooncake
+    kv_role: kv_producer
+    kv_load_failure_policy: fail
+    kv_connector_extra_config:
+      mooncake_protocol: tcp
+      bootstrap_port: 8998
+      kv_lease_duration: 60
+  ec_transfer_config:
+    ec_connector: ECExampleConnector
+    ec_role: ec_consumer
+    ec_connector_extra_config:
+      shared_storage_path: ./minicpm_encoder_cache
+- stage_id: 2
+  devices: '1'
+  async_chunk: false
+  async_scheduling: false
+  enforce_eager: true
+  attention_backend: TRITON_ATTN
+  enable_prefix_caching: false
+  gpu_memory_utilization: 0.35
+  max_model_len: 16384
+  max_num_batched_tokens: 1024
+  max_num_seqs: 4
+  kv_transfer_config:
+    kv_connector: NativeDuplexMooncakeConnector
+    kv_connector_module_path: vllm_omni.distributed.kv_transfer.native_mooncake
+    kv_role: kv_consumer
+    kv_load_failure_policy: fail
+    kv_connector_extra_config:
+      mooncake_protocol: tcp
+      bootstrap_port: 8998
+      kv_lease_duration: 60
+- stage_id: 3
+  output_connectors:
+    to_stage_4: shared
+  devices: '1'
+  async_chunk: true
+  async_scheduling: false
+  enforce_eager: true
+  enable_prefix_caching: false
+  gpu_memory_utilization: 0.2
+  max_model_len: 4096
+  max_num_batched_tokens: 4096
+  max_num_seqs: 4
+- stage_id: 4
+  input_connectors:
+    from_stage_3: shared
+  devices: '1'
+  enforce_eager: true
+  enable_prefix_caching: false
+  gpu_memory_utilization: 0.2
+  max_model_len: 65536
+  max_num_batched_tokens: 65536
+  max_num_seqs: 4

@@ -437,6 +437,31 @@ async def test_spans_reported_while_the_append_submit_awaits_are_kept() -> None:
 
 
 @pytest.mark.asyncio
+async def test_resumable_append_survives_output_turn_completion_during_submit(monkeypatch) -> None:
+    h = await open_harness()
+    try:
+        submit = h.port.submit
+
+        async def complete_previous_turn(submission):
+            h.session.complete_model_turn(0)
+            return await submit(submission)
+
+        monkeypatch.setattr(h.port, "submit", complete_previous_turn)
+        events = await h.run(append_audio())
+        assert not any(event.type == "error" for event in events)
+        assert h.session.input_seq == 1
+        assert h.session.accepted_fence.turn_id == 1
+        assert h.session.stage_request_submitted(0, h.port.submissions[0].context.request_id)
+
+        monkeypatch.setattr(h.port, "submit", submit)
+        await h.run(append_audio())
+        assert h.session.input_seq == 2
+        assert h.port.submissions[1].prompt["model_intermediate_buffer"]["duplex"]["turn_seq"] == 1
+    finally:
+        await close_harness(h)
+
+
+@pytest.mark.asyncio
 async def test_a_failed_append_submit_leaves_no_chunk_behind() -> None:
     h = await open_harness(runtime_config=DuplexSessionRuntimeConfig(collect_stats=True))
     try:

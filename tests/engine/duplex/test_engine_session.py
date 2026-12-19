@@ -704,6 +704,36 @@ def test_commit_append_rejects_stale_reservation():
         session.prepare_append(DuplexFence("sid-other", epoch=0, turn_id=0))
 
 
+def test_resumable_append_can_commit_after_its_previous_output_completes():
+    session = _session("sid-append-output-race")
+    reservation = session.prepare_append(session.fence)
+    session.complete_model_turn(0)
+    advanced = session.accepted_fence
+
+    update = session.commit_append(reservation, allow_completed_turn=True)
+
+    assert (update.seq, update.turn_seq, update.turn_id) == (1, 1, 0)
+    assert session.accepted_fence == advanced
+    session.bind_stage_request(0, "persistent-request", fence=session.accepted_fence)
+    assert session.stage_request_submitted(0, "persistent-request")
+    following = session.commit_append(session.prepare_append(session.fence))
+    assert (following.seq, following.turn_seq, following.turn_id) == (2, 1, 1)
+
+
+def test_resumable_append_still_rejects_other_commits_and_epoch_changes():
+    session = _session("sid-append-output-stale")
+    reservation = session.prepare_append(session.fence)
+    session.commit_append(session.prepare_append(session.fence))
+    session.complete_model_turn(0)
+    with pytest.raises(RuntimeError, match="stale"):
+        session.commit_append(reservation, allow_completed_turn=True)
+
+    reservation = session.prepare_append(session.fence)
+    session.barge_in()
+    with pytest.raises(RuntimeError, match="stale"):
+        session.commit_append(reservation, allow_completed_turn=True)
+
+
 def test_prepare_cancel_fence_retains_stage_requests_until_release():
     session = _session("sid-cancel")
     cancelled = session.fence

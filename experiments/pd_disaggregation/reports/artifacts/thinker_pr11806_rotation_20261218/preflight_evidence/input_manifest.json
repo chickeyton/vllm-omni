@@ -1,0 +1,1089 @@
+{
+  "dataset": "Hothan/Omni-DuplexEval@de63329f76daa5e0c604363ef6a2c383dfba45f6",
+  "mix": "question",
+  "fps": 1,
+  "ids": [
+    "0",
+    "2",
+    "3",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "70",
+    "72",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "84",
+    "85",
+    "86",
+    "87",
+    "90",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97",
+    "98",
+    "99",
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "106",
+    "107",
+    "108",
+    "109",
+    "110",
+    "111",
+    "112",
+    "113",
+    "114",
+    "115",
+    "116",
+    "117",
+    "118",
+    "119",
+    "120",
+    "121",
+    "122",
+    "123",
+    "124",
+    "125",
+    "126",
+    "127",
+    "128",
+    "129",
+    "130",
+    "131",
+    "132"
+  ],
+  "samples": [
+    {
+      "id": "0",
+      "split": "PR_correction",
+      "video_sha256": "1d831fff34c57250dc6a486487f53097308900f60bc518a039ad02553906490f",
+      "question_audio_sha256": "29a72ac4fac6e7911514633648e53ab1a1d7a1c7f02585035067f2c1f61ba887",
+      "question_text": "The girl who is playing the violin is wearing black trousers.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "2",
+      "split": "PR_correction",
+      "video_sha256": "7732c7f1f17a75279e255b0bbdbe965653115ac19ae3a5aaf313f24a5e8b4189",
+      "question_audio_sha256": "c029fef01283afbc57188fb321abc33c3ca6cccd1e2743c254fdeb9386e3d94b",
+      "question_text": "The exterior of this cruise ship sailing in the sea is black.",
+      "declared_video_duration_s": 26.911995
+    },
+    {
+      "id": "3",
+      "split": "PR_correction",
+      "video_sha256": "47f9b2cc65cf0e14e7b9044fb0937d588ebb0b01056351ad47ad5dfb7f8b3264",
+      "question_audio_sha256": "ffceb413bf9d7b8fda01efd835b9a25f52c4c3fae6d3314ce11be445781e9151",
+      "question_text": "The woman speaking in the frame isn't wearing glasses right now.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "4",
+      "split": "PR_correction",
+      "video_sha256": "84a2eeab386a1a149eedc9d8fea2466ac33b80626c04089efa49419b75d08b9a",
+      "question_audio_sha256": "aa494845c77e23c7516d4110065c05472ffe008ae98d5bb7d589c85176a691c8",
+      "question_text": "The man who's speaking is wearing a green T-shirt.",
+      "declared_video_duration_s": 25.982993
+    },
+    {
+      "id": "5",
+      "split": "PR_correction",
+      "video_sha256": "67f573e1749734497fbf046238e010ac1c7d78333ff78ba42c79514b1181fa14",
+      "question_audio_sha256": "0132d65629cab1108c5676d8c7ae3dba3a1854f80f4586cba888277f0c5daa23",
+      "question_text": "The man skateboarding in the video is wearing a black hat",
+      "declared_video_duration_s": 20.015011
+    },
+    {
+      "id": "7",
+      "split": "PR_correction",
+      "video_sha256": "6b856e1b9b880ddb61ae10c0730c93a888c2adfe45ae4d5d8297a579432670cd",
+      "question_audio_sha256": "37d20fa4a478c62519e6678c7d49f03928040da393caaf31e5820cb74509f7d7",
+      "question_text": "The girl who is talking now is very cool, especially her blue coat.",
+      "declared_video_duration_s": 24.101995
+    },
+    {
+      "id": "8",
+      "split": "PR_correction",
+      "video_sha256": "a5c25cb9eb0c9e196e93f9215517b29967aff0cf94ae8f734c0ec571d6e1e48c",
+      "question_audio_sha256": "160d09caf0f4a9ab3d6693216ed84153270e96518c8aae03143efde5ac825ead",
+      "question_text": "This woman is applying green paint on the canvas.",
+      "declared_video_duration_s": 22.105011
+    },
+    {
+      "id": "9",
+      "split": "PR_correction",
+      "video_sha256": "95361a4a037660b45f97f54ddfc002cb6eab624f8b0036a9a98038da914b89dc",
+      "question_audio_sha256": "93cb4eff2c90cea5add3cc6313976c2421fe78be1ae065c24897ca2bb8749be4",
+      "question_text": "The long-haired girl playing the cello is performing while standing.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "10",
+      "split": "PR_correction",
+      "video_sha256": "e067210600b65a6ed5180e6f41a5cefb322a310de0ba005b82c789624cc6029a",
+      "question_audio_sha256": "988ae64de9b3568f0356b45dac3b2dbad25acd2f3901d3ada136e81aa5a612bf",
+      "question_text": "People who can play musical instruments are really awesome. This man who is playing the bass doesn\u2019t wear glasses.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "11",
+      "split": "PR_correction",
+      "video_sha256": "053bab9239c4eff58a0364004f5ca0d143a34bd3c6f2d34e04057b3bdd9433b2",
+      "question_audio_sha256": "c064cf577913679c9934bf59b97bf5089ff9530214578a5c3a08caed4a81e2ec",
+      "question_text": "This person wearing sunglasses and singing looks so intoxicated.",
+      "declared_video_duration_s": 40.82
+    },
+    {
+      "id": "12",
+      "split": "PR_correction",
+      "video_sha256": "0a44d95f72d437b5da8262744326cbe2568110f50a9e33954859cfc990b8bb5b",
+      "question_audio_sha256": "7a55dd18b45166f23ae042404efc5474b0f0f8267a07d8f9669be5e93c4d0ba1",
+      "question_text": "The girl with her hair tied up is standing and playing the guitar",
+      "declared_video_duration_s": 40.24
+    },
+    {
+      "id": "13",
+      "split": "PR_correction",
+      "video_sha256": "d5e7173864b8e0807cf504f7c9bda4aa4eb5ac406d362760c104fe874c155871",
+      "question_audio_sha256": "bd37027df441bcdb390fd26effea0b92a0d0213f7a9f4262a1874c3a2269a7a2",
+      "question_text": "That man who\u2019s talking has got a nice blue shirt.",
+      "declared_video_duration_s": 40.008005
+    },
+    {
+      "id": "14",
+      "split": "PR_correction",
+      "video_sha256": "65ca65e21e2bc6678f4cd002940b450560e5f602d817f491e1ff3993a3cc1aae",
+      "question_audio_sha256": "75bd07cb0d830656c198e96694d0b4b099274b18a609d7eff816d2ed717ea844",
+      "question_text": "The person wearing short sleeves and playing the instrument is sitting in front of a black sofa.",
+      "declared_video_duration_s": 40.100998
+    },
+    {
+      "id": "15",
+      "split": "PR_correction",
+      "video_sha256": "b9de4eef766682734f38dba56560da8f113486110754fb60c02bf6786c767fab",
+      "question_audio_sha256": "4834389a4a507ad40e4db0b8dd78d24fb3ae9ad44c826cd9333a6a006cb7c0a4",
+      "question_text": "The music played by these three people in the video sounds really nice.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "16",
+      "split": "PR_correction",
+      "video_sha256": "d15cfd3d355e9892d04c4155b1f9b358b21fb8f77e4fae10f4ff398106a6b1f7",
+      "question_audio_sha256": "73364adca0bdfb28b4ad1a625e01f1f5efdb4b55e4b99fee8cdcaf25c14bac9f",
+      "question_text": "The man speaking in the frame isn't wearing glasses right now.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "17",
+      "split": "PR_correction",
+      "video_sha256": "54c994152965d9a07c8082df100025b132923645826f70dfb6cb34698c5a5f5e",
+      "question_audio_sha256": "2f3361058928c4021e696b5407c1f1334a1508ad9219a5bfd2a0259c5e48356c",
+      "question_text": "The girl playing the violin is wearing shoes.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "18",
+      "split": "PR_correction",
+      "video_sha256": "e1667e18da20a2f591df421d53df851de44aad751f64ce4fc200f7057dd28600",
+      "question_audio_sha256": "2dfabbc5cec5ce8e4642dcd897f182aad9494e02f0a81a25ee3127fef5310ea1",
+      "question_text": "The man on the right plays the ukulele really well.",
+      "declared_video_duration_s": 24.101995
+    },
+    {
+      "id": "20",
+      "split": "PR_correction",
+      "video_sha256": "0489565e2d5ca7674ae6b672f4033824c177a432950498df214fa9a682335405",
+      "question_audio_sha256": "2772282881aa8e765fff788590b462fd466df63e1af4515cfe3943f7d327178b",
+      "question_text": "The man in a suit in the shot is wearing a ring on his right hand.",
+      "declared_video_duration_s": 31.3
+    },
+    {
+      "id": "21",
+      "split": "PR_correction",
+      "video_sha256": "f8bff81f6a9439e0e057c2832ad2582790cc5ab3515cc08e4e33fa4734d231cb",
+      "question_audio_sha256": "d624b1c4ca7360682218f42de5f3380c8379a6d63a29a8e2026f101d22f577b6",
+      "question_text": "That woman showing things while talking has such curly hair!",
+      "declared_video_duration_s": 59.42
+    },
+    {
+      "id": "22",
+      "split": "PR_correction",
+      "video_sha256": "5e64e7e0670d3701aa0c6389d93092193bd5bb684145b8397ef8ec123fc2fedc",
+      "question_audio_sha256": "2f7f3468fa693dbef1d3562f066b9b80e40804fb30696d1e3125af452096a0db",
+      "question_text": "This person who sings while doing movements has a car behind him",
+      "declared_video_duration_s": 59.651995
+    },
+    {
+      "id": "23",
+      "split": "PR_correction",
+      "video_sha256": "3023f8da66cc49aad100aabfb217de116370928f49d382d141fa2dbbca648b9f",
+      "question_audio_sha256": "852cf83e0400f9dd7b20c00723d1811d808d33a5ccbfc00a6bfd093764847649",
+      "question_text": "The violin music played by the girl in the pink dress in the video sounds really nice.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "24",
+      "split": "PR_correction",
+      "video_sha256": "fb2be33b968c51cca021066a6beb62b34fd84d10c90ca7c2a885c278c6ba7d92",
+      "question_audio_sha256": "491244122f8438b74582d6329846edc2e1e839aee67711e5a8770c567b4c9621",
+      "question_text": "The man wearing a hat and singing is doing movements while sitting.",
+      "declared_video_duration_s": 32.508005
+    },
+    {
+      "id": "25",
+      "split": "PR_correction",
+      "video_sha256": "c92e4e1ba7765cd0c2e77623d1628af008ae882eec5d9d6a141117a7071be669",
+      "question_audio_sha256": "8066d431dd711d862f370a87f7923f085a5f4822d7d3ae689a9e97bb014d870c",
+      "question_text": "The piano piece played by that Black man in a suit jacket is really nice.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "26",
+      "split": "PR_correction",
+      "video_sha256": "7b4dfcc3bbdc8c122632ccba16cfebcf1ebdd6de13e635dcc1ac6fda74f52d5f",
+      "question_audio_sha256": "cba05d9d29cb61ace1d71d5f37c1cd48f3d7c8e4a2c5d07178069a0b9d87546f",
+      "question_text": "Look, he has drawn a green frog and two people.",
+      "declared_video_duration_s": 52.220998
+    },
+    {
+      "id": "27",
+      "split": "PR_correction",
+      "video_sha256": "1e505cf9f7aec40e4c93ae859a4526ace854436a856698e54fb0099181586ade",
+      "question_audio_sha256": "2790e003950e7cb04f1bbc2f379ef0934acc1e3e835223c0c8eec07d56ab06e3",
+      "question_text": "The red-haired girl is wearing a pair of red shoes.",
+      "declared_video_duration_s": 39.845011
+    },
+    {
+      "id": "28",
+      "split": "PR_correction",
+      "video_sha256": "951a5412dc6389af2e6054e0a3188cb64ab4355b3b68b14b6f4c83ec1b3d405f",
+      "question_audio_sha256": "b1c740d94c1dd628b6f7e86c5e87c4fe0b849cf465e00d4007c4b18ee68d12dd",
+      "question_text": "The girl on the left in the purple dress is so cute.",
+      "declared_video_duration_s": 25.379002
+    },
+    {
+      "id": "29",
+      "split": "PR_correction",
+      "video_sha256": "89b09d6c85f7019c08f2e0905afc228faa318a855cce01d396bba989d77d28b1",
+      "question_audio_sha256": "5620cc61854eed645e448bcad03dac90a8d85f1eee4d5d2008570b210259c0d0",
+      "question_text": "The lady on the left is playing the guitar really beautifully right now.",
+      "declared_video_duration_s": 29.536009
+    },
+    {
+      "id": "31",
+      "split": "PR_correction",
+      "video_sha256": "a22c4aaffac92af7ed2f17ddd06d6d745b42f0cbb09fd3c9b439ca2337e5e90f",
+      "question_audio_sha256": "e38383f2ecdda30f26a7abe5aaf89dbc38eca0e7c4824f097b2ea761a5e88bc6",
+      "question_text": "The man who is speaking in the video is wearing a black short-sleeved shirt.",
+      "declared_video_duration_s": 60.07
+    },
+    {
+      "id": "32",
+      "split": "PR_correction",
+      "video_sha256": "60fd3ad223c514b270b8ce9c3c087983c83d1f5bbebf73dbdf7912e0253808f0",
+      "question_audio_sha256": "2d398c91abf1b9c10fd6d471338141c2a90d8106d2ba52dca178ef9a8084af24",
+      "question_text": "The brown doll is wearing a red hat.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "33",
+      "split": "PR_correction",
+      "video_sha256": "0b636a05876c853db280074340b8704e0d274202ec506d72f87de0902c426b62",
+      "question_audio_sha256": "1b1740ce65ac1420c90800661425325e2d0a2c86ff4ed209aeded58b445bf064",
+      "question_text": "The item placed on the table are square.",
+      "declared_video_duration_s": 47.971995
+    },
+    {
+      "id": "34",
+      "split": "PR_correction",
+      "video_sha256": "6d94002b075123c8f94ed58aa30fde58be19329baf164bfc8025efa378909b52",
+      "question_audio_sha256": "0dadaabc5605c68871a4356adefce1bb6f1909d3feeda929ddd2c875ef2ef828",
+      "question_text": "Look, there are three people in the small boat on the screen.",
+      "declared_video_duration_s": 50.781995
+    },
+    {
+      "id": "35",
+      "split": "PR_correction",
+      "video_sha256": "ac1890b0409a2278c8e9cc2640e0937d12e42aab4a34cd06341d2c71cc16b91e",
+      "question_audio_sha256": "e0891e6499f708371b8dc4db1dd543fec493dc865af7ac41effce033de012a72",
+      "question_text": "The lady playing the erhu is wearing a yellow top",
+      "declared_video_duration_s": 22.243991
+    },
+    {
+      "id": "36",
+      "split": "PR_correction",
+      "video_sha256": "45a07ce339119761767e71e0647d8e844390749964850d623d9abed23afc6cf2",
+      "question_audio_sha256": "d5d2107aac0de526e8a4563a4b4d9518b89b6105fe9426844094391d056c5801",
+      "question_text": "The woman in the shirt isn't wearing a watch.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "38",
+      "split": "PR_correction",
+      "video_sha256": "1dcdb34d1f7a9f50d66d2f0f484e02d099806fe2a120bc9617d2359aeeb5f5b0",
+      "question_audio_sha256": "cbf2f7bfb9572aa00c2d8154c4b5f29aa1a8137e83a6a81a9d768cb5694c2087",
+      "question_text": "The two people in the video are sitting on the blue sofa respectively.",
+      "declared_video_duration_s": 21.733991
+    },
+    {
+      "id": "39",
+      "split": "PR_correction",
+      "video_sha256": "63abeffdd14f80560da81b1df058220ec9c28395211bff679c536d2c14bd398d",
+      "question_audio_sha256": "c8746f0baae799b4c338a7d3b506067b228bfddd3567b84fabeec5105c0243fa",
+      "question_text": "The smiley face on the hat-wearing child's clothing is mostly red.",
+      "declared_video_duration_s": 35.015011
+    },
+    {
+      "id": "40",
+      "split": "PR_correction",
+      "video_sha256": "82485b4001f2e209f789f6a4b180a32eb20fa58eddb01655cd61d848189ac67d",
+      "question_audio_sha256": "4a7bd38b4c5ce559bea1d26d515b9a91db0f9cfe42d44342e00f702e3e5cfa30",
+      "question_text": "Now, there are three women talking on the street.",
+      "declared_video_duration_s": 38.683991
+    },
+    {
+      "id": "41",
+      "split": "PR_correction",
+      "video_sha256": "50d5f781ab0303ffeb1d9203af47c93fe80b39033970a970d7a5cd33dc527a22",
+      "question_audio_sha256": "1ff616e828b462641e3afd3f997eeb4856989bb7a94a0b2b084efc6c7b834640",
+      "question_text": "The man who is speaking is wearing a white hat.",
+      "declared_video_duration_s": 21.152993
+    },
+    {
+      "id": "42",
+      "split": "PR_correction",
+      "video_sha256": "c47a41f6cfbba6a2c8b08f423562e1b00ceafa7901aabf7cc5ae738041a43c9e",
+      "question_audio_sha256": "dbc541faaed581214215feb5c15fa93c483a4a8a628894d32f384c4e44a21679",
+      "question_text": "This lady in yellow looks elegant while playing the guzheng.",
+      "declared_video_duration_s": 30.603991
+    },
+    {
+      "id": "43",
+      "split": "PR_correction",
+      "video_sha256": "65c9b657eaee9d866230fcce9d99e2796790520bd9314e62c88b30570ecf6ae2",
+      "question_audio_sha256": "4b26746401d7cc5798b7250dffa2c9e8e89e2c7425c8e6920382c14ac046870b",
+      "question_text": "This man\u2019s green hoodie looks really nice.",
+      "declared_video_duration_s": 20.085011
+    },
+    {
+      "id": "44",
+      "split": "PR_correction",
+      "video_sha256": "396e8493b4b786fb118fe1a9c6bc46c6b60f83a455ce970f5c895d4fa8141d49",
+      "question_audio_sha256": "2307df770a9aebde3a6307e918a9923b168a1fb4bdf18c40fce7fb55f7f82aa0",
+      "question_text": "The woman in black clothes isn't wearing headphones.",
+      "declared_video_duration_s": 22.081995
+    },
+    {
+      "id": "45",
+      "split": "PR_correction",
+      "video_sha256": "3c071799fa2c033da6ba224b8f2b92e142c82d8e17cd8379cf749aeb833b9e1e",
+      "question_audio_sha256": "c40f7e1991ac7717b90feb3fd52b134ff8d02302482a8637dcfbedc7e010917b",
+      "question_text": "The man speaking is wearing green clothes.",
+      "declared_video_duration_s": 30.139002
+    },
+    {
+      "id": "46",
+      "split": "PR_correction",
+      "video_sha256": "ce322abee40a539c9a78257ab1366a94afaaa0fb184194d524043b65c8f02b35",
+      "question_audio_sha256": "c9ed08a70422c74112616aebd0d6049aaaceafac18e054fff96ede60b9c3e015",
+      "question_text": "The white dog wearing the red vest with the number \"1\" on it is running very fast.",
+      "declared_video_duration_s": 30.139002
+    },
+    {
+      "id": "48",
+      "split": "PR_correction",
+      "video_sha256": "98a114dcea3b7c91dc75b0e6cb063ee670b8c438556b11c9435dd3d48ca2658b",
+      "question_audio_sha256": "a325c16e20e10108bb42708999970597e695938290f258e2ea88224575ea6303",
+      "question_text": "This motorcycle that\u2019s currently moving looks so cool.",
+      "declared_video_duration_s": 30.742993
+    },
+    {
+      "id": "49",
+      "split": "PR_correction",
+      "video_sha256": "49cec1d45d9a463e043993de52c4bcb11f30d0e95a85af4be56a2953b6be6d44",
+      "question_audio_sha256": "df732711f0870031c6b0977abb2a709e4598b0c1722ab94c0f7bc17b2f105c5f",
+      "question_text": "The woman speaking in the video has three sevens printed on her clothes.",
+      "declared_video_duration_s": 22.779002
+    },
+    {
+      "id": "50",
+      "split": "PR_correction",
+      "video_sha256": "75dd4e13a04e8c54652f7fbfdfca12af1f048815734103e049bbdc6e504c6de9",
+      "question_audio_sha256": "c5252cddd8c073dea892790a6392748840934e959f9dfa8902a3bf8ca480ea58",
+      "question_text": "The lady in a suit is standing by the door.",
+      "declared_video_duration_s": 31.95
+    },
+    {
+      "id": "51",
+      "split": "PR_correction",
+      "video_sha256": "3bb7c14b253bed576c98e06de3c6b5cc8f92b518a74ca4c9a18f1605d5d2cbfe",
+      "question_audio_sha256": "d92ac9107c194cb142801b31fc011eaf909d683c55583b6a7fec136f688e734b",
+      "question_text": "This person is riding a bicycle.",
+      "declared_video_duration_s": 40.588005
+    },
+    {
+      "id": "52",
+      "split": "PR_correction",
+      "video_sha256": "bb31b3a33c921caea8bf6e4b5c3b656214bc0f5df57ecd9ab2fde6fdd39d1f44",
+      "question_audio_sha256": "80c821b55d465ef7407a8c37d9543a910bfefb9bca59eeb32869b814aa7063c2",
+      "question_text": "The person at the very bottom is sitting on the ground.",
+      "declared_video_duration_s": 20.433333
+    },
+    {
+      "id": "53",
+      "split": "PR_correction",
+      "video_sha256": "59d798ed48a51b6544bb781b8af57d890aa5a8bdc1b3a90ab1a83ea6e8da5b7c",
+      "question_audio_sha256": "7aa77eb8282ad8afc16537d61a1e3d3c94467cd837ce9e408602125d13161b73",
+      "question_text": "This girl's white short-sleeve is so pretty.",
+      "declared_video_duration_s": 20.920998
+    },
+    {
+      "id": "54",
+      "split": "PR_correction",
+      "video_sha256": "780974a116de6a468c2a4e46c88755125ff2cbf554b590e27e028ada89808f64",
+      "question_audio_sha256": "9e17d57ff3e53f3cb5926cc80e37e2e211ef8965c97a0fe5bfda2eb31862cb5d",
+      "question_text": "I see a brown dog lying prone on the ground.",
+      "declared_video_duration_s": 32.67
+    },
+    {
+      "id": "55",
+      "split": "PR_correction",
+      "video_sha256": "c064cc8bcaf356c411cca71b5f713fc6e13a99a562f18a96a7f3aeeb0427de30",
+      "question_audio_sha256": "c43fc19c9df1d9a3b942e8acaaa1076692e6efa40ece533ae274a7902b6ced4d",
+      "question_text": "I see three arrows, among which the downward one is black and the upward one is red.",
+      "declared_video_duration_s": 20.200998
+    },
+    {
+      "id": "56",
+      "split": "PR_correction",
+      "video_sha256": "876b33c7170a0205e53c04d81239dd42e1fcf936d37b11f78c4ca3804b629d01",
+      "question_audio_sha256": "ef09ffc99e8a7368bf89b8cb54590fe1c833a01a28244d8b0291fe370d9bcb29",
+      "question_text": "The girl speaking has green lipstick.",
+      "declared_video_duration_s": 25.053991
+    },
+    {
+      "id": "57",
+      "split": "PR_correction",
+      "video_sha256": "200eb0a8d425e15d96273aa9a24db4d4a1ceedad7885f76381e1b72cf0760238",
+      "question_audio_sha256": "24feb034e60c21f471510b27392637ce4cb4773a327d15c789bea66de30d33fe",
+      "question_text": "The man with the watch isn't wearing glasses.",
+      "declared_video_duration_s": 35.015011
+    },
+    {
+      "id": "58",
+      "split": "PR_correction",
+      "video_sha256": "5b6f468fa56a6e6f9f61cdc39a4928f1ee59ae636f2873ae3eae197c62c27a6b",
+      "question_audio_sha256": "d5f23cf673667e8e8537ff7e3949e01e837d51597c143beabcc89d9ff477d1bb",
+      "question_text": "Look at this Christmas tree over there. It's decorated with all five-pointed stars. How beautiful!",
+      "declared_video_duration_s": 22.755011
+    },
+    {
+      "id": "59",
+      "split": "PR_correction",
+      "video_sha256": "b758cadeafbb0afc4a3b9b092051f03571e03e5773d361275b143920d5bde70a",
+      "question_audio_sha256": "a5a6673c32347468249544492119555c91ce56d1a507a26c65d881eaf9373ef3",
+      "question_text": "The long-haired girl, with her back to the camera and speaking, is wearing a red leather jacket.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "60",
+      "split": "PR_correction",
+      "video_sha256": "ef47f77e7eaf74ac639165bc4d0f3f539140542287e748bc555dd42f3404f6f7",
+      "question_audio_sha256": "19be74a621dddccb8f730fede08bfdeabf5d8dbe8254badb2a9503b1791006ae",
+      "question_text": "The girl playing the violin is wearing a black short-sleeved shirt.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "61",
+      "split": "PR_correction",
+      "video_sha256": "785616ad23d83df6138eaf2809a430fcdd98f8c4eed1f1bdd466725987fab3b9",
+      "question_audio_sha256": "5dea6695fc014e1cccb119fcfc7252db5c5286ae9e9279c274aa4047a2b22edb",
+      "question_text": "The short-haired girl in the video is playing the violin.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "62",
+      "split": "PR_correction",
+      "video_sha256": "af2758d4d07f958f6a83382d0f7e9f2f97a54eb3b4a7c128df70439059c08d8d",
+      "question_audio_sha256": "13e8c715d1fd92bc476b94f92ef5539b3df52a3c806822cd2b37a71d54722cd2",
+      "question_text": "The color of the background behind the girl who is speaking in the video is black.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "63",
+      "split": "PR_correction",
+      "video_sha256": "e60eefb5eb8f445a491a545643ea42d65913f7932d9a9ae350d339ffb0c8a2ca",
+      "question_audio_sha256": "247a8433800db78570cd6094bd3b626ed39d436515d86c15aeb64acf034a224d",
+      "question_text": "The girl wearing gray clothes in the video is wearing a black hat.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "64",
+      "split": "PR_correction",
+      "video_sha256": "73081a535cfbe9bfe47c407ee4cbd2b4d77c1b4c5ab1ee1ce4933b05eb94fa5b",
+      "question_audio_sha256": "5bd5e1df9c4f613a4ecee6f2db1ed549e11cb0290ac66d320f4a983827a1a28f",
+      "question_text": "The woman who is speaking right now is wearing a black short-sleeve T-shirt.",
+      "declared_video_duration_s": 30.370998
+    },
+    {
+      "id": "65",
+      "split": "PR_correction",
+      "video_sha256": "583d22a24e439cd7b663ba51534d3cf54be1e1a6dacfec109c25f94f64b4814f",
+      "question_audio_sha256": "26b250185da3d7a6bc9722d12554f4f22a857bfd10ef281fe3a953bba9878fc9",
+      "question_text": "The man playing the ukulele is wearing a pair of green pants.",
+      "declared_video_duration_s": 34.133333
+    },
+    {
+      "id": "66",
+      "split": "PR_correction",
+      "video_sha256": "f3802456aa044052a10a5829fddbff8121f7014de5ed4768c903c3b5a962a3d5",
+      "question_audio_sha256": "f1b4a06d0788568545874fef640700828449c6cf998a34d61ef8b476ece90d77",
+      "question_text": "The person who is speaking is riding a yellow vehicle.",
+      "declared_video_duration_s": 37.220998
+    },
+    {
+      "id": "67",
+      "split": "PR_correction",
+      "video_sha256": "d86b1be146854bb26d77413cd745c73e79341a3213c0814ebe1b594803511a52",
+      "question_audio_sha256": "0f333418e082c1a919bf1211bdd0902bb5ed9eebd6dbd8a75762bc42d89c8eb7",
+      "question_text": "The wall behind the woman who's speaking is blue.",
+      "declared_video_duration_s": 58.652993
+    },
+    {
+      "id": "68",
+      "split": "PR_correction",
+      "video_sha256": "5c2551c521d132931d995f11c887df3faea37acd920034ced49bde4851e520ed",
+      "question_audio_sha256": "4e7bff5f3971951e218409dc63eb2aa63880e4e41e9e320ecbd48a530a81d9a9",
+      "question_text": "Her white short-sleeve T-shirt  and glasses look so good together.",
+      "declared_video_duration_s": 30.348005
+    },
+    {
+      "id": "69",
+      "split": "PR_correction",
+      "video_sha256": "a31db1cd882593239d5b6706f849cef7d81b45d959bf9b9a7947b137832fd7e2",
+      "question_audio_sha256": "1b24cfda2df0ebbc4b9fda87da7f9ac46462bd3d8a981da2d595e5b328c95f92",
+      "question_text": "The man in the purple short-sleeve T-shirt is also wearing a hat.",
+      "declared_video_duration_s": 21.082993
+    },
+    {
+      "id": "70",
+      "split": "PR_correction",
+      "video_sha256": "28474f1a4e675cbbec333413f81577be87e7716b71ee760cf354b7157ddf45b9",
+      "question_audio_sha256": "5ffc89d59c2d9ad36e1d3b935c4b11b3f2208fb7ee4bf30e1c8ef2f23ffafb55",
+      "question_text": "This man is wearing a white apron.",
+      "declared_video_duration_s": 21.013991
+    },
+    {
+      "id": "72",
+      "split": "PR_correction",
+      "video_sha256": "8cac60f0709fca93fdf5eaff3f11435a2b6a8efb3f3bebcf4259b713ee2c804e",
+      "question_audio_sha256": "7e3580baf31ba632fe83f06eebd26d7a895c0edc822cc973789cd9d08b5dc644",
+      "question_text": "This black motorcycle is so cool.",
+      "declared_video_duration_s": 24.218005
+    },
+    {
+      "id": "74",
+      "split": "PR_correction",
+      "video_sha256": "65363baf3f0909d542957ba068ce7d98622bbb86f736e8b8227e1f708bb07430",
+      "question_audio_sha256": "f4f5cf2ca066d4ca0bc30fdc9942192330334ba91910cd3418313d30f5c3dd19",
+      "question_text": "The plant being touched by the hand is black.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "75",
+      "split": "PR_correction",
+      "video_sha256": "fc949a5a994a82d48441b590d5fb19d7dac7f9c0f3b291e85fc6fd1ba999302b",
+      "question_audio_sha256": "fdc81debed4ef61d90793df0cdd8a54aa15e5a828813e1de13d0e0d1e1b93c30",
+      "question_text": "The referee blowing the whistle in the middle of the field is wearing white pants.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "76",
+      "split": "PR_correction",
+      "video_sha256": "83e490fd53c9d5f7c9c7813a8bd5bd809ab655ad770146f67cb62d7cb2f02ba5",
+      "question_audio_sha256": "e958bb773089bfcd99bb06349c37cbfc1439d3cab22e881f7668b6669d524093",
+      "question_text": "The person showing the item in the shot is wearing a black short-sleeved shirt.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "77",
+      "split": "PR_correction",
+      "video_sha256": "b9881adfcd6b13e187e7dd01aba8ccf5f1fb2faa7b75eaf53f63402148f951a1",
+      "question_audio_sha256": "6a388b6043137fdb9e26c1686ba41469a8a6dcab3b8eb020b3cdd8255c379dc4",
+      "question_text": "The color of the background behind the girl who is speaking in the video is black.",
+      "declared_video_duration_s": 42.050998
+    },
+    {
+      "id": "78",
+      "split": "PR_correction",
+      "video_sha256": "4c470a6407d6e1f29352302a156f8fca6a56b10c86c028ab2459e13b5fad4380",
+      "question_audio_sha256": "8d38507768af7ec0303e59ba413ffb2fa30a69d6d5969ca3d1f382a3e10cef62",
+      "question_text": "Look at these three men playing musical instruments\u2014they\u2019re all wearing sunglasses.",
+      "declared_video_duration_s": 21.872993
+    },
+    {
+      "id": "79",
+      "split": "PR_correction",
+      "video_sha256": "5c9c68fe61f4092421dde313f94128b68cc563dc63785ab0575dd78deab718da",
+      "question_audio_sha256": "dbc79a7276ea66d6667ba706bb4fe7a26d9c75a4307aeee0ac836e3336dcf71f",
+      "question_text": "The four people who are sitting there look very attentive while listening to the lecture.",
+      "declared_video_duration_s": 21.409002
+    },
+    {
+      "id": "80",
+      "split": "PR_correction",
+      "video_sha256": "57d5cd8e29521cb525fdc976eeaeeb54c9a7e28edec3f873e4c9d333e739651f",
+      "question_audio_sha256": "11446ac5c6877b058954bdec215ca07d3fabb9aa9dc079b89ee52d3fea608095",
+      "question_text": "The two men playing the violin are very elegant\u2014look, one of them is even wearing glasses.",
+      "declared_video_duration_s": 33.180998
+    },
+    {
+      "id": "81",
+      "split": "PR_correction",
+      "video_sha256": "7b65c3a4ab7a1dfc2df8ad4ea79f2262dc24cc7ae9e36d1d94e497c3647db0c7",
+      "question_audio_sha256": "8dafeedc30be83339deba8459d720e7a21a113b83697e9f56be0b02aabf2c241",
+      "question_text": "The woman in front of the mirror is wearing black clothes.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "82",
+      "split": "PR_correction",
+      "video_sha256": "710001ef3c225f18a1eb43781b621306514b540a4c229301fd45748f03e81db5",
+      "question_audio_sha256": "9788d129b9f6c82f742fcc16575797d5b04f7bfde7e6daac306a20274c45184d",
+      "question_text": "I like her long straight purple wig.",
+      "declared_video_duration_s": 39.542993
+    },
+    {
+      "id": "84",
+      "split": "PR_correction",
+      "video_sha256": "ca0fd80542f514b71df680ed37758d82dd08d2e25d3d6896903219141ca11300",
+      "question_audio_sha256": "4f3ced690fa240e065d1f5afee35145db50940f5256875d344476d3c2f61d8ce",
+      "question_text": "All three of them are wearing glasses.",
+      "declared_video_duration_s": 25.31
+    },
+    {
+      "id": "85",
+      "split": "PR_correction",
+      "video_sha256": "88cac54faaa4cf4de78d5d3fbe122bd82861a866bc96f9ef1996b8b55911884f",
+      "question_audio_sha256": "86eca01937a93e74eb579c4c23d0719cf5adf9e358e4a2520541b0188a412001",
+      "question_text": "The woman who is speaking has white hair.",
+      "declared_video_duration_s": 30.906009
+    },
+    {
+      "id": "86",
+      "split": "PR_correction",
+      "video_sha256": "52a8d2f33b42df66c89043783dd98aa11ff39ecfd3dd56e9659081dfcac97c3f",
+      "question_audio_sha256": "a9a63ad60d150c099e685f35afddc0e00c9253b3d0565298b473617cf43ddb4e",
+      "question_text": "The woman in the video put on a straight wig.",
+      "declared_video_duration_s": 30.440998
+    },
+    {
+      "id": "87",
+      "split": "PR_correction",
+      "video_sha256": "5129cdcc3165cb111d6bb913ae4255176e04dd571ce35c4b8c123d5bae110bbd",
+      "question_audio_sha256": "f99be72dd482abecd53cde3d1d3afbdb9373aca2af81fb5c5db15ba4343bb56e",
+      "question_text": "They are playing a basketball game.",
+      "declared_video_duration_s": 20.015011
+    },
+    {
+      "id": "90",
+      "split": "PR_correction",
+      "video_sha256": "3f50adba681df38b0e48e72977d1aa77249880c9dbfffb529edf147992568ae7",
+      "question_audio_sha256": "4109f4f98216ce9a34e782c8825230375e4de8afac65378872fc92780970d275",
+      "question_text": "He is playing the bass.",
+      "declared_video_duration_s": 20.015011
+    },
+    {
+      "id": "92",
+      "split": "PR_correction",
+      "video_sha256": "9fa0f1c394a5453db8ccfe7b045a399ce2fb07e9eb8e8f1382e1eb784434b2b6",
+      "question_audio_sha256": "ce7aec95400718949e318a37c0c417b6fff535f8575f3876cac0a8f38c48a097",
+      "question_text": "The woman speaking isn't in the car.",
+      "declared_video_duration_s": 30.07
+    },
+    {
+      "id": "93",
+      "split": "PR_correction",
+      "video_sha256": "64a677d594c8dd8e81e215cfcb250200c6a5fd74f334efcaae1f75cc71b14789",
+      "question_audio_sha256": "0c86b924f7601f64724c1b8192895e93ba6924d5232536691e34ba9f657acb5e",
+      "question_text": "The man in black pants isn't wearing a hat.",
+      "declared_video_duration_s": 30.0
+    },
+    {
+      "id": "94",
+      "split": "PR_correction",
+      "video_sha256": "0c56dc3d0164e2a67e7ca2508793526c68427e6e750e3d7994ed5c13e3aa06fb",
+      "question_audio_sha256": "3a5c1f47b311cc15da9fa907418794f4e42e56365a5a19ccfcf315eb0babae13",
+      "question_text": "The man who is speaking in the video is not wearing glasses.",
+      "declared_video_duration_s": 56.239002
+    },
+    {
+      "id": "95",
+      "split": "PR_correction",
+      "video_sha256": "2023f2fd1ede8d8278b2ecbede7000b2402297fff33de981428ca762e750f287",
+      "question_audio_sha256": "a882d0a48e07df0918faefa74aceb128e2f62f793015cae457f30f5f7a9a47db",
+      "question_text": "In the video, the girl with her hair tied up and playing an instrument is wearing a yellow short-sleeved shirt.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "96",
+      "split": "PR_correction",
+      "video_sha256": "e1ec87d9084a1cf1c8f4dff9abca17663a94751f62db3f39655ba0d8195f196d",
+      "question_audio_sha256": "5a02e25128ba46537249346f2b50a51572606df2433a6e203f6e6ed1b10cbceb",
+      "question_text": "The person wearing a hat is holding the national flag with his left hand.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "97",
+      "split": "PR_correction",
+      "video_sha256": "4ccb5bc71cb4bb2742691ee954e82d43521bec506f15b3b2186a1c06e390fe18",
+      "question_audio_sha256": "55e06afdd0ea699a56428aab1a6d04c98c43641bf7a2dbea1d7ad47188b0850d",
+      "question_text": "The person singing and moving in the focus of the frame is wearing a black hat.",
+      "declared_video_duration_s": 55.773991
+    },
+    {
+      "id": "98",
+      "split": "PR_correction",
+      "video_sha256": "267e92cf415472f1f5ca6e17e4d3f58b42f6df83242128414151ef2878939307",
+      "question_audio_sha256": "a3b91858c84d7695f4b84a7634a696d4be4dcb667ff10125539d7ea73e035862",
+      "question_text": "The person is speaking in the frame wearing black clothes.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "99",
+      "split": "PR_correction",
+      "video_sha256": "0d18bcb631bbb508d5d8f77e43d2e03f663d5b3ab5556f6f630d96b665619427",
+      "question_audio_sha256": "32bbd3b6b0ac724737a5cb52a0cc0342aaf84b57382a6d1ba6363406c0fcf542",
+      "question_text": "The girl in the frame who is skiing is wearing a blue cotton-padded suit.",
+      "declared_video_duration_s": 60.0
+    },
+    {
+      "id": "100",
+      "split": "PR_correction",
+      "video_sha256": "482df910d9a06e32ab615257f8b2faafb9f63a4cc9fc333b9403800f4f259115",
+      "question_audio_sha256": "f5b3e53fd5820205ccb93e73bbe67a85c2d0fab530316cff3d6d497dbb41ea32",
+      "question_text": "The woman has such a bright smile!",
+      "declared_video_duration_s": 40.077007
+    },
+    {
+      "id": "101",
+      "split": "PR_correction",
+      "video_sha256": "20e0bfd92d16c09e3b829de3f9a8f852fcea74074daff61d47580dd4c18b1ea5",
+      "question_audio_sha256": "e4ad52764befa0fc462bce384477d6ac2e4869b2db99bd4c5b8caa8b1b86bd1c",
+      "question_text": "The girl's green hair is really beautiful.",
+      "declared_video_duration_s": 39.101995
+    },
+    {
+      "id": "102",
+      "split": "PR_correction",
+      "video_sha256": "f91235cca7a3d483f0882ff102ef9b3e0e5aae8274a902c4b27be3258779dcad",
+      "question_audio_sha256": "a086cc1be5a8ae2e31d9cd75158f240f08e7d9d9be680f57ea597f8eef91a948",
+      "question_text": "The lady in the middle is playing the piano.",
+      "declared_video_duration_s": 40.008005
+    },
+    {
+      "id": "103",
+      "split": "PR_correction",
+      "video_sha256": "de2c03d66a8d1e9ae8805f43de13033570ddd737e40b727de27fb4cca9dbab39",
+      "question_audio_sha256": "d6de33569c0840d5e0abe4c4e9c45d60a906aee3d79b658cdcb7665f10a85701",
+      "question_text": "This woman is playing music on the sofa.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "104",
+      "split": "PR_correction",
+      "video_sha256": "680313ff732b26e81f1e17291a81474d8678eeb206fdae9848972a86056fd746",
+      "question_audio_sha256": "8d74ac938c0e2009e4c507e9a71e6643c9b1b1ddd44f58f80ef02c4ff20d56a8",
+      "question_text": "This man is playing music in the room.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "106",
+      "split": "PR_correction",
+      "video_sha256": "9e5e5178ac0298211648892b5cd5585d1afefc408831678b969840114e240f6d",
+      "question_audio_sha256": "224363bb35e4524f3af175b09ac1bb360b165415aa3a2fa626404a7eb4cf0115",
+      "question_text": "The standing boy in blue is playing so beautifully.",
+      "declared_video_duration_s": 40.053991
+    },
+    {
+      "id": "107",
+      "split": "PR_correction",
+      "video_sha256": "7c732df0c90c7e02404bb456008c5dc89ad87f8e441551495fcd42d2771f6ea6",
+      "question_audio_sha256": "58d3083eff1ec8d4ccc3512595a376be8f8bc09e13480fc496bac03a256edec3",
+      "question_text": "These three trains are the same color.",
+      "declared_video_duration_s": 45.116009
+    },
+    {
+      "id": "108",
+      "split": "PR_correction",
+      "video_sha256": "0d6230361a5833b5ac462adc8328740058b41e0b3565176223e4b3efe29de916",
+      "question_audio_sha256": "993f489d1448822665743ae00de956206c643e5f53d6c02521511e6bd8dcfdbd",
+      "question_text": "The two boys are playing music.",
+      "declared_video_duration_s": 45.0
+    },
+    {
+      "id": "109",
+      "split": "PR_correction",
+      "video_sha256": "732af8a79ab7c6d4dfb0124dda7fbaa7f3e0dd8f651a41938ab3162c446844ea",
+      "question_audio_sha256": "a27f15271272d8b65038e13d4739913996d0937b675c01155f71af5d100b1625",
+      "question_text": "The man in white sitting in the car looks so handsome.",
+      "declared_video_duration_s": 45.209002
+    },
+    {
+      "id": "110",
+      "split": "PR_correction",
+      "video_sha256": "3e45291d72d49fc5042c3cb8e7403ef4f12070d20088e8f0dc745bbd24800cdf",
+      "question_audio_sha256": "ac24d6d68c589a9aa2057ae855b0bc7667a5a3943959ed02f0221410731dd03b",
+      "question_text": "These three women in white play beautifully.",
+      "declared_video_duration_s": 40.100998
+    },
+    {
+      "id": "111",
+      "split": "PR_correction",
+      "video_sha256": "f43d83e68cd7d18a460c67e0acbf449c8f7760f5792d6b4e304bcb11926336d1",
+      "question_audio_sha256": "c4e170e4beabf2aca9f594046bb8a32510a1b34e220e293393d4a1719d71563e",
+      "question_text": "These two men are playing music on the snow.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "112",
+      "split": "PR_correction",
+      "video_sha256": "e34b66d5cdddc66b891ef73384daf7cc2d0fdff839a657af82001cdcc66e2602",
+      "question_audio_sha256": "6953805e838a77a9a6194d620e5669e19d2618c5376e0456d3c4652f632e24a0",
+      "question_text": "One of these two men is not wearing a hat.",
+      "declared_video_duration_s": 40.008005
+    },
+    {
+      "id": "113",
+      "split": "PR_correction",
+      "video_sha256": "301bc63779692c2a5884e2bbcac606bbeb349997ad5b34b44dab8140c9b3aec9",
+      "question_audio_sha256": "342c132fd15fcbabd3867b736de5084c167fb364c306428475282a6ee60ff5fd",
+      "question_text": "This football match is truly wonderful!",
+      "declared_video_duration_s": 39.682993
+    },
+    {
+      "id": "114",
+      "split": "PR_correction",
+      "video_sha256": "03ac89a31c84feaaf819b8bbbcf7b08c041d3adf97ab4ee4f9e26e9efc7b255f",
+      "question_audio_sha256": "3c7ca50bbcbfc1185bf9cf41a648231dcd9718ef6f995f20753d05e2389f7905",
+      "question_text": "The performance of these three people on stage is wonderful.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "115",
+      "split": "PR_correction",
+      "video_sha256": "6309557b7bc8cfa785960135acb290e9fae605061ad831ed23f68dd9053c1b82",
+      "question_audio_sha256": "430b9679847ade6884c4f87f0c38cf1463540d0e9eade201989bacc69a68db00",
+      "question_text": "These two people are both sitting on stools playing.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "116",
+      "split": "PR_correction",
+      "video_sha256": "d86d7ceec7a06ffee0af98689cff28a7450f78fdfd25587ca1eadd3c61f8ab40",
+      "question_audio_sha256": "884b6db0aec7867f2d147fac394454b8664ea0e42c2ae2249076e350acbdd433",
+      "question_text": "The woman on the right is playing the violin.",
+      "declared_video_duration_s": 40.008005
+    },
+    {
+      "id": "117",
+      "split": "PR_correction",
+      "video_sha256": "f7ef6ffd8350fe0c264f110ccc73fddd53e489f6e56765a8e6bb91aef633a21a",
+      "question_audio_sha256": "7fb6593f355b40ffd01cb1ae38fe4c971c19c2ed881894388bd59696083b48fc",
+      "question_text": "The elderly woman in the red coat plays very well.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "118",
+      "split": "PR_correction",
+      "video_sha256": "f981de3cd9a7ee3c4aa118507df80f644740214d9a9bd1d1cebe9ba92221c04d",
+      "question_audio_sha256": "73f8c1ad839eb6614b0b9fda3ef069535ed2c124de12e226b359b47aa9673a63",
+      "question_text": "The piece that the four people on stage are playing, I've heard before.",
+      "declared_video_duration_s": 40.100998
+    },
+    {
+      "id": "119",
+      "split": "PR_correction",
+      "video_sha256": "c00551e575510cb4bd58ad957b5941234c8d2d1a0891c30f4019e53eb97f0942",
+      "question_audio_sha256": "80594590718e1f49aba9b98a7f3b4e9f8f29a71f1a2fd0498c5f349fec0e2085",
+      "question_text": "The rabbit next to the man is so cute.",
+      "declared_video_duration_s": 41.466667
+    },
+    {
+      "id": "120",
+      "split": "PR_correction",
+      "video_sha256": "d8b531506adb4af5f4c910080856b1a5b83a530641f7f364b7136ae08ff10e0a",
+      "question_audio_sha256": "12912017fb0c8e10be700e7910c1865b89ce2e2effaeb1cc0cbda1d8d69a7181",
+      "question_text": "These three people are playing the same instruments.",
+      "declared_video_duration_s": 40.31
+    },
+    {
+      "id": "121",
+      "split": "PR_correction",
+      "video_sha256": "7be37f55198f66a6e1cc543fbb116b89a68e583aceb8ab07c090ebc30c31480a",
+      "question_audio_sha256": "4e5a5faaed6cb81c57612417bccc0b22ed4657462523c9a3bfc69b3f4d405c70",
+      "question_text": "The two people with black hair are making food.",
+      "declared_video_duration_s": 33.600267
+    },
+    {
+      "id": "122",
+      "split": "PR_correction",
+      "video_sha256": "f31db6e89805e03e1e79b44b1438c1b2638594db4a14f749de31bf9351e5e849",
+      "question_audio_sha256": "ee4785083ce176b0bbf99c757e12fb480d02b056a4815a2777f0acd2d1ee4d62",
+      "question_text": "The man speaking to the camera is wearing black-framed glasses.",
+      "declared_video_duration_s": 40.100998
+    },
+    {
+      "id": "123",
+      "split": "PR_correction",
+      "video_sha256": "970e076084a6ec9e08a749b9d0a339c1a2a7f59ffdd211dae9ab95e6d1e56a09",
+      "question_audio_sha256": "311a5fb62d1bb491af74216615acbc499e4c7f9fc67f552271b529baf3fa4af5",
+      "question_text": "The instruments the two men are playing are the same color.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "124",
+      "split": "PR_correction",
+      "video_sha256": "bf5fb6f2ae90a8affb86f2075712ebd79e571eecebb667a74c1b607e64ff0275",
+      "question_audio_sha256": "f628bc4176c9c068ea20139ceea7e0d67295f963f493b89f486d77b9c5494da6",
+      "question_text": "The two people in the video are playing the pipa very well.",
+      "declared_video_duration_s": 40.100998
+    },
+    {
+      "id": "125",
+      "split": "PR_correction",
+      "video_sha256": "9675e8adb6f02f8e5ddf842b9491471a40b5c2a350cc0001f3be65def29e2984",
+      "question_audio_sha256": "141c6d27d54ae7e7fd968cf911adb038a9e5c99c5b15b3830be2e3babbb93b2e",
+      "question_text": "The six people in the video are standing and performing.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "126",
+      "split": "PR_correction",
+      "video_sha256": "95186c7ec3ede6a7f75a920996f06bce425857bd040208505961a0dec01f01e2",
+      "question_audio_sha256": "ae282d4ca2bdf944f1c1e2580d67a6b0120941ffb349a24446df90b79eda4146",
+      "question_text": "Both women in the video are wearing white clothes.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "127",
+      "split": "PR_correction",
+      "video_sha256": "2743597d35dea93135a74e0e9c12eaf709199066d3c7e77466e47bcef3d6a876",
+      "question_audio_sha256": "6f53318a07c1f0a8ff981802d4c97da012e3c09469ccbbcc1eea9ee24d1f2352",
+      "question_text": "This bald man is holding two caps in his hands.",
+      "declared_video_duration_s": 39.157631
+    },
+    {
+      "id": "128",
+      "split": "PR_correction",
+      "video_sha256": "7ead878403df27462b4465955a1da2dceb90a5db341ae6093afab761e69e151e",
+      "question_audio_sha256": "f3bca7ab544037a31af1127ce19e4ffbade2493a28b46a66dd38456411485387",
+      "question_text": "Two men are chatting in front of the door.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "129",
+      "split": "PR_correction",
+      "video_sha256": "484911b9233d80769e20c7c8261ffe71a449e72ddce86f1ffe2c3049f3d90630",
+      "question_audio_sha256": "e3c4bc12b9595eb72a073889c639df51074be12bfe848745dfda27542cceb09e",
+      "question_text": "The man speaking is wearing green clothes.",
+      "declared_video_duration_s": 40.588005
+    },
+    {
+      "id": "130",
+      "split": "PR_correction",
+      "video_sha256": "1c4cd5bd715f984b8c6613368f73f4e064a8c83b171b9c3cefb76b82dd8e3205",
+      "question_audio_sha256": "27eccacca54b819e8670089e521b176ec2ec2e6c29e9f44c6a09647e6ae9325f",
+      "question_text": "The man in red on the left is sitting and playing.",
+      "declared_video_duration_s": 40.217007
+    },
+    {
+      "id": "131",
+      "split": "PR_correction",
+      "video_sha256": "14ba033ad6ded24f0d2987ded0849668b6bb046dbf87015e9c7ea72a293eb77c",
+      "question_audio_sha256": "062d2c7fd44031b473fa65f6e5214b9952f337e0ea88b6eff4346ae79dadbcfa",
+      "question_text": "The woman on the right is playing the piano.",
+      "declared_video_duration_s": 40.31
+    },
+    {
+      "id": "132",
+      "split": "PR_correction",
+      "video_sha256": "950f02358d8fd2c09d688d4f434f35c8d9cb0fd2d2122842e6eb93dc3391c8ac",
+      "question_audio_sha256": "6cec9e01de3093f4122c2a68748f742edcbc4aa048afaa767abf984683214658",
+      "question_text": "The man on the left is standing on a red mat.",
+      "declared_video_duration_s": 40.17
+    }
+  ]
+}

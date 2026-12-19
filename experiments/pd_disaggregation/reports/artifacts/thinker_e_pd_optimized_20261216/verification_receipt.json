@@ -1,0 +1,16 @@
+{
+  "sha256": "1f6f3918f9c2c46246d81515991fce978c3b1e5efd56540798e6897c71836b7a",
+  "archive_hash_matches_remote": true,
+  "accepted_pairs": 5,
+  "measured_requests": 3360,
+  "accepted_requests_including_warmup_and_gate": 4580,
+  "rejected_speculation_gate_attempts": 1,
+  "runtime_source_files_verified": 2295,
+  "cleanup_audits": 13,
+  "all_cleanups_without_survivors_or_forced_kill": true,
+  "owned_reservations": [],
+  "owned_live_workers": [],
+  "initial_harness_hashes_match": true,
+  "model_metadata_unchanged": true,
+  "same_boot_as_start": true
+}

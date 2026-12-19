@@ -307,7 +307,7 @@ def test_validate_deployment_checks_replica_policy_before_starting_workers(
 ) -> None:
     engine = object.__new__(DuplexOmniEngine)
     engine.model = "fake-duplex-model"
-    engine.pipeline_config = SimpleNamespace(duplex_plugin="fake.Plugin")
+    engine.pipeline_config = SimpleNamespace(duplex_plugin="fake.Plugin", stages=())
     runtime_config = DuplexSessionRuntimeConfig(
         max_sessions=11,
         replica_policy=replica_policy,

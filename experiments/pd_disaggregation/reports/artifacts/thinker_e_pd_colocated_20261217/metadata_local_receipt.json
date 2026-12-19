@@ -1,0 +1,26 @@
+{
+  "sha256": "aa904177b422dd2ce4d6ff09c60b7b65e693e4949daf8c75caaeab8816239c82",
+  "archive_hash_matches_remote": true,
+  "accepted_pairs": 5,
+  "measured_requests": 3360,
+  "accepted_requests_including_warmup_and_gate": 4580,
+  "rejected_profiles": {
+    "graphs_speculative_batched": {
+      "requests": 1,
+      "failed_requests": 1
+    },
+    "tuned_full_prefill_mps": {
+      "requests": 0,
+      "failed_requests": 0
+    }
+  },
+  "runtime_source_files_verified": 2295,
+  "cleanup_audits": 13,
+  "forced_cleanups": 0,
+  "private_mps_servers_verified_gone": 0,
+  "owned_reservations": [],
+  "owned_live_workers": [],
+  "harness_hashes_match": true,
+  "model_metadata_unchanged": true,
+  "same_boot_as_start": true
+}

@@ -1,0 +1,25 @@
+{
+  "eager": {
+    "paired_complete": true
+  },
+  "eager_batched": {
+    "paired_complete": true
+  },
+  "eager_batched_frames": {
+    "paired_complete": true
+  },
+  "graphs_batched": {
+    "paired_complete": true
+  },
+  "graphs_speculative_batched": {
+    "paired_complete": false,
+    "error": "RuntimeError('Client failed: gpu/short, exit=1')"
+  },
+  "tuned_full_prefill": {
+    "paired_complete": true
+  },
+  "tuned_full_prefill_mps": {
+    "paired_complete": false,
+    "error": "RuntimeError('server exited before health: 1')"
+  }
+}

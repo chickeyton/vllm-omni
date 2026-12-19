@@ -1,0 +1,119 @@
+# Experimental encoder-only + Thinker PD topology. ECExampleConnector is a
+# correctness transport; substitute a validated P2P EC backend for throughput
+# experiments and report the actual transport. Put shared storage in workspace.
+# For TCP-only runs with Mooncake builds that auto-discover RDMA, set
+# MC_FORCE_TCP=1 in the worker environment as well as mooncake_protocol below.
+pipeline: qwen3_omni_moe_epd
+model_runner: v2
+session_mode: duplex
+async_chunk: true
+connectors:
+  shared:
+    name: SharedMemoryConnector
+    extra:
+      initial_codec_chunk_frames: 4
+      codec_chunk_frames: 25
+      codec_left_context_frames: 25
+      talker_first_audio: true
+      codec_chunk_ramp: [1, 2, 4, 8, 16, 25]
+      codec_graph_batch_sizes: [2, 3, 4, 6, 8, 12, 16]
+      codec_fused_snake: true
+duplex_session:
+  max_sessions: 32
+stages:
+  - stage_id: 0
+    limit_mm_per_prompt:
+      audio: 4
+      image: 8
+    devices: "0"
+    async_chunk: false
+    worker_cls: vllm.v1.worker.gpu_worker.Worker
+    gpu_memory_utilization: 0.08
+    max_model_len: 4096
+    max_num_batched_tokens: 1024
+    max_num_seqs: 32
+    enable_prefix_caching: false
+    ec_transfer_config:
+      ec_connector: ECExampleConnector
+      ec_role: ec_producer
+      ec_connector_extra_config:
+        shared_storage_path: ./epd_encoder_cache
+  - stage_id: 1
+    limit_mm_per_prompt:
+      audio: 4
+      image: 8
+    devices: "0"
+    async_chunk: false
+    gpu_memory_utilization: 0.65
+    max_model_len: 4096
+    max_num_batched_tokens: 1024
+    max_num_seqs: 32
+    enable_prefix_caching: false
+    moe_backend: triton
+    compilation_config:
+      custom_ops: ["+rotary_embedding"]
+    ec_transfer_config:
+      ec_connector: ECExampleConnector
+      ec_role: ec_consumer
+      ec_connector_extra_config:
+        shared_storage_path: ./epd_encoder_cache
+    kv_transfer_config:
+      kv_connector: MooncakeConnector
+      kv_role: kv_producer
+      kv_connector_extra_config:
+        mooncake_protocol: tcp
+  - stage_id: 2
+    limit_mm_per_prompt:
+      audio: 4
+      image: 8
+    devices: "1"
+    gpu_memory_utilization: 0.65
+    max_model_len: 4096
+    max_num_batched_tokens: 1024
+    max_num_seqs: 32
+    enable_prefix_caching: false
+    moe_backend: triton
+    compilation_config:
+      custom_ops: ["+rotary_embedding"]
+    ec_transfer_config:
+      ec_connector: ECExampleConnector
+      ec_role: ec_consumer
+      ec_connector_extra_config:
+        shared_storage_path: ./epd_encoder_cache
+    kv_transfer_config:
+      kv_connector: MooncakeConnector
+      kv_role: kv_consumer
+      kv_connector_extra_config:
+        mooncake_protocol: tcp
+  - stage_id: 3
+    devices: "1"
+    enable_prefix_caching: false
+    gpu_memory_utilization: 0.12
+    max_model_len: 4096
+    max_num_seqs: 32
+    max_num_batched_tokens: 1024
+    default_sampling_params:
+      seed: 42
+      temperature: 0.9
+      top_k: 50
+      max_tokens: 4096
+      repetition_penalty: 1.05
+    input_connectors:
+      from_stage_2: shared
+  - stage_id: 4
+    devices: "1"
+    max_model_len: 4096
+    max_num_batched_tokens: 65536
+    enable_prefix_caching: false
+    gpu_memory_utilization: 0.10
+    max_num_seqs: 32
+    enable_chunked_prefill: false
+    async_scheduling: false
+    default_sampling_params:
+      temperature: 0.0
+      top_p: 1.0
+      top_k: -1
+      repetition_penalty: 1.1
+      max_tokens: 65536
+    input_connectors:
+      from_stage_3: shared

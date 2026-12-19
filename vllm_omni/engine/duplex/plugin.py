@@ -482,6 +482,8 @@ class DuplexModelPlugin(ABC):
         return None
 
     projects_intermediate_outputs: bool = False
+    #: Allow native segment decisions when the final worker is also the Thinker.
+    decides_final_stage_output: bool = False
     supports_auxiliary_requests: bool = False
     plugin_id: str = ""
     private_runtime_config_keys: frozenset[str] = frozenset()
@@ -501,6 +503,14 @@ class DuplexModelPlugin(ABC):
 
     def configure_pipeline(self, pipeline_config: PipelineConfig) -> None:
         """Bind model policy to the resolved deployment topology before admission."""
+
+    def create_native_phase_orchestration(self, orchestrator):
+        """Optional model-owned coordinator for persistent native phase requests."""
+        return None
+
+    def projects_stage_output(self, stage_id: int) -> bool:
+        """Whether this stage projects an independent intermediate stream."""
+        return self.projects_intermediate_outputs and stage_id == 0
 
     def configure_async_chunk(self, *, enabled: bool) -> None:
         """Receive the deploy-resolved ``async_chunk`` flag before admission.

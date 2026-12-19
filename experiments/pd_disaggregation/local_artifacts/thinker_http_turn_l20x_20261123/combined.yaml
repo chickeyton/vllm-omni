@@ -1,0 +1,30 @@
+base_config: /workspace/ngngaifai/repo/chickeyton/vllm_omni_pd_split/vllm_omni/deploy/qwen3_omni_duplex_mrv2.yaml
+duplex_session:
+  max_sessions: 32
+  collect_stats: false
+stages:
+- attention_backend: FLASH_ATTN
+  devices: '0'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.7
+  max_model_len: 4096
+  max_num_batched_tokens: 1024
+  max_num_seqs: 32
+  stage_id: 0
+- attention_backend: FLASH_ATTN
+  devices: '3'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.12
+  max_model_len: 4096
+  max_num_batched_tokens: 1024
+  max_num_seqs: 32
+  stage_id: 1
+- attention_backend: FLASH_ATTN
+  devices: '3'
+  enforce_eager: true
+  gpu_memory_utilization: 0.1
+  max_model_len: 4096
+  max_num_seqs: 32
+  stage_id: 2

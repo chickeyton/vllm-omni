@@ -1,0 +1,17 @@
+{
+  "encoder_replicas": 3,
+  "pd_replicas": 1,
+  "physical_encoder_gpus": [
+    0,
+    1,
+    2
+  ],
+  "physical_pd_gpus": [
+    3
+  ],
+  "tp_per_replica": 1,
+  "basis": "The completed healthy 1E+3PD split arm puts about 80% of a CPU core on the hottest Encoder thread excluding the dominant idle thread for both long workloads, versus about 34% per PD worker. GPU activity remains low. Test the Encoder-side allocation to distinguish host-stage pressure from GPU compute demand and measure the tradeoff with only one PD replica.",
+  "profile_sha256": "aeffb2216a2deaf105e0edcf68fd536aef0ab3567c7fe11dc8f3c4ec44e6be60",
+  "profile_source": "source_gpu07",
+  "limitation": "Thread samples are observational and do not prove a specific function; compare both metrics against a fresh same-source four-replica combined control."
+}

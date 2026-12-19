@@ -17,7 +17,6 @@ from pathlib import Path
 from typing import Any, cast
 
 import janus
-from vllm import envs as vllm_envs
 from vllm.logger import init_logger
 from vllm.renderers import BaseRenderer
 from vllm.v1.engine.input_processor import InputProcessor
@@ -614,12 +613,16 @@ class OmniEngineBase:
         bootstrap_addr: str | None = None
         try:
             prefill_cfg = self.stage_configs[prefill_idx]
-            ea = getattr(prefill_cfg, "engine_args", None)
-            kv_cfg = getattr(ea, "kv_transfer_config", None) if ea is not None else None
+            kv_cfg = PDDisaggregationMixin._stage_kv_config(prefill_cfg)
+            prefill_client = self.stage_clients[prefill_idx]
+            live_kv_cfg = getattr(getattr(prefill_client, "vllm_config", None), "kv_transfer_config", None)
+            if live_kv_cfg is not None:
+                kv_cfg = live_kv_cfg
             if kv_cfg is not None:
-                port = vllm_envs.VLLM_MOONCAKE_BOOTSTRAP_PORT
+                extra = kv_cfg.kv_connector_extra_config
+                port = int(extra.get("bootstrap_port", 8998))
                 kv_ip = getattr(kv_cfg, "kv_ip", None) or "127.0.0.1"
-                bootstrap_addr = f"http://{kv_ip}:{port}"
+                bootstrap_addr = extra.get("bootstrap_addr") or f"http://{kv_ip}:{port}"
         except Exception as exc:
             logger.warning("[OmniEngine] Could not extract PD bootstrap address: %s", exc)
 
@@ -641,6 +644,10 @@ class OmniEngineBase:
             "pd_pair": (prefill_idx, decode_idx),
             "bootstrap_addr": bootstrap_addr,
             "prefill_engine_id": prefill_engine_id,
+            "encoder_stage_id": next(
+                (i for i, stage in enumerate(self.stage_configs) if getattr(stage, "thinker_phase", None) == "encoder"),
+                None,
+            ),
         }
 
     def _apply_strategy_lb_policy(self, derived: str | None, kwargs: dict[str, Any]) -> None:

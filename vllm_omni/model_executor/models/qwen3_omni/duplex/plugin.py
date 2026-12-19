@@ -59,7 +59,7 @@ from vllm_omni.utils.speakers import (
 )
 
 if TYPE_CHECKING:
-    from vllm_omni.config.stage_config import DuplexSessionRuntimeConfig
+    from vllm_omni.config.stage_config import DuplexSessionRuntimeConfig, PipelineConfig
     from vllm_omni.engine.duplex.session.context_ledger import DuplexContextLedger
     from vllm_omni.engine.duplex.session.history_snapshot import DuplexHistorySnapshot
     from vllm_omni.engine.duplex.session.tool_calls import ToolCallAbandonment
@@ -231,6 +231,8 @@ class QwenDataPlane(DuplexDataPlane):
         self.terminal: set[str] = set()
         self.retain_history_audio = False
         self._tool_cursors: dict[str, ThinkerToolCursor] = {}
+        self.text_stage_id = 0
+        self.audio_stage_id: int | None = 2
 
     def begin_request(self, request_id):
         self.terminal.discard(request_id)
@@ -266,7 +268,7 @@ class QwenDataPlane(DuplexDataPlane):
                 continue
             completion = next(iter(getattr(output, "outputs", ()) or ()), None)
             stage_id = getattr(output, "stage_id", 0)
-            text = getattr(completion, "text", "") if stage_id == 0 else ""
+            text = getattr(completion, "text", "") if stage_id == self.text_stage_id else ""
             mm = getattr(output, "multimodal_output", None)
             if not isinstance(mm, Mapping) or "audio" not in mm:
                 mm = getattr(completion, "multimodal_output", {}) or {}
@@ -296,7 +298,7 @@ class QwenDataPlane(DuplexDataPlane):
             cursor = self._tool_cursors.setdefault(rid, ThinkerToolCursor())
             speakable = ""
             calls: list[dict[str, str]] = []
-            if stage_id == 0 and isinstance(text, str) and text:
+            if stage_id == self.text_stage_id and isinstance(text, str) and text:
                 piece, call = cursor.absorb(text)
                 speakable += piece
                 while call is not None:
@@ -308,7 +310,9 @@ class QwenDataPlane(DuplexDataPlane):
                 speakable += cursor.finish()
             # Tool markup is not speech on the Thinker. Codec stages keep their
             # packets: talker audio is not aligned to the tag token.
-            suppress_audio = stage_id == 0 and (bool(calls) or cursor.holding_open_call() or cursor.tool_turn)
+            suppress_audio = stage_id == self.text_stage_id and (
+                bool(calls) or cursor.holding_open_call() or cursor.tool_turn
+            )
             if suppress_audio:
                 encoded = None
                 duration_ms = 0
@@ -349,16 +353,18 @@ class QwenDataPlane(DuplexDataPlane):
                     "uses_model_runner_scheduler": True,
                     "runner_kv_backed": True,
                 }
+                if self.audio_stage_id is None:
+                    payload["output_modality"] = "text"
                 if function_call is not None:
                     payload["qwen_function_call"] = function_call
                 return payload
 
             if not suppress_audio:
                 yield _event(
-                    event_text=speakable if stage_id == 0 else (text or ""),
+                    event_text=speakable if stage_id == self.text_stage_id else (text or ""),
                     event_audio=encoded or "",
                     end_of_turn=finished,
-                    audio_complete=finished and stage_id == 2,
+                    audio_complete=finished and stage_id == self.audio_stage_id,
                 )
                 continue
             if speakable:
@@ -376,7 +382,7 @@ class QwenDataPlane(DuplexDataPlane):
                     event_text="",
                     event_audio="",
                     end_of_turn=True,
-                    audio_complete=stage_id == 2,
+                    audio_complete=stage_id == self.audio_stage_id,
                 )
 
 
@@ -404,6 +410,19 @@ class Qwen3OmniDuplexPlugin(DuplexModelPlugin):
         # ``None`` means "not attempted" (no validation); an empty set means the
         # checkpoint declares no speaker_id mapping (names pass through unvalidated).
         self._supported_speakers: set[str] | None = None
+        self._prompt_stage_id = 0
+
+    def configure_pipeline(self, pipeline_config: PipelineConfig) -> None:
+        self._prompt_stage_id = next(stage.stage_id for stage in pipeline_config.stages if stage.owns_tokenizer)
+        self.data_plane.text_stage_id = next(
+            stage.stage_id for stage in pipeline_config.stages if stage.final_output_type == "text"
+        )
+        self.data_plane.audio_stage_id = next(
+            (stage.stage_id for stage in pipeline_config.stages if stage.final_output_type == "audio"), None
+        )
+
+    def projects_stage_output(self, stage_id: int) -> bool:
+        return self.projects_intermediate_outputs and stage_id == self.data_plane.text_stage_id
 
     def configure_server(self, runtime_config: DuplexSessionRuntimeConfig) -> None:
         """Load trusted server history settings before binding the model processor."""
@@ -502,7 +521,7 @@ class Qwen3OmniDuplexPlugin(DuplexModelPlugin):
         # Only the Thinker (stage 0) formats conversation history.
         if (
             not self._history_runtime.behavior.use_media_view
-            or stage_id != 0
+            or stage_id != self._prompt_stage_id
             or runtime_config.context_keep_media_turns is None
         ):
             return None
@@ -592,6 +611,10 @@ class Qwen3OmniDuplexPlugin(DuplexModelPlugin):
 
     def runtime_config_for_update(self, config, current):
         self.validate_client_extra_body(config.extra_body)
+        if self.data_plane.audio_stage_id is None and "audio" in config.modalities:
+            raise DuplexRuntimeConfigError(
+                "This Thinker-only deployment supports text output only; set modalities=['text']."
+            )
         if config.ref_audio:
             raise DuplexRuntimeConfigError("Qwen duplex does not support reference voice audio")
         voice = config.voice
@@ -1007,11 +1030,14 @@ class Qwen3OmniDuplexPlugin(DuplexModelPlugin):
         for value in params:
             if value is not None:
                 value.output_kind = RequestOutputKind.DELTA
-        if params and params[0] is not None:
-            if runtime_config.get("temperature") is not None:
-                params[0].temperature = float(runtime_config["temperature"])
-            if isinstance(runtime_config.get("max_tokens"), int):
-                params[0].max_tokens = runtime_config["max_tokens"]
+        # Ingress uses this budget while rendering/capacity-checking history;
+        # the decode stage owns the actual generation budget and temperature.
+        for stage_id in {self._prompt_stage_id, self.data_plane.text_stage_id}:
+            if stage_id < len(params) and params[stage_id] is not None:
+                if runtime_config.get("temperature") is not None:
+                    params[stage_id].temperature = float(runtime_config["temperature"])
+                if isinstance(runtime_config.get("max_tokens"), int):
+                    params[stage_id].max_tokens = runtime_config["max_tokens"]
         return params
 
     def prepare_prompt_config(

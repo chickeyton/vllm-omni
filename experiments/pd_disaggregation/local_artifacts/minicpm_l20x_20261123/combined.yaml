@@ -1,0 +1,263 @@
+async_chunk: true
+connectors:
+  connector_of_shared_memory:
+    extra:
+      cfm_cross_bucket_merge: true
+      cfm_fused_body: true
+      cfm_graph_precapture_at_init: false
+      cfm_max_graphs: 32
+      cfm_npu_cross_reference_batching: true
+      cfm_precapture_empty_cache: true
+      code2wav_encoder_capture_after: 8
+      code2wav_encoder_graph_rows: 4
+      code2wav_encoder_max_graphs: 12
+      codec_chunk_frames: 25
+      codec_left_context_frames: 3
+      connector_get_max_wait: 300
+      connector_get_max_wait_first_chunk: 3000
+      connector_get_sleep_s: 0.01
+      enable_cfm_graph: false
+      enable_code2wav_encoder_graph: false
+      enable_hift_graph: false
+      hift_graph_continuation_frames:
+      - 3
+      - 34
+      hift_graph_exact_batch_sizes:
+      - 1
+      - 2
+      max_graph_batch: 32
+      micro_batch_size: 4
+      token2wav_n_timesteps: 5
+    name: SharedMemoryConnector
+duplex_session:
+  collect_stats: false
+  max_sessions: 32
+enable_prefix_caching: false
+model_runner: v2
+pipeline: minicpmo_4_5
+platforms:
+  cuda:
+    connectors:
+      connector_of_shared_memory:
+        extra:
+          cfm_drop_upstream_att_buffer: true
+          cfm_graph_precapture_at_init: false
+          hift_graph_capture_batch_sizes:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          hift_graph_continuation_frames:
+          - 3
+          - 43
+          ref_setup_batch_size: 4
+          token2wav_float16: true
+          token2wav_s3_cuda_graph: true
+          token2wav_spk_cpu_reference: false
+          token2wav_spk_cuda_graph: true
+    cuda_mps: false
+    model_runner: v2
+    stages:
+    - attention_backend: TRITON_ATTN
+      compilation_config:
+        custom_ops:
+        - none
+        - +silu_and_mul
+        - +rotary_embedding
+      default_sampling_params:
+        max_tokens: 64
+        temperature: 0.0
+      devices: '0'
+      enable_prefix_caching: false
+      enforce_eager: true
+      gpu_memory_utilization: 0.7
+      kernel_config:
+        ir_op_priority:
+          fused_add_rms_norm:
+          - native
+          rms_norm:
+          - native
+      kv_cache_memory_bytes: null
+      max_model_len: 16384
+      max_num_batched_tokens: 1024
+      max_num_seqs: 32
+      num_replicas: 1
+      speculative_config: null
+      stage_id: 0
+    - async_scheduling: false
+      attention_backend: FLASH_ATTN
+      compilation_config:
+        custom_ops:
+        - none
+        - +silu_and_mul
+        - +rotary_embedding
+      default_sampling_params:
+        stop_token_ids:
+        - 6561
+      devices: '1'
+      enable_prefix_caching: false
+      enforce_eager: true
+      gpu_memory_utilization: 0.25
+      kv_cache_memory_bytes: null
+      max_model_len: 4096
+      max_num_batched_tokens: 4096
+      max_num_seqs: 32
+      num_replicas: 1
+      speculative_config: null
+      stage_id: 1
+    - compilation_config:
+        custom_ops:
+        - none
+        - +silu_and_mul
+        - +rotary_embedding
+      devices: '1'
+      enable_prefix_caching: false
+      enforce_eager: true
+      gpu_memory_utilization: 0.2
+      kv_cache_memory_bytes: null
+      max_model_len: 65536
+      max_num_batched_tokens: 65536
+      max_num_seqs: 32
+      num_replicas: 1
+      speculative_config: null
+      stage_id: 2
+  npu:
+    model_runner: v2
+    stages:
+    - additional_config:
+        encoder_enable_npu_graph: true
+        encoder_max_npu_graphs: 4
+      async_scheduling: false
+      compilation_config:
+        cudagraph_mode: FULL_DECODE_ONLY
+      enable_prefix_caching: false
+      gpu_memory_utilization: 0.55
+      max_num_batched_tokens: 8192
+      max_num_seqs: 8
+      speculative_config:
+        method: ngram
+        num_speculative_tokens: 7
+        prompt_lookup_max: 1
+        prompt_lookup_min: 1
+      stage_id: 0
+    - async_scheduling: false
+      compilation_config:
+        cudagraph_mode: FULL_DECODE_ONLY
+      default_sampling_params:
+        stop_token_ids:
+        - 1
+      gpu_memory_utilization: 0.1
+      kv_cache_memory_bytes: 4294967296
+      max_num_batched_tokens: 8192
+      max_num_seqs: 8
+      speculative_config:
+        method: ngram
+        num_speculative_tokens: 7
+        prompt_lookup_max: 1
+        prompt_lookup_min: 1
+      stage_id: 1
+    - additional_config:
+        cfm_graph_batch_buckets:
+        - 1
+        - 2
+        - 4
+        - 8
+        code2wav_enable_npu_graph: true
+        code2wav_max_npu_graphs: 32
+      gpu_memory_utilization: 0.22
+      max_num_seqs: 8
+      stage_id: 2
+session_mode: duplex
+stages:
+- attention_backend: TRITON_ATTN
+  compilation_config:
+    custom_ops:
+    - none
+    - +silu_and_mul
+    - +rotary_embedding
+  default_sampling_params:
+    detokenize: true
+    max_tokens: 64
+    repetition_penalty: 1.0
+    seed: 42
+    temperature: 0.0
+    top_k: -1
+    top_p: 1.0
+  devices: '0'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.7
+  interleave_mm_strings: true
+  kv_cache_memory_bytes: null
+  limit_mm_per_prompt:
+    audio: 64
+    image: 64
+    video: 1
+  max_model_len: 16384
+  max_num_batched_tokens: 1024
+  max_num_seqs: 32
+  media_io_kwargs:
+    video:
+      fps: 1
+      num_frames: 128
+  num_replicas: 1
+  speculative_config: null
+  stage_id: 0
+  tensor_parallel_size: 1
+- attention_backend: FLASH_ATTN
+  compilation_config:
+    custom_ops:
+    - none
+    - +silu_and_mul
+    - +rotary_embedding
+  default_sampling_params:
+    detokenize: false
+    max_tokens: 4096
+    min_tokens: 50
+    repetition_penalty: 1.05
+    seed: 42
+    stop_token_ids:
+    - 6561
+    temperature: 0.8
+    top_k: 25
+    top_p: 0.85
+  devices: '1'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.25
+  kv_cache_memory_bytes: null
+  max_model_len: 4096
+  max_num_batched_tokens: 4096
+  max_num_seqs: 32
+  num_replicas: 1
+  output_connectors:
+    to_stage_2: connector_of_shared_memory
+  speculative_config: null
+  stage_id: 1
+- compilation_config:
+    custom_ops:
+    - none
+    - +silu_and_mul
+    - +rotary_embedding
+  default_sampling_params:
+    detokenize: true
+    max_tokens: 65536
+    temperature: 0.0
+    top_k: -1
+    top_p: 1.0
+  devices: '1'
+  enable_chunked_prefill: false
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.2
+  input_connectors:
+    from_stage_1: connector_of_shared_memory
+  kv_cache_memory_bytes: null
+  max_model_len: 65536
+  max_num_batched_tokens: 65536
+  max_num_seqs: 32
+  num_replicas: 1
+  speculative_config: null
+  stage_id: 2
+trust_remote_code: true

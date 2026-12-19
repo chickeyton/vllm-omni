@@ -1,0 +1,942 @@
+{
+  "eager": {
+    "gpu": {
+      "configuration": [
+        {
+          "enforce_eager": true,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "duplex_encoder_lookahead": 1,
+            "encoder_cuda_graph": false,
+            "vision_cuda_graph": false,
+            "duplex_audio_encoder_cuda_graph": false,
+            "duplex_early_vision_cpu": false,
+            "duplex_encoder_batch_wait_ms": 0
+          }
+        },
+        {
+          "enforce_eager": true,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "encoder_cuda_graph": false,
+            "vision_cuda_graph": false,
+            "duplex_audio_encoder_cuda_graph": false,
+            "duplex_early_vision_cpu": false
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 44,
+          "text": "\u001b[0;36m(APIServer pid=1999375)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-16 23:37:45\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 115,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2004140)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-16 23:38:45\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 116,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2004145)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-16 23:38:45\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 225,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2004140)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-16 23:40:01\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 233,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2004145)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-16 23:40:02\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    },
+    "combined": {
+      "configuration": [
+        {
+          "enforce_eager": true,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "encoder_cuda_graph": false,
+            "vision_cuda_graph": false,
+            "duplex_audio_encoder_cuda_graph": false,
+            "duplex_early_vision_cpu": false
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 45,
+          "text": "\u001b[0;36m(APIServer pid=2081961)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 00:06:11\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 111,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2087064)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 00:07:14\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 112,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2087070)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 00:07:14\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 209,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2087064)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 00:08:03\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 211,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2087070)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 00:08:03\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    }
+  },
+  "eager_batched": {
+    "gpu": {
+      "configuration": [
+        {
+          "enforce_eager": true,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "duplex_encoder_lookahead": 1,
+            "encoder_cuda_graph": false,
+            "vision_cuda_graph": false,
+            "duplex_audio_encoder_cuda_graph": false,
+            "duplex_early_vision_cpu": false,
+            "duplex_encoder_batch_wait_ms": 2
+          }
+        },
+        {
+          "enforce_eager": true,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "encoder_cuda_graph": false,
+            "vision_cuda_graph": false,
+            "duplex_audio_encoder_cuda_graph": false,
+            "duplex_early_vision_cpu": false
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 44,
+          "text": "\u001b[0;36m(APIServer pid=2178062)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 00:38:59\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 115,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2184483)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 00:40:02\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 116,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2184478)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 00:40:02\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 213,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2184478)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 00:40:50\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 220,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2184483)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 00:40:50\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    },
+    "combined": {
+      "configuration": [
+        {
+          "enforce_eager": true,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "encoder_cuda_graph": false,
+            "vision_cuda_graph": false,
+            "duplex_audio_encoder_cuda_graph": false,
+            "duplex_early_vision_cpu": false
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 45,
+          "text": "\u001b[0;36m(APIServer pid=2129528)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 00:22:33\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 111,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2134491)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 00:23:33\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 112,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2134486)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 00:23:33\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 209,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2134491)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 00:24:19\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 216,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2134486)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 00:24:19\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    }
+  },
+  "eager_batched_frames": {
+    "gpu": {
+      "configuration": [
+        {
+          "enforce_eager": true,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "duplex_encoder_lookahead": 1,
+            "encoder_cuda_graph": false,
+            "vision_cuda_graph": false,
+            "duplex_audio_encoder_cuda_graph": false,
+            "duplex_early_vision_cpu": true,
+            "duplex_encoder_batch_wait_ms": 2
+          }
+        },
+        {
+          "enforce_eager": true,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "encoder_cuda_graph": false,
+            "vision_cuda_graph": false,
+            "duplex_audio_encoder_cuda_graph": false,
+            "duplex_early_vision_cpu": true
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 44,
+          "text": "\u001b[0;36m(APIServer pid=2265845)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 01:07:58\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 115,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2271566)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:09:02\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 116,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2271576)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:09:02\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 208,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2271566)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 01:09:49\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 221,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2271576)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 01:09:50\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    },
+    "combined": {
+      "configuration": [
+        {
+          "enforce_eager": true,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "encoder_cuda_graph": false,
+            "vision_cuda_graph": false,
+            "duplex_audio_encoder_cuda_graph": false,
+            "duplex_early_vision_cpu": true
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 45,
+          "text": "\u001b[0;36m(APIServer pid=2348991)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 01:35:54\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 111,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2369642)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:36:55\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 112,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2369665)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:36:55\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 204,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2369665)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 01:37:46\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        },
+        {
+          "line": 217,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2369642)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 01:37:46\u001b[0m \u001b[90m[vllm.py:1709]\u001b[0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    }
+  },
+  "graphs_batched": {
+    "gpu": {
+      "configuration": [
+        {
+          "enforce_eager": false,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "duplex_encoder_lookahead": 1,
+            "encoder_cuda_graph": true,
+            "vision_cuda_graph": true,
+            "duplex_audio_encoder_cuda_graph": true,
+            "duplex_early_vision_cpu": true,
+            "duplex_encoder_batch_wait_ms": 2
+          }
+        },
+        {
+          "enforce_eager": false,
+          "compilation_config": {
+            "cudagraph_mode": "FULL_DECODE_ONLY"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "encoder_cuda_graph": true,
+            "vision_cuda_graph": true,
+            "duplex_audio_encoder_cuda_graph": true,
+            "duplex_early_vision_cpu": true
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 111,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2471344)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:10:11\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 112,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2471349)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:10:11\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80], 'max_prefill_cudagraph_capture_tokens': 80, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40], 'max_decode_cudagraph_capture_requests': 40, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 40, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 155,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2471349)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:10:23\u001b[0m \u001b[90m[minicpmo_4_5_omni_llm.py:5031]\u001b[0m Captured MiniCPM-o streaming audio encoder CUDA graphs: unit_frames=104 batch_sizes=(1, 2, 4, 8, 16, 32) cache_buckets=(250, 500, 750, 900) pinned_h2d=False, took 3.59 GiB"
+        },
+        {
+          "line": 156,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2471344)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:10:23\u001b[0m \u001b[90m[minicpmo_4_5_omni_llm.py:5031]\u001b[0m Captured MiniCPM-o streaming audio encoder CUDA graphs: unit_frames=104 batch_sizes=(1, 2, 4, 8, 16, 32) cache_buckets=(250, 500, 750, 900) pinned_h2d=False, took 3.59 GiB"
+        },
+        {
+          "line": 178,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2471349)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:10:38\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=32x32 batch=16 via manager"
+        },
+        {
+          "line": 180,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2471344)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:10:38\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=32x32 batch=16 via manager"
+        },
+        {
+          "line": 200,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2471344)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 02:11:32\u001b[0m \u001b[90m[model_runner.py:1149]\u001b[0m Skipping encoder and decoder CUDA graph capture. To enable encoder capture, ensure `cudagraph_mm_encoder` is enabled; to enable decoder capture, ensure `cudagraph_mode` is not `NONE`."
+        },
+        {
+          "line": 231,
+          "text": "Capturing CUDA graphs (FULL):   0%|          | 0/8 [00:00<?, ?it/s]"
+        },
+        {
+          "line": 232,
+          "text": "Capturing CUDA graphs (FULL):  50%|\u2588\u2588\u2588\u2588\u2588     | 4/8 [00:00<00:00, 32.67it/s]"
+        },
+        {
+          "line": 233,
+          "text": "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 8/8 [00:00<00:00, 36.39it/s]"
+        },
+        {
+          "line": 234,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2471349)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:12:07\u001b[0m \u001b[90m[model_runner.py:1216]\u001b[0m Graph capturing finished in 1 secs, took 0.07 GiB"
+        },
+        {
+          "line": 379,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2471344)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:14:25\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=1 via manager"
+        },
+        {
+          "line": 1878,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2471344)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:19:20\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=2 via manager"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    },
+    "combined": {
+      "configuration": [
+        {
+          "enforce_eager": false,
+          "compilation_config": {
+            "cudagraph_mode": "FULL_DECODE_ONLY"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "encoder_cuda_graph": true,
+            "vision_cuda_graph": true,
+            "duplex_audio_encoder_cuda_graph": true,
+            "duplex_early_vision_cpu": true
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 107,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2421911)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:53:48\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80], 'max_prefill_cudagraph_capture_tokens': 80, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40], 'max_decode_cudagraph_capture_requests': 40, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 40, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 108,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2421916)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:53:48\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80], 'max_prefill_cudagraph_capture_tokens': 80, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40], 'max_decode_cudagraph_capture_requests': 40, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 40, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 151,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2421916)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:54:00\u001b[0m \u001b[90m[minicpmo_4_5_omni_llm.py:5031]\u001b[0m Captured MiniCPM-o streaming audio encoder CUDA graphs: unit_frames=104 batch_sizes=(1, 2, 4, 8, 16, 32) cache_buckets=(250, 500, 750, 900) pinned_h2d=False, took 3.59 GiB"
+        },
+        {
+          "line": 152,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2421911)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:54:00\u001b[0m \u001b[90m[minicpmo_4_5_omni_llm.py:5031]\u001b[0m Captured MiniCPM-o streaming audio encoder CUDA graphs: unit_frames=104 batch_sizes=(1, 2, 4, 8, 16, 32) cache_buckets=(250, 500, 750, 900) pinned_h2d=False, took 3.59 GiB"
+        },
+        {
+          "line": 174,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2421911)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:54:15\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=32x32 batch=16 via manager"
+        },
+        {
+          "line": 176,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2421916)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:54:15\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=32x32 batch=16 via manager"
+        },
+        {
+          "line": 222,
+          "text": "Capturing CUDA graphs (FULL):   0%|          | 0/8 [00:00<?, ?it/s]"
+        },
+        {
+          "line": 223,
+          "text": "Capturing CUDA graphs (FULL):   0%|          | 0/8 [00:00<?, ?it/s]"
+        },
+        {
+          "line": 224,
+          "text": "Capturing CUDA graphs (FULL):  38%|\u2588\u2588\u2588\u258a      | 3/8 [00:00<00:00, 29.35it/s]"
+        },
+        {
+          "line": 225,
+          "text": "Capturing CUDA graphs (FULL):  38%|\u2588\u2588\u2588\u258a      | 3/8 [00:00<00:00, 27.31it/s]"
+        },
+        {
+          "line": 226,
+          "text": "Capturing CUDA graphs (FULL):  88%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a | 7/8 [00:00<00:00, 32.65it/s]"
+        },
+        {
+          "line": 227,
+          "text": "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 8/8 [00:00<00:00, 33.18it/s]"
+        },
+        {
+          "line": 229,
+          "text": "Capturing CUDA graphs (FULL):  88%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a | 7/8 [00:00<00:00, 32.38it/s]"
+        },
+        {
+          "line": 230,
+          "text": "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 8/8 [00:00<00:00, 32.70it/s]"
+        },
+        {
+          "line": 231,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2421916)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:55:42\u001b[0m \u001b[90m[model_runner.py:1216]\u001b[0m Graph capturing finished in 2 secs, took 0.07 GiB"
+        },
+        {
+          "line": 233,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2421911)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:55:42\u001b[0m \u001b[90m[model_runner.py:1216]\u001b[0m Graph capturing finished in 2 secs, took 0.07 GiB"
+        },
+        {
+          "line": 373,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2421916)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:58:01\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=1 via manager"
+        },
+        {
+          "line": 402,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2421911)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:58:14\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=1 via manager"
+        },
+        {
+          "line": 406,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2421916)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 01:58:16\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=2 via manager"
+        },
+        {
+          "line": 1586,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2421911)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:02:22\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=2 via manager"
+        },
+        {
+          "line": 1594,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2421916)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:02:24\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=4 via manager"
+        },
+        {
+          "line": 1746,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2421911)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:02:59\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=4 via manager"
+        },
+        {
+          "line": 1928,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2421916)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:03:38\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=8 via manager"
+        },
+        {
+          "line": 1930,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2421911)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:03:38\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=8 via manager"
+        },
+        {
+          "line": 2590,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2421916)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:05:17\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=16 via manager"
+        },
+        {
+          "line": 2610,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2421911)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:05:19\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=16 via manager"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    }
+  },
+  "graphs_speculative_batched": {
+    "gpu": {
+      "configuration": [
+        {
+          "enforce_eager": false,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "duplex_encoder_lookahead": 1,
+            "encoder_cuda_graph": true,
+            "vision_cuda_graph": true,
+            "duplex_audio_encoder_cuda_graph": true,
+            "duplex_early_vision_cpu": true,
+            "duplex_encoder_batch_wait_ms": 2
+          }
+        },
+        {
+          "enforce_eager": false,
+          "compilation_config": {
+            "cudagraph_mode": "FULL_DECODE_ONLY"
+          },
+          "speculative_config": {
+            "method": "ngram",
+            "num_speculative_tokens": 7,
+            "prompt_lookup_min": 1,
+            "prompt_lookup_max": 4
+          },
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "encoder_cuda_graph": true,
+            "vision_cuda_graph": true,
+            "duplex_audio_encoder_cuda_graph": true,
+            "duplex_early_vision_cpu": true
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 111,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2549775)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:36:52\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 112,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2549782)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:36:52\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=SpeculativeConfig(method='ngram', model=None, num_spec_tokens=7), tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 36, 38, 40], 'max_decode_cudagraph_capture_requests': 40, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 320, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 155,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2549775)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:37:05\u001b[0m \u001b[90m[minicpmo_4_5_omni_llm.py:5031]\u001b[0m Captured MiniCPM-o streaming audio encoder CUDA graphs: unit_frames=104 batch_sizes=(1, 2, 4, 8, 16, 32) cache_buckets=(250, 500, 750, 900) pinned_h2d=False, took 3.59 GiB"
+        },
+        {
+          "line": 156,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2549782)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:37:05\u001b[0m \u001b[90m[minicpmo_4_5_omni_llm.py:5031]\u001b[0m Captured MiniCPM-o streaming audio encoder CUDA graphs: unit_frames=104 batch_sizes=(1, 2, 4, 8, 16, 32) cache_buckets=(250, 500, 750, 900) pinned_h2d=False, took 3.59 GiB"
+        },
+        {
+          "line": 178,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2549782)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:37:19\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=32x32 batch=16 via manager"
+        },
+        {
+          "line": 180,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2549775)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:37:19\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=32x32 batch=16 via manager"
+        },
+        {
+          "line": 199,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2549775)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 02:38:13\u001b[0m \u001b[90m[model_runner.py:1149]\u001b[0m Skipping encoder and decoder CUDA graph capture. To enable encoder capture, ensure `cudagraph_mm_encoder` is enabled; to enable decoder capture, ensure `cudagraph_mode` is not `NONE`."
+        },
+        {
+          "line": 231,
+          "text": "Capturing CUDA graphs (FULL):   0%|          | 0/36 [00:00<?, ?it/s]"
+        },
+        {
+          "line": 232,
+          "text": "Capturing CUDA graphs (FULL):  11%|\u2588         | 4/36 [00:00<00:00, 33.00it/s]"
+        },
+        {
+          "line": 233,
+          "text": "Capturing CUDA graphs (FULL):  22%|\u2588\u2588\u258f       | 8/36 [00:00<00:00, 33.89it/s]"
+        },
+        {
+          "line": 234,
+          "text": "Capturing CUDA graphs (FULL):  33%|\u2588\u2588\u2588\u258e      | 12/36 [00:00<00:00, 31.77it/s]"
+        },
+        {
+          "line": 235,
+          "text": "Capturing CUDA graphs (FULL):  44%|\u2588\u2588\u2588\u2588\u258d     | 16/36 [00:00<00:00, 31.07it/s]"
+        },
+        {
+          "line": 236,
+          "text": "Capturing CUDA graphs (FULL):  56%|\u2588\u2588\u2588\u2588\u2588\u258c    | 20/36 [00:00<00:00, 30.85it/s]"
+        },
+        {
+          "line": 237,
+          "text": "Capturing CUDA graphs (FULL):  67%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 24/36 [00:00<00:00, 30.21it/s]"
+        },
+        {
+          "line": 238,
+          "text": "Capturing CUDA graphs (FULL):  78%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a  | 28/36 [00:00<00:00, 28.20it/s]"
+        },
+        {
+          "line": 239,
+          "text": "Capturing CUDA graphs (FULL):  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 31/36 [00:01<00:00, 27.36it/s]"
+        },
+        {
+          "line": 240,
+          "text": "Capturing CUDA graphs (FULL):  94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 34/36 [00:01<00:00, 27.99it/s]"
+        },
+        {
+          "line": 241,
+          "text": "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 36/36 [00:01<00:00, 29.73it/s]"
+        },
+        {
+          "line": 242,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2549782)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:39:02\u001b[0m \u001b[90m[model_runner.py:1216]\u001b[0m Graph capturing finished in 3 secs, took 0.29 GiB"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    }
+  },
+  "tuned_full_prefill": {
+    "gpu": {
+      "configuration": [
+        {
+          "enforce_eager": false,
+          "compilation_config": {
+            "cudagraph_mode": "NONE"
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "duplex_encoder_lookahead": 1,
+            "encoder_cuda_graph": true,
+            "vision_cuda_graph": true,
+            "duplex_audio_encoder_cuda_graph": true,
+            "duplex_early_vision_cpu": true,
+            "duplex_encoder_batch_wait_ms": 2,
+            "duplex_incremental_fbank": true,
+            "duplex_audio_encoder_cuda_graph_cache_buckets": [
+              250,
+              500,
+              750,
+              1000,
+              1250,
+              1450
+            ]
+          }
+        },
+        {
+          "enforce_eager": false,
+          "compilation_config": {
+            "cudagraph_mode": "FULL",
+            "max_cudagraph_capture_size": 8192,
+            "cudagraph_capture_sizes": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192
+            ]
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "duplex_encoder_transport": "nixl_gpu",
+            "encoder_cuda_graph": true,
+            "vision_cuda_graph": true,
+            "duplex_audio_encoder_cuda_graph": true,
+            "duplex_early_vision_cpu": true,
+            "duplex_incremental_fbank": true,
+            "duplex_audio_encoder_cuda_graph_cache_buckets": [
+              250,
+              500,
+              750,
+              1000,
+              1250,
+              1450
+            ]
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 112,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2576250)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:45:18\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL: 2>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32, 40, 64, 128, 256, 512, 1024, 2048, 4096, 8192], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192], 'max_prefill_cudagraph_capture_tokens': 8192, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 32, 40], 'max_decode_cudagraph_capture_requests': 40, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 8192, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 113,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2576245)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:45:18\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 156,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2576250)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:45:32\u001b[0m \u001b[90m[minicpmo_4_5_omni_llm.py:5031]\u001b[0m Captured MiniCPM-o streaming audio encoder CUDA graphs: unit_frames=104 batch_sizes=(1, 2, 4, 8, 16, 32) cache_buckets=(250, 500, 750, 1000, 1250, 1450) pinned_h2d=False, took 5.43 GiB"
+        },
+        {
+          "line": 157,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2576245)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:45:32\u001b[0m \u001b[90m[minicpmo_4_5_omni_llm.py:5031]\u001b[0m Captured MiniCPM-o streaming audio encoder CUDA graphs: unit_frames=104 batch_sizes=(1, 2, 4, 8, 16, 32) cache_buckets=(250, 500, 750, 1000, 1250, 1450) pinned_h2d=False, took 5.43 GiB"
+        },
+        {
+          "line": 179,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2576250)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:45:46\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=32x32 batch=16 via manager"
+        },
+        {
+          "line": 181,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2576245)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:45:46\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=32x32 batch=16 via manager"
+        },
+        {
+          "line": 201,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2576245)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m12-17 02:46:38\u001b[0m \u001b[90m[model_runner.py:1149]\u001b[0m Skipping encoder and decoder CUDA graph capture. To enable encoder capture, ensure `cudagraph_mm_encoder` is enabled; to enable decoder capture, ensure `cudagraph_mode` is not `NONE`."
+        },
+        {
+          "line": 232,
+          "text": "Capturing CUDA graphs (FULL):   0%|          | 0/14 [00:00<?, ?it/s]"
+        },
+        {
+          "line": 233,
+          "text": "Capturing CUDA graphs (FULL):   7%|\u258b         | 1/14 [00:00<00:02,  4.79it/s]"
+        },
+        {
+          "line": 234,
+          "text": "Capturing CUDA graphs (FULL):  14%|\u2588\u258d        | 2/14 [00:00<00:01,  6.65it/s]"
+        },
+        {
+          "line": 235,
+          "text": "Capturing CUDA graphs (FULL):  36%|\u2588\u2588\u2588\u258c      | 5/14 [00:00<00:00, 13.57it/s]"
+        },
+        {
+          "line": 236,
+          "text": "Capturing CUDA graphs (FULL):  57%|\u2588\u2588\u2588\u2588\u2588\u258b    | 8/14 [00:00<00:00, 18.63it/s]"
+        },
+        {
+          "line": 237,
+          "text": "Capturing CUDA graphs (FULL):  79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a  | 11/14 [00:00<00:00, 21.73it/s]"
+        },
+        {
+          "line": 238,
+          "text": "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14/14 [00:00<00:00, 19.19it/s]"
+        },
+        {
+          "line": 239,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage1_replica0 pid=2576250)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:47:11\u001b[0m \u001b[90m[model_runner.py:1216]\u001b[0m Graph capturing finished in 2 secs, took 8.36 GiB"
+        },
+        {
+          "line": 384,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2576245)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:49:28\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=1 via manager"
+        },
+        {
+          "line": 1883,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2576245)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 02:54:15\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=2 via manager"
+        },
+        {
+          "line": 3223,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2576245)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:00:26\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=4 via manager"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    },
+    "combined": {
+      "configuration": [
+        {
+          "enforce_eager": false,
+          "compilation_config": {
+            "cudagraph_mode": "FULL",
+            "max_cudagraph_capture_size": 8192,
+            "cudagraph_capture_sizes": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192
+            ]
+          },
+          "speculative_config": null,
+          "hf_overrides": {
+            "encoder_cuda_graph": true,
+            "vision_cuda_graph": true,
+            "duplex_audio_encoder_cuda_graph": true,
+            "duplex_early_vision_cpu": true,
+            "duplex_incremental_fbank": true,
+            "duplex_audio_encoder_cuda_graph_cache_buckets": [
+              250,
+              500,
+              750,
+              1000,
+              1250,
+              1450
+            ]
+          }
+        }
+      ],
+      "log_evidence": [
+        {
+          "line": 108,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2645614)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:08:19\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL: 2>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32, 40, 64, 128, 256, 512, 1024, 2048, 4096, 8192], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192], 'max_prefill_cudagraph_capture_tokens': 8192, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 32, 40], 'max_decode_cudagraph_capture_requests': 40, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 8192, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 109,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2645605)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:08:19\u001b[0m \u001b[90m[core.py:153]\u001b[0m Initializing a V1 LLM engine (v0.34.0) with config: model='/workspace/models/MiniCPM-o-4_5', speculative_config=None, tokenizer='/workspace/models/MiniCPM-o-4_5', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/workspace/models/MiniCPM-o-4_5, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL: 2>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32, 40, 64, 128, 256, 512, 1024, 2048, 4096, 8192], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192], 'max_prefill_cudagraph_capture_tokens': 8192, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 32, 40], 'max_decode_cudagraph_capture_requests': 40, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 8192, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')"
+        },
+        {
+          "line": 152,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2645614)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:08:34\u001b[0m \u001b[90m[minicpmo_4_5_omni_llm.py:5031]\u001b[0m Captured MiniCPM-o streaming audio encoder CUDA graphs: unit_frames=104 batch_sizes=(1, 2, 4, 8, 16, 32) cache_buckets=(250, 500, 750, 1000, 1250, 1450) pinned_h2d=False, took 5.43 GiB"
+        },
+        {
+          "line": 153,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2645605)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:08:34\u001b[0m \u001b[90m[minicpmo_4_5_omni_llm.py:5031]\u001b[0m Captured MiniCPM-o streaming audio encoder CUDA graphs: unit_frames=104 batch_sizes=(1, 2, 4, 8, 16, 32) cache_buckets=(250, 500, 750, 1000, 1250, 1450) pinned_h2d=False, took 5.43 GiB"
+        },
+        {
+          "line": 175,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2645605)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:08:49\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=32x32 batch=16 via manager"
+        },
+        {
+          "line": 177,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2645614)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:08:49\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=32x32 batch=16 via manager"
+        },
+        {
+          "line": 223,
+          "text": "Capturing CUDA graphs (FULL):   0%|          | 0/14 [00:00<?, ?it/s]"
+        },
+        {
+          "line": 224,
+          "text": "Capturing CUDA graphs (FULL):   7%|\u258b         | 1/14 [00:00<00:02,  4.85it/s]"
+        },
+        {
+          "line": 225,
+          "text": "Capturing CUDA graphs (FULL):  14%|\u2588\u258d        | 2/14 [00:00<00:01,  6.57it/s]"
+        },
+        {
+          "line": 226,
+          "text": "Capturing CUDA graphs (FULL):   0%|          | 0/14 [00:00<?, ?it/s]"
+        },
+        {
+          "line": 227,
+          "text": "Capturing CUDA graphs (FULL):  29%|\u2588\u2588\u258a       | 4/14 [00:00<00:00, 10.48it/s]"
+        },
+        {
+          "line": 228,
+          "text": "Capturing CUDA graphs (FULL):  50%|\u2588\u2588\u2588\u2588\u2588     | 7/14 [00:00<00:00, 16.71it/s]"
+        },
+        {
+          "line": 229,
+          "text": "Capturing CUDA graphs (FULL):   7%|\u258b         | 1/14 [00:00<00:02,  4.82it/s]"
+        },
+        {
+          "line": 230,
+          "text": "Capturing CUDA graphs (FULL):  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 10/14 [00:00<00:00, 20.79it/s]"
+        },
+        {
+          "line": 231,
+          "text": "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14/14 [00:00<00:00, 26.36it/s]"
+        },
+        {
+          "line": 232,
+          "text": "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14/14 [00:00<00:00, 18.67it/s]"
+        },
+        {
+          "line": 234,
+          "text": "Capturing CUDA graphs (FULL):  14%|\u2588\u258d        | 2/14 [00:00<00:01,  6.43it/s]"
+        },
+        {
+          "line": 235,
+          "text": "Capturing CUDA graphs (FULL):  29%|\u2588\u2588\u258a       | 4/14 [00:00<00:00, 10.80it/s]"
+        },
+        {
+          "line": 236,
+          "text": "Capturing CUDA graphs (FULL):  50%|\u2588\u2588\u2588\u2588\u2588     | 7/14 [00:00<00:00, 16.65it/s]"
+        },
+        {
+          "line": 237,
+          "text": "Capturing CUDA graphs (FULL):  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 10/14 [00:00<00:00, 20.59it/s]"
+        },
+        {
+          "line": 238,
+          "text": "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14/14 [00:00<00:00, 26.11it/s]"
+        },
+        {
+          "line": 239,
+          "text": "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14/14 [00:00<00:00, 18.58it/s]"
+        },
+        {
+          "line": 240,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2645614)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:10:48\u001b[0m \u001b[90m[model_runner.py:1216]\u001b[0m Graph capturing finished in 2 secs, took 8.36 GiB"
+        },
+        {
+          "line": 242,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2645605)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:10:48\u001b[0m \u001b[90m[model_runner.py:1216]\u001b[0m Graph capturing finished in 2 secs, took 8.36 GiB"
+        },
+        {
+          "line": 382,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2645614)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:13:33\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=1 via manager"
+        },
+        {
+          "line": 411,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2645605)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:13:45\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=1 via manager"
+        },
+        {
+          "line": 415,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica1 pid=2645614)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:13:46\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=2 via manager"
+        },
+        {
+          "line": 1615,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2645605)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:18:03\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=4 via manager"
+        },
+        {
+          "line": 1691,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=2645605)\u001b[0;0m \u001b[32mINFO\u001b[0m \u001b[90m12-17 03:18:17\u001b[0m \u001b[90m[vision_fused.py:272]\u001b[0m Captured MiniCPM-o vision CUDA graph grid=42x24 batch=2 via manager"
+        }
+      ],
+      "note": "Capture logs do not establish per-request graph replay coverage or actual encoder batch sizes."
+    }
+  }
+}

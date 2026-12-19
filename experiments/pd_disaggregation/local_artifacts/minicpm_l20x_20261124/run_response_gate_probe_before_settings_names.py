@@ -1,0 +1,46 @@
+"""Run both matched media workloads against the current reserved deployment."""
+
+import asyncio
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+root = Path("/workspace/ngngaifai/minicpm_test_20261124")
+plan = json.loads((root / "live_plan.json").read_text())
+source = Path(plan["source"])
+job = root / plan["job"]
+http = "--http" in sys.argv
+correctness = "--correctness" in sys.argv
+thinker_only = "thinker_only" in plan.get("profile", "")
+if http:
+    import benchmark_http as benchmark
+else:
+    import benchmark_native_required as benchmark
+
+for workload in ["short"]:
+    args = SimpleNamespace(
+        url="ws://127.0.0.1:19064/v1/duplex",
+        base_url="http://127.0.0.1:19064",
+        model="/workspace/models/MiniCPM-o-4_5",
+        mode=f"{plan['mode']}_{workload}",
+        input_wav=(source / "tests/assets/minicpmo_4_5/response_required_16k.wav")
+        if workload == "short"
+        else Path("/workspace/ngngaifai/epd_long_test/omniinteract_0016.wav"),
+        input_images=[]
+        if workload == "short"
+        else sorted(Path("/workspace/ngngaifai/epd_long_test").glob("frame_*.jpg")),
+        ref_audio=Path("/workspace/models/MiniCPM-o-4_5/assets/HT_ref_audio.wav"),
+        thinker_only=thinker_only,
+        thinker_stage={"pd": 1, "epd": 2}.get(plan["mode"], 0),
+        output=job / (("http_" if http else "native_response_") + "gate_probe.jsonl"),
+        artifact_dir=job / "client_artifacts",
+        concurrency=[32],
+        warmup=0,
+        repetitions=1,
+        seed_offset=0,
+        timeout=600,
+        max_tokens=64,
+    )
+    (job / f"{workload}_sweep_settings.json").write_text(json.dumps(vars(args), default=str))
+    asyncio.run(benchmark.run(args) if http else benchmark.main(args))

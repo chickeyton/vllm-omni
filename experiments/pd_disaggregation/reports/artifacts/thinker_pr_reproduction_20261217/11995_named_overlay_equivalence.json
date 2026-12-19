@@ -1,0 +1,12 @@
+{
+  "named_overlay": "/workspace/ngngaifai/pr_epd_published_20261217/src11995/vllm_omni/deploy/minicpmo_4_5_duplex_1e1pd.yaml",
+  "actual_profile": "/workspace/ngngaifai/pr_epd_published_20261217/profiles/11995_e1.yaml",
+  "all_overlay_flags": {
+    "vision_cuda_graph": true,
+    "duplex_overlap_encoders": true,
+    "duplex_encoder_instance": true
+  },
+  "exact_mapping_equivalence_after_published_overrides": true,
+  "actual_profile_sha256": "94cf846e6ab7b564da738272b4b99c45d3b848ab9f67071fcf3a83379e259cd3",
+  "runtime_note": "Actual launch used deploy_runtime.yaml, adding only the recorded private MPS stage environments"
+}

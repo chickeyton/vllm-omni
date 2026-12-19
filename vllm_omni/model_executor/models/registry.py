@@ -502,6 +502,11 @@ _OMNI_MODELS = {
         "minicpmo_4_5_omni",
         "MiniCPMO45OmniForConditionalGeneration",
     ),
+    "MiniCPMO45ThinkerOnlyForConditionalGeneration": (
+        "minicpmo_4_5",
+        "minicpmo_4_5_omni",
+        "MiniCPMO45ThinkerOnlyForConditionalGeneration",
+    ),
     "MiniCPMO45OmniLLMForConditionalGeneration": (
         "minicpmo_4_5",
         "minicpmo_4_5_omni_llm",

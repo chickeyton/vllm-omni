@@ -1,0 +1,50 @@
+"""Archive completed experiments only; exclude model and compiler caches."""
+
+import argparse
+import hashlib
+import json
+import tarfile
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--destination", type=Path, required=True)
+    parser.add_argument("--runs", nargs="+", required=True)
+    parser.add_argument("--allow-incomplete", action="store_true")
+    args = parser.parse_args()
+    assert not args.destination.exists()
+    selected = []
+    for name in args.runs:
+        run = args.root / name
+        assert run.resolve().parent == args.root.resolve()
+        for layout in ["combined", "split"]:
+            arm = run / layout
+            assert args.allow_incomplete or (arm / "completed.json").exists(), f"Not complete: {arm}"
+            assert (arm / "cleanup.json").exists(), f"No cleanup: {arm}"
+            selected.extend(p for p in arm.iterdir() if p.is_file())
+            for child in arm.iterdir():
+                if child.is_dir() and (child.name.endswith("_artifacts") or child.name.endswith("_audio")):
+                    selected.extend(p for p in child.rglob("*") if p.is_file())
+        selected.extend(p for p in run.iterdir() if p.is_file())
+    for pattern in ["*_queue*.log", "cpu*.log", "correctness_*_accepted.json", "*.py", "*.sh"]:
+        selected.extend(args.root.glob(pattern))
+    selected = sorted(set(selected))
+    manifest = {
+        str(p.relative_to(args.root)): {"bytes": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+        for p in selected
+    }
+    manifest_path = args.destination.with_suffix(".manifest.json")
+    manifest_path.write_text(json.dumps(manifest, indent=2))
+    with tarfile.open(args.destination, "w:gz", compresslevel=3) as archive:
+        for path in selected:
+            archive.add(path, arcname=str(path.relative_to(args.root)))
+        archive.add(manifest_path, arcname="archive_manifest.json")
+    print(
+        json.dumps({"archive": str(args.destination), "files": len(selected), "bytes": args.destination.stat().st_size})
+    )
+
+
+if __name__ == "__main__":
+    main()

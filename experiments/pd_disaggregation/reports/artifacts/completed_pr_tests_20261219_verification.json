@@ -1,0 +1,32 @@
+{
+  "thinker_pr_reproduction_20261217": {
+    "archive_sha256": "4ba7279f17d536b470859d0fe2186238fb8ce819e7e6da7c71185afb55aa2579",
+    "files_verified": 12257,
+    "final_audit_passed": true
+  },
+  "thinker_prefetch_fair_20261218": {
+    "archive_sha256": "e3386eb55cd39437cfee39743e308c39c39cac527f41d9644bd7920ff2dac9dc",
+    "files_verified": 6209,
+    "final_audit_passed": true
+  },
+  "thinker_pr11806_rotation_20261218": {
+    "archive_sha256": "2ea6569b5146b31c5db70410cb7dfed7fde55b7308472ff8c3aecee01d33a6ae",
+    "files_verified": 4115,
+    "final_audit_passed": true
+  },
+  "thinker_pr_input_staging_20261218": {
+    "archive_sha256": "d7ebeed8736daf5386613db0578e20a30a24820474c25bf6a887458dd8c33710",
+    "files_verified": 2179,
+    "final_audit_passed": true
+  },
+  "thinker_epd_cpu_rotation_20261219": {
+    "archive_sha256": "1c3b8655eceee66dbd1e5307d7cb04f3278a4d4e6ad84a06bb43d7f120b3acd9",
+    "files_verified": 6160,
+    "final_audit_passed": true
+  },
+  "thinker_combined_cpu_rotation_4way_20261219": {
+    "archive_sha256": "1315b36fc5631f4d37e67106d0bb819e6a8d5e41331d995faa28c7e4fff06657",
+    "files_verified": 8188,
+    "final_audit_passed": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "encoder_replicas": 1,
+  "pd_replicas": 3,
+  "physical_encoder_gpus": [
+    0
+  ],
+  "physical_pd_gpus": [
+    1,
+    2,
+    3
+  ],
+  "tp_per_replica": 1,
+  "basis": "Three completed measured cohorts with all four workers alive, at least five seconds before first failure in rejected native12. PD has more recorded host work and GPU activity; no Encoder GPU saturation observed. This is allocation guidance, not an accepted speedup comparison.",
+  "diagnostic_source": "source_gpu06",
+  "diagnostic_profile_sha256": "8e6d1af3dc59fd36878ddb7436c076bb7dd974fd2a51ad96166349811934df5b",
+  "diagnostic_cases": [
+    "short/C16",
+    "short/C32",
+    "long/C16"
+  ],
+  "limitation": "No completed long C32 diagnostic point; fixed source07 needs independent validation and a matched combined control."
+}

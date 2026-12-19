@@ -1,0 +1,272 @@
+{
+  "cases": {
+    "short/C16": {
+      "sample_count": 23,
+      "burst_windows": [
+        [
+          29293028.47543964,
+          29293036.176305886
+        ],
+        [
+          29293041.408008195,
+          29293049.064136103
+        ],
+        [
+          29293054.302531555,
+          29293060.990224127
+        ]
+      ],
+      "roles": {
+        "encoder": {
+          "gpu_ids": [
+            0
+          ],
+          "mean_compute_percent_per_gpu": 5.6521739130434785,
+          "max_sample_compute_percent": 25,
+          "fraction_samples_compute_ge_90": 0.0,
+          "fraction_samples_compute_zero": 0.6086956521739131,
+          "mean_cpu_percent_per_worker": 129.71739130434784,
+          "max_worker_fds": 217,
+          "mean_hottest_thread_excluding_dominant_idle_thread_cpu_percent": 27.58624217945099,
+          "mean_host_step_ms_per_real_unit": 9.132290715277778,
+          "mean_first_unit_host_step_ms": 31.616027020833336
+        },
+        "prefill_decode": {
+          "gpu_ids": [
+            1,
+            2,
+            3
+          ],
+          "mean_compute_percent_per_gpu": 4.27536231884058,
+          "max_sample_compute_percent": 32,
+          "fraction_samples_compute_ge_90": 0.0,
+          "fraction_samples_compute_zero": 0.7391304347826086,
+          "mean_cpu_percent_per_worker": 125.08695652173913,
+          "max_worker_fds": 207,
+          "mean_hottest_thread_excluding_dominant_idle_thread_cpu_percent": 24.208877140431763,
+          "mean_host_step_ms_per_real_unit": 29.486417756944444,
+          "mean_first_unit_host_step_ms": 20.561594625
+        }
+      },
+      "client": {
+        "sample_count": 21,
+        "samples_per_burst": [
+          7,
+          7,
+          7
+        ],
+        "mean_cpu_percent": 7.071428571428571,
+        "mean_hottest_thread_cpu_percent": 6.9193632099961135,
+        "max_cpu_percent": 37.8
+      },
+      "api_mean_cpu_percent": 18.952173913043477,
+      "api_mean_hottest_thread_cpu_percent": 14.52852401188785
+    },
+    "short/C32": {
+      "sample_count": 28,
+      "burst_windows": [
+        [
+          29293080.375188295,
+          29293089.99158833
+        ],
+        [
+          29293095.276208952,
+          29293104.018646598
+        ],
+        [
+          29293109.788629208,
+          29293118.602811992
+        ]
+      ],
+      "roles": {
+        "encoder": {
+          "gpu_ids": [
+            0
+          ],
+          "mean_compute_percent_per_gpu": 16.035714285714285,
+          "max_sample_compute_percent": 29,
+          "fraction_samples_compute_ge_90": 0.0,
+          "fraction_samples_compute_zero": 0.14285714285714285,
+          "mean_cpu_percent_per_worker": 164.7,
+          "max_worker_fds": 224,
+          "mean_hottest_thread_excluding_dominant_idle_thread_cpu_percent": 60.34803665594786,
+          "mean_host_step_ms_per_real_unit": 10.665660309027778,
+          "mean_first_unit_host_step_ms": 39.596593291666665
+        },
+        "prefill_decode": {
+          "gpu_ids": [
+            1,
+            2,
+            3
+          ],
+          "mean_compute_percent_per_gpu": 17.464285714285715,
+          "max_sample_compute_percent": 34,
+          "fraction_samples_compute_ge_90": 0.0,
+          "fraction_samples_compute_zero": 0.21428571428571427,
+          "mean_cpu_percent_per_worker": 152.62738095238095,
+          "max_worker_fds": 207,
+          "mean_hottest_thread_excluding_dominant_idle_thread_cpu_percent": 51.00113553108883,
+          "mean_host_step_ms_per_real_unit": 29.73924020833333,
+          "mean_first_unit_host_step_ms": 21.868599083333333
+        }
+      },
+      "client": {
+        "sample_count": 27,
+        "samples_per_burst": [
+          10,
+          9,
+          8
+        ],
+        "mean_cpu_percent": 11.885185185185184,
+        "mean_hottest_thread_cpu_percent": 11.794222925615287,
+        "max_cpu_percent": 71.7
+      },
+      "api_mean_cpu_percent": 36.167857142857144,
+      "api_mean_hottest_thread_cpu_percent": 27.790400006976387
+    },
+    "long/C16": {
+      "sample_count": 186,
+      "burst_windows": [
+        [
+          29293238.368354306,
+          29293302.538205735
+        ],
+        [
+          29293308.17771102,
+          29293372.037578546
+        ],
+        [
+          29293377.792736296,
+          29293437.594142094
+        ]
+      ],
+      "roles": {
+        "encoder": {
+          "gpu_ids": [
+            0
+          ],
+          "mean_compute_percent_per_gpu": 17.795698924731184,
+          "max_sample_compute_percent": 33,
+          "fraction_samples_compute_ge_90": 0.0,
+          "fraction_samples_compute_zero": 0.016129032258064516,
+          "mean_cpu_percent_per_worker": 188.76559139784948,
+          "max_worker_fds": 224,
+          "mean_hottest_thread_excluding_dominant_idle_thread_cpu_percent": 81.7444553628869,
+          "mean_host_step_ms_per_real_unit": 10.460250141075102,
+          "mean_first_unit_host_step_ms": 45.54055972916667
+        },
+        "prefill_decode": {
+          "gpu_ids": [
+            1,
+            2,
+            3
+          ],
+          "mean_compute_percent_per_gpu": 10.182795698924732,
+          "max_sample_compute_percent": 34,
+          "fraction_samples_compute_ge_90": 0.0,
+          "fraction_samples_compute_zero": 0.10752688172043011,
+          "mean_cpu_percent_per_worker": 136.65967741935484,
+          "max_worker_fds": 207,
+          "mean_hottest_thread_excluding_dominant_idle_thread_cpu_percent": 34.72241031016397,
+          "mean_host_step_ms_per_real_unit": 28.082812255015433,
+          "mean_first_unit_host_step_ms": 22.2555888125
+        }
+      },
+      "client": {
+        "sample_count": 188,
+        "samples_per_burst": [
+          64,
+          64,
+          60
+        ],
+        "mean_cpu_percent": 28.011702127659575,
+        "mean_hottest_thread_cpu_percent": 22.55135086743304,
+        "max_cpu_percent": 475.7
+      },
+      "api_mean_cpu_percent": 60.30215053763441,
+      "api_mean_hottest_thread_cpu_percent": 24.113437901060593
+    },
+    "long/C32": {
+      "sample_count": 391,
+      "burst_windows": [
+        [
+          29293583.064286657,
+          29293713.41741637
+        ],
+        [
+          29293719.6837008,
+          29293856.97758761
+        ],
+        [
+          29293862.907402582,
+          29293989.03941763
+        ]
+      ],
+      "roles": {
+        "encoder": {
+          "gpu_ids": [
+            0
+          ],
+          "mean_compute_percent_per_gpu": 16.705882352941178,
+          "max_sample_compute_percent": 30,
+          "fraction_samples_compute_ge_90": 0.0,
+          "fraction_samples_compute_zero": 0.010230179028132993,
+          "mean_cpu_percent_per_worker": 186.8611253196931,
+          "max_worker_fds": 224,
+          "mean_hottest_thread_excluding_dominant_idle_thread_cpu_percent": 79.60051343274367,
+          "mean_host_step_ms_per_real_unit": 10.027660355516975,
+          "mean_first_unit_host_step_ms": 48.58972357291667
+        },
+        "prefill_decode": {
+          "gpu_ids": [
+            1,
+            2,
+            3
+          ],
+          "mean_compute_percent_per_gpu": 9.569479965899403,
+          "max_sample_compute_percent": 34,
+          "fraction_samples_compute_ge_90": 0.0,
+          "fraction_samples_compute_zero": 0.1278772378516624,
+          "mean_cpu_percent_per_worker": 136.0001705029838,
+          "max_worker_fds": 214,
+          "mean_hottest_thread_excluding_dominant_idle_thread_cpu_percent": 33.883424021673136,
+          "mean_host_step_ms_per_real_unit": 29.26920744058642,
+          "mean_first_unit_host_step_ms": 22.62588259375
+        }
+      },
+      "client": {
+        "sample_count": 391,
+        "samples_per_burst": [
+          129,
+          136,
+          126
+        ],
+        "mean_cpu_percent": 25.918925831202046,
+        "mean_hottest_thread_cpu_percent": 23.62431910008761,
+        "max_cpu_percent": 933.2
+      },
+      "api_mean_cpu_percent": 62.7843989769821,
+      "api_mean_hottest_thread_cpu_percent": 25.63980234846407
+    }
+  },
+  "idle_reference": {
+    "sample_count": 212,
+    "worker_mean_cpu_percent": 81.80566037735849,
+    "dominant_idle_thread_ids": {
+      "2894087": 2901288,
+      "2894112": 2901385,
+      "2894092": 2901390,
+      "2894099": 2901392
+    },
+    "definition": "Healthy samples with all GPUs at zero utilization and API CPU below 5%; observed reference, not proof of no pending work."
+  },
+  "caveats": [
+    "Client CPU includes input delivery, protocol handling and ledger polling; it does not isolate sender cost.",
+    "The hottest other thread excludes each worker thread most often hot during idle samples; it is an observational CPU counter, not an identified function or pure work attribution.",
+    "Workers spin while GPUs are idle; worker CPU near 100 percent alone is not evidence of useful CPU work or a bottleneck.",
+    "GPU utilization is a 1 Hz moving-average occupancy sample, not a kernel trace.",
+    "Host step spans include CPU and GPU waits, exclude some encoder lookahead utility work, and credit shared batches to each participating request.",
+    "CPU percent uses 100 percent per logical CPU; a hot thread is not by itself proof of a specific Python function bottleneck.",
+    "Only completed measured request windows are included; startup, warmups and drain confirmation are excluded."
+  ]
+}

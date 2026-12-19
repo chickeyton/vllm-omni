@@ -17,6 +17,15 @@ from vllm_omni.inputs.data import OmniDiffusionSamplingParams, OmniSamplingParam
 logger = init_logger(__name__)
 
 
+def accepts_request_sampling(stage_config: Any) -> bool:
+    """Apply text request controls at input admission and Thinker decode."""
+    if isinstance(stage_config, Mapping):
+        return bool(stage_config.get("is_comprehension", False) or stage_config.get("thinker_phase") == "decode")
+    return bool(
+        getattr(stage_config, "is_comprehension", False) or getattr(stage_config, "thinker_phase", None) == "decode"
+    )
+
+
 def clone_sampling_params(params: OmniSamplingParams) -> OmniSamplingParams:
     """Clone request sampling params without sharing mutable request state."""
     if hasattr(params, "clone"):
@@ -107,7 +116,8 @@ def to_sampling_params_list(
     """Convert request dicts to stage-typed sampling params objects.
 
     Partial LLM dictionaries inherit deploy defaults, then ``request_overrides``
-    (explicit top-level request parameters) on the comprehension stage. Explicit stage fields win.
+    (explicit top-level request parameters) on comprehension and Thinker decode
+    stages. Explicit stage fields win.
     Video sessions set ``merge_llm_defaults=False`` so provided stage dicts
     use constructor defaults instead, preserving their replacement semantics.
 
@@ -148,12 +158,11 @@ def to_sampling_params_list(
             raise ValueError(f"Invalid sampling params: {sampling_params}")
     for idx in range(len(final_sampling_params_list), len(stage_configs)):
         stage_config = stage_configs[idx]
-        is_comprehension = (
-            stage_config.get("is_comprehension", False)
-            if isinstance(stage_config, Mapping)
-            else getattr(stage_config, "is_comprehension", False)
-        )
-        if request_overrides is not None and is_comprehension and get_stage_type(stage_config) != "diffusion":
+        if (
+            request_overrides is not None
+            and accepts_request_sampling(stage_config)
+            and get_stage_type(stage_config) != "diffusion"
+        ):
             default = default_params_list[idx] if idx < len(default_params_list) else SamplingParams()
             final_sampling_params_list.append(merge_llm_sampling_params(default, stage_config, {}, request_overrides))
         elif idx < len(default_params_list):
@@ -189,12 +198,7 @@ def merge_llm_sampling_params(
             for name in SamplingParams.__struct_fields__
             if not name.startswith("_") and name != "output_text_buffer_length"
         }
-    is_comprehension = (
-        stage_config.get("is_comprehension", False)
-        if isinstance(stage_config, Mapping)
-        else getattr(stage_config, "is_comprehension", False)
-    )
-    if request_overrides is not None and is_comprehension:
+    if request_overrides is not None and accepts_request_sampling(stage_config):
         merged.update(request_overrides)
     extra_args = merged.get("extra_args")
     merged.update(overrides)

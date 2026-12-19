@@ -1,0 +1,114 @@
+{
+  "time": 1797449029.855995,
+  "runtime_commit": "179453bcc96347155d8990d1a342bf0b9a6e1126",
+  "source_files_verified": 2295,
+  "boot_id": "66e4a267-a3fb-4208-9dcf-cedc1e35d977",
+  "same_boot_as_start": true,
+  "model_metadata_sha256": {
+    "config.json": "b0c03cf9f0cfc1178ade50e4ba62727ca7a77aa6a6a71eda6668d8f289e96c1d",
+    "tokenizer_config.json": "cb1325fdb3b0b9f38b64607399d3e163fbe32bf49c273c229755a0dbce83f813",
+    "generation_config.json": "cf29e6aecb72503bd220cccb6d86bde84a9f57e77c741dedb8670036106e2119",
+    "model.safetensors.index.json": "e578de05a95804bb15237a6fd7c236414e0160cd76751da82c9f7f0d134596e7"
+  },
+  "owned_reservations": [],
+  "owned_live_workers": [],
+  "cleanup_audits": [
+    {
+      "path": "bench/eager_batched/gpu/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench/eager_batched/combined/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench/graphs_speculative_batched/gpu/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench/eager_batched_frames/gpu/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench/eager_batched_frames/combined/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench/tuned_full_prefill/gpu/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench/tuned_full_prefill/combined/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench/rejected_incomplete_graphs_batched_1797443474/combined/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": -15
+    },
+    {
+      "path": "bench/eager/gpu/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench/eager/combined/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench/graphs_batched/gpu/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench/graphs_batched/combined/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": 0
+    },
+    {
+      "path": "bench_startup_rejected/eager/gpu/cleanup.json",
+      "forced": false,
+      "survivors": [],
+      "exit_code": -15
+    }
+  ],
+  "other_running_allocations": [
+    {
+      "task_id": "a5fe72bd",
+      "user": "hero",
+      "gpus": [
+        0,
+        1
+      ]
+    },
+    {
+      "task_id": "9df39120",
+      "user": "nature",
+      "gpus": [
+        2,
+        3
+      ]
+    }
+  ],
+  "gpu_processes": "gpu_uuid, pid, process_name, used_gpu_memory [MiB]\n"
+}

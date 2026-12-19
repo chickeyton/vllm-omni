@@ -1,0 +1,634 @@
+{
+  "audio_dependency_smoke.py": {
+    "sha256": "7fdca060f66af3bc81c4759c3d88cff306f3515fa0837e50da1d243e73b0894f",
+    "bytes": 479
+  },
+  "boot_id.json": {
+    "sha256": "8c1d388e219fd022a68f2f8d0f20db33d18231a6bb63685eecbda4338401d250",
+    "bytes": 55
+  },
+  "build_profiles.py": {
+    "sha256": "66a5d8929cb278fac89ddcf4363b2faef11cdd499f818c9f41526498aee58d4b",
+    "bytes": 5440
+  },
+  "checkpoint_receipt_comparison.json": {
+    "sha256": "43f5ead7c026800fbf95f0563b80a4c10bc98616846762f8fd31571781445c75",
+    "bytes": 6568
+  },
+  "client_cpu_preflight.json": {
+    "sha256": "2f58ea3296e9095650f451a222055407859c26a19e159a57ef86ed5704bb3175",
+    "bytes": 513
+  },
+  "client_cpu_preflight.py": {
+    "sha256": "531dcb4409b7e35b448754118a90ddb02e82956001223c472ebe786e8cc04037",
+    "bytes": 1298
+  },
+  "collect_setup_evidence.py": {
+    "sha256": "36ac6c3bcdb909b17cb824f02a2f555b041955d5ee165553b0c5fe242a0eabf6",
+    "bytes": 1633
+  },
+  "continue_cpu.sh": {
+    "sha256": "4a026ceea7ebed551cc1ecb14e9c38ba17bb6131a9fcd302f94016ec8777b51d",
+    "bytes": 2386
+  },
+  "diagnose_gpu_ipc.sh": {
+    "sha256": "57e30e96cfb3097fc370e4a164e13c7fc7f84bdcbe93121ff4b1a41e512516e1",
+    "bytes": 966
+  },
+  "diagnose_ipc_filesystem.py": {
+    "sha256": "34d2a559254caeaf044a02cdd8be6e35ce69cf2d81c99d6945f5de7a2c6e026b",
+    "bytes": 1322
+  },
+  "environment_frozen.json": {
+    "sha256": "b28d275e8eae3e7b2247e54de89cc247f7afd0449ac31406136edc8b47b4aded",
+    "bytes": 5930
+  },
+  "environment_setup.json": {
+    "sha256": "61273396053638528251c1c96d5019ddbfb66ae9b2d8b404d9dbcce9fa513e13",
+    "bytes": 4815
+  },
+  "filesystem_diagnostic.py": {
+    "sha256": "f9e69966a76ae5d219b421d33a1d313a56409bf7e6a45d1d888e4361789df487",
+    "bytes": 714
+  },
+  "final_audit.py": {
+    "sha256": "69999a3f07d93c557f7176d153c3f8529289c0a1779ff34c1292c5366180f039",
+    "bytes": 4193
+  },
+  "freeze_environment.py": {
+    "sha256": "dbd698e1033c453f7e3ecc832520cacf0ef7aa6fe1423bc1d5bac8d2118158f0",
+    "bytes": 2281
+  },
+  "gpu_ipc_gate.json": {
+    "sha256": "b4a3bf197c59b6b2e61299d622f93d13322eba811bbbc40e02984daa0689d61e",
+    "bytes": 50
+  },
+  "gpu_ipc_gpu2_gate.json": {
+    "sha256": "259215ac202c1c73d9172983cb2872bc1062317b95cfcf03ae4f66139a80168a",
+    "bytes": 50
+  },
+  "gpu_owner.py": {
+    "sha256": "6d67f5c612e599f3d2843687a38c9ff53a83f26c184e5f7c737338656e43f247",
+    "bytes": 10180
+  },
+  "harness_visibility_interrupt.json": {
+    "sha256": "22531254e8b5193dc9a8e3e58b3abe0919a0e19fd2a6590859152c6bb1bccf3e",
+    "bytes": 160
+  },
+  "input_manifest.json": {
+    "sha256": "a7e2dceca50cf7f88c8306b27b2019bfb1780ceae049934ca935e55e70d70770",
+    "bytes": 46970
+  },
+  "interrupt_owned_suite.py": {
+    "sha256": "e7b3abf1b6f5b6277f95a7ef0adc3312f9852ff8873447b56ce6e7200edfb0f4",
+    "bytes": 691
+  },
+  "launch.sh": {
+    "sha256": "83a10308b67e8a2654222dcd3bdf5ce53e5c6719444e231f9c50ce91ccdbc2ed",
+    "bytes": 1133
+  },
+  "launch_judge.sh": {
+    "sha256": "a1d6e7fce49151157b771caad0425cf4f89bded01989c5a5737cd51815d61106",
+    "bytes": 978
+  },
+  "logs/audio_dependency_smoke.log": {
+    "sha256": "db8c66c2da9cf126499e1add4d83f54a3c71ebe4ed47983c9589c825172bea49",
+    "bytes": 101
+  },
+  "logs/bench_help.txt": {
+    "sha256": "34e7c0b85d45cd93f4206784f2ef0abb3c5b9434feed14b24a1a61c4f4efbf55",
+    "bytes": 5936
+  },
+  "logs/build_profiles.log": {
+    "sha256": "452a60b636911f1e04c97e0edb960ab52df148a5b027228c6ac7ebb4b0e1e116",
+    "bytes": 28381
+  },
+  "logs/cleanup_failure_files.jsonl": {
+    "sha256": "e8a1b51720b6f75a1be3247ebbe761adf701172dc1189f13c79b07aee652a1b1",
+    "bytes": 1311
+  },
+  "logs/client_cpu_preflight.log": {
+    "sha256": "1ce84df33c980759ef690476828b193da97ef193cc3452ca63ad83cff6f6a7f4",
+    "bytes": 4982
+  },
+  "logs/continue_cpu.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "logs/cpu11806.log": {
+    "sha256": "cf2e5e6b6d8671a2ec407d29fea9a1123c60854129b635fb5b27008e671be770",
+    "bytes": 2431
+  },
+  "logs/cpu11995.log": {
+    "sha256": "7b80f7cfdbedab8e12323e3d717c65b7bcd7e1bd350fd08fa828368c7106c50c",
+    "bytes": 19460
+  },
+  "logs/cpu11995_cleanup_diagnostic.log": {
+    "sha256": "0542b35d2d9ee00783f83eebd76f2bc600b5d7105942f4b39f4dadfb502a9046",
+    "bytes": 19000
+  },
+  "logs/cpu11995_cleanup_diagnostic_exit.json": {
+    "sha256": "1b2f5a083325c33035cb246dcb6ceb08b00a036dfd9bf30e39aa76843a88af4f",
+    "bytes": 16
+  },
+  "logs/gpu_2_launch.csv": {
+    "sha256": "f54137b6aa6a1f5dfb19d70f07e35d1f18943baeb5e298e5269bd007bce3ea22",
+    "bytes": 135
+  },
+  "logs/gpu_3_launch.csv": {
+    "sha256": "92bf37054f7452936b1b1b120b305284b7fd099214b99c0dd1738fcfe00c969d",
+    "bytes": 135
+  },
+  "logs/gpu_ipc_gate.command.json": {
+    "sha256": "8ed67ebd2ddf5b5b3f51683d04b85234a3c8b2ddb3caf3f81905af0cc21b9738",
+    "bytes": 335
+  },
+  "logs/gpu_ipc_gate.log": {
+    "sha256": "f4def7f6037447c9c7bcb7e12cb641cd8c7f920d71677c192630a7a711e76343",
+    "bytes": 1236
+  },
+  "logs/gpu_ipc_gpu2_gate.log": {
+    "sha256": "29a4a1ff1a0b7efc31fc2940b53a612c0786b81576d275a343a92963dbe52dcf",
+    "bytes": 1246
+  },
+  "logs/gpu_ipc_gpu3_diagnostic.log": {
+    "sha256": "b7ed2db13aec33ab888b88280fe83ef5d1b472354cb0ded391e663f7b930542b",
+    "bytes": 9478
+  },
+  "logs/ipc_filesystem_diagnostic.json": {
+    "sha256": "f3dc26561acd0d0d2be0ef6028803cec31d3fbffaa33d59562441bf92cab2f56",
+    "bytes": 963
+  },
+  "logs/ipc_stack_812308.log": {
+    "sha256": "3767290a0c38710c830ec337043a8856a86b33b62b3e3ad911e4d0585e36127e",
+    "bytes": 20823
+  },
+  "logs/ipc_stack_816159.log": {
+    "sha256": "4113b9ac025291625cd8ce9548d6381d418e828aeec236249931747e23a71dc8",
+    "bytes": 192
+  },
+  "logs/ipc_stack_816160.log": {
+    "sha256": "4adc83b8aad4e101c6910053596eebbee9f406c667c714d751932462f58c865f",
+    "bytes": 7975
+  },
+  "logs/omni_bench_help.txt": {
+    "sha256": "3a1b85b97de7427d32e7552e3022be45d32d458fdfab0c7695d44ec1c5370a1b",
+    "bytes": 6320
+  },
+  "logs/omni_serve_help.txt": {
+    "sha256": "225b19d3c6263fbd524b7998bd0602e5c01164434be2a467ff938df78ec2baf6",
+    "bytes": 7240
+  },
+  "logs/serve_help.txt": {
+    "sha256": "31d9804fd40c71c82f5cdcf3df8355d7043f058660a13827dfd6d2da4582e92a",
+    "bytes": 6791
+  },
+  "logs/setup.log": {
+    "sha256": "ccdbc828be379ca54f886507c9cd6190782f553e6301ef94f262ea72d654f707",
+    "bytes": 1090
+  },
+  "logs/validation.log": {
+    "sha256": "fb886179537b9a713974f628ee003a9f248e4e4c7e085c887a550fb4816f3c15",
+    "bytes": 4082
+  },
+  "model_download_receipts.json": {
+    "sha256": "1bd2a91bef65c927407abc3527c5453c1f4fb8699e5ba44a08fa7fd9638ff356",
+    "bytes": 4260
+  },
+  "model_revision.py": {
+    "sha256": "8f6274d3ec8a18dfbbe0d47954de7a9641eb9c4a978551c577975cf6e0970527",
+    "bytes": 757
+  },
+  "package_results.py": {
+    "sha256": "340db342aff759bc86f226f5677cd6cf109e46657ff1e2415fbb45324b663908",
+    "bytes": 1693
+  },
+  "plot_results.py": {
+    "sha256": "c1c7899975f2c3a4ed4e1d96e70682219560c3b5327c8aa4f8cd91025074d0bb",
+    "bytes": 3879
+  },
+  "pr_model_revision.json": {
+    "sha256": "77277841b94d0e97115eb6134bdd01a178d4726accb202943674cd9b42ebb90e",
+    "bytes": 20865
+  },
+  "prepare_mps_retry.py": {
+    "sha256": "25a46a37e4fe7467c9645dce1ca4c5ad2eee1abc4fc48117ab2d4e54224212b3",
+    "bytes": 1482
+  },
+  "preserve_failed_baseline.py": {
+    "sha256": "af2c1d941df7bc526c4a6a72ae60549f9c058632aa411f19883e48c670f36c0d",
+    "bytes": 1528
+  },
+  "private_mps.py": {
+    "sha256": "01669f6774b0c38e60be758f8cc912381cb6240e41f8718365d816500ceead8a",
+    "bytes": 3691
+  },
+  "process_snapshot.py": {
+    "sha256": "c41e7fd8209aeda6fb4129410477c015935d6a0f71fc1d8a1b66cce8fbef6723",
+    "bytes": 1019
+  },
+  "profiles/11806_s0_r0.effective.json": {
+    "sha256": "454ca10ce3b453e1ce6c951880397fc3221201814e45d69ae0f5a01b8ed8d830",
+    "bytes": 4502
+  },
+  "profiles/11806_s0_r0.yaml": {
+    "sha256": "a62ef622952c19945f993d335f98e1c854b7b335d047a92adaf3d3b8c6372459",
+    "bytes": 6222
+  },
+  "profiles/11806_s0_r1.effective.json": {
+    "sha256": "e8c1b98c1fb19e7839a208d457b50223eaf7f1091c6053773440d6164097b652",
+    "bytes": 4501
+  },
+  "profiles/11806_s0_r1.yaml": {
+    "sha256": "097c56bef2d61ad972473dca0349c0f77a61e156220c685a86255818ac44ad58",
+    "bytes": 6221
+  },
+  "profiles/11806_s1_r0.effective.json": {
+    "sha256": "c35d52de36e60bfa1987ce80cbe994b959368a7185c66be82362045a226928f1",
+    "bytes": 4501
+  },
+  "profiles/11806_s1_r0.yaml": {
+    "sha256": "4256dbed7793e9ad5eeebb4c1727791c24feaae971c7f010048df1f7a32c9081",
+    "bytes": 6221
+  },
+  "profiles/11806_s1_r1.effective.json": {
+    "sha256": "e206486a9bf56e665f874691714a7ede3d891081d66a4cd869e6702d4a2a0c08",
+    "bytes": 4500
+  },
+  "profiles/11806_s1_r1.yaml": {
+    "sha256": "b9ecb10084f54a5e8ffc7b4abd1b4932e043be2328b3a3fe631f6507f153561f",
+    "bytes": 6220
+  },
+  "profiles/11995_e0.effective.json": {
+    "sha256": "864ce957e9afc49148894863f1a82c51971f7f5f209caa4afd05580c5af9ffe6",
+    "bytes": 4439
+  },
+  "profiles/11995_e0.yaml": {
+    "sha256": "c4386e6cbf2a314933e6954b73fcc12cace4096ead14a90bb013309d35949e86",
+    "bytes": 6162
+  },
+  "profiles/11995_e1.effective.json": {
+    "sha256": "38432421079578c47596612c2f05a2e0c622f572c739bcb1989ef301e7ab26d9",
+    "bytes": 4438
+  },
+  "profiles/11995_e1.yaml": {
+    "sha256": "4c3ab29876175dccf8a9d68af59c80f4394333d4594f974f938b3aa15a4e512f",
+    "bytes": 6161
+  },
+  "profiles/manifest.json": {
+    "sha256": "5da9da20b9e9c54fc5c236ea348d8bd1cdd945ea1b9859740bc032b017427c7b",
+    "bytes": 3258
+  },
+  "progress.py": {
+    "sha256": "310ba998a8f5bb369cf1d2a92a6609057784781321f080ac292b70d0bbc77708",
+    "bytes": 992
+  },
+  "queue_ipc_diagnostic.log": {
+    "sha256": "dd3d2767a045537465c71aa3ef4c08c384541d44dce220d013755e96921b004c",
+    "bytes": 125
+  },
+  "queue_serving_01.log": {
+    "sha256": "2ce4c168c5e8a14222626ceb385f181de83599b6ea0bb7c54fa19980908fb4f9",
+    "bytes": 279
+  },
+  "queue_serving_02.log": {
+    "sha256": "f6ab2104d7c22d1f57892d548f8736dc5b40f9ce17c38b722cff762d25661c8e",
+    "bytes": 1592
+  },
+  "queue_serving_03.log": {
+    "sha256": "c89e34b4648f14701d70e31fd4102a1252734b2974c2ee78b393eebec1e457c6",
+    "bytes": 1009
+  },
+  "queue_serving_04.log": {
+    "sha256": "61fb5d3eba57bd0bd6f2b1a32da282caa9f0af51ba1c22f40a6694948d92c681",
+    "bytes": 679
+  },
+  "queue_serving_05.log": {
+    "sha256": "7da62773dc1839337206c8f2674c044657b3810d79c98601dea0b7b4353a2d22",
+    "bytes": 238
+  },
+  "queue_serving_06.log": {
+    "sha256": "e1368ab941d2866953a01cf7bb988b9355d8ab59da9001e7d0a9a09fd00a02ef",
+    "bytes": 317
+  },
+  "queue_serving_07.log": {
+    "sha256": "e1ecebe57ffd45956e371f1f9ed6ad8157ca95a34753b424c37b3dca01bc770c",
+    "bytes": 66
+  },
+  "rejected_setup/attempt_001/baseline/cleanup.json": {
+    "sha256": "85c5cd2948b3cb181af4b5e2fef35e7bb37964a8f95d79f898f698661df1d787",
+    "bytes": 73
+  },
+  "rejected_setup/attempt_001/baseline/environment.json": {
+    "sha256": "d1c3e38e885046034fc861f7acf11f34e46c18ef6da35b6999213e821fd16165",
+    "bytes": 370
+  },
+  "rejected_setup/attempt_001/baseline/error.json": {
+    "sha256": "fcf5069ee2ec9854129b52bf86acd51be6ec2ed2b94bad1437e2907829518a53",
+    "bytes": 93
+  },
+  "rejected_setup/attempt_001/baseline/mps_cleanup.json": {
+    "sha256": "e300e41e03fa20d88f37a5a987c388c53735de75aa49cbe7c2786a04ee59d2cd",
+    "bytes": 36
+  },
+  "rejected_setup/attempt_001/baseline/pid.json": {
+    "sha256": "95cd0f6fd8efbf53f06dbb054f2db827b384cc910c6ea594410ae57290d2aa99",
+    "bytes": 51
+  },
+  "rejected_setup/attempt_001/baseline/runtime_identity.json": {
+    "sha256": "bdf9ec61e186b3e180fb86cea4f59f58ca405e614e8e3ff058e0a649e1d58512",
+    "bytes": 315
+  },
+  "rejected_setup/attempt_001/baseline/server.log": {
+    "sha256": "88074eb704c1a58ce1ac72a4c727b3a0383b96071b7721c8bc290d987190e2a1",
+    "bytes": 44182
+  },
+  "rejected_setup/attempt_001/baseline/server_command.json": {
+    "sha256": "eec29e25a2efb8f3c2f0190b61b242507770a66e3b7150d3649e00c00a623bd5",
+    "bytes": 473
+  },
+  "rejected_setup/attempt_001/environment_frozen.json": {
+    "sha256": "b28d275e8eae3e7b2247e54de89cc247f7afd0449ac31406136edc8b47b4aded",
+    "bytes": 5930
+  },
+  "rejected_setup/attempt_001/gpu_ipc_gate.json": {
+    "sha256": "259215ac202c1c73d9172983cb2872bc1062317b95cfcf03ae4f66139a80168a",
+    "bytes": 50
+  },
+  "rejected_setup/attempt_001/gpu_owner.py": {
+    "sha256": "6d67f5c612e599f3d2843687a38c9ff53a83f26c184e5f7c737338656e43f247",
+    "bytes": 10180
+  },
+  "rejected_setup/attempt_001/ipc_filesystem_diagnostic.json": {
+    "sha256": "f3dc26561acd0d0d2be0ef6028803cec31d3fbffaa33d59562441bf92cab2f56",
+    "bytes": 963
+  },
+  "rejected_setup/attempt_001/launch.sh": {
+    "sha256": "83a10308b67e8a2654222dcd3bdf5ce53e5c6719444e231f9c50ce91ccdbc2ed",
+    "bytes": 1133
+  },
+  "rejected_setup/attempt_001/queue_serving_01.log": {
+    "sha256": "2ce4c168c5e8a14222626ceb385f181de83599b6ea0bb7c54fa19980908fb4f9",
+    "bytes": 279
+  },
+  "rejected_setup/attempt_001/run_suite.py": {
+    "sha256": "a1194a6e5edfae21e678c7af4215ae9ebd0e1054d487babb29b13c2a8b0eb23e",
+    "bytes": 15795
+  },
+  "rejected_setup/attempt_001/suite_status.json": {
+    "sha256": "757ba3908b77a9f0e55c86c927e94ddc04c6a242210112793d09d3cc8e7a0abc",
+    "bytes": 118
+  },
+  "rejected_setup/attempt_002/gpu_ipc_interrupted.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "rejected_setup/attempt_002/harness_visibility_interrupt.json": {
+    "sha256": "22531254e8b5193dc9a8e3e58b3abe0919a0e19fd2a6590859152c6bb1bccf3e",
+    "bytes": 160
+  },
+  "rejected_setup/attempt_002/private_mps.py": {
+    "sha256": "01669f6774b0c38e60be758f8cc912381cb6240e41f8718365d816500ceead8a",
+    "bytes": 3691
+  },
+  "rejected_setup/attempt_002/queue_serving_03.log": {
+    "sha256": "c89e34b4648f14701d70e31fd4102a1252734b2974c2ee78b393eebec1e457c6",
+    "bytes": 1009
+  },
+  "rejected_setup/attempt_002/run_suite.py": {
+    "sha256": "549300277004656f7e83ee06fb6238a3c63e259495c2f05dc20af82018514886",
+    "bytes": 15087
+  },
+  "rejected_setup/attempt_003/gpu_ipc_gpu3_failure.log": {
+    "sha256": "0de4ce084e0297c4aed73b263c29d33ad92b11e8ff3af427abfb1bc6256d76ef",
+    "bytes": 4459
+  },
+  "rejected_setup/attempt_003/private_mps.py": {
+    "sha256": "01669f6774b0c38e60be758f8cc912381cb6240e41f8718365d816500ceead8a",
+    "bytes": 3691
+  },
+  "rejected_setup/attempt_003/queue_serving_04.log": {
+    "sha256": "61fb5d3eba57bd0bd6f2b1a32da282caa9f0af51ba1c22f40a6694948d92c681",
+    "bytes": 679
+  },
+  "rejected_setup/attempt_003/run_suite.py": {
+    "sha256": "5350c1e575b64e79aa1c920312f2505c77536c491c18caa335a2e750409e707c",
+    "bytes": 15298
+  },
+  "rejected_setup/attempt_004/baseline/cleanup.json": {
+    "sha256": "85c5cd2948b3cb181af4b5e2fef35e7bb37964a8f95d79f898f698661df1d787",
+    "bytes": 73
+  },
+  "rejected_setup/attempt_004/baseline/environment.json": {
+    "sha256": "997e0972c92d3c424b6cdd41f1553c5a85b1fed4163f9d481770855141e6ef59",
+    "bytes": 409
+  },
+  "rejected_setup/attempt_004/baseline/error.json": {
+    "sha256": "a58a8b504fb8c8926f130412c4758af553c2cf253120a0ad0160d16dc13be603",
+    "bytes": 93
+  },
+  "rejected_setup/attempt_004/baseline/mps_cleanup.json": {
+    "sha256": "432efc614677f65179034eef75b174d4a465647dde5852bcfb246e390a305b0e",
+    "bytes": 322
+  },
+  "rejected_setup/attempt_004/baseline/mps_logs/control.log": {
+    "sha256": "c3c81e7f6d69976b4cd0d4bcd0ba70e0df3f432e6067f6e422715a1709f00ecc",
+    "bytes": 1530
+  },
+  "rejected_setup/attempt_004/baseline/mps_logs/server.log": {
+    "sha256": "6d0f4f85fe8b0fb403511f64708826529ee8e5f1ab792423d256eaaa56f61567",
+    "bytes": 1814
+  },
+  "rejected_setup/attempt_004/baseline/mps_start.json": {
+    "sha256": "681b7c8c782a224f50c3ed8c9abe4c11eade54d4fee2e4f5fe89e87ec0e007f2",
+    "bytes": 405
+  },
+  "rejected_setup/attempt_004/baseline/pid.json": {
+    "sha256": "457515d17554195ef08ee6f90b4872c23f06a1d6ae9dbe03cdb550e88c81852a",
+    "bytes": 51
+  },
+  "rejected_setup/attempt_004/baseline/runtime_identity.json": {
+    "sha256": "251ae38326b5b55ace3708ff83be7d8028af90643b5b8e2eb2cde531e5d3fe13",
+    "bytes": 406
+  },
+  "rejected_setup/attempt_004/baseline/server.log": {
+    "sha256": "83d3a089767501420e374b8847dcaff05290e07ba09d0d53759d082284a6d6aa",
+    "bytes": 10169
+  },
+  "rejected_setup/attempt_004/baseline/server_command.json": {
+    "sha256": "eec29e25a2efb8f3c2f0190b61b242507770a66e3b7150d3649e00c00a623bd5",
+    "bytes": 473
+  },
+  "rejected_setup/attempt_004/gpu_ipc_gate.json": {
+    "sha256": "b4a3bf197c59b6b2e61299d622f93d13322eba811bbbc40e02984daa0689d61e",
+    "bytes": 50
+  },
+  "rejected_setup/attempt_004/gpu_ipc_gate.log": {
+    "sha256": "f4def7f6037447c9c7bcb7e12cb641cd8c7f920d71677c192630a7a711e76343",
+    "bytes": 1236
+  },
+  "rejected_setup/attempt_004/private_mps.py": {
+    "sha256": "01669f6774b0c38e60be758f8cc912381cb6240e41f8718365d816500ceead8a",
+    "bytes": 3691
+  },
+  "rejected_setup/attempt_004/queue_serving_05.log": {
+    "sha256": "7da62773dc1839337206c8f2674c044657b3810d79c98601dea0b7b4353a2d22",
+    "bytes": 238
+  },
+  "rejected_setup/attempt_004/run_suite.py": {
+    "sha256": "5350c1e575b64e79aa1c920312f2505c77536c491c18caa335a2e750409e707c",
+    "bytes": 15298
+  },
+  "rejected_setup/attempt_004/suite_status.json": {
+    "sha256": "757ba3908b77a9f0e55c86c927e94ddc04c6a242210112793d09d3cc8e7a0abc",
+    "bytes": 118
+  },
+  "rejected_setup/attempt_005/baseline/cleanup.json": {
+    "sha256": "a4b91aa7fe698112f53ced1948060db4ac4785abbb0272ee3c033e1d71f727d1",
+    "bytes": 8121
+  },
+  "rejected_setup/attempt_005/baseline/deploy_runtime.yaml": {
+    "sha256": "aa7b9298129842eef2bbc3f64bda283fb194b4e2b5b5753199599d0f7ac5fcd8",
+    "bytes": 6825
+  },
+  "rejected_setup/attempt_005/baseline/environment.json": {
+    "sha256": "b768d7df1f5e6f4a8f5c98ac99d06d51fb63e7b7de671d75b6c62e841f767b02",
+    "bytes": 370
+  },
+  "rejected_setup/attempt_005/baseline/error.json": {
+    "sha256": "fa1a6e4940dc6dfef7449f38fe8dfbab8a53d2707213cd6aa4742beb1dd1149b",
+    "bytes": 172
+  },
+  "rejected_setup/attempt_005/baseline/gate_c1/client.command.json": {
+    "sha256": "5bbaf341c7341c3dedde069d4aa3b118d70cbcc296ad193aee23b6318295c939",
+    "bytes": 1269
+  },
+  "rejected_setup/attempt_005/baseline/gate_c1/client.log": {
+    "sha256": "4b4e7fed19008e4a7d568dac5b63f1830e2738d65d86a6eb870b0fff48683579",
+    "bytes": 16341
+  },
+  "rejected_setup/attempt_005/baseline/metrics_before.txt": {
+    "sha256": "1af1302d84c8d9c80c195f9394c4f1f585436c14f1d96723c9673e4fa0ac0fa1",
+    "bytes": 225553
+  },
+  "rejected_setup/attempt_005/baseline/mps_cleanup.json": {
+    "sha256": "d32c573a8a734c025f6110efedb3b4ba85bf7842e0e4e90331725cd95e7323e5",
+    "bytes": 323
+  },
+  "rejected_setup/attempt_005/baseline/mps_logs/control.log": {
+    "sha256": "6626d1d2900616b413dcc0eb4a42ef43261e5bbc6ede0760b478201634cfc1b8",
+    "bytes": 4012
+  },
+  "rejected_setup/attempt_005/baseline/mps_logs/server.log": {
+    "sha256": "a172d881cfd037a4f0decf5e7ae6840bcbcf2106299ccc9092537c45f2554a25",
+    "bytes": 6099
+  },
+  "rejected_setup/attempt_005/baseline/mps_stage_overlay.json": {
+    "sha256": "067a28682504ab0f22b1eb737003d32525b095f3a2675a7d0953190e49f31595",
+    "bytes": 405
+  },
+  "rejected_setup/attempt_005/baseline/mps_start.json": {
+    "sha256": "b338ec91084889ff25e9140ae2b89e652c07a6f76eea1ecdd52e37239160f652",
+    "bytes": 405
+  },
+  "rejected_setup/attempt_005/baseline/pid.json": {
+    "sha256": "d4ad1aab28d3924da6b52455b36d483b5e9209587663f5bf90ebdf2d8841d049",
+    "bytes": 51
+  },
+  "rejected_setup/attempt_005/baseline/placement.json": {
+    "sha256": "32af7f7edc7c792f4b5783c15f834ab149a4bad5c98fb2b44c16a541a8ff5a46",
+    "bytes": 713
+  },
+  "rejected_setup/attempt_005/baseline/runtime_identity.json": {
+    "sha256": "40df1afcce9811daf94560fdf3ca3d89653f65dfbe0629b94b7cb033e204807e",
+    "bytes": 406
+  },
+  "rejected_setup/attempt_005/baseline/server.log": {
+    "sha256": "6d56d361611f840526bd6745ae960084c059bdfe8860503f6a95627ada4997c2",
+    "bytes": 186035
+  },
+  "rejected_setup/attempt_005/baseline/server_command.json": {
+    "sha256": "829f703baef311c548b4647cdf659dede067085695d0dd2bde1a09f2b0fd951d",
+    "bytes": 491
+  },
+  "rejected_setup/attempt_005/gpu_ipc_gate.json": {
+    "sha256": "b4a3bf197c59b6b2e61299d622f93d13322eba811bbbc40e02984daa0689d61e",
+    "bytes": 50
+  },
+  "rejected_setup/attempt_005/gpu_ipc_gate.log": {
+    "sha256": "f4def7f6037447c9c7bcb7e12cb641cd8c7f920d71677c192630a7a711e76343",
+    "bytes": 1236
+  },
+  "rejected_setup/attempt_005/private_mps.py": {
+    "sha256": "01669f6774b0c38e60be758f8cc912381cb6240e41f8718365d816500ceead8a",
+    "bytes": 3691
+  },
+  "rejected_setup/attempt_005/queue_serving_06.log": {
+    "sha256": "e1368ab941d2866953a01cf7bb988b9355d8ab59da9001e7d0a9a09fd00a02ef",
+    "bytes": 317
+  },
+  "rejected_setup/attempt_005/run_suite.py": {
+    "sha256": "901840c85b294787f4a904f8ce81b2a881ea0a15303baed5843f3e3d42830f3c",
+    "bytes": 16008
+  },
+  "rejected_setup/attempt_005/suite_status.json": {
+    "sha256": "6955ffd57dbffc52ec834d3f9e48e9774116c0941c33f281b2c566e783e89e01",
+    "bytes": 197
+  },
+  "reservation_1797495854.json": {
+    "sha256": "724f6577b600b9358f950e21679a8760978f037fc9a4de58c9ff77f4a20d4ff5",
+    "bytes": 1097
+  },
+  "reservation_1797497488.json": {
+    "sha256": "1dfa3ba163c1b06d0c876996a6232bbd9c13ddbc94ba864aac182f3b3de04d10",
+    "bytes": 1096
+  },
+  "reservation_1797497653.json": {
+    "sha256": "03e72022ca3165a9fd2ba7d577d019263f40781f47940f8d5dbc07563e20f2cf",
+    "bytes": 1096
+  },
+  "reservation_1797498177.json": {
+    "sha256": "9d7aa17a6c2fb7e4753e67f9d2a12ef2ddab403b7c82295c3f08b12e0df53f0f",
+    "bytes": 1529
+  },
+  "reservation_1797498623.json": {
+    "sha256": "3fb85e0e886de691d4600bc887eaf642c199a61429aae1a4d6bd059573f43e8c",
+    "bytes": 1540
+  },
+  "run_judging.py": {
+    "sha256": "d2811fa39991a332b81189c752eb9ab63a7f24b1defff94e111b702e7c5adf44",
+    "bytes": 7501
+  },
+  "run_suite.py": {
+    "sha256": "3c64569064f69277cc2d9555476ee82e71c856f623206ba8e07b9def801dd531",
+    "bytes": 16030
+  },
+  "sources.json": {
+    "sha256": "7dff15d5821f21bfb149c17139cddb0d20a0a7db1b127e4d343fa868050b7643",
+    "bytes": 687381
+  },
+  "suite_status.json": {
+    "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "bytes": 3
+  },
+  "summarize.py": {
+    "sha256": "491bfc2a49fba7f6cc1585af7b5729c747eb964adb92d6caf3e11bb25c94b9dd",
+    "bytes": 8068
+  },
+  "switch_free_gpu.py": {
+    "sha256": "7fa137b3ef21bb5f47c649e982d12c4675318630b1e364b496251f877f134a66",
+    "bytes": 1008
+  },
+  "switch_gpu_queue.json": {
+    "sha256": "a2359504828e435d16cb788fcbb63e34611bfdad4204f4bddf620a7247ceb409",
+    "bytes": 1337
+  },
+  "validate_environment.sh": {
+    "sha256": "dc2158820b0242e2ffdaa84287b8ec885e202a5b2c0c5a8576c0dc51e87b2911",
+    "bytes": 2008
+  },
+  "verify_checkpoint_receipts.py": {
+    "sha256": "dc21ff2834c42237ef1d9267a99e47be4da84c95bd347a7ae476904c4e5f3c4a",
+    "bytes": 2032
+  }
+}

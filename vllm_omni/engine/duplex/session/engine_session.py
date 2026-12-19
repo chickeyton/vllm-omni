@@ -397,15 +397,28 @@ class DuplexEngineSession:
             ),
         )
 
-    def commit_append(self, reservation: DuplexAppendReservation) -> DuplexInputAppend:
+    def commit_append(
+        self, reservation: DuplexAppendReservation, *, allow_completed_turn: bool = False
+    ) -> DuplexInputAppend:
+        # A resumable submit may wait for the previous unit's D feedback while
+        # that output advances the public turn. Its input sequence is still
+        # reserved; preserve the newer output fence instead of rolling it back.
+        output_advanced = (
+            allow_completed_turn
+            and self.accepted_fence.session_id == reservation.base_fence.session_id
+            and self.accepted_fence.epoch == reservation.base_fence.epoch == reservation.fence.epoch
+            and self.accepted_fence.turn_id > reservation.base_fence.turn_id
+            and self.accepted_fence.turn_id >= reservation.fence.turn_id
+        )
         if (
-            self.accepted_fence != reservation.base_fence
+            (self.accepted_fence != reservation.base_fence and not output_advanced)
             or self.input_seq != reservation.base_input_seq
             or self.input_turn_seq != reservation.base_input_turn_seq
             or self._append_turn_key != reservation.base_append_turn_key
         ):
             raise RuntimeError("duplex append reservation is stale")
-        self.accept_fence(reservation.fence)
+        if not output_advanced:
+            self.accept_fence(reservation.fence)
         self.input_seq = reservation.update.seq
         self.input_turn_seq = reservation.update.turn_seq
         self._append_turn_key = (reservation.fence.epoch, reservation.fence.turn_id, 0)

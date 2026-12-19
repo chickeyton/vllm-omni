@@ -1,0 +1,281 @@
+"""Own one E->PD experiment under a canhazgpu allocation."""
+
+import argparse
+import copy
+import fcntl
+import hashlib
+import importlib.metadata
+import importlib.util
+import json
+import os
+import signal
+import socket
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+import gpu_owner as owner
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "source_lookahead07"
+
+
+def bench(args, out, layout, workload, *, global_warmup=False):
+    only = args.scope == "thinker_only"
+    native = args.api == "duplex"
+    media = SOURCE / "tests/assets/minicpmo_4_5/response_required_16k.wav"
+    images = []
+    if workload == "long":
+        media = Path("/workspace/ngngaifai/epd_long_test/omniinteract_0016.wav")
+        images = sorted(Path("/workspace/ngngaifai/epd_long_test").glob("frame_*.jpg"))
+        assert len(images) == 8
+    tag = "global_warmup_" + workload if global_warmup else workload
+    port = 19965 if native else 19964
+    command = [
+        sys.executable,
+        str(ROOT / ("bench_native05.py" if native else "bench_http01.py")),
+        "--model",
+        "/workspace/models/MiniCPM-o-4_5",
+        "--mode",
+        layout,
+        "--input-wav",
+        str(media),
+        "--output",
+        str(out / f"{tag}.jsonl"),
+        "--concurrency",
+        *map(str, args.concurrency),
+        "--repetitions",
+        str(args.repetitions),
+        "--warmup",
+        str(args.warmup),
+        "--timeout",
+        "1800" if native else "900",
+    ]
+    if only:
+        command.append("--thinker-only")
+    if images:
+        command += ["--input-images", *map(str, images)]
+    if native:
+        command += [
+            "--url",
+            f"ws://127.0.0.1:{port}/v1/duplex",
+            "--artifact-dir",
+            str(out / f"{tag}_artifacts"),
+            "--thinker-stage",
+            "1" if layout != "combined" else "0",
+        ]
+        if not only:
+            command += ["--ref-audio", "/workspace/models/MiniCPM-o-4_5/assets/system_ref_audio.wav"]
+            if args.phase == "correctness":
+                command.append("--save-audio")
+    else:
+        command += ["--base-url", f"http://127.0.0.1:{port}"]
+        if not only and args.phase == "correctness":
+            command += ["--artifact-dir", str(out / f"{tag}_audio")]
+    owner.save(out / f"{tag}_command.json", command)
+    with (out / f"{tag}_client.log").open("w") as log:
+        owner.client = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+        code = owner.client.wait(timeout=18000)
+    owner.client = None
+    if code:
+        raise RuntimeError(f"Client failed: {layout}/{workload}, exit={code}")
+    rows = [json.loads(line) for line in (out / f"{tag}.jsonl").read_text().splitlines() if line.strip()]
+    expected = (args.repetitions + args.warmup) * sum(args.concurrency)
+    assert len(rows) == expected and all(r["success"] for r in rows), (tag, len(rows), expected)
+    if native:
+        assert all(r["full_input_drain"]["required_stage"] == int(layout != "combined") for r in rows)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run", required=True)
+    parser.add_argument("--api", choices=["turn", "duplex"], required=True)
+    parser.add_argument("--scope", choices=["full", "thinker_only"], required=True)
+    parser.add_argument("--layouts", nargs="+", default=["combined", "split", "native_bytes", "lookahead"], choices=["combined", "split", "native_bytes", "lookahead"])
+    parser.add_argument("--phase", choices=["correctness", "performance"], default="correctness")
+    parser.add_argument("--colocate-full", action="store_true")
+    parser.add_argument("--concurrency", type=int, nargs="+", default=[1, 2])
+    parser.add_argument("--repetitions", type=int, default=1)
+    parser.add_argument("--warmup", type=int, default=0)
+    parser.add_argument("--workloads", nargs="+", choices=["short", "long"], default=["short", "long"])
+    args = parser.parse_args()
+    lock = (ROOT / "experiment.lock").open("a")
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    assert args.api == "duplex" and args.scope == "thinker_only" and not args.colocate_full
+    assert json.loads((ROOT / "snapshot07_cpu_result.json").read_text())["exit_code"] == 0
+    budget = 4
+    assert len(os.environ["CUDA_VISIBLE_DEVICES"].split(",")) == budget
+    assert Path(importlib.util.find_spec("vllm_omni").origin).parent == SOURCE / "vllm_omni"
+    if args.phase == "performance":
+        assert not args.colocate_full
+        contract = "completion05" if args.api == "duplex" else "completion03"
+        gate = ROOT / f"correctness_{args.api}_{args.scope}_{contract}_source_lookahead07_accepted.json"
+        assert gate.exists(), f"Correctness must pass before timing: {gate}"
+    port = 19965 if args.api == "duplex" else 19964
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=1):
+            raise RuntimeError(f"Experiment port {port} is already in use")
+    except ConnectionRefusedError:
+        pass
+    run = ROOT / args.run
+    run.mkdir(exist_ok=False)
+    files = list((SOURCE / "vllm_omni").rglob("*.py"))
+    owner.save(
+        run / "source.json",
+        {
+            "base": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=SOURCE, text=True).strip(),
+            "files": {str(p.relative_to(SOURCE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
+            "boot_id": Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
+            "environment": {k: os.environ.get(k) for k in ["HF_HOME", "VIRTUAL_ENV", "CUDA_VISIBLE_DEVICES"]},
+            "versions": {
+                p: importlib.metadata.version(p) for p in ["vllm", "torch", "transformers", "mooncake-transfer-engine"]
+            },
+            "api": args.api,
+            "scope": args.scope,
+            "phase": args.phase,
+            "layouts": args.layouts,
+            "source_snapshot": "source_lookahead07",
+            "implementation_revision": json.loads((ROOT / "source_lookahead07_revision.json").read_text()),
+            "workloads": args.workloads,
+            "concurrency": args.concurrency,
+            "harness_revision": (
+                "07: same-head combined / E-PD cpu_fp32 / E-PD cpu_native / E-PD cpu_native+lookahead1; C4 global warmup both inputs; native05 unchanged"
+            ),
+            "harness_sha256": {
+                name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                for name in ["controller07.py", "bench_native05.py", "bench_http01.py", "gpu_owner.py"]
+            },
+        },
+    )
+    for command, name in [(["canhazgpu", "status"], "reservation"), (["nvidia-smi"], "gpu")]:
+        (run / f"{name}.txt").write_text(subprocess.check_output(command, text=True))
+    signal.signal(signal.SIGTERM, owner.interrupted)
+    signal.signal(signal.SIGINT, owner.interrupted)
+    for layout in args.layouts:
+        out = run / layout
+        out.mkdir()
+        (out / "tmp").mkdir()
+        (out / "cache/torch/kernels").mkdir(parents=True)
+        suffix = "thinker_only_4gpu" if args.scope == "thinker_only" else "full_4gpu"
+        base_layout = "combined" if layout == "combined" else "split"
+        config_path = SOURCE / f"vllm_omni/deploy/minicpmo_4_5_encoder_{base_layout}_{args.api}_{suffix}.yaml"
+        config = json.loads(config_path.read_text())
+        if layout in ("native_bytes", "lookahead"):
+            for stage in config["stages"]:
+                stage.setdefault("hf_overrides", {})["duplex_encoder_transport"] = "cpu_native"
+        if layout == "lookahead":
+            config["stages"][0]["hf_overrides"]["duplex_encoder_lookahead"] = 1
+        if args.colocate_full:
+            assert args.phase == "correctness"
+            for stage in config["stages"]:
+                if stage["stage_id"] >= (2 if layout != "combined" else 1):
+                    stage["devices"] = "1"
+                if layout != "combined" and stage["stage_id"] == 1:
+                    stage["gpu_memory_utilization"] = 0.45
+        for stage in config["stages"]:
+            ec = stage.get("ec_transfer_config")
+            if ec:
+                ec["ec_connector_extra_config"]["shared_storage_path"] = str(out / "encoder_features")
+        config_path = out / "deploy.yaml"
+        config_path.write_text(json.dumps(config, indent=2))
+        env = os.environ.copy()
+        env.update(
+            PYTHONPATH=f"{ROOT / 'cache_hooks'}:{SOURCE}",
+            HF_HOME="/workspace/models",
+            TMPDIR=str(out / "tmp"),
+            XDG_CACHE_HOME=str(out / "cache"),
+            EXPERIMENT_PROCESS_CACHE_ROOT=str(out / "process_cache"),
+            VLLM_CACHE_ROOT=str(out / "vllm_cache"),
+            FLASHINFER_WORKSPACE_BASE=str(ROOT / "flashinfer_workspace"),
+            FLASHINFER_AUTOTUNE_CACHE_DIR=str(out / "flashinfer_autotune"),
+            VLLM_RPC_BASE_PATH=f"@encoder-pd-{args.run}-{layout}",
+            TOKENIZERS_PARALLELISM="false",
+        )
+        command = [
+            sys.executable,
+            "-m",
+            "vllm_omni.entrypoints.cli.main",
+            "serve",
+            "/workspace/models/MiniCPM-o-4_5",
+            "--omni",
+            "--stage-init-timeout",
+            "1800",
+            "--init-timeout",
+            "2400",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            str(port),
+            "--trust-remote-code",
+            "--deploy-config",
+            str(config_path),
+            "--omni-lb-policy",
+            "round-robin",
+        ]
+        owner.save(out / "server_command.json", command)
+        owner.save(
+            out / "server_env.json",
+            {
+                k: v
+                for k, v in env.items()
+                if k.startswith(("VLLM_", "EXPERIMENT_", "FLASHINFER_"))
+                or k in ["PYTHONPATH", "HF_HOME", "VIRTUAL_ENV", "CUDA_VISIBLE_DEVICES", "TMPDIR", "XDG_CACHE_HOME"]
+            },
+        )
+        print(f"START {args.api} {args.scope} {layout} {time.time()}", flush=True)
+        with (out / "server.log").open("w") as log:
+            owner.server = subprocess.Popen(
+                command, cwd=SOURCE, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True
+            )
+            try:
+                deadline = time.monotonic() + 2400
+                while time.monotonic() < deadline:
+                    if owner.server.poll() is not None:
+                        raise RuntimeError(f"Server exited before health: {owner.server.returncode}")
+                    try:
+                        with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=3) as response:
+                            if response.status == 200:
+                                break
+                    except OSError:
+                        time.sleep(3)
+                else:
+                    raise TimeoutError("Server startup timed out")
+                owner.save(out / "healthy.json", {"unix_time": time.time()})
+                if args.phase == "performance":
+                    warm = copy.copy(args)
+                    warm.concurrency, warm.repetitions, warm.warmup = [4], 1, 0
+                    for warm_workload in ["short", "long"]:
+                        bench(warm, out, layout, warm_workload, global_warmup=True)
+                for workload in args.workloads:
+                    bench(args, out, layout, workload)
+                owner.save(out / "completed.json", {"unix_time": time.time()})
+            except BaseException as exc:
+                owner.save(out / "error.json", {"error": repr(exc)})
+                raise
+            finally:
+                owner.stop_server(out)
+        if args.api == "duplex":
+            import re
+            native_log = (out / "server.log").read_text(errors="replace")
+            if re.search(r"Invocation of native_(?:phase_\w+|encoder_prefetch) method failed", native_log) or (
+                "StageEngineCoreProc encountered a fatal error" in native_log
+            ):
+                raise RuntimeError("Native worker/control error in server log; refuse correctness/performance acceptance")
+        if layout == "lookahead":
+            import re
+            counts = [int(n) for n in re.findall(r"native_encoder_lookahead request_id=\S+ prefetched_units=(\d+)", native_log)]
+            assert counts and sum(counts) > 0, "Lookahead was enabled but never exercised"
+            owner.save(out / "lookahead_exercised.json", {"requests": len(counts), "prefetched_units": sum(counts)})
+        print(f"DONE {args.api} {args.scope} {layout}", flush=True)
+    if args.phase == "correctness" and args.layouts == ["combined", "split", "native_bytes", "lookahead"]:
+        contract = "completion05" if args.api == "duplex" else "completion03"
+        owner.save(
+            ROOT / f"correctness_{args.api}_{args.scope}_{contract}_source_lookahead07_accepted.json",
+            {"run": args.run, "source": "source_lookahead07", "scope": args.scope, "api": args.api},
+        )
+
+
+if __name__ == "__main__":
+    main()

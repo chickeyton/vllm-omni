@@ -1,0 +1,236 @@
+{
+  "experiment": "PR11995 historical input staging, both arms already E/PD separated",
+  "api": "native /v1/realtime?duplex=1 (alias /v1/duplex)",
+  "scope": "complete MiniCPM-o 4.5 pipeline",
+  "serving_gpu_budget": 1,
+  "case_status": {
+    "round1/input_before": {
+      "accepted": true
+    },
+    "round1/input_after": {
+      "accepted": true
+    },
+    "round2/input_after": {
+      "accepted": true
+    },
+    "round2/input_before": {
+      "accepted": true
+    }
+  },
+  "comparisons": [
+    {
+      "name": "11995 input staging (both already separate E/PD)",
+      "control": "input_before",
+      "candidate": "input_after",
+      "concurrency": 32,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 463.48335,
+          "p99": 973.6609499999998
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 1.054256075,
+          "p99": 1.8252404799999995
+        },
+        "busy_rtf": {
+          "samples": 231,
+          "mean": 4.308103142857143,
+          "p99": 13.473388199999993
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 24087.196266666666,
+          "p99": 51313.79362
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 416.91581941396,
+        "paced_session_rps": 0.5756557770759511,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1125.6,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/pr_epd_input_staging_20261218/runs/round1/input_before/c32/metrics.json",
+            "rps": 0.5763124174983976,
+            "append_first_audio_ms": 442.036,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/pr_epd_input_staging_20261218/runs/round2/input_before/c32/metrics.json",
+            "rps": 0.5750006312800827,
+            "append_first_audio_ms": 484.931,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8583333333333333,
+          "per_run_means": [
+            0.8583333333333333,
+            0.8583333333333333
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 538.1240083333333,
+          "p99": 974.8226099999999
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9180827333333333,
+          "p99": 1.4049576699999997
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 2.110685466666667,
+          "p99": 6.66516315999999
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23332.241045833332,
+          "p99": 50758.49594
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 407.8327151797712,
+        "paced_session_rps": 0.588476576466429,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1072.64,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/pr_epd_input_staging_20261218/runs/round1/input_after/c32/metrics.json",
+            "rps": 0.5919489582678263,
+            "append_first_audio_ms": 537.399,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/pr_epd_input_staging_20261218/runs/round2/input_after/c32/metrics.json",
+            "rps": 0.5850446951797539,
+            "append_first_audio_ms": 538.849,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8625,
+          "per_run_means": [
+            0.8583333333333333,
+            0.8666666666666667
+          ]
+        }
+      },
+      "rps_change_pct": 2.2271642014263016,
+      "append_first_audio_change_pct": 16.104280409066128,
+      "stream_first_audio_change_pct": -3.134259431754982,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 231,
+          "mean": 4.308103142857143,
+          "p99": 13.473388199999993
+        },
+        "on": {
+          "samples": 231,
+          "mean": 2.076846792207792,
+          "p99": 6.689495799999991
+        },
+        "change_pct": -51.79208288800572,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 116,
+            "off_unavailable": [
+              [
+                "26",
+                0
+              ],
+              [
+                "43",
+                0
+              ],
+              [
+                "48",
+                0
+              ],
+              [
+                "55",
+                0
+              ]
+            ],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 115,
+            "off_unavailable": [
+              [
+                "26",
+                0
+              ],
+              [
+                "28",
+                0
+              ],
+              [
+                "43",
+                0
+              ],
+              [
+                "48",
+                0
+              ],
+              [
+                "50",
+                0
+              ]
+            ],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -51.006617142716415
+    }
+  ],
+  "eligible_points": [
+    "round1/input_before/c32",
+    "round1/input_after/c32",
+    "round2/input_after/c32",
+    "round2/input_before/c32"
+  ],
+  "point_exclusions": {},
+  "quality_evaluation": "PR correction judging complete; waveform WER not evaluated"
+}

@@ -1,0 +1,8 @@
+## Main findings
+
+- **Early CPU preprocessing and local P/D rotation work inside combined Thinker. A separate E worker is not required for these BusyRTF reductions.** Encoder staging is off in every case.
+- **Combined + CPU + rotation has the lowest recorded BusyRTF:** 24.8% lower at C16 and 58.2% lower at C32 versus the fresh combined baseline, using paired available replies. At C32, mean first audio improves 5.6%, while paced RPS improves only 1.7%.
+- **Lower BusyRTF does not always mean faster first audio.** Rotation alone makes mean first audio about 6% slower at both concurrency levels. CPU-only gives the fastest C16 mean first audio and the lowest P99 at both levels.
+- **Do not treat the pooled C16 RPS increase as a repeatable capacity gain.** One baseline replay has an unexplained long completion tail; the second baseline and optimized cases are all near 0.349 paced clips/s. All runs remain in the totals.
+- **Matching CPU + rotation, the earlier E→PD layout has higher BusyRTF and slower mean first audio than combined at both levels.** This is a cross-batch observation with baseline drift, not an isolated causal estimate of encoder placement. CPU-only E→PD has 2.4% faster mean first audio at C32, so combined does not win every metric.
+- **Quality equivalence is not established.** All 1,920 new sessions produced audio. C32 correction-judge success is 85.8% for baseline and 83.8% for CPU + rotation; C16 is 83.8% and 86.2%. These two-order results support keeping the useful optimizations in combined Thinker; they do not demonstrate a serving advantage from E separation on this setup.

@@ -220,6 +220,8 @@ async def test_async_prewarm_skips_outgoing_only_stage(payload_sender_info) -> N
     from vllm_omni.engine.serialization import deserialize_additional_information
 
     orchestrator = object.__new__(Orchestrator)
+    orchestrator._pd_pair = None
+    orchestrator._pd_encoder_stage_id = None
     stage0 = FakePrewarmPool("sender")
     stage1 = FakePrewarmPool("sender")
     stage2 = FakePrewarmPool("receiver")
@@ -280,6 +282,8 @@ async def test_async_prewarm_skips_stage_with_custom_process_input_func() -> Non
     the turn-based Orchestrator base.
     """
     orchestrator = object.__new__(DuplexOrchestrator)
+    orchestrator._pd_pair = None
+    orchestrator._pd_encoder_stage_id = None
     orchestrator.replica_placement = None
     stage0 = FakePrewarmPool("sender")
     stage1 = FakePrewarmPool("receiver")  # would receive chunks if role alone decided
@@ -313,6 +317,8 @@ async def test_async_prewarm_skips_stage_with_custom_process_input_func() -> Non
 @pytest.mark.asyncio
 async def test_async_route_forwards_to_outgoing_only_stage() -> None:
     orchestrator = object.__new__(Orchestrator)
+    orchestrator._pd_pair = None
+    orchestrator._pd_encoder_stage_id = None
     orchestrator.async_chunk = True
     orchestrator._pd_pair = None
     orchestrator._cfg_tracker = SimpleNamespace(
@@ -339,6 +345,8 @@ async def test_async_route_forwards_to_outgoing_only_stage() -> None:
 @pytest.mark.asyncio
 async def test_streaming_segment_does_not_complete_final_output_stage() -> None:
     orchestrator = object.__new__(Orchestrator)
+    orchestrator._pd_pair = None
+    orchestrator._pd_encoder_stage_id = None
     orchestrator.async_chunk = True
     orchestrator._pd_pair = None
     orchestrator._cfg_tracker = SimpleNamespace(

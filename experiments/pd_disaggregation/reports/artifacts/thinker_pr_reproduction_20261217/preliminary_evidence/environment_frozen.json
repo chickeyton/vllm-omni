@@ -1,0 +1,112 @@
+{
+  "python": "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/bin/python",
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.20.2",
+    "torchvision": "0.29.0+cu130",
+    "torchaudio": "2.11.0+cu130",
+    "vllm-omni": "0.1.dev1+g0625cf195",
+    "step-audio2": "1.0.0",
+    "datasets": "3.6.0",
+    "av": "18.0.0",
+    "soundfile": "0.14.0",
+    "openai": "2.36.0",
+    "websockets": "16.1"
+  },
+  "configuration_sha256": {
+    "profiles/11995_e0.yaml": "136a7e65c9fba96b6d642a668ec9738d8545520da3a5207637cde6e29dcd9e86",
+    "profiles/11806_s1_r0.yaml": "345d184b3f1665eca7b70fa4e52a4eb41fa4244978901b1b23212dec7f473cb9",
+    "profiles/11806_s0_r1.yaml": "7e3fff0d3d9e5824930d18b2b8a26d501525f5f400fd3b00ad1d9564d8bb2f8a",
+    "profiles/11806_s1_r1.yaml": "9042a5775afdf05642f088c09f25deb37fd8d93dfe763993933f9700104dbacf",
+    "profiles/11995_e1.effective.json": "ba7c4887342ebec22786337e304c37adec0db1b26d1aec6faddd8812b4dc5b34",
+    "profiles/11806_s0_r0.effective.json": "d15ce973f0f8d7e0925baa12c2e719b60085f4f7d00f5c953d7f47d949120922",
+    "profiles/11995_e1.yaml": "94cf846e6ab7b564da738272b4b99c45d3b848ab9f67071fcf3a83379e259cd3",
+    "profiles/11995_e0.effective.json": "b13885e80465a265db56a9baba6af613e6a3e2bce362693fa8c00bb001443feb",
+    "profiles/11806_s1_r0.effective.json": "4ad9d20f7e4c298568be7443c60068a358093466c703f972414e22e9e7d9cbb4",
+    "profiles/11806_s1_r1.effective.json": "48c91df1a20dcef4f1d15de7909ec9559481b49d7bdf547b24f2a762f04d9145",
+    "profiles/11806_s0_r1.effective.json": "23c6803bfebd127a7fb8b10f44ab879c5917ef6a6839e6435217b02bad4d2015",
+    "profiles/11806_s0_r0.yaml": "bd407d91cd52bcb958450de837f1406842f74b1baf42eae6e629b83c9223792a",
+    "profiles/manifest.json": "e9da8e08032ebdc69b8a9d84fea91d190f1a43cb26dd324d4eb64f54cab53228"
+  },
+  "input_manifest_sha256": "a7e2dceca50cf7f88c8306b27b2019bfb1780ceae049934ca935e55e70d70770",
+  "thinker_model": {
+    "path": "/workspace/models/MiniCPM-o-4_5",
+    "resolved_path": "/workspace/models/MiniCPM-o-4_5",
+    "configuration_sha256": {
+      "config.json": "b0c03cf9f0cfc1178ade50e4ba62727ca7a77aa6a6a71eda6668d8f289e96c1d",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "tokenizer_config.json": "cb1325fdb3b0b9f38b64607399d3e163fbe32bf49c273c229755a0dbce83f813",
+      "modeling_navit_siglip.py": "1a40a58cb7dfa93f723685f860d1cf3caf3a0ecf52b7904db0c4007aacd1536f",
+      "tokenization_minicpmo_fast.py": "c9c71d0d7ef0c113829e2d810619c9e0a69cffe04c732c4d80599b40a33bc7bf",
+      "modeling_minicpmo.py": "25359f891d1aa81de16b51a24a97b8c8262b83ce3920c36b92be441fde8e4282",
+      "processing_minicpmo.py": "3a1f017339b92c2fa768d7737db76cc4689d2280b68a71866b06f7dedc8ac1c2",
+      "model.safetensors.index.json": "e578de05a95804bb15237a6fd7c236414e0160cd76751da82c9f7f0d134596e7",
+      "utils.py": "0372698343830d4a96524f56a91a8cabf628fd7c57dde8b25db43eed1f6042c1",
+      "special_tokens_map.json": "a119f5bb22d8818d33514e0b58a224c111bb8e7aa1702d625a23fbe82e6e86b5",
+      "added_tokens.json": "34d823f7a691ddec4816ac5dfe5fc487963e3d75ab3be374590c02fc0a7fa3f5",
+      "configuration_minicpmo.py": "b0c56c192d4aa57d3dc358338a4a93413b8b68e7c7a7c5b82a5af35afab1d86a",
+      "tokenizer.json": "6d55eb34389b8c87403763cc1d80447d91c85c7cd39cd5e3c0dc2d49edad989d",
+      "generation_config.json": "cf29e6aecb72503bd220cccb6d86bde84a9f57e77c741dedb8670036106e2119",
+      "preprocessor_config.json": "10350f12d5636b24e19265d72c5543b462251f54ca18afaa147f6f2ece9591e0"
+    },
+    "weights": {
+      "model-00003-of-00004.safetensors": {
+        "bytes": 5301855048,
+        "mtime_ns": 1781082499603809137
+      },
+      "model-00002-of-00004.safetensors": {
+        "bytes": 5301855080,
+        "mtime_ns": 1781082654823428264
+      },
+      "model-00004-of-00004.safetensors": {
+        "bytes": 2866549964,
+        "mtime_ns": 1781082661359457217
+      },
+      "model-00001-of-00004.safetensors": {
+        "bytes": 5273477136,
+        "mtime_ns": 1781082694783404098
+      }
+    }
+  },
+  "judge_cached_revisions": [
+    "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  ],
+  "judge_model": {
+    "path": "/workspace/models/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "resolved_path": "/workspace/models/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "configuration_sha256": {
+      "config.json": "77d9ec7321cc572e3579e2c84799c9cadaded63c49ce93b101733349fc330c43",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "tokenizer_config.json": "4abd3520120e266da84c0864fee064d1fb10806f02225911a47253dd38dc5f56",
+      "model.safetensors.index.json": "73b333b0b16e5286ddba615d2caebcd495cf7e616f52eb217a81781393d79de9",
+      "chat_template.json": "ad60d90252ed0b0705ba14e2d0ad0fec0beac1ea955642b54059b36052d8bc96",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "generation_config.json": "0a3aea82869fe29f20dc95ccf3e2bcff380eca1f5ad6447a4a4b37110b08e43e",
+      "preprocessor_config.json": "f2058c716eef96ccaed1cc1e2d0c08306b62586d535b28d9d08e691b2fab7ca0"
+    },
+    "weights": {
+      "model-00005-of-00005.safetensors": {
+        "bytes": 1089994880,
+        "mtime_ns": 1795158768280995308
+      },
+      "model-00004-of-00005.safetensors": {
+        "bytes": 3864733680,
+        "mtime_ns": 1795158784253680586
+      },
+      "model-00002-of-00005.safetensors": {
+        "bytes": 3864726320,
+        "mtime_ns": 1795158785628550464
+      },
+      "model-00003-of-00005.safetensors": {
+        "bytes": 3864726424,
+        "mtime_ns": 1795158784780006873
+      },
+      "model-00001-of-00005.safetensors": {
+        "bytes": 3900233256,
+        "mtime_ns": 1795158783944000899
+      }
+    }
+  },
+  "boot_id": "66e4a267-a3fb-4208-9dcf-cedc1e35d977"
+}

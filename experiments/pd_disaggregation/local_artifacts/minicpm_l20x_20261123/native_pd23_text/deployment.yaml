@@ -1,0 +1,58 @@
+async_chunk: false
+duplex_session:
+  collect_stats: false
+  max_sessions: 40
+model_runner: v2
+pipeline: minicpmo_4_5_thinker_only_pd
+session_mode: duplex
+stages:
+- async_chunk: false
+  async_scheduling: false
+  attention_backend: TRITON_ATTN
+  compilation_config:
+    custom_ops:
+    - none
+    - +silu_and_mul
+    - +rotary_embedding
+  devices: '0'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.8
+  kv_transfer_config:
+    kv_connector: NativeDuplexMooncakeConnector
+    kv_connector_extra_config:
+      bootstrap_port: 18998
+      kv_lease_duration: 60
+      mooncake_protocol: tcp
+    kv_connector_module_path: vllm_omni.distributed.kv_transfer.native_mooncake
+    kv_load_failure_policy: fail
+    kv_role: kv_producer
+  max_model_len: 16384
+  max_num_batched_tokens: 1024
+  max_num_seqs: 40
+  stage_id: 0
+- async_chunk: false
+  async_scheduling: false
+  attention_backend: TRITON_ATTN
+  compilation_config:
+    custom_ops:
+    - none
+    - +silu_and_mul
+    - +rotary_embedding
+  devices: '1'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.8
+  kv_transfer_config:
+    kv_connector: NativeDuplexMooncakeConnector
+    kv_connector_extra_config:
+      bootstrap_port: 18998
+      kv_lease_duration: 60
+      mooncake_protocol: tcp
+    kv_connector_module_path: vllm_omni.distributed.kv_transfer.native_mooncake
+    kv_load_failure_policy: fail
+    kv_role: kv_consumer
+  max_model_len: 16384
+  max_num_batched_tokens: 1024
+  max_num_seqs: 40
+  stage_id: 1

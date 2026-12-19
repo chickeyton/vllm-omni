@@ -1,0 +1,100 @@
+async_chunk: true
+connectors:
+  shared:
+    extra:
+      cfm_graph_precapture_at_init: false
+      codec_chunk_frames: 25
+      codec_left_context_frames: 3
+      enable_cfm_graph: false
+      enable_code2wav_encoder_graph: false
+      enable_hift_graph: false
+    name: SharedMemoryConnector
+duplex_session:
+  collect_stats: false
+  max_sessions: 40
+model_runner: v2
+pipeline: minicpmo_4_5_pd
+session_mode: duplex
+stages:
+- async_chunk: false
+  async_scheduling: false
+  attention_backend: TRITON_ATTN
+  compilation_config:
+    custom_ops:
+    - none
+    - +silu_and_mul
+    - +rotary_embedding
+  devices: '0'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.6
+  kv_transfer_config:
+    kv_connector: NativeDuplexMooncakeConnector
+    kv_connector_extra_config:
+      bootstrap_port: 19098
+      kv_lease_duration: 60
+      mooncake_protocol: tcp
+    kv_connector_module_path: vllm_omni.distributed.kv_transfer.native_mooncake
+    kv_load_failure_policy: fail
+    kv_role: kv_producer
+  max_model_len: 16384
+  max_num_batched_tokens: 1024
+  max_num_seqs: 40
+  stage_id: 0
+- async_chunk: false
+  async_scheduling: false
+  attention_backend: TRITON_ATTN
+  compilation_config:
+    custom_ops:
+    - none
+    - +silu_and_mul
+    - +rotary_embedding
+  devices: '1'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.35
+  kv_transfer_config:
+    kv_connector: NativeDuplexMooncakeConnector
+    kv_connector_extra_config:
+      bootstrap_port: 19098
+      kv_lease_duration: 60
+      mooncake_protocol: tcp
+    kv_connector_module_path: vllm_omni.distributed.kv_transfer.native_mooncake
+    kv_load_failure_policy: fail
+    kv_role: kv_consumer
+  max_model_len: 16384
+  max_num_batched_tokens: 1024
+  max_num_seqs: 40
+  stage_id: 1
+- async_chunk: true
+  async_scheduling: false
+  compilation_config:
+    custom_ops:
+    - none
+    - +silu_and_mul
+    - +rotary_embedding
+  devices: '1'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.2
+  max_model_len: 4096
+  max_num_batched_tokens: 4096
+  max_num_seqs: 40
+  output_connectors:
+    to_stage_3: shared
+  stage_id: 2
+- compilation_config:
+    custom_ops:
+    - none
+    - +silu_and_mul
+    - +rotary_embedding
+  devices: '1'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.2
+  input_connectors:
+    from_stage_2: shared
+  max_model_len: 65536
+  max_num_batched_tokens: 65536
+  max_num_seqs: 40
+  stage_id: 3

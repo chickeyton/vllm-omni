@@ -1,0 +1,715 @@
+{
+  "api": "native /v1/realtime?duplex=1 (alias /v1/duplex)",
+  "scope": "complete MiniCPM-o4.5 pipeline; independent early CPU prefetch ablation",
+  "serving_gpu_budget": 1,
+  "comparisons": [
+    {
+      "name": "Fair E/PD, early CPU preprocessing in both",
+      "control": "combined_prefetch",
+      "candidate": "separate_prefetch",
+      "concurrency": 16,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 359.0185916666667,
+          "p99": 588.65148
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.8895435625,
+          "p99": 1.2032774899999998
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.632267175,
+          "p99": 1.9758038299999987
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 22880.1462125,
+          "p99": 50331.34072
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 688.1341938562691,
+        "paced_session_rps": 0.348769182148982,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1096.0,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round1/combined_prefetch/c16/metrics.json",
+            "rps": 0.3487240962036874,
+            "append_first_audio_ms": 359.028,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round2/combined_prefetch/c16/metrics.json",
+            "rps": 0.3488142797539544,
+            "append_first_audio_ms": 359.009,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8458333333333333,
+          "per_run_means": [
+            0.85,
+            0.8416666666666667
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 394.11195,
+          "p99": 680.6908399999998
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.8873886625,
+          "p99": 1.1735708999999999
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.7199195458333333,
+          "p99": 2.1099598399999997
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 22901.890216666667,
+          "p99": 50371.07831
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 687.8733520768583,
+        "paced_session_rps": 0.3489014355264398,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1118.32,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round1/separate_prefetch/c16/metrics.json",
+            "rps": 0.34798468592811593,
+            "append_first_audio_ms": 397.505,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round2/separate_prefetch/c16/metrics.json",
+            "rps": 0.34982302815252886,
+            "append_first_audio_ms": 390.719,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8374999999999999,
+          "per_run_means": [
+            0.825,
+            0.85
+          ]
+        }
+      },
+      "rps_change_pct": 0.037920029700710955,
+      "append_first_audio_change_pct": 9.774802516610603,
+      "stream_first_audio_change_pct": 0.09503437593763042,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 240,
+          "mean": 0.632267175,
+          "p99": 1.9758038299999987
+        },
+        "on": {
+          "samples": 240,
+          "mean": 0.7199195458333333,
+          "p99": 2.1099598399999997
+        },
+        "change_pct": 13.863185422101566,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": 13.863185422101566
+    },
+    {
+      "name": "Fair E/PD, early CPU preprocessing in both",
+      "control": "combined_prefetch",
+      "candidate": "separate_prefetch",
+      "concurrency": 32,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 507.3253833333333,
+          "p99": 943.6518899999998
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9011812708333333,
+          "p99": 1.2731295499999997
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 1.465279925,
+          "p99": 4.475040119999999
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23130.820741666666,
+          "p99": 50419.00732
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 410.77260959520936,
+        "paced_session_rps": 0.584264856988651,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1071.8,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round1/combined_prefetch/c32/metrics.json",
+            "rps": 0.5884247878180262,
+            "append_first_audio_ms": 481.571,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round2/combined_prefetch/c32/metrics.json",
+            "rps": 0.5801633313930279,
+            "append_first_audio_ms": 533.08,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8583333333333334,
+          "per_run_means": [
+            0.85,
+            0.8666666666666667
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 566.350525,
+          "p99": 979.73392
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9301237416666667,
+          "p99": 1.3215970199999998
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 2.2246737625,
+          "p99": 6.66916302
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23361.104366666666,
+          "p99": 50802.089889999996
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 411.52929682284594,
+        "paced_session_rps": 0.5831905573986743,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1147.92,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round1/separate_prefetch/c32/metrics.json",
+            "rps": 0.584022121286619,
+            "append_first_audio_ms": 566.504,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round2/separate_prefetch/c32/metrics.json",
+            "rps": 0.5823613581995988,
+            "append_first_audio_ms": 566.197,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8666666666666667,
+          "per_run_means": [
+            0.875,
+            0.8583333333333333
+          ]
+        }
+      },
+      "rps_change_pct": -0.18387201919242147,
+      "append_first_audio_change_pct": 11.634572920212971,
+      "stream_first_audio_change_pct": 0.9955704882757432,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 240,
+          "mean": 1.465279925,
+          "p99": 4.475040119999999
+        },
+        "on": {
+          "samples": 240,
+          "mean": 2.2246737625,
+          "p99": 6.66916302
+        },
+        "change_pct": 51.825854196426,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": 51.825854196426
+    },
+    {
+      "name": "CPU preprocessing in combined Thinker",
+      "control": "combined_original",
+      "candidate": "combined_prefetch",
+      "concurrency": 16,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 365.9173875,
+          "p99": 681.5033499999998
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.8887032416666667,
+          "p99": 1.2274094899999999
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.6413442833333334,
+          "p99": 1.7013349199999965
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 22874.248979166667,
+          "p99": 50310.647209999996
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 688.0601831078529,
+        "paced_session_rps": 0.3488066972804037,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1120.4,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round1/combined_original/c16/metrics.json",
+            "rps": 0.3490262857222818,
+            "append_first_audio_ms": 362.423,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round2/combined_original/c16/metrics.json",
+            "rps": 0.34858738497111513,
+            "append_first_audio_ms": 369.412,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8541666666666666,
+          "per_run_means": [
+            0.8583333333333333,
+            0.85
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 359.0185916666667,
+          "p99": 588.65148
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.8895435625,
+          "p99": 1.2032774899999998
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.632267175,
+          "p99": 1.9758038299999987
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 22880.1462125,
+          "p99": 50331.34072
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 688.1341938562691,
+        "paced_session_rps": 0.348769182148982,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1096.0,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round1/combined_prefetch/c16/metrics.json",
+            "rps": 0.3487240962036874,
+            "append_first_audio_ms": 359.028,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round2/combined_prefetch/c16/metrics.json",
+            "rps": 0.3488142797539544,
+            "append_first_audio_ms": 359.009,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8458333333333333,
+          "per_run_means": [
+            0.85,
+            0.8416666666666667
+          ]
+        }
+      },
+      "rps_change_pct": -0.010755278414720237,
+      "append_first_audio_change_pct": -1.8853424485966386,
+      "stream_first_audio_change_pct": 0.02578110144164647,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 240,
+          "mean": 0.6413442833333334,
+          "p99": 1.7013349199999965
+        },
+        "on": {
+          "samples": 240,
+          "mean": 0.632267175,
+          "p99": 1.9758038299999987
+        },
+        "change_pct": -1.4153253672358201,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -1.4153253672358201
+    },
+    {
+      "name": "CPU preprocessing in combined Thinker",
+      "control": "combined_original",
+      "candidate": "combined_prefetch",
+      "concurrency": 32,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 539.651425,
+          "p99": 975.13461
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9007539708333333,
+          "p99": 1.3892416699999988
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 1.6842052208333333,
+          "p99": 4.720245279999997
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23231.0122375,
+          "p99": 50555.90752
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 406.9335086904466,
+        "paced_session_rps": 0.5897769411330721,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1055.04,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round1/combined_original/c32/metrics.json",
+            "rps": 0.5900166646949428,
+            "append_first_audio_ms": 551.493,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round2/combined_original/c32/metrics.json",
+            "rps": 0.5895374122912832,
+            "append_first_audio_ms": 527.81,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8500000000000001,
+          "per_run_means": [
+            0.8333333333333334,
+            0.8666666666666667
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 507.3253833333333,
+          "p99": 943.6518899999998
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9011812708333333,
+          "p99": 1.2731295499999997
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 1.465279925,
+          "p99": 4.475040119999999
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23130.820741666666,
+          "p99": 50419.00732
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 410.77260959520936,
+        "paced_session_rps": 0.584264856988651,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1071.8,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round1/combined_prefetch/c32/metrics.json",
+            "rps": 0.5884247878180262,
+            "append_first_audio_ms": 481.571,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/pr_epd_fair_prefetch_20261218/runs/round2/combined_prefetch/c32/metrics.json",
+            "rps": 0.5801633313930279,
+            "append_first_audio_ms": 533.08,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8583333333333334,
+          "per_run_means": [
+            0.85,
+            0.8666666666666667
+          ]
+        }
+      },
+      "rps_change_pct": -0.9346048921192618,
+      "append_first_audio_change_pct": -5.990170723011934,
+      "stream_first_audio_change_pct": -0.4312833845078967,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 240,
+          "mean": 1.6842052208333333,
+          "p99": 4.720245279999997
+        },
+        "on": {
+          "samples": 240,
+          "mean": 1.465279925,
+          "p99": 4.475040119999999
+        },
+        "change_pct": -12.99873038779744,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -12.99873038779744
+    }
+  ],
+  "case_status": {
+    "round1/combined_prefetch": {
+      "accepted": true
+    },
+    "round1/separate_prefetch": {
+      "accepted": true
+    },
+    "round1/combined_original": {
+      "accepted": true
+    },
+    "round2/combined_original": {
+      "accepted": true
+    },
+    "round2/separate_prefetch": {
+      "accepted": true
+    },
+    "round2/combined_prefetch": {
+      "accepted": true
+    }
+  },
+  "quality_evaluation": "PR correction judging complete for plotted comparisons; waveform WER not evaluated",
+  "point_exclusions": {},
+  "eligible_points": [
+    "round1/combined_prefetch/c16",
+    "round1/combined_prefetch/c32",
+    "round1/separate_prefetch/c16",
+    "round1/separate_prefetch/c32",
+    "round1/combined_original/c16",
+    "round1/combined_original/c32",
+    "round2/combined_original/c16",
+    "round2/combined_original/c32",
+    "round2/separate_prefetch/c16",
+    "round2/separate_prefetch/c32",
+    "round2/combined_prefetch/c16",
+    "round2/combined_prefetch/c32"
+  ]
+}

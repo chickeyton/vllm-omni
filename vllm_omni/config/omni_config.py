@@ -31,6 +31,7 @@ from vllm.config import ParallelConfig as VllmParallelConfig
 from vllm.config import ProfilerConfig as VllmProfilerConfig
 from vllm.config import SchedulerConfig as VllmSchedulerConfig
 from vllm.config import SpeculativeConfig as VllmSpeculativeConfig
+from vllm.config.ec_transfer import ECTransferConfig
 from vllm.config.utils import config
 from vllm.config.weight_transfer import WeightTransferConfig as VllmWeightTransferConfig
 from vllm.engine.arg_utils import EngineArgs as VllmEngineArgs
@@ -300,6 +301,7 @@ class _ParallelEngineOverrides(_ParallelConfigEngineOverrides, total=False):
 class _ConnectorEngineOverrides(TypedDict, total=False):
     omni_kv_config: dict[str, Any]
     kv_transfer_config: KVTransferConfig | dict[str, Any]
+    ec_transfer_config: ECTransferConfig | dict[str, Any]
 
 
 @dataclass(frozen=True)
@@ -679,6 +681,7 @@ class OmniStageConnectorConfig:
     async_chunk: bool = False
     omni_kv_config: dict[str, Any] | None = None
     kv_transfer_config: KVTransferConfig | None = None
+    ec_transfer_config: ECTransferConfig | None = None
     stage_connector: dict[str, Any] = field(
         default_factory=lambda: {
             "name": "SharedMemoryConnector",
@@ -1832,6 +1835,10 @@ class BaseVllmOmniStageConfig:
         return self.stage_pipeline_config.model_stage
 
     @property
+    def thinker_phase(self) -> Literal["encoder", "prefill", "decode"] | None:
+        return self.stage_pipeline_config.thinker_phase
+
+    @property
     def input_sources(self) -> list[int]:
         return list(self.stage_pipeline_config.input_sources)
 
@@ -2317,6 +2324,7 @@ def _build_connector_config(
         async_chunk=resolve_stage_async_chunk(deploy, stage_deploy),
         omni_kv_config=_copy_value(engine.get("omni_kv_config")),
         kv_transfer_config=_copy_value(engine.get("kv_transfer_config")),
+        ec_transfer_config=_copy_value(engine.get("ec_transfer_config")),
         output_connectors=_copy_value(output_connectors) if output_connectors else None,
         input_connectors=_copy_value(input_connectors) if input_connectors else None,
     )
@@ -2572,6 +2580,58 @@ class VllmOmniConfig:
             )
             for topology in pipeline_cfg.stages
         )
+        # Validate the effective values, including stage-scoped CLI overrides,
+        # before any phase worker allocates model or transfer resources.
+        phases = [stage for stage in stage_configs if stage.thinker_phase is not None]
+        encoder = next((stage for stage in phases if stage.thinker_phase == "encoder"), None)
+        encoder_ec = encoder.connector_config.ec_transfer_config if encoder is not None else None
+        for stage in phases:
+            if stage.parallel_config.tensor_parallel_size != 1 or stage.runtime_config.num_replicas != 1:
+                raise ValueError("Thinker PD currently requires single-replica TP=1 stages")
+            if not stage.model_config.use_v2_model_runner:
+                raise ValueError("Thinker PD currently requires Model Runner V2")
+            connector = stage.connector_config
+            if stage.thinker_phase in ("prefill", "decode"):
+                kv = connector.kv_transfer_config
+                role = "kv_producer" if stage.thinker_phase == "prefill" else "kv_consumer"
+                native_mini = pipeline_cfg.model_type in (
+                    "minicpmo_4_5_pd",
+                    "minicpmo_4_5_epd",
+                    "minicpmo_4_5_thinker_only_pd",
+                )
+                expected_connector = "NativeDuplexMooncakeConnector" if native_mini else "MooncakeConnector"
+                if kv is None or kv.kv_connector != expected_connector or kv.kv_role != role:
+                    raise ValueError(f"Thinker {stage.thinker_phase} requires {expected_connector} with {role}")
+                if native_mini:
+                    if kv.kv_load_failure_policy != "fail":
+                        raise ValueError("native MiniCPM PD requires kv_load_failure_policy: fail")
+                    if stage.scheduler_config.async_scheduling or stage.speculative_config is not None:
+                        raise ValueError(
+                            "native MiniCPM PD currently requires synchronous scheduling without speculation"
+                        )
+                    if stage.cache_config.enable_prefix_caching:
+                        raise ValueError("native MiniCPM PD requires prefix caching to be disabled")
+                    if stage.model_config.recompute_preemption != "fail":
+                        raise ValueError(
+                            "native MiniCPM PD requires recompute_preemption: fail to preserve imported history"
+                        )
+            if encoder is not None and pipeline_cfg.model_type != "minicpmo_4_5_epd":
+                ec = connector.ec_transfer_config
+                expected = "ec_producer" if stage is encoder else "ec_consumer"
+                if encoder_ec is None or ec is None or ec.ec_role != expected:
+                    raise ValueError(f"Thinker {stage.thinker_phase} requires EC transfer role {expected}")
+                if ec.ec_connector != encoder_ec.ec_connector:
+                    raise ValueError("Thinker EPD requires matching EC connectors")
+        prefill = next((stage for stage in phases if stage.thinker_phase == "prefill"), None)
+        decode = next((stage for stage in phases if stage.thinker_phase == "decode"), None)
+        if prefill is not None and decode is not None:
+            for owner, name in (
+                ("model_config", "dtype"),
+                ("cache_config", "cache_dtype"),
+                ("cache_config", "block_size"),
+            ):
+                if getattr(getattr(prefill, owner), name) != getattr(getattr(decode, owner), name):
+                    raise ValueError(f"Thinker PD requires matching {name} across P and D")
         if strategy_result is not None:
             from vllm_omni.config.composable_parallel import check_device_layout
 

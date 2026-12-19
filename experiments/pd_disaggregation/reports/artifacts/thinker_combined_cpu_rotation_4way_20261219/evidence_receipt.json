@@ -1,0 +1,7 @@
+{
+  "archive": "pr_reproduction_evidence.tar.gz",
+  "bytes": 14679381,
+  "sha256": "1315b36fc5631f4d37e67106d0bb819e6a8d5e41331d995faa28c7e4fff06657",
+  "files": 8189,
+  "excluded": "Model weights, caches, video/audio inputs and PCM; transcript/chunk/score JSON retained"
+}

@@ -1,0 +1,1370 @@
+diff --git a/docs/design/module/vllm_omni_config.md b/docs/design/module/vllm_omni_config.md
+index d846c6c36..78173833b 100644
+--- a/docs/design/module/vllm_omni_config.md
++++ b/docs/design/module/vllm_omni_config.md
+@@ -90,6 +90,14 @@ constructed, so downstream consumers see one resolved representation.
+ Prebuilt upstream objects retain their type across the structured projection
+ boundary.
+ 
++Encoder transfer follows the same ownership rule: `ec_transfer_config` belongs
++to `stage.connector_config`, is materialized as upstream `ECTransferConfig`,
++and is projected into backend engine arguments. Thinker EPD uses a producer
++on the encoder-only stage and consumers on prefill/decode. Pipeline-owned
++`thinker_phase` identifies the phase independently of deployment resources.
++`tests/config/test_thinker_disaggregation.py` checks topology detection and the
++effective EC configuration at the engine-argument boundary.
++
+ Quantization remains on its existing Omni-owned transport contract. This
+ reuse step does not adopt upstream `QuantizationConfigArgs`, because the
+ current engine-specific quantization split needs to be resolved separately.
+diff --git a/docs/features/pd_disaggregation.md b/docs/features/pd_disaggregation.md
+index ae8497e81..c96f7f16e 100644
+--- a/docs/features/pd_disaggregation.md
++++ b/docs/features/pd_disaggregation.md
+@@ -1,10 +1,19 @@
+ # Prefill-Decode (PD) Disaggregation (experimental)
+ 
++The in-development Qwen3-Omni duplex PD/EPD variants are described in
++[Thinker EPD/PD design](../design/thinker_epd_design.md). They use explicit
++pipeline keys `qwen3_omni_moe_pd` and `qwen3_omni_moe_epd`, with example deploys
++`qwen3_omni_duplex_pd.yaml` and `qwen3_omni_duplex_epd.yaml`. GPU correctness checks and concurrency measurements are recorded in the
++[L20X test report](../design/thinker_epd_test_report.md). These remain
++experimental, with support limited to the tested topology and workload. The EPD example's filesystem EC connector is a correctness
++transport and must be labelled when reporting latency.
++
+ !!! warning "Experimental design reference"
+-    PD disaggregation is only partially integrated on the current `main` branch.
+-    The runtime contains PD detection and routing scaffolding, but there is no
+-    supported deploy overlay or end-to-end validated launch recipe yet. Treat this
+-    page as a description of the current design, not as production guidance.
++    Thinker PD/EPD remains experimental. Explicit Qwen3-Omni topology variants
++    resolve through the current deploy schema and have CPU contract coverage.
++    Real-model correctness and concurrency results are recorded in the linked
++    test report. Those measurements describe the tested deployment; they do
++    not establish a universal speedup or production audio-quality parity.
+ 
+ Prefill-decode disaggregation splits the Qwen3-Omni Thinker into two logical
+ stages: a prefill worker that processes the prompt and produces KV cache, and a
+@@ -47,20 +56,23 @@ output of Code2Wav.
+ 
+ ### Request lifecycle
+ 
+-1. At startup, PD detection looks for one stage marked `is_prefill_only` and
+-   one downstream stage marked `is_decode_only`. The decode stage must list the
+-   prefill stage as an input source.
++1. At startup, PD detection looks for one pipeline-owned `thinker_phase: prefill` and one downstream `thinker_phase: decode`. Legacy stage objects
++   may still supply `is_prefill_only`/`is_decode_only`. D must list P as an
++   input source.
+ 2. The orchestrator clones the Thinker sampling parameters for prefill, forces
+    `max_tokens=1`, clears stop conditions, and sets producer-side
+    `kv_transfer_params`. This makes prefill finish by length after exporting KV.
+-3. When prefill finishes, the orchestrator captures its KV routing metadata and
+-   Qwen multimodal output under the original request ID.
++3. When prefill finishes, the orchestrator captures its KV routing metadata.
++   The P worker independently sends prompt embedding/hidden-state captures
++   through the Omni connector to D.
+ 4. The orchestrator submits the original prompt to decode with consumer-side
+    `kv_transfer_params`. Those parameters identify the transfer, prefill engine,
+-   bootstrap endpoint, and, when required by the connector, remote request.
+-5. The decode engine imports the KV cache and continues generation. The normal
+-   Omni stage path then carries Thinker conditioning through Talker and
+-   Code2Wav.
++   bootstrap endpoint, and confirmed transfer-token count. The initial native
++   Mooncake P2P path does not require a remote request ID.
++5. D imports KV, merges the prompt captures absent from its first local forward,
++   and continues generation. The Omni stage path carries the resulting complete
++   Thinker conditioning through Talker and Code2Wav. E and P acknowledgements
++   stay internal to the session; D owns public text and tool projection.
+ 
+ ### Control and data paths
+ 
+@@ -75,9 +87,9 @@ not interchangeable.
+ 
+ ### Detection and validation
+ 
+-The current runtime accepts one logical prefill/decode pair per pipeline. Each
+-stage may use tensor parallelism, but both sides of the pair must satisfy these
+-invariants:
++The current runtime accepts one logical prefill/decode pair per pipeline.
++Explicit Thinker PD/EPD variants require TP=1 and one replica per phase.
++Both sides of the pair must satisfy these invariants:
+ 
+ - both stages define `kv_transfer_config`
+ - prefill uses `kv_producer` or `kv_both`
+@@ -93,26 +105,27 @@ fails during engine initialization.
+ 
+ | Area | Current state |
+ | --- | --- |
+-| Pair detection and topology validation | Implemented in the shared PD helper |
+-| Prefill sampling preparation | Implemented for sync and async entrypoints |
+-| Prefill-to-decode routing | Implemented in the current Orchestrator |
+-| Deploy-based configuration | Not yet migrated; the supported `stages:` deploy schema cannot currently expand Qwen3-Omni into the four-stage PD topology |
+-| Qwen3 Thinker-to-Talker handoff | Bridge state and embedding-merge helpers exist, but the merge is not wired into the live stage processor |
+-| Connector compatibility | Incomplete; the Orchestrator currently requires `remote_request_id`, while the pinned Mooncake connector completes prefill without returning that metadata |
+-| Validation coverage | PD entrypoint tests and the PD deploy overlay in online end-to-end tests are temporarily disabled during migration |
+-| Performance | No non-regression or throughput/latency result is established for the current path |
++| Pair detection and topology validation | Typed phase detection plus legacy helper compatibility; resolved phase configs validate before worker launch |
++| Prefill sampling preparation | Ordinary entrypoints and duplex stage submission/E-to-P forwarding |
++| Prefill-to-decode routing | Original processed prompt IDs, multimodal features, and native KV descriptor |
++| Deploy-based configuration | Explicit `qwen3_omni_moe_pd` and `qwen3_omni_moe_epd` variants; deploy overrides assign resources to the selected topology |
++| Qwen3 Thinker-to-Talker handoff | P captures reach D over the Omni connector; dedicated PD processors merge skipped prefix rows once before Talker handoff |
++| Connector compatibility | Initial PD contract is native `MooncakeConnector`, TP=1 and one replica per phase; EPD requires matching EC producer/consumer connectors |
++| Validation coverage | New phase/conditioning/duplex tests are enabled; the old PD entrypoint suite and legacy online PD overlay remain skipped |
++| Performance | Concurrency versus first-audio latency is measured on L20X; see the test report for results, exact profiles and limits |
+ 
+ Because these pieces are still converging, the previous legacy `stage_args` YAML
+ and `vllm serve` command have been removed. The serve CLI now accepts the
+ deploy-based `stages:` schema, so retaining the legacy recipe would imply a
+ launch path that current `main` rejects.
+ 
+-## Configuration contract under development
++## Experimental configuration contract
+ 
+-The intended deploy integration starts from the
+-[default Qwen3-Omni deploy config](gh-file:vllm_omni/deploy/qwen3_omni_moe.yaml)
+-and expands its frozen three-stage pipeline into the four stages shown above.
+-A complete integration must:
++The PD/EPD variants derive from the existing Qwen3-Omni model topology and
++preserve the Talker and Code2Wav contracts. See
++[`qwen3_omni_duplex_pd.yaml`](gh-file:vllm_omni/deploy/qwen3_omni_duplex_pd.yaml)
++and [`qwen3_omni_duplex_epd.yaml`](gh-file:vllm_omni/deploy/qwen3_omni_duplex_epd.yaml).
++They:
+ 
+ - split the Thinker definition without duplicating the Talker or Code2Wav model
+   contracts
+@@ -121,20 +134,45 @@ A complete integration must:
+   stages
+ - allocate separate device sets for prefill and decode
+ - preserve both final outputs: decode text and Code2Wav audio
+-- provide connector-specific routing metadata without hard-coding one connector
+-  contract
++- use the initial Mooncake P2P routing contract explicitly
+ 
+-The required number of GPUs depends on tensor-parallel sizes and whether Talker
+-and Code2Wav share a device. A basic TP=1 layout uses one device for prefill, one
+-for decode, and one for the two downstream audio stages.
++The initial implementation requires Model Runner V2, TP=1 and one replica per
++phase. Native resumable streaming Thinkers are rejected. The number of GPUs
++depends on colocation and memory: the example places P on one device and
++D/Talker/Code2Wav on another; EPD colocates E and P. Assign different devices
++when independent encoder compute is desired. The filesystem EC example is a
++correctness transport whose I/O cost must remain visible in measurements.
+ 
+ ## Implementation map
+ 
+ - PD detection, validation, and sampling-parameter preparation:
+   [`PDDisaggregationMixin`](gh-file:vllm_omni/entrypoints/pd_utils.py)
+ - startup detection and connector metadata:
+-  [`AsyncOmniEngine`](gh-file:vllm_omni/engine/async_omni_engine.py)
++  [`OmniEngineBase`](gh-file:vllm_omni/engine/omni_engine_base.py)
+ - request-scoped prefill-to-decode routing:
+   [`Orchestrator`](gh-file:vllm_omni/engine/orchestrator.py)
+ - Qwen3 downstream conditioning helpers:
+   [Qwen3-Omni stage input processor](gh-file:vllm_omni/model_executor/stage_input_processors/qwen3_omni.py)
++- Duplex session submission and internal phase acknowledgements:
++  [`DuplexOrchestrator`](gh-file:vllm_omni/engine/duplex_orchestrator.py)
++- Reproducible concurrent-session measurement:
++  [`benchmark_duplex_ttfp.py`](gh-file:tools/benchmark_duplex_ttfp.py)
++
++## Launching the experimental topology
++
++Reserve the device pair before launching on a shared host. Stage device values
++in the example are logical indices into `CUDA_VISIBLE_DEVICES`.
++
++```bash
++export CUDA_VISIBLE_DEVICES=0,3  # Replace with the allocated pair.
++export MC_FORCE_TCP=1
++python -m vllm_omni.entrypoints.cli.main serve --omni "$MODEL" \
++  --deploy-config vllm_omni/deploy/qwen3_omni_duplex_pd.yaml
++```
++
++Use `qwen3_omni_duplex_epd.yaml` for EPD and set its shared encoder-cache path
++to an appropriate workspace directory accessible by every phase. Some Mooncake
++builds auto-discover RDMA even when their connector option is TCP;
++`MC_FORCE_TCP=1` selects the TCP-only path used in the test. D receives a
++complete prompt-conditioning payload while streaming output to Talker; its
++input readiness is independent of its output chunking mode.
+diff --git a/tests/config/test_omni_config.py b/tests/config/test_omni_config.py
+index 213d108e0..ee225a9c2 100644
+--- a/tests/config/test_omni_config.py
++++ b/tests/config/test_omni_config.py
+@@ -1565,6 +1565,7 @@ def test_sub_config_fields_match_structured_scopes():
+         "async_chunk",
+         "omni_kv_config",
+         "kv_transfer_config",
++        "ec_transfer_config",
+         "stage_connector",
+         "output_connectors",
+         "input_connectors",
+diff --git a/tests/engine/test_duplex_omni_engine.py b/tests/engine/test_duplex_omni_engine.py
+index 5fde5de13..0da50a759 100644
+--- a/tests/engine/test_duplex_omni_engine.py
++++ b/tests/engine/test_duplex_omni_engine.py
+@@ -307,7 +307,7 @@ def test_validate_deployment_checks_replica_policy_before_starting_workers(
+ ) -> None:
+     engine = object.__new__(DuplexOmniEngine)
+     engine.model = "fake-duplex-model"
+-    engine.pipeline_config = SimpleNamespace(duplex_plugin="fake.Plugin")
++    engine.pipeline_config = SimpleNamespace(duplex_plugin="fake.Plugin", stages=())
+     runtime_config = DuplexSessionRuntimeConfig(
+         max_sessions=11,
+         replica_policy=replica_policy,
+diff --git a/tests/engine/test_orchestrator_stage_input_bridge.py b/tests/engine/test_orchestrator_stage_input_bridge.py
+index d305896fd..55800e2bd 100644
+--- a/tests/engine/test_orchestrator_stage_input_bridge.py
++++ b/tests/engine/test_orchestrator_stage_input_bridge.py
+@@ -220,6 +220,8 @@ async def test_async_prewarm_skips_outgoing_only_stage(payload_sender_info) -> N
+     from vllm_omni.engine.serialization import deserialize_additional_information
+ 
+     orchestrator = object.__new__(Orchestrator)
++    orchestrator._pd_pair = None
++    orchestrator._pd_encoder_stage_id = None
+     stage0 = FakePrewarmPool("sender")
+     stage1 = FakePrewarmPool("sender")
+     stage2 = FakePrewarmPool("receiver")
+@@ -280,6 +282,8 @@ async def test_async_prewarm_skips_stage_with_custom_process_input_func() -> Non
+     the turn-based Orchestrator base.
+     """
+     orchestrator = object.__new__(DuplexOrchestrator)
++    orchestrator._pd_pair = None
++    orchestrator._pd_encoder_stage_id = None
+     orchestrator.replica_placement = None
+     stage0 = FakePrewarmPool("sender")
+     stage1 = FakePrewarmPool("receiver")  # would receive chunks if role alone decided
+@@ -313,6 +317,8 @@ async def test_async_prewarm_skips_stage_with_custom_process_input_func() -> Non
+ @pytest.mark.asyncio
+ async def test_async_route_forwards_to_outgoing_only_stage() -> None:
+     orchestrator = object.__new__(Orchestrator)
++    orchestrator._pd_pair = None
++    orchestrator._pd_encoder_stage_id = None
+     orchestrator.async_chunk = True
+     orchestrator._pd_pair = None
+     orchestrator._cfg_tracker = SimpleNamespace(
+@@ -339,6 +345,8 @@ async def test_async_route_forwards_to_outgoing_only_stage() -> None:
+ @pytest.mark.asyncio
+ async def test_streaming_segment_does_not_complete_final_output_stage() -> None:
+     orchestrator = object.__new__(Orchestrator)
++    orchestrator._pd_pair = None
++    orchestrator._pd_encoder_stage_id = None
+     orchestrator.async_chunk = True
+     orchestrator._pd_pair = None
+     orchestrator._cfg_tracker = SimpleNamespace(
+diff --git a/tests/worker_v2/test_omni_data_plane.py b/tests/worker_v2/test_omni_data_plane.py
+index bd580dc12..09c202be7 100644
+--- a/tests/worker_v2/test_omni_data_plane.py
++++ b/tests/worker_v2/test_omni_data_plane.py
+@@ -1159,3 +1159,34 @@ def test_native_perf_tags_survive_deferred_cohort_wire_and_shared_payload(raw_pl
+         torch.testing.assert_close(shared.codes.audio, torch.tensor([1, 2]))
+     else:
+         assert shared == {"codes": {"audio": [1, 2]}, "meta": {"duplex_turn_id": 7, "duplex_epoch": 3}}
++
++
++def test_pd_decode_receives_full_prefix_while_output_remains_streamed(plane):
++    from vllm_omni.core.sched.omni_scheduling_coordinator import uses_full_payload_input_coordinator
++    from vllm_omni.distributed.omni_connectors.utils.config import stage_receives_chunks
++
++    plane.model_config = SimpleNamespace(
++        stage_id=1, async_chunk=True, requires_full_payload_input=True, omni_kv_config={"pd_decode": True}
++    )
++    assert uses_full_payload_input_coordinator(plane.model_config)
++    assert not stage_receives_chunks(plane.model_config)
++    prefix = {"hidden_states": {"layers": {0: torch.ones(2, 4)}}, "meta": {"finished": True}}
++    plane._omni_connector = object()
++    plane._stage_id, plane._model_mode = 1, "ar"
++    plane._get_req_chunk = defaultdict(int)
++    plane._request_ids_mapping = {"internal": "external"}
++    plane._pending_load_reqs = {"internal": SimpleNamespace(payload_sender_info=None)}
++    plane._lock = threading.RLock()
++    plane._local_stage_payload_cache = {}
++    plane._full_payload_pending_broadcast_req_ids = set()
++    plane._send_side_request_payload = {}
++    plane._recv_full_payload_result = lambda *_args: (prefix, 0)
++    plane._recv_async_chunk_result = lambda *_args: pytest.fail("P sends a complete prefix, not async chunks")
++
++    assert plane._poll_single_request("internal")
++    assert plane._full_payload_pending_broadcast_req_ids == {"internal"}
++    plane.register_request(_new_request())
++    plane.pop_local_stage_payload("internal")
++    snapshot = plane._native_requests["internal"].snapshot(include_token_history=True)
++    torch.testing.assert_close(snapshot.stage_input_payload["hidden_states"]["layers"][0], torch.ones(2, 4))
++    assert plane._async_chunk  # D still streams output to Talker.
+diff --git a/vllm_omni/config/omni_config.py b/vllm_omni/config/omni_config.py
+index 18a7f1804..275ec0f3f 100644
+--- a/vllm_omni/config/omni_config.py
++++ b/vllm_omni/config/omni_config.py
+@@ -31,6 +31,7 @@ from vllm.config import ParallelConfig as VllmParallelConfig
+ from vllm.config import ProfilerConfig as VllmProfilerConfig
+ from vllm.config import SchedulerConfig as VllmSchedulerConfig
+ from vllm.config import SpeculativeConfig as VllmSpeculativeConfig
++from vllm.config.ec_transfer import ECTransferConfig
+ from vllm.config.utils import config
+ from vllm.config.weight_transfer import WeightTransferConfig as VllmWeightTransferConfig
+ from vllm.engine.arg_utils import EngineArgs as VllmEngineArgs
+@@ -300,6 +301,7 @@ class _ParallelEngineOverrides(_ParallelConfigEngineOverrides, total=False):
+ class _ConnectorEngineOverrides(TypedDict, total=False):
+     omni_kv_config: dict[str, Any]
+     kv_transfer_config: KVTransferConfig | dict[str, Any]
++    ec_transfer_config: ECTransferConfig | dict[str, Any]
+ 
+ 
+ @dataclass(frozen=True)
+@@ -679,6 +681,7 @@ class OmniStageConnectorConfig:
+     async_chunk: bool = False
+     omni_kv_config: dict[str, Any] | None = None
+     kv_transfer_config: KVTransferConfig | None = None
++    ec_transfer_config: ECTransferConfig | None = None
+     stage_connector: dict[str, Any] = field(
+         default_factory=lambda: {
+             "name": "SharedMemoryConnector",
+@@ -1831,6 +1834,10 @@ class BaseVllmOmniStageConfig:
+     def model_stage(self) -> str:
+         return self.stage_pipeline_config.model_stage
+ 
++    @property
++    def thinker_phase(self) -> Literal["encoder", "prefill", "decode"] | None:
++        return self.stage_pipeline_config.thinker_phase
++
+     @property
+     def input_sources(self) -> list[int]:
+         return list(self.stage_pipeline_config.input_sources)
+@@ -2317,6 +2324,7 @@ def _build_connector_config(
+         async_chunk=resolve_stage_async_chunk(deploy, stage_deploy),
+         omni_kv_config=_copy_value(engine.get("omni_kv_config")),
+         kv_transfer_config=_copy_value(engine.get("kv_transfer_config")),
++        ec_transfer_config=_copy_value(engine.get("ec_transfer_config")),
+         output_connectors=_copy_value(output_connectors) if output_connectors else None,
+         input_connectors=_copy_value(input_connectors) if input_connectors else None,
+     )
+@@ -2572,6 +2580,39 @@ class VllmOmniConfig:
+             )
+             for topology in pipeline_cfg.stages
+         )
++        # Validate the effective values, including stage-scoped CLI overrides,
++        # before any phase worker allocates model or transfer resources.
++        phases = [stage for stage in stage_configs if stage.thinker_phase is not None]
++        encoder = next((stage for stage in phases if stage.thinker_phase == "encoder"), None)
++        encoder_ec = encoder.connector_config.ec_transfer_config if encoder is not None else None
++        for stage in phases:
++            if stage.parallel_config.tensor_parallel_size != 1 or stage.runtime_config.num_replicas != 1:
++                raise ValueError("Thinker PD currently requires single-replica TP=1 stages")
++            if not stage.model_config.use_v2_model_runner:
++                raise ValueError("Thinker PD currently requires Model Runner V2")
++            connector = stage.connector_config
++            if stage.thinker_phase in ("prefill", "decode"):
++                kv = connector.kv_transfer_config
++                role = "kv_producer" if stage.thinker_phase == "prefill" else "kv_consumer"
++                if kv is None or kv.kv_connector != "MooncakeConnector" or kv.kv_role != role:
++                    raise ValueError(f"Thinker {stage.thinker_phase} requires MooncakeConnector with {role}")
++            if encoder is not None:
++                ec = connector.ec_transfer_config
++                expected = "ec_producer" if stage is encoder else "ec_consumer"
++                if encoder_ec is None or ec is None or ec.ec_role != expected:
++                    raise ValueError(f"Thinker {stage.thinker_phase} requires EC transfer role {expected}")
++                if ec.ec_connector != encoder_ec.ec_connector:
++                    raise ValueError("Thinker EPD requires matching EC connectors")
++        prefill = next((stage for stage in phases if stage.thinker_phase == "prefill"), None)
++        decode = next((stage for stage in phases if stage.thinker_phase == "decode"), None)
++        if prefill is not None and decode is not None:
++            for owner, name in (
++                ("model_config", "dtype"),
++                ("cache_config", "cache_dtype"),
++                ("cache_config", "block_size"),
++            ):
++                if getattr(getattr(prefill, owner), name) != getattr(getattr(decode, owner), name):
++                    raise ValueError(f"Thinker PD requires matching {name} across P and D")
+         if strategy_result is not None:
+             from vllm_omni.config.composable_parallel import check_device_layout
+ 
+diff --git a/vllm_omni/config/pipeline_registry.py b/vllm_omni/config/pipeline_registry.py
+index 11b55e240..a231e795c 100644
+--- a/vllm_omni/config/pipeline_registry.py
++++ b/vllm_omni/config/pipeline_registry.py
+@@ -132,6 +132,8 @@ from vllm_omni.model_executor.models.qwen2_5_omni.pipeline import (
+     QWEN2_5_OMNI_THINKER_ONLY_PIPELINE,
+ )
+ from vllm_omni.model_executor.models.qwen3_omni.pipeline import (
++    QWEN3_OMNI_EPD_PIPELINE,
++    QWEN3_OMNI_PD_PIPELINE,
+     QWEN3_OMNI_THINKER_ONLY_PIPELINE,
+     resolve_qwen3_omni_pipeline,
+ )
+@@ -248,6 +250,8 @@ OMNI_PIPELINES: dict[str, PipelineConfig | PipelineResolverFunc] = {
+     "qwen2_5_omni": QWEN2_5_OMNI_PIPELINE,
+     "qwen2_5_omni_thinker_only": QWEN2_5_OMNI_THINKER_ONLY_PIPELINE,
+     "qwen3_omni_moe": resolve_qwen3_omni_pipeline,
++    "qwen3_omni_moe_pd": QWEN3_OMNI_PD_PIPELINE,
++    "qwen3_omni_moe_epd": QWEN3_OMNI_EPD_PIPELINE,
+     "qwen3_omni_moe_thinker_only": QWEN3_OMNI_THINKER_ONLY_PIPELINE,
+     "qwen3_tts": QWEN3_TTS_PIPELINE,
+     "qwen3_tts_fused": QWEN3_TTS_FUSED_PIPELINE,
+diff --git a/vllm_omni/config/stage_config.py b/vllm_omni/config/stage_config.py
+index 08a716b80..7efb9f365 100644
+--- a/vllm_omni/config/stage_config.py
++++ b/vllm_omni/config/stage_config.py
+@@ -460,6 +460,7 @@ class StagePipelineConfig:
+     # scheduling. The scheduler only receives its typed effects.
+     scheduling_metadata_adapter: str | None = None
+     extras: dict[str, Any] = field(default_factory=dict)
++    thinker_phase: Literal["encoder", "prefill", "decode"] | None = None
+ 
+ 
+ @dataclass(frozen=True)
+@@ -1491,6 +1492,10 @@ def _build_extras(
+ ) -> dict[str, Any]:
+     """Assemble ``yaml_extras`` (sampling + connectors + pipeline extras)."""
+     extras: dict[str, Any] = {}
++    if ps.thinker_phase is not None:
++        extras["thinker_phase"] = ps.thinker_phase
++        extras["is_prefill_only"] = ps.thinker_phase == "prefill"
++        extras["is_decode_only"] = ps.thinker_phase == "decode"
+     sampling = merge_sampling_constraints(
+         ds.default_sampling_params if ds is not None else None,
+         ps.sampling_constraints,
+@@ -1550,7 +1555,10 @@ def _resolve_pipeline_async_chunk_enabled(
+ 
+     has_inter_stage_edges = any(stage.input_sources for stage in pipeline.stages)
+     has_next_stage_inps = any(stage.async_chunk_process_next_stage_input_func for stage in pipeline.stages)
+-    has_kv_transfer_cfg = any(stage.engine_extras.get("kv_transfer_config") for stage in deploy.stages)
++    thinker_pd = any(stage.thinker_phase == "prefill" for stage in pipeline.stages)
++    has_kv_transfer_cfg = not thinker_pd and any(
++        stage.engine_extras.get("kv_transfer_config") for stage in deploy.stages
++    )
+     supports_async_chunk = has_inter_stage_edges and has_next_stage_inps
+ 
+     # If async chunk was set, make sure it's supported if
+diff --git a/vllm_omni/core/sched/omni_scheduling_coordinator.py b/vllm_omni/core/sched/omni_scheduling_coordinator.py
+index b22cc6e06..3bea8255e 100644
+--- a/vllm_omni/core/sched/omni_scheduling_coordinator.py
++++ b/vllm_omni/core/sched/omni_scheduling_coordinator.py
+@@ -17,6 +17,7 @@ from vllm.v1.request import Request, RequestStatus
+ 
+ from vllm_omni.core.sched.duplex_stage_work import set_request_perf_chunk
+ from vllm_omni.core.sched.output import OmniChunkRecvHandle
++from vllm_omni.distributed.omni_connectors.utils.config import stage_receives_full_payload
+ from vllm_omni.outputs import SchedulingMetadataUpdate
+ 
+ logger = init_logger(__name__)
+@@ -35,14 +36,10 @@ def uses_full_payload_input_coordinator(model_config: Any) -> bool:
+     WAITING_FOR_INPUT awaiting a full_payload delivery on the worker connector.
+ 
+     Gated by the topology-declared ``requires_full_payload_input`` capability on
+-    downstream (stage_id > 0) stages, and only on the non-async-chunk path
+-    (async-chunk stages are fed through the streamed connector instead).
++    downstream (stage_id > 0) stages. PD decode consumes a complete prompt
++    capture even when its output streams to the next stage.
+     """
+-    if getattr(model_config, "stage_id", 0) <= 0:
+-        return False
+-    if getattr(model_config, "async_chunk", False):
+-        return False
+-    return bool(getattr(model_config, "requires_full_payload_input", False))
++    return stage_receives_full_payload(model_config)
+ 
+ 
+ class OmniSchedulingCoordinator:
+diff --git a/vllm_omni/distributed/omni_connectors/model_runner/omni_connector_payload_transport.py b/vllm_omni/distributed/omni_connectors/model_runner/omni_connector_payload_transport.py
+index 482100de0..3b803a525 100644
+--- a/vllm_omni/distributed/omni_connectors/model_runner/omni_connector_payload_transport.py
++++ b/vllm_omni/distributed/omni_connectors/model_runner/omni_connector_payload_transport.py
+@@ -24,6 +24,7 @@ from vllm_omni.distributed.omni_connectors.model_runner.omni_connector_runtime i
+     logger,
+     should_accumulate_full_payload_output,
+ )
++from vllm_omni.distributed.omni_connectors.utils.config import stage_receives_full_payload
+ from vllm_omni.distributed.omni_connectors.utils.serialization import OmniSerializer
+ from vllm_omni.outputs import OmniConnectorOutput, SchedulingMetadataUpdate
+ from vllm_omni.worker.scheduling_metadata_adapter import DefaultSchedulingMetadataAdapter
+@@ -1203,7 +1204,8 @@ class _OmniConnectorPayloadTransportMixin(_OmniConnectorRuntimeMixin):
+         if connector is None:
+             return False
+ 
+-        if self._async_chunk and self._model_mode != "ar":
++        async_input = self._async_chunk and not stage_receives_full_payload(self._get_model_config())
++        if async_input and self._model_mode != "ar":
+             with self._lock:
+                 staged_payload = self._local_stage_payload_cache.get(req_id)
+                 metadata_in_flight = req_id in self._local_request_metadata
+@@ -1228,7 +1230,7 @@ class _OmniConnectorPayloadTransportMixin(_OmniConnectorRuntimeMixin):
+             getattr(request, "payload_sender_info", None),
+         )
+ 
+-        if self._async_chunk:
++        if async_input:
+             result = self._recv_async_chunk_result(
+                 connector,
+                 from_stage,
+@@ -1263,13 +1265,13 @@ class _OmniConnectorPayloadTransportMixin(_OmniConnectorRuntimeMixin):
+             )
+ 
+         with self._lock:
+-            if self._async_chunk and request is not None and req_id not in self._pending_load_reqs:
++            if async_input and request is not None and req_id not in self._pending_load_reqs:
+                 # A connector get can return after cancellation removed its
+                 # receiver. Do not recreate delivery state for that request.
+                 return False
+             self._get_req_chunk[req_id] += 1
+ 
+-        if self._async_chunk:
++        if async_input:
+             is_finished = self._payload_finished(payload_data)
+             incoming_payload_consumable = self._payload_is_consumable(payload_data)
+ 
+@@ -1343,7 +1345,7 @@ class _OmniConnectorPayloadTransportMixin(_OmniConnectorRuntimeMixin):
+                 type(engine_inputs).__name__,
+             )
+ 
+-        if publish_ready and self._async_chunk and (payload_consumable or is_finished):
++        if publish_ready and async_input and (payload_consumable or is_finished):
+             self.publish_omni_connector_output_to_sink()
+         logger.debug("[Stage-%s] Received data for key %s", self._stage_id, connector_get_key)
+         return True
+diff --git a/vllm_omni/distributed/omni_connectors/utils/config.py b/vllm_omni/distributed/omni_connectors/utils/config.py
+index 745d823fc..7f2e5a8b4 100644
+--- a/vllm_omni/distributed/omni_connectors/utils/config.py
++++ b/vllm_omni/distributed/omni_connectors/utils/config.py
+@@ -44,9 +44,23 @@ def get_stage_connector_role(model_config: Any) -> str | None:
+     return None
+ 
+ 
++def stage_receives_full_payload(model_config: Any) -> bool:
++    """Full input can precede streamed output, as on a PD decode stage."""
++    pd_decode = (getattr(model_config, "omni_kv_config", None) or {}).get("pd_decode", False)
++    return bool(
++        (getattr(model_config, "stage_id", 0) or 0) > 0
++        and getattr(model_config, "requires_full_payload_input", False)
++        and (not getattr(model_config, "async_chunk", False) or pd_decode)
++    )
++
++
+ def stage_receives_chunks(model_config: Any) -> bool:
+     """Whether connector chunks, rather than the orchestrator, feed a stage."""
+-    return bool(getattr(model_config, "async_chunk", True)) and get_stage_connector_role(model_config) != "sender"
++    return (
++        bool(getattr(model_config, "async_chunk", True))
++        and not stage_receives_full_payload(model_config)
++        and get_stage_connector_role(model_config) != "sender"
++    )
+ 
+ 
+ def stage_sends_async_output(model_config: Any) -> bool:
+diff --git a/vllm_omni/engine/duplex/plugin.py b/vllm_omni/engine/duplex/plugin.py
+index 60ee5ff01..3c9d36876 100644
+--- a/vllm_omni/engine/duplex/plugin.py
++++ b/vllm_omni/engine/duplex/plugin.py
+@@ -502,6 +502,10 @@ class DuplexModelPlugin(ABC):
+     def configure_pipeline(self, pipeline_config: PipelineConfig) -> None:
+         """Bind model policy to the resolved deployment topology before admission."""
+ 
++    def projects_stage_output(self, stage_id: int) -> bool:
++        """Whether this stage projects an independent intermediate stream."""
++        return self.projects_intermediate_outputs and stage_id == 0
++
+     def configure_async_chunk(self, *, enabled: bool) -> None:
+         """Receive the deploy-resolved ``async_chunk`` flag before admission.
+ 
+diff --git a/vllm_omni/engine/duplex/session/runner.py b/vllm_omni/engine/duplex/session/runner.py
+index 9384d13a7..f7481d4e0 100644
+--- a/vllm_omni/engine/duplex/session/runner.py
++++ b/vllm_omni/engine/duplex/session/runner.py
+@@ -386,7 +386,7 @@ class DuplexSessionRunner:
+         ):
+             self.run.concurrent_turn_requests_released = True
+         consume = decision is not None or stage_id >= context.final_stage_id
+-        project_intermediate = self.plugin.projects_intermediate_outputs and stage_id == 0
++        project_intermediate = self.plugin.projects_stage_output(stage_id)
+         project_output = consume or project or project_intermediate
+         if not project_output:
+             # Stage0 text without a direct decision feeds the TTS stage as before.
+diff --git a/vllm_omni/engine/duplex_omni_engine.py b/vllm_omni/engine/duplex_omni_engine.py
+index 18384b0e6..1a848ad45 100644
+--- a/vllm_omni/engine/duplex_omni_engine.py
++++ b/vllm_omni/engine/duplex_omni_engine.py
+@@ -100,6 +100,12 @@ class DuplexOmniEngine(AsyncOmniEngine):
+         self.plugin.configure_pipeline(pipeline_config)
+         self.plugin.configure_server(self.duplex_session_config)
+         validate_duplex_replica_policy(self.plugin, self.duplex_session_config)
++        phases = [stage for stage in pipeline_config.stages if stage.thinker_phase is not None]
++        if phases:
++            if self.plugin.capabilities(
++                max_sessions=self.duplex_session_config.max_sessions
++            ).supports_core_resumable_request:
++                raise ValueError("Thinker PD currently supports turn-commit duplex only")
+ 
+     # Any: signature of the ``OmniEngineBase._create_orchestrator`` seam it overrides.
+     def _create_orchestrator(self, **orchestrator_kwargs: Any) -> OrchestratorBase:
+diff --git a/vllm_omni/engine/duplex_orchestrator.py b/vllm_omni/engine/duplex_orchestrator.py
+index b2e0e9e5b..bc96fe998 100644
+--- a/vllm_omni/engine/duplex_orchestrator.py
++++ b/vllm_omni/engine/duplex_orchestrator.py
+@@ -258,6 +258,10 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
+         submit_ts: float | None,
+     ) -> bool:
+         del replica_id, submit_ts
++        if self._pd_pair is not None and stage_id in (self._pd_pair[0], self._pd_encoder_stage_id):
++            # Phase acknowledgements must reach generic forwarding, never
++            # public text/tool projection or response completion.
++            return False
+         if not isinstance(req_state, DuplexOrchestratorRequestState) or req_state.fence is None:
+             return False
+         request_id = output.request_id
+@@ -760,6 +764,11 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
+ 
+     async def submit(self, submission: DuplexStageSubmission) -> DuplexStageSubmissionResult:
+         context = submission.context
++        params = context.stage_sampling_params
++        if self._pd_pair is not None and context.stage_id == self._pd_pair[0]:
++            from vllm_omni.entrypoints.pd_utils import PDDisaggregationMixin
++
++            params = PDDisaggregationMixin._prepare_prefill_sampling_params(context.request_id, params)
+         input_guard = nullcontext() if submission.resumable else self._stage_input_submission(context.stage_id)
+         async with input_guard as mark_submitting:
+             request_state = self.request_states.get(context.request_id)
+@@ -774,7 +783,7 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
+                 request = build_engine_core_request_from_tokens(
+                     request_id=context.request_id,
+                     prompt=dict(submission.prompt),
+-                    params=context.stage_sampling_params,
++                    params=params,
+                     model_config=self.stage_pools[context.stage_id].stage_vllm_config.model_config,
+                     resumable=True,
+                 )
+@@ -799,13 +808,15 @@ class DuplexOrchestrator(Orchestrator, DuplexStagePort):
+                     context.request_id,
+                     context.stage_id,
+                     dict(submission.prompt),
+-                    context.stage_sampling_params,
++                    params,
+                     resumable=False,
+                     **validation,
+                 )
+                 if self.request_states.get(context.request_id) is not request_state:
+                     raise RuntimeError("duplex request cancelled during input preprocessing")
+             request.external_req_id = request.request_id
++            if self._pd_pair is not None and context.stage_id in (self._pd_pair[0], self._pd_encoder_stage_id):
++                request_state.pd_prompt_token_ids = list(request.prompt_token_ids or [])
+             mm_features = getattr(request, "mm_features", None)
+             if mm_features is not None:
+                 request_state.mm_features = mm_features
+diff --git a/vllm_omni/engine/omni_engine_base.py b/vllm_omni/engine/omni_engine_base.py
+index fa5f9004f..2d71e8352 100644
+--- a/vllm_omni/engine/omni_engine_base.py
++++ b/vllm_omni/engine/omni_engine_base.py
+@@ -17,7 +17,6 @@ from pathlib import Path
+ from typing import Any, cast
+ 
+ import janus
+-from vllm import envs as vllm_envs
+ from vllm.logger import init_logger
+ from vllm.renderers import BaseRenderer
+ from vllm.v1.engine.input_processor import InputProcessor
+@@ -614,12 +613,16 @@ class OmniEngineBase:
+         bootstrap_addr: str | None = None
+         try:
+             prefill_cfg = self.stage_configs[prefill_idx]
+-            ea = getattr(prefill_cfg, "engine_args", None)
+-            kv_cfg = getattr(ea, "kv_transfer_config", None) if ea is not None else None
++            kv_cfg = PDDisaggregationMixin._stage_kv_config(prefill_cfg)
++            prefill_client = self.stage_clients[prefill_idx]
++            live_kv_cfg = getattr(getattr(prefill_client, "vllm_config", None), "kv_transfer_config", None)
++            if live_kv_cfg is not None:
++                kv_cfg = live_kv_cfg
+             if kv_cfg is not None:
+-                port = vllm_envs.VLLM_MOONCAKE_BOOTSTRAP_PORT
++                extra = kv_cfg.kv_connector_extra_config
++                port = int(extra.get("bootstrap_port", 8998))
+                 kv_ip = getattr(kv_cfg, "kv_ip", None) or "127.0.0.1"
+-                bootstrap_addr = f"http://{kv_ip}:{port}"
++                bootstrap_addr = extra.get("bootstrap_addr") or f"http://{kv_ip}:{port}"
+         except Exception as exc:
+             logger.warning("[OmniEngine] Could not extract PD bootstrap address: %s", exc)
+ 
+@@ -641,6 +644,10 @@ class OmniEngineBase:
+             "pd_pair": (prefill_idx, decode_idx),
+             "bootstrap_addr": bootstrap_addr,
+             "prefill_engine_id": prefill_engine_id,
++            "encoder_stage_id": next(
++                (i for i, stage in enumerate(self.stage_configs) if getattr(stage, "thinker_phase", None) == "encoder"),
++                None,
++            ),
+         }
+ 
+     def _apply_strategy_lb_policy(self, derived: str | None, kwargs: dict[str, Any]) -> None:
+diff --git a/vllm_omni/engine/orchestrator.py b/vllm_omni/engine/orchestrator.py
+index ea81e1586..6b7b8affb 100644
+--- a/vllm_omni/engine/orchestrator.py
++++ b/vllm_omni/engine/orchestrator.py
+@@ -324,6 +324,8 @@ class OrchestratorRequestState:
+     mm_processor_kwargs: dict | None = None
+     mm_features: list | None = None
+     pd_prefill_multimodal_output: dict[str, Any] | None = None
++    pd_prompt_token_ids: list[int] | None = None
++    pd_ec_transfer_params: dict[str, Any] | None = None
+ 
+     streaming: StreamingInputState = field(default_factory=lambda: StreamingInputState())
+ 
+@@ -478,11 +480,13 @@ class OrchestratorBase:
+         self._pd_pair: tuple[int, int] | None = None
+         self._pd_bootstrap_addr: str | None = None
+         self._pd_prefill_engine_id: str | None = None
++        self._pd_encoder_stage_id: int | None = None
+         self._pd_kv_params: dict[str, Any] = {}
+         if pd_config is not None:
+             self._pd_pair = pd_config.get("pd_pair")
+             self._pd_bootstrap_addr = pd_config.get("bootstrap_addr")
+             self._pd_prefill_engine_id = pd_config.get("prefill_engine_id")
++            self._pd_encoder_stage_id = pd_config.get("encoder_stage_id")
+         self.request_states: dict[str, OrchestratorRequestState] = {}
+         self._init_metrics_state(
+             stage_pools,
+@@ -2461,6 +2465,12 @@ class OrchestratorBase:
+             if kv_params is not None:
+                 self._pd_kv_params[req_id] = kv_params if isinstance(kv_params, dict) else dict(kv_params)
+             req_state.pd_prefill_multimodal_output = getattr(output, "multimodal_output", None)
++        if self._pd_encoder_stage_id is not None and finished and stage_id == self._pd_encoder_stage_id:
++            req_state.pd_ec_transfer_params = getattr(output, "ec_transfer_params", None)
++            if req_state.pd_prompt_token_ids is None:
++                prompt_ids = getattr(output, "prompt_token_ids", None)
++                if prompt_ids is not None:
++                    req_state.pd_prompt_token_ids = list(prompt_ids)
+ 
+         if await self._intercept_stage_output(stage_id, replica_id, output, req_state, stage_metrics, submit_ts):
+             return
+@@ -2527,6 +2537,10 @@ class OrchestratorBase:
+ 
+     def _stage_receives_async_chunks(self, stage_id: int) -> bool:
+         """Whether a stage's connector supplies its runtime inputs."""
++        if self._pd_pair is not None and stage_id == self._pd_pair[1]:
++            # D needs the real prompt and native KV descriptor. Never submit
++            # an audio-style placeholder in its place during prewarm.
++            return False
+         pool = self.stage_pools[stage_id]
+         model_config = getattr(pool.stage_vllm_config, "model_config", None)
+         return stage_receives_chunks(model_config)
+@@ -2942,6 +2956,32 @@ class OrchestratorBase:
+             else:
+                 await self._forward_to_next_stage(req_id, stage_id, raw_output, req_state)
+ 
++    async def _build_thinker_phase_request(
++        self,
++        stage_id: int,
++        request_id: str,
++        prompt: dict[str, Any],
++        params: SamplingParams,
++        *,
++        mm_features: list | None,
++        resumable: bool,
++    ) -> EngineCoreRequest:
++        # Normalize EOS, generation config, bad words and admission constraints
++        # through the phase's ordinary processor. Reuse processed media/features;
++        # rendering the raw multimodal prompt again would repeat preprocessing.
++        request = await self._process_stage_inputs(
++            stage_id,
++            request_id=request_id,
++            prompt={"prompt_token_ids": list(prompt["prompt_token_ids"])},
++            params=params,
++            supported_tasks=("generate",),
++            resumable=resumable,
++        )
++        request = self._upgrade_processed_stage_request(request, prompt)
++        request.mm_features = mm_features
++        request.external_req_id = request_id
++        return request
++
+     def _build_pd_decode_params(self, req_id: str, sp: Any) -> Any:
+         """Build decode-side sampling params with KV transfer params for PD routing.
+ 
+@@ -2952,12 +2992,11 @@ class OrchestratorBase:
+         if sp.extra_args is None:
+             sp.extra_args = {}
+ 
+-        # Get KV params captured from the prefill output (must include remote_request_id).
++        # Mooncake P2P identifies the transfer, not a remote request. Its
++        # producer returns no remote_request_id in current vLLM.
+         kv_prefill_params = self._pd_kv_params.pop(req_id, None)
+-        if not kv_prefill_params or "remote_request_id" not in kv_prefill_params:
+-            raise RuntimeError(
+-                f"[Orchestrator][PD] Missing prefill kv_transfer_params.remote_request_id for req={req_id}"
+-            )
++        if not kv_prefill_params or not kv_prefill_params.get("transfer_id"):
++            raise RuntimeError(f"[Orchestrator][PD] Missing prefill KV transfer identity for req={req_id}")
+ 
+         decode_kv_params: dict[str, Any] = {
+             "transfer_id": f"xfer-{req_id}",
+@@ -3094,6 +3133,36 @@ class OrchestratorBase:
+         requires_multimodal_data = getattr(next_client, "requires_multimodal_data", False)
+         _t_submit_start = _time.perf_counter()
+ 
++        if self._pd_encoder_stage_id is not None and src_stage_id == self._pd_encoder_stage_id:
++            from vllm_omni.entrypoints.pd_utils import PDDisaggregationMixin
++
++            params = PDDisaggregationMixin._prepare_prefill_sampling_params(req_id, params)
++            if req_state.pd_ec_transfer_params is not None:
++                params.extra_args["ec_transfer_params"] = req_state.pd_ec_transfer_params
++            if req_state.pd_prompt_token_ids is None:
++                raise RuntimeError(f"Missing encoder-processed token IDs for {req_id}")
++            phase_prompt = {**req_state.prompt, "prompt_token_ids": req_state.pd_prompt_token_ids}
++            request = await self._build_thinker_phase_request(
++                next_logical,
++                req_id,
++                phase_prompt,
++                params,
++                mm_features=req_state.mm_features,
++                resumable=False,
++            )
++            await self._submit_to_stage(
++                req_id,
++                req_state,
++                [request],
++                source_stage_id=src_stage_id,
++                source_replica_id=src_replica_id,
++                receiver_stage_id=next_logical,
++                already_submitted=False,
++                t_submit_start=_t_submit_start,
++                pinned_replica_id=pinned_replica_id,
++            )
++            return
++
+         if next_pool.stage_type == "diffusion":
+             # Gate: never dispatch with an incomplete CFG bundle. Checked
+             # non-destructively BEFORE popping — a pop-then-redefer would lose
+@@ -3248,6 +3317,8 @@ class OrchestratorBase:
+         # PD disaggregation: prefill → decode routing uses original prompt + KV transfer params
+         if self._pd_pair is not None and (src_stage_id, next_logical) == self._pd_pair:
+             params = self._build_pd_decode_params(req_id, params)
++            if req_state.pd_ec_transfer_params is not None:
++                params.extra_args["ec_transfer_params"] = req_state.pd_ec_transfer_params
+ 
+             # Use the original user prompt for the decode stage (not processed embeddings)
+             original_prompt = req_state.prompt
+@@ -3256,7 +3327,10 @@ class OrchestratorBase:
+             decode_inputs: list[dict[str, Any]] = []
+             for decode_input in raw_decode_inputs:
+                 if isinstance(decode_input, dict):
+-                    decode_inputs.append(decode_input)
++                    decoded = dict(decode_input)
++                    if req_state.pd_prompt_token_ids is not None:
++                        decoded["prompt_token_ids"] = req_state.pd_prompt_token_ids
++                    decode_inputs.append(decoded)
+                     continue
+                 prompt_token_ids = getattr(decode_input, "prompt_token_ids", None)
+                 if prompt_token_ids is None:
+@@ -3268,15 +3342,17 @@ class OrchestratorBase:
+ 
+             decode_requests: list[EngineCoreRequest] = []
+             for decode_input in decode_inputs:
+-                request = build_engine_core_request_from_tokens(
+-                    request_id=req_id,
+-                    prompt=decode_input,
+-                    params=params,
+-                    model_config=next_pool.stage_vllm_config.model_config,
++                request = await self._build_thinker_phase_request(
++                    next_logical,
++                    req_id,
++                    decode_input,
++                    params,
+                     mm_features=req_state.mm_features,
+                     resumable=next_stage_resumable,
+                 )
+-                request.external_req_id = request.request_id
++                request.payload_sender_info = self._build_payload_sender_info(
++                    src_stage_id, request_id=req_id, req_state=req_state
++                )
+                 decode_requests.append(request)
+ 
+             await self._submit_to_stage(
+diff --git a/vllm_omni/engine/stage_init_utils.py b/vllm_omni/engine/stage_init_utils.py
+index bfcbb4a24..394a29cdc 100644
+--- a/vllm_omni/engine/stage_init_utils.py
++++ b/vllm_omni/engine/stage_init_utils.py
+@@ -1254,6 +1254,8 @@ def _project_omni_stage_engine_args(
+         engine_args["omni_kv_config"] = copy.deepcopy(connector_config.omni_kv_config)
+     if connector_config.kv_transfer_config is not None:
+         engine_args["kv_transfer_config"] = copy.deepcopy(connector_config.kv_transfer_config)
++    if connector_config.ec_transfer_config is not None:
++        engine_args["ec_transfer_config"] = copy.deepcopy(connector_config.ec_transfer_config)
+ 
+     if is_diffusion:
+         engine_args["parallel_config"] = _project_omni_config_fields(
+diff --git a/vllm_omni/entrypoints/pd_utils.py b/vllm_omni/entrypoints/pd_utils.py
+index bdc721ab0..cae8d44af 100644
+--- a/vllm_omni/entrypoints/pd_utils.py
++++ b/vllm_omni/entrypoints/pd_utils.py
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: Apache-2.0
+-# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+ """PD (Prefill-Decode) disaggregation helpers.
+ 
+ Mixin for OmniBase — keeps omni.py focused on orchestration.
+@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any
+ if TYPE_CHECKING:
+     from vllm import SamplingParams
+ 
+-_DEFAULT_MOONCAKE_BOOTSTRAP_PORT = 25201
++_DEFAULT_MOONCAKE_BOOTSTRAP_PORT = 8998
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -61,17 +61,20 @@ class PDDisaggregationMixin:
+         prefill_by_id: dict[int, int] = {}
+         decode_indices: list[int] = []
+         for i, stage in enumerate(stage_configs):
+-            if getattr(stage, "is_prefill_only", False):
++            phase = getattr(stage, "thinker_phase", None)
++            if phase == "prefill" or getattr(stage, "is_prefill_only", False):
+                 prefill_by_id[i] = i
+                 sid = getattr(stage, "stage_id", i)
+                 if sid != i:
+                     prefill_by_id[sid] = i
+-            if getattr(stage, "is_decode_only", False):
++            if phase == "decode" or getattr(stage, "is_decode_only", False):
+                 decode_indices.append(i)
+ 
+         pd_pairs: list[tuple[int, int]] = []
+         for j in decode_indices:
+-            source_ids = getattr(stage_configs[j], "engine_input_source", [])
++            source_ids = getattr(
++                stage_configs[j], "engine_input_source", getattr(stage_configs[j], "input_sources", [])
++            )
+             for src in source_ids:
+                 if src in prefill_by_id:
+                     pd_pairs.append((prefill_by_id[src], j))
+@@ -121,6 +124,16 @@ class PDDisaggregationMixin:
+     def _normalize_kv_transfer_params(self, kv_params: Any) -> dict[str, Any] | None:
+         return self._to_dict(kv_params)
+ 
++    @staticmethod
++    def _stage_kv_config(stage: Any) -> Any:
++        connector = getattr(stage, "connector_config", None)
++        if connector is not None:
++            return connector.kv_transfer_config
++        args = getattr(stage, "engine_args", None)
++        if isinstance(args, dict):
++            return args.get("kv_transfer_config")
++        return getattr(args, "kv_transfer_config", None)
++
+     def _validate_pd_separation_config(self) -> None:
+         """Validate PD stage configurations are consistent."""
+         pair = self._get_pd_separation_pair()
+@@ -130,10 +143,7 @@ class PDDisaggregationMixin:
+         d_stage = self.stage_configs[d_id]
+ 
+         def _get_kv_cfg(stage: Any) -> dict[str, Any]:
+-            ea = stage.engine_args
+-            cfg = getattr(ea, "kv_transfer_config", None)
+-            if cfg is None:
+-                cfg = ea.get("kv_transfer_config", None) if hasattr(ea, "get") else None
++            cfg = self._stage_kv_config(stage)
+             if cfg is None:
+                 raise ValueError(f"Stage-{stage.stage_id} is marked for PD but has no 'kv_transfer_config'")
+             cfg_dict = self._kv_cfg_to_dict(cfg)
+@@ -151,7 +161,7 @@ class PDDisaggregationMixin:
+         if d_role not in ("kv_consumer", "kv_both"):
+             raise ValueError(f"Decode stage-{d_id} kv_role must be 'kv_consumer' or 'kv_both', got '{d_role}'")
+ 
+-        d_sources = list(getattr(d_stage, "engine_input_source", []) or [])
++        d_sources = list(getattr(d_stage, "engine_input_source", getattr(d_stage, "input_sources", [])) or [])
+         if p_id not in d_sources and p_stage.stage_id not in d_sources:
+             raise ValueError(f"Decode stage-{d_id} must list prefill stage-{p_id} in engine_input_source")
+ 
+@@ -168,8 +178,12 @@ class PDDisaggregationMixin:
+             if p_val is not None and d_val is not None and p_val != d_val:
+                 raise ValueError(f"PD {key} mismatch: prefill='{p_val}', decode='{d_val}'")
+ 
+-        p_tp = getattr(getattr(p_stage, "engine_args", None), "tensor_parallel_size", 1)
+-        d_tp = getattr(getattr(d_stage, "engine_args", None), "tensor_parallel_size", 1)
++        p_tp = getattr(
++            getattr(p_stage, "parallel_config", getattr(p_stage, "engine_args", None)), "tensor_parallel_size", 1
++        )
++        d_tp = getattr(
++            getattr(d_stage, "parallel_config", getattr(d_stage, "engine_args", None)), "tensor_parallel_size", 1
++        )
+         if p_tp != d_tp:
+             raise ValueError(f"PD stages must have matching tensor_parallel_size: prefill={p_tp}, decode={d_tp}")
+ 
+@@ -182,10 +196,7 @@ class PDDisaggregationMixin:
+         p_id, _ = pair
+         p_stage = self.stage_configs[p_id]
+ 
+-        ea = p_stage.engine_args
+-        kv_cfg = getattr(ea, "kv_transfer_config", None)
+-        if kv_cfg is None and hasattr(ea, "get"):
+-            kv_cfg = ea.get("kv_transfer_config")
++        kv_cfg = self._stage_kv_config(p_stage)
+         if kv_cfg is None:
+             return None
+ 
+@@ -201,13 +212,14 @@ class PDDisaggregationMixin:
+         info: dict[str, Any] = {}
+ 
+         if "mooncake" in kv_connector.lower():
+-            bootstrap_port = extra_cfg.get("mooncake_bootstrap_port", _DEFAULT_MOONCAKE_BOOTSTRAP_PORT)
++            bootstrap_port = extra_cfg.get("bootstrap_port", _DEFAULT_MOONCAKE_BOOTSTRAP_PORT)
+             kv_ip = kv_cfg_dict.get("kv_ip") or "127.0.0.1"
+-            info["prefill_bootstrap_addr"] = f"{kv_ip}:{bootstrap_port}"
++            info["prefill_bootstrap_addr"] = extra_cfg.get("bootstrap_addr") or f"http://{kv_ip}:{bootstrap_port}"
+ 
+         return info
+ 
+-    def _prepare_prefill_sampling_params(self, req_id: str, sp: "SamplingParams") -> "SamplingParams":
++    @staticmethod
++    def _prepare_prefill_sampling_params(req_id: str, sp: "SamplingParams") -> "SamplingParams":
+         sp = sp.clone()
+         sp.max_tokens = 1
+         if hasattr(sp, "min_tokens"):
+@@ -221,7 +233,7 @@ class PDDisaggregationMixin:
+         sp.include_stop_str_in_output = False
+         if sp.extra_args is None:
+             sp.extra_args = {}
+-        kv_params = self._normalize_kv_transfer_params(sp.extra_args.get("kv_transfer_params"))
++        kv_params = PDDisaggregationMixin._to_dict(sp.extra_args.get("kv_transfer_params"))
+         merged: dict[str, Any] = {}
+         if kv_params:
+             merged.update(kv_params)
+diff --git a/vllm_omni/model_executor/models/qwen3_omni/duplex/plugin.py b/vllm_omni/model_executor/models/qwen3_omni/duplex/plugin.py
+index 35273a57e..d05349ea2 100644
+--- a/vllm_omni/model_executor/models/qwen3_omni/duplex/plugin.py
++++ b/vllm_omni/model_executor/models/qwen3_omni/duplex/plugin.py
+@@ -59,7 +59,7 @@ from vllm_omni.utils.speakers import (
+ )
+ 
+ if TYPE_CHECKING:
+-    from vllm_omni.config.stage_config import DuplexSessionRuntimeConfig
++    from vllm_omni.config.stage_config import DuplexSessionRuntimeConfig, PipelineConfig
+     from vllm_omni.engine.duplex.session.context_ledger import DuplexContextLedger
+     from vllm_omni.engine.duplex.session.history_snapshot import DuplexHistorySnapshot
+     from vllm_omni.engine.duplex.session.tool_calls import ToolCallAbandonment
+@@ -231,6 +231,8 @@ class QwenDataPlane(DuplexDataPlane):
+         self.terminal: set[str] = set()
+         self.retain_history_audio = False
+         self._tool_cursors: dict[str, ThinkerToolCursor] = {}
++        self.text_stage_id = 0
++        self.audio_stage_id = 2
+ 
+     def begin_request(self, request_id):
+         self.terminal.discard(request_id)
+@@ -266,7 +268,7 @@ class QwenDataPlane(DuplexDataPlane):
+                 continue
+             completion = next(iter(getattr(output, "outputs", ()) or ()), None)
+             stage_id = getattr(output, "stage_id", 0)
+-            text = getattr(completion, "text", "") if stage_id == 0 else ""
++            text = getattr(completion, "text", "") if stage_id == self.text_stage_id else ""
+             mm = getattr(output, "multimodal_output", None)
+             if not isinstance(mm, Mapping) or "audio" not in mm:
+                 mm = getattr(completion, "multimodal_output", {}) or {}
+@@ -296,7 +298,7 @@ class QwenDataPlane(DuplexDataPlane):
+             cursor = self._tool_cursors.setdefault(rid, ThinkerToolCursor())
+             speakable = ""
+             calls: list[dict[str, str]] = []
+-            if stage_id == 0 and isinstance(text, str) and text:
++            if stage_id == self.text_stage_id and isinstance(text, str) and text:
+                 piece, call = cursor.absorb(text)
+                 speakable += piece
+                 while call is not None:
+@@ -308,7 +310,9 @@ class QwenDataPlane(DuplexDataPlane):
+                 speakable += cursor.finish()
+             # Tool markup is not speech on the Thinker. Codec stages keep their
+             # packets: talker audio is not aligned to the tag token.
+-            suppress_audio = stage_id == 0 and (bool(calls) or cursor.holding_open_call() or cursor.tool_turn)
++            suppress_audio = stage_id == self.text_stage_id and (
++                bool(calls) or cursor.holding_open_call() or cursor.tool_turn
++            )
+             if suppress_audio:
+                 encoded = None
+                 duration_ms = 0
+@@ -355,10 +359,10 @@ class QwenDataPlane(DuplexDataPlane):
+ 
+             if not suppress_audio:
+                 yield _event(
+-                    event_text=speakable if stage_id == 0 else (text or ""),
++                    event_text=speakable if stage_id == self.text_stage_id else (text or ""),
+                     event_audio=encoded or "",
+                     end_of_turn=finished,
+-                    audio_complete=finished and stage_id == 2,
++                    audio_complete=finished and stage_id == self.audio_stage_id,
+                 )
+                 continue
+             if speakable:
+@@ -376,7 +380,7 @@ class QwenDataPlane(DuplexDataPlane):
+                     event_text="",
+                     event_audio="",
+                     end_of_turn=True,
+-                    audio_complete=stage_id == 2,
++                    audio_complete=stage_id == self.audio_stage_id,
+                 )
+ 
+ 
+@@ -404,6 +408,19 @@ class Qwen3OmniDuplexPlugin(DuplexModelPlugin):
+         # ``None`` means "not attempted" (no validation); an empty set means the
+         # checkpoint declares no speaker_id mapping (names pass through unvalidated).
+         self._supported_speakers: set[str] | None = None
++        self._prompt_stage_id = 0
++
++    def configure_pipeline(self, pipeline_config: PipelineConfig) -> None:
++        self._prompt_stage_id = next(stage.stage_id for stage in pipeline_config.stages if stage.owns_tokenizer)
++        self.data_plane.text_stage_id = next(
++            stage.stage_id for stage in pipeline_config.stages if stage.final_output_type == "text"
++        )
++        self.data_plane.audio_stage_id = next(
++            stage.stage_id for stage in pipeline_config.stages if stage.final_output_type == "audio"
++        )
++
++    def projects_stage_output(self, stage_id: int) -> bool:
++        return self.projects_intermediate_outputs and stage_id == self.data_plane.text_stage_id
+ 
+     def configure_server(self, runtime_config: DuplexSessionRuntimeConfig) -> None:
+         """Load trusted server history settings before binding the model processor."""
+@@ -502,7 +519,7 @@ class Qwen3OmniDuplexPlugin(DuplexModelPlugin):
+         # Only the Thinker (stage 0) formats conversation history.
+         if (
+             not self._history_runtime.behavior.use_media_view
+-            or stage_id != 0
++            or stage_id != self._prompt_stage_id
+             or runtime_config.context_keep_media_turns is None
+         ):
+             return None
+@@ -1007,11 +1024,14 @@ class Qwen3OmniDuplexPlugin(DuplexModelPlugin):
+         for value in params:
+             if value is not None:
+                 value.output_kind = RequestOutputKind.DELTA
+-        if params and params[0] is not None:
+-            if runtime_config.get("temperature") is not None:
+-                params[0].temperature = float(runtime_config["temperature"])
+-            if isinstance(runtime_config.get("max_tokens"), int):
+-                params[0].max_tokens = runtime_config["max_tokens"]
++        # Ingress uses this budget while rendering/capacity-checking history;
++        # the decode stage owns the actual generation budget and temperature.
++        for stage_id in {self._prompt_stage_id, self.data_plane.text_stage_id}:
++            if stage_id < len(params) and params[stage_id] is not None:
++                if runtime_config.get("temperature") is not None:
++                    params[stage_id].temperature = float(runtime_config["temperature"])
++                if isinstance(runtime_config.get("max_tokens"), int):
++                    params[stage_id].max_tokens = runtime_config["max_tokens"]
+         return params
+ 
+     def prepare_prompt_config(
+diff --git a/vllm_omni/model_executor/models/qwen3_omni/pipeline.py b/vllm_omni/model_executor/models/qwen3_omni/pipeline.py
+index 03537852a..23e2439a3 100644
+--- a/vllm_omni/model_executor/models/qwen3_omni/pipeline.py
++++ b/vllm_omni/model_executor/models/qwen3_omni/pipeline.py
+@@ -7,6 +7,8 @@ Stage 1: Talker  — text embeddings → RVQ codec codes
+ Stage 2: Code2Wav — RVQ codes → audio waveform
+ """
+ 
++from dataclasses import replace
++
+ from transformers import Qwen3OmniMoeConfig
+ 
+ from vllm_omni.config.endpoint_policy import EndpointRestriction, OmniServingCapability
+@@ -116,6 +118,65 @@ QWEN3_OMNI_THINKER_ONLY_PIPELINE = PipelineConfig(
+ )
+ 
+ 
++def _disaggregated_pipeline(*, encoder: bool) -> PipelineConfig:
++    """Opt-in topologies; deployment files only assign resources and transports."""
++    p_id = int(encoder)
++    d_id = p_id + 1
++    thinker, talker, code2wav = QWEN3_OMNI_PIPELINE.stages
++    phases = []
++    if encoder:
++        phases.append(
++            replace(
++                thinker,
++                stage_id=0,
++                thinker_phase="encoder",
++                final_output=False,
++                final_output_type=None,
++                engine_output_type="text",
++                custom_process_next_stage_input_func=None,
++                async_chunk_process_next_stage_input_func=None,
++            )
++        )
++    phases.extend(
++        (
++            replace(
++                thinker,
++                stage_id=p_id,
++                thinker_phase="prefill",
++                input_sources=(0,) if encoder else (),
++                owns_tokenizer=not encoder,
++                final_output=False,
++                final_output_type=None,
++                custom_process_next_stage_input_func=f"{_PROC}.thinker_prefill_payload",
++                async_chunk_process_next_stage_input_func=None,
++            ),
++            replace(
++                thinker,
++                stage_id=d_id,
++                thinker_phase="decode",
++                input_sources=(p_id,),
++                owns_tokenizer=False,
++                requires_full_payload_input=True,
++                omni_kv_config={"pd_decode": True},
++                custom_process_next_stage_input_func=f"{_PROC}.thinker2talker_pd_full_payload",
++                async_chunk_process_next_stage_input_func=f"{_PROC}.thinker2talker_pd_async_chunk",
++            ),
++            replace(talker, stage_id=d_id + 1, input_sources=(d_id,)),
++            replace(code2wav, stage_id=d_id + 2, input_sources=(d_id + 1,)),
++        )
++    )
++    return replace(
++        QWEN3_OMNI_PIPELINE,
++        model_type=f"qwen3_omni_moe_{'epd' if encoder else 'pd'}",
++        stages=tuple(phases),
++        default_deploy_config_name=None,
++    )
++
++
++QWEN3_OMNI_PD_PIPELINE = _disaggregated_pipeline(encoder=False)
++QWEN3_OMNI_EPD_PIPELINE = _disaggregated_pipeline(encoder=True)
++
++
+ @pipeline_cfg_resolver(config_type=Qwen3OmniMoeConfig)
+ def resolve_qwen3_omni_pipeline(
+     hf_config: Qwen3OmniMoeConfig,
+diff --git a/vllm_omni/model_executor/stage_input_processors/qwen3_omni.py b/vllm_omni/model_executor/stage_input_processors/qwen3_omni.py
+index 9502a4b5a..353c1cdbe 100644
+--- a/vllm_omni/model_executor/stage_input_processors/qwen3_omni.py
++++ b/vllm_omni/model_executor/stage_input_processors/qwen3_omni.py
+@@ -504,6 +504,83 @@ def _get_streaming_codec_delta_len(
+ # =========================
+ 
+ 
++def thinker_prefill_payload(
++    transfer_manager: Any, pooling_output: dict[str, Any] | None, request: Any
++) -> dict[str, Any] | None:
++    """Carry prompt captures to D independently of native attention KV."""
++    if getattr(request, "aborted", False):
++        return None
++    if pooling_output is None:
++        raise RuntimeError(f"Missing PD prompt capture for {request.request_id}")
++    embedding_idx = _get_embedding_layer_index()
++    hidden_idx = _get_accept_hidden_layer_index(transfer_manager)
++    prompt_len = len(request.prompt_token_ids)
++    layers = {}
++    for index in (embedding_idx, hidden_idx):
++        tensor = pooling_output.get(f"hidden_states.layer_{index}")
++        if not isinstance(tensor, torch.Tensor) or tensor.reshape(-1, tensor.shape[-1]).shape[0] < prompt_len:
++            raise RuntimeError(f"Incomplete PD prompt capture for {request.request_id}, layer {index}")
++        layers[index] = tensor.reshape(-1, tensor.shape[-1])[:prompt_len]
++    return {"hidden_states": {"layers": layers}, "meta": {"finished": True}}
++
++
++def _merge_pd_prompt_captures(multimodal_output: dict[str, Any], request: Any) -> dict[str, Any]:
++    """Merge only rows skipped by D's native remote-prefill load."""
++    prefix = getattr(request, "stage_input_payload", None)
++    if prefix is None:
++        raise RuntimeError(f"Missing PD prompt conditioning for {request.request_id}")
++    if not prefix:
++        return multimodal_output
++    prefix_layers = prefix["hidden_states"]["layers"]
++    local_start = request.num_computed_tokens
++    local_hs = multimodal_output.get("hidden_states", {})
++    local_layers = local_hs.get("layers", {})
++    merged_layers = dict(local_layers)
++    for index, cached in prefix_layers.items():
++        key = index if index in local_layers else str(index)
++        current = local_layers.get(key)
++        if not isinstance(current, torch.Tensor):
++            raise RuntimeError(f"Missing local PD conditioning layer {index} for {request.request_id}")
++        current = current.reshape(-1, current.shape[-1])
++        cached = cached.reshape(-1, cached.shape[-1])
++        if not 0 <= local_start <= cached.shape[0] or current.shape[-1] != cached.shape[-1]:
++            raise RuntimeError(f"Invalid PD conditioning boundary {local_start} for {request.request_id}")
++        merged_layers[key] = torch.cat((cached[:local_start].to(current), current), dim=0)
++    logger.info(
++        "[PD] request=%s restored_prefix_tokens=%d prompt_tokens=%d",
++        request.request_id,
++        local_start,
++        len(request.prompt_token_ids),
++    )
++    # Consume only after validating every layer. Snapshots share this request's
++    # payload identity; subsequent decode steps must not prepend it again.
++    prefix.clear()
++    return {**multimodal_output, "hidden_states": {**local_hs, "layers": merged_layers}}
++
++
++def thinker2talker_pd_async_chunk(
++    transfer_manager: Any,
++    multimodal_output: dict[str, Any],
++    request: Any,
++    is_finished: bool = False,
++    new_token_ids: Iterable[int] | None = None,
++) -> OmniPayloadStruct | None:
++    if multimodal_output:
++        multimodal_output = _merge_pd_prompt_captures(multimodal_output, request)
++    return thinker2talker_async_chunk(
++        transfer_manager, multimodal_output, request, is_finished=is_finished, new_token_ids=new_token_ids
++    )
++
++
++def thinker2talker_pd_full_payload(
++    transfer_manager: Any, pooling_output: dict[str, Any], request: Any
++) -> OmniPayload | None:
++    from vllm_omni.data_entry_keys import flatten_payload, unflatten_payload
++
++    merged = _merge_pd_prompt_captures(unflatten_payload(pooling_output), request)
++    return thinker2talker_full_payload(transfer_manager, flatten_payload(merged), request)
++
++
+ def thinker2talker_async_chunk(
+     transfer_manager: Any,
+     multimodal_output: OmniPayload | dict[str, Any],
+diff --git a/vllm_omni/worker_v2/omni_data_plane.py b/vllm_omni/worker_v2/omni_data_plane.py
+index a34dd04e2..9695662a5 100644
+--- a/vllm_omni/worker_v2/omni_data_plane.py
++++ b/vllm_omni/worker_v2/omni_data_plane.py
+@@ -40,6 +40,7 @@ class _NativeRequestState:
+     model_intermediate_buffer: Any = None
+     sampling_params: Any = None
+     num_computed_tokens: int = 0
++    stage_input_payload: dict[str, Any] | None = None
+     resumable: bool = False
+     output_token_ids: list[int] = field(default_factory=list)
+     finished: bool = False
+@@ -99,6 +100,7 @@ class _NativeRequestState:
+             _omni_duplex_perf_chunk=perf_chunk,
+             sampling_params=self.sampling_params,
+             num_computed_tokens=self.num_computed_tokens,
++            stage_input_payload=self.stage_input_payload,
+             resumable=self.resumable,
+             aborted=self.aborted,
+         )
+@@ -518,6 +520,16 @@ class OmniRunnerDataPlane(OmniConnectorModelRunnerMixin):
+             if payload is None:
+                 return None
+             delivered = self._copy_payload_structure(payload)
++            # PD output processing consumes the input captures once, after
++            # native KV load has established the first local token boundary.
++            # Keep them on the existing request owner so abort/terminal cleanup
++            # releases them together with the request, including text-only runs.
++            kv_config = getattr(getattr(self, "model_config", None), "omni_kv_config", None) or {}
++            if kv_config.get("pd_decode"):
++                state = self._native_requests.get(req_id)
++                if state is None:
++                    raise RuntimeError(f"PD conditioning received without a native request: {req_id}")
++                state.stage_input_payload = delivered
+             external_req_id = self._request_ids_mapping.get(req_id, req_id)
+             accumulated = self._send_side_request_payload.get(external_req_id)
+             if isinstance(accumulated, dict):
+diff --git a/vllm_omni/worker_v2/omni_model_runner.py b/vllm_omni/worker_v2/omni_model_runner.py
+index 16c3dacd3..f79210f32 100644
+--- a/vllm_omni/worker_v2/omni_model_runner.py
++++ b/vllm_omni/worker_v2/omni_model_runner.py
+@@ -40,6 +40,7 @@ from vllm_omni.core.sched.duplex_stage_work import perf_chunk_from_buffer
+ from vllm_omni.core.sched.omni_scheduling_coordinator import (
+     uses_native_mrv2_data_plane,
+ )
++from vllm_omni.distributed.omni_connectors.utils.config import stage_receives_full_payload
+ from vllm_omni.model_executor.models.interfaces import SupportsMRv2MultiFrameDecode, supports_multi_frame_decode
+ from vllm_omni.model_executor.models.output_templates import OmniOutput
+ from vllm_omni.platforms import current_omni_platform
+@@ -326,7 +327,7 @@ class OmniGPUModelRunner(MRv2PrefixCacheMixin, GPUModelRunner):
+                 continue
+             plane.register_request(request_data)
+         plane.register_receivers(list(getattr(scheduler_output, "pending_input_registrations", [])))
+-        if not getattr(self.model_config, "async_chunk", False):
++        if not getattr(self.model_config, "async_chunk", False) or stage_receives_full_payload(self.model_config):
+             plane.recv_full_payload_inputs(scheduler_output)
+         natural_terminal_req_ids = set(getattr(scheduler_output, "data_plane_terminal_req_ids", set()))
+         aborted_req_ids = set(getattr(scheduler_output, "finished_req_ids", set())).difference(natural_terminal_req_ids)

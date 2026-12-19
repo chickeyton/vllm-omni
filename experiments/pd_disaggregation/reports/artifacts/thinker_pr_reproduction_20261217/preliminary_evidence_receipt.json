@@ -1,0 +1,19 @@
+{
+  "archive": "preliminary_evidence_20261218.tar.gz",
+  "bytes": 8727969,
+  "sha256": "e12df3c80f29cb31ec6e904e3c9d6de96eaad00d9377c3b7e6ccf918f8e3f955",
+  "files": 2695,
+  "complete_replays": [
+    "round1/11806_s0_r0/c16",
+    "round1/11806_s0_r0/c32",
+    "round1/11806_s1_r0/c16",
+    "round1/11806_s1_r0/c32",
+    "round1/11806_s1_r1/c16",
+    "round1/11806_s1_r1/c32",
+    "round1/11806_s0_r1/c16",
+    "round1/11806_s0_r1/c32",
+    "round1/11995_e0/c16",
+    "round1/11995_e0/c32"
+  ],
+  "scope": "Preliminary completed replays only; reverse-order and judging not complete"
+}

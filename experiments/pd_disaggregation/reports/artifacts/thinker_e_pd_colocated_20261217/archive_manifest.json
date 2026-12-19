@@ -1,0 +1,22 @@
+{
+  "eager": {
+    "sha256": "e6418bb49b830e63ff37ca63d96558d5eff227f33401146283cc4d9c7f4fb4b5",
+    "bytes": 10493395
+  },
+  "eager_batched": {
+    "sha256": "5ba9b431e8ff00c4fffd0033ca0c77c8ccd6b27137172af463e4908502a80c67",
+    "bytes": 10510901
+  },
+  "eager_batched_frames": {
+    "sha256": "f771916bab0399d1aa61795d055c4bb3f8700294f624a210169538c514cf3354",
+    "bytes": 10495200
+  },
+  "graphs_batched": {
+    "sha256": "1cabcef19efdd968e62f33ce280dcc688263a885216c3aaae327dc3b61a1f52c",
+    "bytes": 10456545
+  },
+  "tuned_full_prefill": {
+    "sha256": "0e8384c38ecfd357aeb69dd1afca6c9a9c6eca504d761cbe188fb7768510adeb",
+    "bytes": 10409143
+  }
+}

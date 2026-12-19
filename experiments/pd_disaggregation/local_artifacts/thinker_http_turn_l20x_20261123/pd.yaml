@@ -1,0 +1,111 @@
+async_chunk: true
+connectors:
+  shared:
+    extra:
+      codec_chunk_frames: 25
+      codec_chunk_ramp:
+      - 1
+      - 2
+      - 4
+      - 8
+      - 16
+      - 25
+      codec_fused_snake: true
+      codec_graph_batch_sizes:
+      - 2
+      - 3
+      - 4
+      - 6
+      - 8
+      - 12
+      - 16
+      codec_left_context_frames: 25
+      initial_codec_chunk_frames: 4
+      talker_first_audio: true
+    name: SharedMemoryConnector
+duplex_session:
+  collect_stats: false
+  max_sessions: 32
+model_runner: v2
+pipeline: qwen3_omni_moe_pd
+session_mode: duplex
+stages:
+- async_chunk: false
+  attention_backend: FLASH_ATTN
+  compilation_config:
+    custom_ops:
+    - +rotary_embedding
+  devices: '0'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.7
+  kv_transfer_config:
+    kv_connector: MooncakeConnector
+    kv_connector_extra_config:
+      mooncake_protocol: tcp
+    kv_role: kv_producer
+  limit_mm_per_prompt:
+    audio: 4
+    image: 8
+  max_model_len: 4096
+  max_num_batched_tokens: 1024
+  max_num_seqs: 32
+  moe_backend: triton
+  stage_id: 0
+- attention_backend: FLASH_ATTN
+  compilation_config:
+    custom_ops:
+    - +rotary_embedding
+  devices: '3'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.65
+  kv_transfer_config:
+    kv_connector: MooncakeConnector
+    kv_connector_extra_config:
+      mooncake_protocol: tcp
+    kv_role: kv_consumer
+  limit_mm_per_prompt:
+    audio: 4
+    image: 8
+  max_model_len: 4096
+  max_num_batched_tokens: 1024
+  max_num_seqs: 32
+  moe_backend: triton
+  stage_id: 1
+- attention_backend: FLASH_ATTN
+  default_sampling_params:
+    max_tokens: 4096
+    repetition_penalty: 1.05
+    seed: 42
+    temperature: 0.9
+    top_k: 50
+  devices: '3'
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.12
+  input_connectors:
+    from_stage_1: shared
+  max_model_len: 4096
+  max_num_batched_tokens: 1024
+  max_num_seqs: 32
+  stage_id: 2
+- async_scheduling: false
+  attention_backend: FLASH_ATTN
+  default_sampling_params:
+    max_tokens: 65536
+    repetition_penalty: 1.1
+    temperature: 0.0
+    top_k: -1
+    top_p: 1.0
+  devices: '3'
+  enable_chunked_prefill: false
+  enable_prefix_caching: false
+  enforce_eager: true
+  gpu_memory_utilization: 0.1
+  input_connectors:
+    from_stage_2: shared
+  max_model_len: 4096
+  max_num_batched_tokens: 65536
+  max_num_seqs: 32
+  stage_id: 3

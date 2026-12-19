@@ -45,6 +45,10 @@ from vllm_omni.engine.duplex.session.manager import DuplexSessionManager
 from vllm_omni.engine.duplex.session.tool_calls import ToolCallOrigin
 from vllm_omni.model_executor.models.qwen3_omni.duplex.input import QwenPcmBuffer
 from vllm_omni.model_executor.models.qwen3_omni.duplex.plugin import MAX_PROMPT_IMAGES, Qwen3OmniDuplexPlugin
+from vllm_omni.model_executor.models.qwen3_omni.pipeline import (
+    QWEN3_OMNI_THINKER_ONLY_PD_PIPELINE,
+    QWEN3_OMNI_THINKER_ONLY_PIPELINE,
+)
 from vllm_omni.outputs import OmniRequestOutput
 from vllm_omni.protocol.realtime.items import normalize_conversation_item
 
@@ -108,14 +112,17 @@ async def open_qwen(
     history_max_bytes=8 * 1024 * 1024,
     requires_audio=True,
     history_policy=None,
+    pipeline=None,
     **config_overrides: Any,
 ):
     plugin = Qwen3OmniDuplexPlugin(lambda audio, *args: "AAAA")
+    if pipeline is not None:
+        plugin.configure_pipeline(pipeline)
     if calibrate is not None:
         plugin.history_calibrator = lambda config: HistoryCalibrationPolicy(calibrate, requires_audio=requires_audio)
         plugin.data_plane.retain_history_audio = requires_audio
     plugin.processor = SimpleNamespace(apply_chat_template=lambda messages, **kw: repr(messages))
-    port = RecordingStagePort(stage_count=3)
+    port = RecordingStagePort(stage_count=len(pipeline.stages) if pipeline is not None else 3)
     output: asyncio.Queue[Any] = asyncio.Queue()
     results: asyncio.Queue[Any] = asyncio.Queue()
     output_buffer = DuplexOutputBuffer(max_bytes=2 * 1024 * 1024, max_events=512)
@@ -152,6 +159,35 @@ async def open_qwen(
     )
     await harness.settle()
     return harness
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "pipeline", [QWEN3_OMNI_THINKER_ONLY_PIPELINE, QWEN3_OMNI_THINKER_ONLY_PD_PIPELINE], ids=["combined", "pd"]
+)
+async def test_text_only_thinker_stream_uses_text_events_and_completes_without_audio(pipeline):
+    h = await open_qwen(modalities=["text"], pipeline=pipeline)
+    try:
+        await h.run(append_audio())
+        await h.run(Commit(final=True, create_response=True))
+        request_id = h.port.submissions[-1].context.request_id
+        text_stage = len(pipeline.stages) - 1
+        await h.deliver_and_settle(tts_output(request_id, samples=0, text="Hello", finished=False), stage_id=text_stage)
+        rejected = await h.run(UpdateSession(patch={"modalities": ["audio"]}))
+        assert any(event.type == "error" for event in rejected)
+        assert h.session.config.modalities == ["text"]
+        await h.deliver_and_settle(tts_output(request_id, samples=0, text=" world", finished=True), stage_id=text_stage)
+        wire = [event.to_realtime() for event in h.events]
+        deltas = [event["delta"] for event in wire if event["type"] == "response.output_text.delta"]
+        assert deltas == ["Hello", " world"]
+        assert not any(event["type"].startswith("response.output_audio") for event in wire)
+        done = [event for event in wire if event["type"] == "response.done"]
+        assert len(done) == 1 and done[0]["response"]["status"] == "completed"
+        assert done[0]["response"]["output"][0]["content"] == [{"type": "output_text", "text": "Hello world"}]
+        assert h.session.history[-1]["role"] == "assistant"
+        assert h.session.history[-1]["content"] == "Hello world"
+    finally:
+        await h.manager.shutdown()
 
 
 def _register_exposed_call(

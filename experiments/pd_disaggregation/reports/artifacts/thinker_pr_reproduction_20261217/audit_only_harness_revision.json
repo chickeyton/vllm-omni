@@ -1,0 +1,7 @@
+{
+  "old_sha256": "3c64569064f69277cc2d9555476ee82e71c856f623206ba8e07b9def801dd531",
+  "new_sha256": "f943dc6a3c53046103d82670db58e76e9ed820de4d8ee5056eeb23f645670068",
+  "old_audit_line": "assert children[0][2]==uuid and int(children[0][1]) in clients,children",
+  "new_audit_line": "assert children[0][2].lower().removeprefix(\"gpu-\")==uuid.lower().removeprefix(\"gpu-\") and int(children[0][1]) in clients,children",
+  "change_scope": "Only physical UUID audit normalization. Server/client commands, model code, deployment settings and measurement code are byte-identical."
+}
