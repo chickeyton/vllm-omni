@@ -2743,11 +2743,18 @@ option. Turn mode does not register this duplex hook.
 ## Local P/D phase rotation
 
 The boolean Stage 0 additional-config option
-`minicpmo_duplex_split_prefill_decode` defaults to `false`. It applies only
-to the MiniCPM-o 4.5 native-duplex Thinker. When enabled, ready prefill and
+`duplex_split_prefill_decode` defaults to `false`. It applies to Stage 0 AR
+schedulers in duplex mode, without an architecture-name restriction.
+Other models require explicit opt-in and their own validation. When enabled, ready prefill and
 decode requests run in separate local scheduler steps. Model weights and
 language KV and the audio/vision encoders remain in the same Thinker worker.
 CPU frame preprocessing and local P/D rotation are independent options.
+
+Native requests are identified through the existing resumable-request or
+native data-plane metadata. If any running or waiting request is ordinary
+chat traffic, phase rotation is bypassed for that scheduler step. Both
+chat-only and mixed HTTP/WebSocket workloads retain normal vLLM batching.
+Downstream stages and turn-mode engines keep rotation disabled.
 
 The scheduler alternates runnable prefill and decode work when both exist;
 otherwise it serves the available phase. It respects upstream prefill

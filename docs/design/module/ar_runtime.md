@@ -141,11 +141,14 @@ native kernels explicitly. AR workers also warm the existing fused-MoE prefill
 batch sizes on the V2 runner before CUDA graph capture and JIT
 monitoring. These startup passes leave EPLB load recording disabled.
 
-## MiniCPM-o native duplex phase rotation
+## Native duplex phase rotation
 
-The opt-in boolean `minicpmo_duplex_split_prefill_decode` schedules ready
-MiniCPM-o 4.5 duplex Thinker prefill and decode requests in separate local
-steps. It defaults to false and does not apply to turn mode or other stages.
+The opt-in boolean `duplex_split_prefill_decode` schedules ready native
+duplex Stage 0 prefill and decode requests in separate local steps, without
+an architecture-name restriction. It defaults to false and does not apply
+to turn mode or downstream stages. Running or waiting ordinary chat requests
+bypass rotation for the step, so chat-only and mixed traffic retain normal
+batching. Native requests use the existing resumable/data-plane identity.
 Admission and preemption replay count as prefill, including a one-token
 append. A decode-only step closes new admission so a grammar becoming ready
 during booking cannot introduce a prefill. Pause state, upstream prefill

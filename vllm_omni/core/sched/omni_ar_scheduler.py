@@ -362,16 +362,15 @@ class OmniARScheduler(OmniSchedulerMixin, VLLMScheduler):
         self._held_token_ids: dict[str, list[int]] = {}
         extra = self._get_scheduler_extra_config()
         split_prefill_decode = (getattr(self.vllm_config, "additional_config", None) or {}).get(
-            "minicpmo_duplex_split_prefill_decode", False
+            "duplex_split_prefill_decode", False
         )
         if not isinstance(split_prefill_decode, bool):
-            raise ValueError("minicpmo_duplex_split_prefill_decode must be a boolean")
+            raise ValueError("duplex_split_prefill_decode must be a boolean")
         model = self.vllm_config.model_config
         self._split_prefill_decode = (
             split_prefill_decode
-            and getattr(model, "model_arch", None) == "MiniCPMO45OmniForConditionalGeneration"
-            and model.model_stage == "llm"
-            and model.session_mode == "duplex"
+            and getattr(model, "stage_id", None) == 0
+            and getattr(model, "session_mode", "turn") == "duplex"
         )
         self._init_prefill_admission_policy(extra)
         self._init_generation_coalescing(extra)
@@ -1277,6 +1276,9 @@ class OmniARScheduler(OmniSchedulerMixin, VLLMScheduler):
         decode step closes admission so a grammar finishing during booking
         cannot introduce a prefill into that step.
         """
+        for queue in (self.running, self.waiting, self.kv_holding_waiting, self.async_kv_waiting):
+            if any(not self._uses_native_duplex_sampler(request) for request in queue):
+                return [], True
         prefill = []
         decode = []
         for request in self.running:
@@ -1300,7 +1302,7 @@ class OmniARScheduler(OmniSchedulerMixin, VLLMScheduler):
         prefill_throttled = throttle_prefills and not self.prefill_capacity_bound
         serve_decode = self._decode_next or prefill_throttled
         self._decode_next = not serve_decode
-        logger.info_once("MiniCPM-o duplex scheduling ready prefill and decode in separate steps")
+        logger.info_once("Native duplex scheduling ready prefill and decode in separate steps")
         if serve_decode:
             return prefill, False
         return decode, True

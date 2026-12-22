@@ -263,14 +263,14 @@ Existing deployment-specific prefetch behavior remains enabled.
 Measure first-audio latency, throughput, busyRTF and output quality for the
 target workload before enabling it in production.
 
-## MiniCPM-o local P/D rotation
+## Native duplex local P/D rotation
 
 In native duplex, the Stage 0 CUDA deployment can additionally set:
 
 ```yaml
 additional_config_defaults:
   minicpmo_duplex_early_cpu_preprocessing: true
-  minicpmo_duplex_split_prefill_decode: true
+  duplex_split_prefill_decode: true
 ```
 
 The second option rotates prefill and decode batches inside the existing
@@ -280,3 +280,15 @@ the Thinker. CPU preprocessing can be enabled independently of rotation.
 Encoder staging is not included. Validate
 correction quality as well as busyRTF, first-audio latency and throughput
 before recommending this experimental combination.
+
+`duplex_split_prefill_decode` is an architecture-independent Stage 0 AR
+scheduler option in `session_mode: duplex`. Other models can opt in through
+the same key; their default behavior is unchanged. Downstream stages and
+turn-mode engines do not activate it. Only MiniCPM-o 4.5 has performance
+measurements here; other model families need their own validation.
+
+Rotation runs only while the running and waiting queues contain native
+duplex requests. If an ordinary `/v1/chat/completions` request is present,
+including a mixed HTTP/WebSocket workload, the scheduler uses normal vLLM
+batching for that step. It resumes rotation after ordinary requests leave
+those queues. This avoids imposing the duplex phase policy on chat traffic.
