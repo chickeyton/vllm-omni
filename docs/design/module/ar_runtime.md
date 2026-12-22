@@ -156,6 +156,8 @@ throttling, context space for the sampled token and the output limit across
 all in-flight steps still constrain scheduling. Before holding a ready decode,
 the scheduler checks local KV capacity including the watermark for the full
 input or, when full-input reservation is off, the first prefill chunk.
+When a native model supports prefix caching, the read-only admission probe
+includes reusable blocks and counts only the uncached suffix of the chunk.
 Deferred requests retain queue and KV ownership. The scheduler restores
 their eligibility and admission limits in `finally`.
 See [the duplex design](../fullduplex.md#local-pd-phase-rotation) and the

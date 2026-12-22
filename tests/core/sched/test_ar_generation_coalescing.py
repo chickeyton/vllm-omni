@@ -7,8 +7,10 @@ from types import SimpleNamespace
 import pytest
 import yaml
 from vllm.config import VllmConfig
+from vllm.utils.hashing import sha256
 from vllm.v1.core.encoder_cache_manager import EncoderCacheManager
 from vllm.v1.core.kv_cache_manager import KVCacheBlocks, KVCacheManager
+from vllm.v1.core.kv_cache_utils import get_request_block_hasher, init_none_hash
 from vllm.v1.core.sched.interface import PauseState
 from vllm.v1.core.sched.output import SchedulerOutput
 from vllm.v1.core.sched.request_queue import SchedulingPolicy, create_request_queue
@@ -935,3 +937,24 @@ def test_split_prefill_decode_waits_for_kv_capacity(reserve_full, watermark, req
     pool.free_blocks(held)
     assert pool.get_num_free_blocks() == required + watermark
     assert s.schedule().num_scheduled_tokens == {"prompt": 8}
+
+
+@pytest.mark.parametrize("reserve_full", [False, True])
+def test_native_rotation_accounts_for_cached_prefix_in_admission(reserve_full):
+    init_none_hash(sha256)
+    hasher = get_request_block_hasher(16, sha256)
+    s = _real_scheduler(mode="allow", num_blocks=5, max_model_len=128, enable_prefix_caching=True)
+    s._split_prefill_decode = True
+    s.scheduler_reserve_full_isl = reserve_full
+    decode = _request("decode", 32, 32, block_hasher=hasher)
+    prompt = _request("prompt", 33, 4, block_hasher=hasher)
+    for request in (decode, prompt):
+        request.additional_information = {"duplex": {"data_plane": True}}
+    s.add_request(decode)
+    s.update_from_output(s.schedule(), _output(decode))
+    assert s.kv_cache_manager.get_num_cached_tokens(prompt) == 32
+    assert s.kv_cache_manager.block_pool.get_num_free_blocks() == 2
+    s.add_request(prompt)
+    s._decode_next = False
+
+    assert s.schedule().num_scheduled_tokens == {"prompt": 1}

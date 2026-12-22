@@ -1198,7 +1198,7 @@ class OmniARScheduler(OmniSchedulerMixin, VLLMScheduler):
                 blocked_ids.add(request_id)
         return blocked_ids
 
-    def _first_prefill_chunk_size(self, request: Request) -> int:
+    def _first_prefill_chunk_size(self, request: Request, computed: int) -> int:
         """Match the upstream waiting budget when the running decodes are held."""
         config = self.scheduler_config
         spec = self.vllm_config.speculative_config
@@ -1207,7 +1207,7 @@ class OmniARScheduler(OmniSchedulerMixin, VLLMScheduler):
         if self.pp_microbatch_cap is not None:
             budget = self.pp_microbatch_cap.apply(budget)
         budget = min(budget, config.max_num_batched_tokens - draft_slots)
-        remaining = request.num_tokens - request.num_computed_tokens
+        remaining = request.num_tokens - computed
         if not config.enable_chunked_prefill and remaining > budget:
             return 0
         threshold = config.long_prefill_token_threshold
@@ -1215,7 +1215,7 @@ class OmniARScheduler(OmniSchedulerMixin, VLLMScheduler):
             if self.adaptive_long_prefill_threshold:
                 threshold = max(threshold, config.max_num_batched_tokens // sum(self.get_request_counts()))
             budget = min(budget, threshold)
-        return self._reserve_prefill_lookahead(request, request.num_computed_tokens, min(remaining, budget))
+        return self._reserve_prefill_lookahead(request, computed, min(remaining, budget))
 
     def _waiting_prefill_fits(self, request: Request) -> bool:
         """Probe local KV admission without allocating blocks or starting transfers."""
@@ -1224,10 +1224,15 @@ class OmniARScheduler(OmniSchedulerMixin, VLLMScheduler):
 
         cache = self.kv_cache_manager
         computed = request.num_computed_tokens
+        blocks = cache.empty_kv_cache_blocks.blocks
+        if not computed and cache.prefix_cache_lookup_enabled(request):
+            blocks, computed, _ = cache.coordinator.find_longest_cache_hit(
+                request.block_hashes, request.get_max_cache_hit_length()
+            )
         if self.scheduler_reserve_full_isl:
             main_tokens = slot_tokens = min(request.num_tokens, self.max_model_len)
         else:
-            chunk = self._first_prefill_chunk_size(request)
+            chunk = self._first_prefill_chunk_size(request, computed)
             if chunk <= 0:
                 return False
             main_tokens = computed + chunk
@@ -1236,7 +1241,7 @@ class OmniARScheduler(OmniSchedulerMixin, VLLMScheduler):
         required = cache.coordinator.get_num_blocks_to_allocate(
             request_id=request.request_id,
             num_tokens=slot_tokens,
-            new_computed_blocks=cache.empty_kv_cache_blocks.blocks,
+            new_computed_blocks=blocks,
             num_encoder_tokens=0,
             total_computed_tokens=min(computed, self.max_model_len),
             num_local_computed_tokens=computed,

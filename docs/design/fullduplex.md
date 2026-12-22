@@ -2756,6 +2756,11 @@ chat traffic, phase rotation is bypassed for that scheduler step. Both
 chat-only and mixed HTTP/WebSocket workloads retain normal vLLM batching.
 Downstream stages and turn-mode engines keep rotation disabled.
 
+For native models that support prefix caching, admission includes cached
+prefix blocks without allocating or taking references during the probe.
+The chunk estimate uses the remaining uncached suffix. MiniCPM-o's mutable
+duplex window still requires prefix caching to be disabled.
+
 The scheduler alternates runnable prefill and decode work when both exist;
 otherwise it serves the available phase. It respects upstream prefill
 throttling, pause state, KV admission capacity and asynchronous output
