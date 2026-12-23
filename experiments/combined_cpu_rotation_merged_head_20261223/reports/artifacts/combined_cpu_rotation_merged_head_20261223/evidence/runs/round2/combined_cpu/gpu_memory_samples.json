@@ -1,0 +1,1942 @@
+{
+  "interval_s": 5,
+  "samples": [
+    {
+      "time": 1798005895.188238,
+      "memory_used_mib": 0.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005900.2692072,
+      "memory_used_mib": 0.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005905.350708,
+      "memory_used_mib": 0.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005910.4176812,
+      "memory_used_mib": 0.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005915.491315,
+      "memory_used_mib": 0.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005920.5585523,
+      "memory_used_mib": 0.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005925.631663,
+      "memory_used_mib": 0.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005930.7046576,
+      "memory_used_mib": 0.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005935.7730646,
+      "memory_used_mib": 0.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005940.8406346,
+      "memory_used_mib": 0.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005945.9200299,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005951.0164802,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005956.0879364,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005961.1648138,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005966.2442377,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005971.3116872,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005976.382557,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005981.459272,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005986.535525,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005991.6151707,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798005996.6922235,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006001.7626069,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006006.8333578,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006011.9023106,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006016.975006,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006022.0422568,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006027.116487,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006032.1878045,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006037.2722757,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006042.3398693,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006047.408028,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006052.4777954,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006057.543126,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006062.6241999,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006067.6970067,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006072.765012,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006077.859463,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006082.9349313,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006088.0040793,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006093.0834255,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006098.156001,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006103.2371187,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006108.3811955,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006113.45933,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006118.5287132,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006123.6040857,
+      "memory_used_mib": 4.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006128.71247,
+      "memory_used_mib": 74.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006133.7948477,
+      "memory_used_mib": 74.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006138.8918037,
+      "memory_used_mib": 74.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006143.964705,
+      "memory_used_mib": 74.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006149.033581,
+      "memory_used_mib": 74.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006154.1002355,
+      "memory_used_mib": 74.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006159.1902006,
+      "memory_used_mib": 74.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006164.2626529,
+      "memory_used_mib": 74.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006169.3342998,
+      "memory_used_mib": 18591.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006174.3996217,
+      "memory_used_mib": 21929.0,
+      "utilization_pct": 45.0
+    },
+    {
+      "time": 1798006179.4783432,
+      "memory_used_mib": 22077.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006184.5521846,
+      "memory_used_mib": 22077.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006189.6214552,
+      "memory_used_mib": 22077.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006194.703909,
+      "memory_used_mib": 25689.0,
+      "utilization_pct": 77.0
+    },
+    {
+      "time": 1798006199.7690468,
+      "memory_used_mib": 24305.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006204.8425367,
+      "memory_used_mib": 24305.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006210.0173366,
+      "memory_used_mib": 24305.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006215.0815542,
+      "memory_used_mib": 24813.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006220.1472626,
+      "memory_used_mib": 25965.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006225.2259996,
+      "memory_used_mib": 26349.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006230.2920883,
+      "memory_used_mib": 26349.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006235.361454,
+      "memory_used_mib": 63215.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006240.4422145,
+      "memory_used_mib": 63219.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006245.5092854,
+      "memory_used_mib": 63219.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006250.5785525,
+      "memory_used_mib": 63219.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006255.6542552,
+      "memory_used_mib": 63219.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006260.7284718,
+      "memory_used_mib": 63219.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006265.7958503,
+      "memory_used_mib": 63219.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006270.8668463,
+      "memory_used_mib": 60845.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006275.9423978,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006281.0121124,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006286.0918145,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006291.1593761,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006296.2257643,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006301.2999406,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006306.368829,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006311.8589075,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006317.9968894,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006323.7625048,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006328.8347178,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006333.9097269,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006338.9779832,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006344.0507681,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006349.117138,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006354.18315,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006359.274934,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006364.3558233,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006369.4265664,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006374.495762,
+      "memory_used_mib": 60871.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006379.5975106,
+      "memory_used_mib": 61554.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006384.6716645,
+      "memory_used_mib": 62268.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006389.748411,
+      "memory_used_mib": 62292.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006394.8219786,
+      "memory_used_mib": 62412.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006399.9434233,
+      "memory_used_mib": 62568.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006405.0093203,
+      "memory_used_mib": 62642.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006410.084753,
+      "memory_used_mib": 70832.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006415.1491957,
+      "memory_used_mib": 70832.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006420.2336342,
+      "memory_used_mib": 70832.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006425.2998297,
+      "memory_used_mib": 70832.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006430.3666317,
+      "memory_used_mib": 70832.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006435.486117,
+      "memory_used_mib": 70832.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006440.6214602,
+      "memory_used_mib": 70726.0,
+      "utilization_pct": 9.0
+    },
+    {
+      "time": 1798006445.69373,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006450.7673135,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006455.8388994,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006460.9134336,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006465.9780586,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006471.0705912,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006476.1492949,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006481.216671,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006486.2874599,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006491.3600302,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006496.4267943,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006501.4919171,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006506.5599844,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006511.6296108,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006516.7029295,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006521.7732687,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006526.8443527,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006531.9281087,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006537.132482,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006542.2033784,
+      "memory_used_mib": 70894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006547.282033,
+      "memory_used_mib": 71577.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006552.3556309,
+      "memory_used_mib": 72505.0,
+      "utilization_pct": 2.0
+    },
+    {
+      "time": 1798006557.4407787,
+      "memory_used_mib": 72649.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006562.512226,
+      "memory_used_mib": 73331.0,
+      "utilization_pct": 23.0
+    },
+    {
+      "time": 1798006567.5851266,
+      "memory_used_mib": 74721.0,
+      "utilization_pct": 26.0
+    },
+    {
+      "time": 1798006572.653947,
+      "memory_used_mib": 75615.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006577.7295527,
+      "memory_used_mib": 75605.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006582.7950907,
+      "memory_used_mib": 75641.0,
+      "utilization_pct": 1.0
+    },
+    {
+      "time": 1798006587.8667114,
+      "memory_used_mib": 75639.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006592.9486418,
+      "memory_used_mib": 75671.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006598.025709,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006603.1055326,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006608.175803,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006613.2536395,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006618.3759685,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006623.4451687,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006628.5127048,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006633.582753,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006638.6509056,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006643.7477758,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006648.8273473,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006653.9159844,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006658.9891486,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006664.0637147,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006669.1448438,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006674.226111,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006679.3113403,
+      "memory_used_mib": 76283.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006684.3934863,
+      "memory_used_mib": 76966.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006689.4653988,
+      "memory_used_mib": 77894.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006694.5371916,
+      "memory_used_mib": 78038.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006699.6070392,
+      "memory_used_mib": 80066.0,
+      "utilization_pct": 20.0
+    },
+    {
+      "time": 1798006704.6753259,
+      "memory_used_mib": 81026.0,
+      "utilization_pct": 4.0
+    },
+    {
+      "time": 1798006709.7425368,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006714.8232691,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006719.9039493,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006724.9810882,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006730.0599668,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006735.1412103,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006740.215531,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006745.2963796,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006750.3774955,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006755.474181,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006760.5588086,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006765.6365123,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006770.7124608,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006775.7870586,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006780.8612547,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006785.9360864,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006791.0204012,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006796.1012697,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006801.166103,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006806.2423253,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006811.3105764,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006816.3872583,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006821.4639344,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006826.5404818,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006831.6124027,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006836.8093019,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006841.942476,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006847.0240233,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006852.1218119,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006857.217532,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006862.2980504,
+      "memory_used_mib": 81672.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006867.3794096,
+      "memory_used_mib": 81868.0,
+      "utilization_pct": 19.0
+    },
+    {
+      "time": 1798006872.4676142,
+      "memory_used_mib": 81920.0,
+      "utilization_pct": 20.0
+    },
+    {
+      "time": 1798006877.5395043,
+      "memory_used_mib": 81996.0,
+      "utilization_pct": 22.0
+    },
+    {
+      "time": 1798006882.613187,
+      "memory_used_mib": 82548.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006887.6792467,
+      "memory_used_mib": 82670.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006892.7573647,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006897.8257403,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006902.8941228,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006907.9639993,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006913.0369241,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006918.1073477,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006923.1768653,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006928.2572756,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006933.3296041,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006938.398531,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006943.4707394,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 13.0
+    },
+    {
+      "time": 1798006948.5445328,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006953.6157281,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006958.6988084,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006963.7712314,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006968.8536289,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006973.925616,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006978.9973726,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006984.0843267,
+      "memory_used_mib": 82818.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006989.1583438,
+      "memory_used_mib": 82406.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006994.232254,
+      "memory_used_mib": 82542.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798006999.308391,
+      "memory_used_mib": 82774.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007004.3857222,
+      "memory_used_mib": 83346.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007009.4675255,
+      "memory_used_mib": 84032.0,
+      "utilization_pct": 18.0
+    },
+    {
+      "time": 1798007014.5454624,
+      "memory_used_mib": 84708.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007019.6186688,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007024.698068,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007029.7674594,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007034.8416548,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007039.9097157,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007044.9928827,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007050.0807846,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007055.162896,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007060.3114898,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007065.424196,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007070.595617,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007075.6969566,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007080.7972276,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007085.8717096,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007090.9404829,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007096.0169406,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007101.0970607,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007106.1664202,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007111.23575,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007116.3120186,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007121.394805,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007126.4710784,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007131.5380025,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007136.6202507,
+      "memory_used_mib": 84854.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007141.6890624,
+      "memory_used_mib": 84888.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007146.772931,
+      "memory_used_mib": 84888.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007151.8439636,
+      "memory_used_mib": 84888.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007156.9353175,
+      "memory_used_mib": 84888.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007162.0056562,
+      "memory_used_mib": 84888.0,
+      "utilization_pct": 14.0
+    },
+    {
+      "time": 1798007167.0826626,
+      "memory_used_mib": 85588.0,
+      "utilization_pct": 51.0
+    },
+    {
+      "time": 1798007172.1610107,
+      "memory_used_mib": 85334.0,
+      "utilization_pct": 63.0
+    },
+    {
+      "time": 1798007177.3349013,
+      "memory_used_mib": 86420.0,
+      "utilization_pct": 38.0
+    },
+    {
+      "time": 1798007182.5460682,
+      "memory_used_mib": 87832.0,
+      "utilization_pct": 46.0
+    },
+    {
+      "time": 1798007187.7719977,
+      "memory_used_mib": 88246.0,
+      "utilization_pct": 46.0
+    },
+    {
+      "time": 1798007193.0334828,
+      "memory_used_mib": 87804.0,
+      "utilization_pct": 35.0
+    },
+    {
+      "time": 1798007198.2488043,
+      "memory_used_mib": 88004.0,
+      "utilization_pct": 30.0
+    },
+    {
+      "time": 1798007203.544172,
+      "memory_used_mib": 88032.0,
+      "utilization_pct": 40.0
+    },
+    {
+      "time": 1798007208.7666094,
+      "memory_used_mib": 88382.0,
+      "utilization_pct": 29.0
+    },
+    {
+      "time": 1798007214.0105026,
+      "memory_used_mib": 88432.0,
+      "utilization_pct": 33.0
+    },
+    {
+      "time": 1798007219.2795165,
+      "memory_used_mib": 88438.0,
+      "utilization_pct": 55.0
+    },
+    {
+      "time": 1798007224.536208,
+      "memory_used_mib": 88462.0,
+      "utilization_pct": 43.0
+    },
+    {
+      "time": 1798007229.7574394,
+      "memory_used_mib": 88592.0,
+      "utilization_pct": 63.0
+    },
+    {
+      "time": 1798007235.0082319,
+      "memory_used_mib": 89886.0,
+      "utilization_pct": 43.0
+    },
+    {
+      "time": 1798007240.32582,
+      "memory_used_mib": 91678.0,
+      "utilization_pct": 22.0
+    },
+    {
+      "time": 1798007245.5767858,
+      "memory_used_mib": 91714.0,
+      "utilization_pct": 51.0
+    },
+    {
+      "time": 1798007250.7937663,
+      "memory_used_mib": 91714.0,
+      "utilization_pct": 62.0
+    },
+    {
+      "time": 1798007255.9177337,
+      "memory_used_mib": 90128.0,
+      "utilization_pct": 28.0
+    },
+    {
+      "time": 1798007261.0184991,
+      "memory_used_mib": 90396.0,
+      "utilization_pct": 23.0
+    },
+    {
+      "time": 1798007266.1156912,
+      "memory_used_mib": 90074.0,
+      "utilization_pct": 43.0
+    },
+    {
+      "time": 1798007271.195955,
+      "memory_used_mib": 90428.0,
+      "utilization_pct": 51.0
+    },
+    {
+      "time": 1798007276.2855089,
+      "memory_used_mib": 90758.0,
+      "utilization_pct": 26.0
+    },
+    {
+      "time": 1798007281.4326477,
+      "memory_used_mib": 90758.0,
+      "utilization_pct": 66.0
+    },
+    {
+      "time": 1798007286.507002,
+      "memory_used_mib": 90780.0,
+      "utilization_pct": 66.0
+    },
+    {
+      "time": 1798007291.586295,
+      "memory_used_mib": 90136.0,
+      "utilization_pct": 45.0
+    },
+    {
+      "time": 1798007296.6911669,
+      "memory_used_mib": 90840.0,
+      "utilization_pct": 59.0
+    },
+    {
+      "time": 1798007301.7768643,
+      "memory_used_mib": 91946.0,
+      "utilization_pct": 66.0
+    },
+    {
+      "time": 1798007306.8829374,
+      "memory_used_mib": 92612.0,
+      "utilization_pct": 62.0
+    },
+    {
+      "time": 1798007311.9731066,
+      "memory_used_mib": 90476.0,
+      "utilization_pct": 56.0
+    },
+    {
+      "time": 1798007317.0637705,
+      "memory_used_mib": 91218.0,
+      "utilization_pct": 87.0
+    },
+    {
+      "time": 1798007322.1733415,
+      "memory_used_mib": 91892.0,
+      "utilization_pct": 65.0
+    },
+    {
+      "time": 1798007327.2748914,
+      "memory_used_mib": 91894.0,
+      "utilization_pct": 46.0
+    },
+    {
+      "time": 1798007332.3530393,
+      "memory_used_mib": 91894.0,
+      "utilization_pct": 77.0
+    },
+    {
+      "time": 1798007337.4349525,
+      "memory_used_mib": 92038.0,
+      "utilization_pct": 49.0
+    },
+    {
+      "time": 1798007342.506976,
+      "memory_used_mib": 92226.0,
+      "utilization_pct": 11.0
+    },
+    {
+      "time": 1798007347.5864286,
+      "memory_used_mib": 92722.0,
+      "utilization_pct": 54.0
+    },
+    {
+      "time": 1798007352.6616716,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 46.0
+    },
+    {
+      "time": 1798007357.7360468,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 29.0
+    },
+    {
+      "time": 1798007362.814573,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007367.9547024,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 21.0
+    },
+    {
+      "time": 1798007373.01986,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007378.0851614,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007383.240566,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007388.310797,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007393.3844104,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007398.454276,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007403.547187,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007408.6322603,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007413.7019894,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007418.7687373,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007423.8405704,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007428.9222934,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007434.0029683,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007439.0742428,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007444.1441429,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007449.2185986,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007454.296274,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007459.414184,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007464.4973028,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007469.6835034,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 20.0
+    },
+    {
+      "time": 1798007474.777507,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007479.8873346,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007484.9641004,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007490.0429196,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007495.1116083,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007500.1945322,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007505.284555,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 17.0
+    },
+    {
+      "time": 1798007510.3645997,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007515.5119379,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 22.0
+    },
+    {
+      "time": 1798007520.618926,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 42.0
+    },
+    {
+      "time": 1798007525.715418,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 42.0
+    },
+    {
+      "time": 1798007530.8677785,
+      "memory_used_mib": 93006.0,
+      "utilization_pct": 12.0
+    },
+    {
+      "time": 1798007535.9837708,
+      "memory_used_mib": 89628.0,
+      "utilization_pct": 46.0
+    },
+    {
+      "time": 1798007541.1656365,
+      "memory_used_mib": 89912.0,
+      "utilization_pct": 19.0
+    },
+    {
+      "time": 1798007546.3445845,
+      "memory_used_mib": 89912.0,
+      "utilization_pct": 6.0
+    },
+    {
+      "time": 1798007551.5736775,
+      "memory_used_mib": 89912.0,
+      "utilization_pct": 52.0
+    },
+    {
+      "time": 1798007556.7651,
+      "memory_used_mib": 89912.0,
+      "utilization_pct": 57.0
+    },
+    {
+      "time": 1798007561.991597,
+      "memory_used_mib": 89912.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007567.1725419,
+      "memory_used_mib": 89918.0,
+      "utilization_pct": 70.0
+    },
+    {
+      "time": 1798007572.318237,
+      "memory_used_mib": 89950.0,
+      "utilization_pct": 34.0
+    },
+    {
+      "time": 1798007577.481428,
+      "memory_used_mib": 90010.0,
+      "utilization_pct": 41.0
+    },
+    {
+      "time": 1798007582.6487849,
+      "memory_used_mib": 90314.0,
+      "utilization_pct": 59.0
+    },
+    {
+      "time": 1798007587.8154273,
+      "memory_used_mib": 90314.0,
+      "utilization_pct": 64.0
+    },
+    {
+      "time": 1798007592.9348662,
+      "memory_used_mib": 90314.0,
+      "utilization_pct": 78.0
+    },
+    {
+      "time": 1798007598.039092,
+      "memory_used_mib": 90458.0,
+      "utilization_pct": 44.0
+    },
+    {
+      "time": 1798007603.1140606,
+      "memory_used_mib": 90464.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007608.187568,
+      "memory_used_mib": 90464.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007613.261651,
+      "memory_used_mib": 90606.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007618.3445187,
+      "memory_used_mib": 88900.0,
+      "utilization_pct": 38.0
+    },
+    {
+      "time": 1798007623.4194164,
+      "memory_used_mib": 88900.0,
+      "utilization_pct": 15.0
+    },
+    {
+      "time": 1798007628.507353,
+      "memory_used_mib": 89208.0,
+      "utilization_pct": 56.0
+    },
+    {
+      "time": 1798007633.5793488,
+      "memory_used_mib": 89608.0,
+      "utilization_pct": 29.0
+    },
+    {
+      "time": 1798007638.6598835,
+      "memory_used_mib": 89844.0,
+      "utilization_pct": 30.0
+    },
+    {
+      "time": 1798007643.7372756,
+      "memory_used_mib": 90270.0,
+      "utilization_pct": 15.0
+    },
+    {
+      "time": 1798007648.8244817,
+      "memory_used_mib": 90270.0,
+      "utilization_pct": 24.0
+    },
+    {
+      "time": 1798007653.903809,
+      "memory_used_mib": 90270.0,
+      "utilization_pct": 44.0
+    },
+    {
+      "time": 1798007659.0110571,
+      "memory_used_mib": 90270.0,
+      "utilization_pct": 49.0
+    },
+    {
+      "time": 1798007664.1172085,
+      "memory_used_mib": 90270.0,
+      "utilization_pct": 39.0
+    },
+    {
+      "time": 1798007669.219694,
+      "memory_used_mib": 90270.0,
+      "utilization_pct": 45.0
+    },
+    {
+      "time": 1798007674.3240252,
+      "memory_used_mib": 90506.0,
+      "utilization_pct": 61.0
+    },
+    {
+      "time": 1798007679.5144606,
+      "memory_used_mib": 90510.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007684.7878048,
+      "memory_used_mib": 90510.0,
+      "utilization_pct": 58.0
+    },
+    {
+      "time": 1798007690.058889,
+      "memory_used_mib": 90514.0,
+      "utilization_pct": 14.0
+    },
+    {
+      "time": 1798007695.3385165,
+      "memory_used_mib": 90546.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007700.6519809,
+      "memory_used_mib": 90548.0,
+      "utilization_pct": 39.0
+    },
+    {
+      "time": 1798007705.9360406,
+      "memory_used_mib": 90548.0,
+      "utilization_pct": 46.0
+    },
+    {
+      "time": 1798007711.2058976,
+      "memory_used_mib": 90548.0,
+      "utilization_pct": 53.0
+    },
+    {
+      "time": 1798007716.527372,
+      "memory_used_mib": 90548.0,
+      "utilization_pct": 15.0
+    },
+    {
+      "time": 1798007721.7759104,
+      "memory_used_mib": 90548.0,
+      "utilization_pct": 33.0
+    },
+    {
+      "time": 1798007727.0631447,
+      "memory_used_mib": 90548.0,
+      "utilization_pct": 25.0
+    },
+    {
+      "time": 1798007732.338076,
+      "memory_used_mib": 90548.0,
+      "utilization_pct": 18.0
+    },
+    {
+      "time": 1798007737.625204,
+      "memory_used_mib": 90548.0,
+      "utilization_pct": 37.0
+    },
+    {
+      "time": 1798007742.904566,
+      "memory_used_mib": 90548.0,
+      "utilization_pct": 6.0
+    },
+    {
+      "time": 1798007748.2091417,
+      "memory_used_mib": 90556.0,
+      "utilization_pct": 20.0
+    },
+    {
+      "time": 1798007753.482201,
+      "memory_used_mib": 90618.0,
+      "utilization_pct": 34.0
+    },
+    {
+      "time": 1798007758.8255744,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 30.0
+    },
+    {
+      "time": 1798007763.9959297,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 36.0
+    },
+    {
+      "time": 1798007769.1307614,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 46.0
+    },
+    {
+      "time": 1798007774.243853,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 18.0
+    },
+    {
+      "time": 1798007779.33287,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 30.0
+    },
+    {
+      "time": 1798007784.4216855,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 28.0
+    },
+    {
+      "time": 1798007789.504007,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 51.0
+    },
+    {
+      "time": 1798007794.5880444,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 59.0
+    },
+    {
+      "time": 1798007799.671093,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 34.0
+    },
+    {
+      "time": 1798007804.7528298,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 24.0
+    },
+    {
+      "time": 1798007809.8430917,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 10.0
+    },
+    {
+      "time": 1798007814.9233499,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007820.05732,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007825.1432142,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 33.0
+    },
+    {
+      "time": 1798007830.24308,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 27.0
+    },
+    {
+      "time": 1798007835.3297563,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007840.4096198,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007845.4953086,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007850.614256,
+      "memory_used_mib": 90658.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007855.6853588,
+      "memory_used_mib": 47440.0,
+      "utilization_pct": 100.0
+    },
+    {
+      "time": 1798007860.7688966,
+      "memory_used_mib": 7232.0,
+      "utilization_pct": 0.0
+    },
+    {
+      "time": 1798007865.83985,
+      "memory_used_mib": 75.0,
+      "utilization_pct": 0.0
+    }
+  ],
+  "errors": [],
+  "peak_used_mib": 93006.0
+}

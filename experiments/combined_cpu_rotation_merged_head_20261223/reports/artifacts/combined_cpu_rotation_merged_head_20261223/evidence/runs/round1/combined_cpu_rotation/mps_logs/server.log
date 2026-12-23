@@ -1,0 +1,61 @@
+[2026-12-23 10:37:31.500 Other 3098297] Startup
+[2026-12-23 10:37:31.500 Other 3098297] Connecting to control daemon on socket: /dev/shm/ngngaifai-pr17-mps-89ogw_g2/pipe/control
+[2026-12-23 10:37:31.501 Other 3098297] Initializing server process
+[2026-12-23 10:37:31.613 Server 3098297] Creating server context on device 0 (NVIDIA L20X)
+[2026-12-23 10:37:31.741 Server 3098297] Created anonymous shared memory region mps.shm.1006.3098297
+[2026-12-23 10:37:31.741 Server 3098297] CUDA MPS Server for Linux/Unix. Binary version: 12080
+[2026-12-23 10:37:31.741 Server 3098297] Display Driver version: 570
+[2026-12-23 10:37:31.741 Server 3098297] Active Threads Percentage set to 100.0
+[2026-12-23 10:37:31.741 Server 3098297] Server Priority set to 0
+[2026-12-23 10:37:31.741 Server 3098297] Server has started
+[2026-12-23 10:37:31.741 Server 3098297] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-23 10:37:31.742 Server 3098297] Client {PID: 3096139, Context ID: 0} connected
+[2026-12-23 10:37:31.742 Server 3098297] Creating worker thread for client {PID: 3096139, Context ID: 0}
+[2026-12-23 10:38:03.693 Server 3098297] Received new client request for {PID: 3096139, Context ID: 0}
+[2026-12-23 10:38:03.693 Server 3098297] Client {PID: 3096139, Context ID: 1} connected
+[2026-12-23 10:38:03.693 Server 3098297] Creating worker thread for client {PID: 3096139, Context ID: 1}
+[2026-12-23 10:38:03.693 Server 3098297] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 10:38:03.693 Server 3098297] Status of client {PID: 3096139, Context ID: 1} is ACTIVE
+[2026-12-23 10:41:48.782 Server 3098297] Received new client request for {PID: 3096139, Context ID: 1}
+[2026-12-23 10:41:48.782 Server 3098297] Client {PID: 3109304, Context ID: 0} connected
+[2026-12-23 10:41:48.782 Server 3098297] Creating worker thread for client {PID: 3109304, Context ID: 0}
+[2026-12-23 10:42:20.148 Server 3098297] Received new client request for {PID: 3109304, Context ID: 0}
+[2026-12-23 10:42:20.162 Server 3098297] Client {PID: 3109304, Context ID: 1} connected
+[2026-12-23 10:42:20.162 Server 3098297] Creating worker thread for client {PID: 3109304, Context ID: 1}
+[2026-12-23 10:42:20.162 Server 3098297] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 10:42:20.162 Server 3098297] Status of client {PID: 3109304, Context ID: 1} is ACTIVE
+[2026-12-23 10:44:21.881 Server 3098297] Received new client request for {PID: 3109304, Context ID: 1}
+[2026-12-23 10:44:21.881 Server 3098297] Client {PID: 3115364, Context ID: 0} connected
+[2026-12-23 10:44:21.881 Server 3098297] Creating worker thread for client {PID: 3115364, Context ID: 0}
+[2026-12-23 10:44:56.002 Server 3098297] Received new client request for {PID: 3115364, Context ID: 0}
+[2026-12-23 10:44:56.002 Server 3098297] Client {PID: 3115364, Context ID: 1} connected
+[2026-12-23 10:44:56.002 Server 3098297] Creating worker thread for client {PID: 3115364, Context ID: 1}
+[2026-12-23 10:44:56.002 Server 3098297] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 10:44:56.002 Server 3098297] Status of client {PID: 3115364, Context ID: 1} is ACTIVE
+[2026-12-23 10:46:30.459 Server 3098297] Received new client request for {PID: 3115364, Context ID: 1}
+[2026-12-23 10:46:30.459 Server 3098297] Client {PID: 3126511, Context ID: 0} connected
+[2026-12-23 10:46:30.459 Server 3098297] Creating worker thread for client {PID: 3126511, Context ID: 0}
+[2026-12-23 10:47:09.990 Server 3098297] Received new client request for {PID: 3126511, Context ID: 0}
+[2026-12-23 10:47:09.990 Server 3098297] Client {PID: 3126511, Context ID: 1} connected
+[2026-12-23 10:47:09.991 Server 3098297] Creating worker thread for client {PID: 3126511, Context ID: 1}
+[2026-12-23 10:47:09.991 Server 3098297] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 10:47:09.991 Server 3098297] Status of client {PID: 3126511, Context ID: 1} is ACTIVE
+[2026-12-23 11:11:06.338 Server 3098297] Server failed to recevie command with status 806, assuming client {PID: 3109304, Context ID: 1} exit
+[2026-12-23 11:11:06.338 Server 3098297] Client {PID: 3109304, Context ID: 1} exiting. Number of active client contexts is 3.
+[2026-12-23 11:11:06.338 Server 3098297] Server failed to recevie command with status 806, assuming client {PID: 3096139, Context ID: 1} exit
+[2026-12-23 11:11:06.338 Server 3098297] Client {PID: 3096139, Context ID: 1} exiting. Number of active client contexts is 2.
+[2026-12-23 11:11:06.378 Server 3098297] Server failed to recevie command with status 806, assuming client {PID: 3096139, Context ID: 0} exit
+[2026-12-23 11:11:06.378 Server 3098297] Client process 3096139 disconnected
+[2026-12-23 11:11:06.379 Server 3098297] Server failed to recevie command with status 806, assuming client {PID: 3109304, Context ID: 0} exit
+[2026-12-23 11:11:06.379 Server 3098297] Client process 3109304 disconnected
+[2026-12-23 11:11:07.978 Server 3098297] Server failed to recevie command with status 806, assuming client {PID: 3126511, Context ID: 1} exit
+[2026-12-23 11:11:07.978 Server 3098297] Client {PID: 3126511, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-23 11:11:08.003 Server 3098297] Server failed to recevie command with status 806, assuming client {PID: 3126511, Context ID: 0} exit
+[2026-12-23 11:11:08.003 Server 3098297] Client process 3126511 disconnected
+[2026-12-23 11:11:11.701 Server 3098297] Server failed to recevie command with status 806, assuming client {PID: 3115364, Context ID: 1} exit
+[2026-12-23 11:11:11.701 Server 3098297] Client {PID: 3115364, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-23 11:11:11.722 Server 3098297] Server failed to recevie command with status 806, assuming client {PID: 3115364, Context ID: 0} exit
+[2026-12-23 11:11:11.722 Server 3098297] Client process 3115364 disconnected
+[2026-12-23 11:11:15.462 Server 3098297] Server has been notified to shutdown
+[2026-12-23 11:11:15.462 Server 3098297] Waiting for current clients to finish
+[2026-12-23 11:11:15.462 Server 3098297] Exiting

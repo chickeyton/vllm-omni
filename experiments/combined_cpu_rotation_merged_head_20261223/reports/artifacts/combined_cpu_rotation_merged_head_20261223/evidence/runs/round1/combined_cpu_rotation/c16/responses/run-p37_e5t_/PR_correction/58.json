@@ -1,0 +1,33 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it looks so festive and joyful.",
+      "start": 12.0,
+      "end": 12.0
+    },
+    {
+      "sentence": ". The decorations really bring out the holiday spirit.",
+      "start": 12.0,
+      "end": 12.0
+    },
+    {
+      "sentence": "It's a lovely touch to the room.",
+      "start": 12.0,
+      "end": 14.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it looks so festive and joyful. The decorations really bring out the holiday spirit. It's",
+      "current_time": 12.0
+    },
+    {
+      "text": " a lovely touch to",
+      "current_time": 13.0
+    },
+    {
+      "text": " the room.",
+      "current_time": 14.0
+    }
+  ]
+}

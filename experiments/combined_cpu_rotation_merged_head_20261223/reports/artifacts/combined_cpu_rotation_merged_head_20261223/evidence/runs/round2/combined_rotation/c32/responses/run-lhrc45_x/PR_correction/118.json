@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "I don't know what piece it is, but the performance looks great.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ".",
+      "start": 18.0,
+      "end": 18.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " I don't know what piece it",
+      "current_time": 16.0
+    },
+    {
+      "text": " is, but the performance",
+      "current_time": 17.0
+    },
+    {
+      "text": " looks great.",
+      "current_time": 18.0
+    }
+  ]
+}

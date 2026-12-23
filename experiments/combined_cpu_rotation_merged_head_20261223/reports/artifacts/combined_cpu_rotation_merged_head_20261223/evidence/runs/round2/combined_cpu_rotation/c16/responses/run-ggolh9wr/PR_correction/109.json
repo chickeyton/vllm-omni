@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, he is very handsome and has a good sense of humor.",
+      "start": 38.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". I really like him.",
+      "start": 41.0,
+      "end": 42.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, he",
+      "current_time": 38.0
+    },
+    {
+      "text": " is very handsome",
+      "current_time": 39.0
+    },
+    {
+      "text": " and has a good",
+      "current_time": 40.0
+    },
+    {
+      "text": " sense of humor. I",
+      "current_time": 41.0
+    },
+    {
+      "text": " really like him.",
+      "current_time": 42.0
+    }
+  ]
+}

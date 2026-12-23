@@ -1,0 +1,54 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 48.0,
+      "end": 50.0
+    },
+    {
+      "sentence": ". It's like a symphony for the soul.",
+      "start": 50.0,
+      "end": 52.0
+    },
+    {
+      "sentence": "I wonder if she has been practicing playing the violin since she was little.",
+      "start": 52.0,
+      "end": 56.0
+    },
+    {
+      "sentence": ".",
+      "start": 56.0,
+      "end": 56.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 48.0
+    },
+    {
+      "text": " music is very beautiful.",
+      "current_time": 50.0
+    },
+    {
+      "text": " It's like a",
+      "current_time": 51.0
+    },
+    {
+      "text": " symphony for the soul. I",
+      "current_time": 52.0
+    },
+    {
+      "text": " wonder if she has been practicing playing",
+      "current_time": 54.0
+    },
+    {
+      "text": " the violin since she",
+      "current_time": 55.0
+    },
+    {
+      "text": " was little.",
+      "current_time": 56.0
+    }
+  ]
+}

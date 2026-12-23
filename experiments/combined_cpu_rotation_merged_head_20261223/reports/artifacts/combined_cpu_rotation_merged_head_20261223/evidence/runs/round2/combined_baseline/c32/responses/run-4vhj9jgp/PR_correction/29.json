@@ -1,0 +1,20 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's playing the pipa.",
+      "start": 54.57,
+      "end": 54.57
+    },
+    {
+      "sentence": ".",
+      "start": 54.57,
+      "end": 54.57
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's playing the pipa.",
+      "current_time": 54.57
+    }
+  ]
+}

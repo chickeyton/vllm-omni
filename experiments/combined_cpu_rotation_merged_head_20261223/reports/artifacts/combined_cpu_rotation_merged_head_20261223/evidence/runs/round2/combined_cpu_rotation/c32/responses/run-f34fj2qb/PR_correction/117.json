@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the woman in this video is not wearing a red coat.",
+      "start": 23.0,
+      "end": 27.0
+    },
+    {
+      "sentence": ". She's wearing a purple one.",
+      "start": 27.0,
+      "end": 29.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the",
+      "current_time": 23.0
+    },
+    {
+      "text": " woman in",
+      "current_time": 24.0
+    },
+    {
+      "text": " this video is not",
+      "current_time": 25.0
+    },
+    {
+      "text": " wearing a red",
+      "current_time": 26.0
+    },
+    {
+      "text": " coat. She's",
+      "current_time": 27.0
+    },
+    {
+      "text": " wearing",
+      "current_time": 28.0
+    },
+    {
+      "text": " a purple one.",
+      "current_time": 29.0
+    }
+  ]
+}

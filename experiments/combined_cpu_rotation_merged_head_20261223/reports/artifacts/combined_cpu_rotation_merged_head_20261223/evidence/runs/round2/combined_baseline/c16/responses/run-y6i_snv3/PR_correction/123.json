@@ -1,0 +1,64 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the man on the left is playing a smaller ukulele which has reddish brown color.",
+      "start": 38.0,
+      "end": 42.217
+    },
+    {
+      "sentence": ". While the one on the right plays a larger guitar with lighter yellowish wood tone, so they are not exactly the same.",
+      "start": 42.217,
+      "end": 49.217
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the man",
+      "current_time": 38.0
+    },
+    {
+      "text": " on the left is",
+      "current_time": 39.0
+    },
+    {
+      "text": " playing a smaller ukulele",
+      "current_time": 40.0
+    },
+    {
+      "text": " which has reddish brown",
+      "current_time": 41.217
+    },
+    {
+      "text": " color. While",
+      "current_time": 42.217
+    },
+    {
+      "text": " the one on",
+      "current_time": 43.217
+    },
+    {
+      "text": " the right plays a",
+      "current_time": 44.217
+    },
+    {
+      "text": " larger guitar with",
+      "current_time": 45.217
+    },
+    {
+      "text": " lighter yellowish",
+      "current_time": 46.217
+    },
+    {
+      "text": " wood tone, so they",
+      "current_time": 47.217
+    },
+    {
+      "text": " are not exactly",
+      "current_time": 48.217
+    },
+    {
+      "text": " the same.",
+      "current_time": 49.217
+    }
+  ]
+}

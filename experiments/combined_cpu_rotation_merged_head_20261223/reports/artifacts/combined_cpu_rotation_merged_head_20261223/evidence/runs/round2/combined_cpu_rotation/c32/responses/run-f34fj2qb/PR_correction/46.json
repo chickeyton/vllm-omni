@@ -1,0 +1,20 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the dog in red vest with number 1 is running very fast.",
+      "start": 22.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ".",
+      "start": 22.0,
+      "end": 22.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the dog in red vest with number 1 is running very fast.",
+      "current_time": 22.0
+    }
+  ]
+}

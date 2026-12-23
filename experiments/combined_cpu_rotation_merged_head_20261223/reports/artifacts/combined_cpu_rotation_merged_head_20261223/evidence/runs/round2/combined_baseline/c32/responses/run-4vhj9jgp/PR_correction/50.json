@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's not.",
+      "start": 28.0,
+      "end": 28.0
+    },
+    {
+      "sentence": ". The lady in the suit is standing inside the room.",
+      "start": 28.0,
+      "end": 31.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's not. The lady in the",
+      "current_time": 28.0
+    },
+    {
+      "text": " suit is",
+      "current_time": 29.0
+    },
+    {
+      "text": " standing inside",
+      "current_time": 30.0
+    },
+    {
+      "text": " the room.",
+      "current_time": 31.0
+    }
+  ]
+}

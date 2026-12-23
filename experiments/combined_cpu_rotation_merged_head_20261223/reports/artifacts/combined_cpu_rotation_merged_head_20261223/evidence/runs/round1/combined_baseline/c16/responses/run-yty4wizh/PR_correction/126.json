@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, only one woman is wearing white clothes.",
+      "start": 32.0,
+      "end": 35.0
+    },
+    {
+      "sentence": ". The other woman is wearing a black jacket and white shirt.",
+      "start": 35.0,
+      "end": 40.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, only",
+      "current_time": 32.0
+    },
+    {
+      "text": " one woman",
+      "current_time": 33.0
+    },
+    {
+      "text": " is wearing",
+      "current_time": 34.0
+    },
+    {
+      "text": " white clothes.",
+      "current_time": 35.0
+    },
+    {
+      "text": " The",
+      "current_time": 36.0
+    },
+    {
+      "text": " other woman is wearing",
+      "current_time": 37.0
+    },
+    {
+      "text": " a black",
+      "current_time": 38.0
+    },
+    {
+      "text": " jacket and white",
+      "current_time": 39.0
+    },
+    {
+      "text": " shirt.",
+      "current_time": 40.0
+    }
+  ]
+}

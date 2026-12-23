@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, they all wear sunglasses and hats.",
+      "start": 4.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". The man on the left is playing a tuba while the middle one plays a clarinet.",
+      "start": 7.0,
+      "end": 12.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, they",
+      "current_time": 4.0
+    },
+    {
+      "text": " all wear",
+      "current_time": 5.0
+    },
+    {
+      "text": " sunglasses",
+      "current_time": 6.0
+    },
+    {
+      "text": " and hats. The",
+      "current_time": 7.0
+    },
+    {
+      "text": " man on the",
+      "current_time": 8.0
+    },
+    {
+      "text": " left is playing a",
+      "current_time": 9.0
+    },
+    {
+      "text": " tuba while the",
+      "current_time": 10.0
+    },
+    {
+      "text": " middle one plays",
+      "current_time": 11.0
+    },
+    {
+      "text": " a clarinet.",
+      "current_time": 12.0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not address the main error in the user instruction, which was the incorrect number of performers on stage. The model correctly identified the melody as familiar but did not mention the number of performers, which is the key point of the user's mistake.\"\n}\n```", "error": null}

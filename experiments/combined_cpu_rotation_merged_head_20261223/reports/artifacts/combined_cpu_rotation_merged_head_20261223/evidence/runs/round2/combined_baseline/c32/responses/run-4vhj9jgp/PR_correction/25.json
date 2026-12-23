@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's not playing the piano.",
+      "start": 69.029,
+      "end": 72.029
+    },
+    {
+      "sentence": ". He's holding a saxophone.",
+      "start": 72.029,
+      "end": 73.029
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's",
+      "current_time": 69.029
+    },
+    {
+      "text": " not playing the piano. He's",
+      "current_time": 72.029
+    },
+    {
+      "text": " holding a saxophone.",
+      "current_time": 73.029
+    }
+  ]
+}

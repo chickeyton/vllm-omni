@@ -1,0 +1,14 @@
+[
+  "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/.venv/bin/python",
+  "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/run_bound_pytest.py",
+  "-q",
+  "-rs",
+  "-m",
+  "core_model and cpu",
+  "-o",
+  "cache_dir=/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/cache/pytest_cpu_final",
+  "tests/core/sched",
+  "tests/model_executor/models/minicpmo_4_5",
+  "tests/config/test_minicpmo_4_5_duplex_deploy.py",
+  "tests/engine/test_stage_engine_core_proc.py"
+]

@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, the person in the apron is a man.",
+      "start": 32.0,
+      "end": 34.6
+    },
+    {
+      "sentence": ".",
+      "start": 34.6,
+      "end": 34.6
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, the person",
+      "current_time": 32.0
+    },
+    {
+      "text": " in the apron",
+      "current_time": 33.0
+    },
+    {
+      "text": " is a man.",
+      "current_time": 34.6
+    }
+  ]
+}

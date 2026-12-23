@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are only two people playing music, they play ukulele s.",
+      "start": 67.029,
+      "end": 71.029
+    },
+    {
+      "sentence": ". The music sounds very beautiful.",
+      "start": 71.029,
+      "end": 73.029
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are only two",
+      "current_time": 67.029
+    },
+    {
+      "text": " people playing music,",
+      "current_time": 68.029
+    },
+    {
+      "text": " they play ukulele",
+      "current_time": 70.029
+    },
+    {
+      "text": " s. The",
+      "current_time": 71.029
+    },
+    {
+      "text": " music sounds very beautiful.",
+      "current_time": 73.029
+    }
+  ]
+}

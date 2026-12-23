@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model only corrected the color of the man's clothing but did not address the fact that the man is standing instead of sitting and playing. The model failed to mention that the man is performing.\"\n}\n```", "error": null}

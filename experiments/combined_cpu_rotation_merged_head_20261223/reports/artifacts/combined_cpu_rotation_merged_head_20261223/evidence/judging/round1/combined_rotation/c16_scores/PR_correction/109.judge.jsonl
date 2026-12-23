@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not address the error in the user instruction regarding the man's clothing color. Instead, it introduced new information about the man wearing a hoodie and mask, which is not mentioned in either the user instruction or the reference correction.\"\n}\n```", "error": null}

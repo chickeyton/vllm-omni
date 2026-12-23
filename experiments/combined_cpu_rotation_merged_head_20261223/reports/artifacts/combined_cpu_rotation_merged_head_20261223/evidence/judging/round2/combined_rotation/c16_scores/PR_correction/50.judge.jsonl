@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not correct the gender of the person in the suit. Instead, it introduced new information about the person hugging another individual, which was not part of the original instruction or the reference correction.\"\n}\n```", "error": null}

@@ -1,0 +1,70 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, they all wear sunglasses and hats.",
+      "start": 4.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". It looks like a music group performing.",
+      "start": 7.0,
+      "end": 9.0
+    },
+    {
+      "sentence": "They're dressed in formal attire with vests over white shirts and ties.",
+      "start": 10.0,
+      "end": 14.0
+    },
+    {
+      "sentence": ".",
+      "start": 14.0,
+      "end": 14.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, they",
+      "current_time": 4.0
+    },
+    {
+      "text": " all wear",
+      "current_time": 5.0
+    },
+    {
+      "text": " sunglasses",
+      "current_time": 6.0
+    },
+    {
+      "text": " and hats. It",
+      "current_time": 7.0
+    },
+    {
+      "text": " looks like a",
+      "current_time": 8.0
+    },
+    {
+      "text": " music group performing.",
+      "current_time": 9.0
+    },
+    {
+      "text": " They're dressed",
+      "current_time": 10.0
+    },
+    {
+      "text": " in formal",
+      "current_time": 11.0
+    },
+    {
+      "text": " attire with",
+      "current_time": 12.0
+    },
+    {
+      "text": " vests over white shirts",
+      "current_time": 13.0
+    },
+    {
+      "text": " and ties.",
+      "current_time": 14.0
+    }
+  ]
+}

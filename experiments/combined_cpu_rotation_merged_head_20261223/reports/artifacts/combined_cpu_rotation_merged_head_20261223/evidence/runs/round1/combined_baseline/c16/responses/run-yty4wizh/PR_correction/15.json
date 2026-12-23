@@ -1,0 +1,94 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are only two people playing music in the video.",
+      "start": 44.0,
+      "end": 46.0
+    },
+    {
+      "sentence": ". The two people sitting on the red sofa, one wearing a white top and the other wearing a blue top, are strumming their ukuleles.",
+      "start": 46.0,
+      "end": 53.0
+    },
+    {
+      "sentence": "Their performance is very good indeed.",
+      "start": 54.0,
+      "end": 56.0
+    },
+    {
+      "sentence": ". I think they must have practiced many times before this performance.",
+      "start": 56.0,
+      "end": 60.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are only two",
+      "current_time": 44.0
+    },
+    {
+      "text": " people playing music in",
+      "current_time": 45.0
+    },
+    {
+      "text": " the video. The",
+      "current_time": 46.0
+    },
+    {
+      "text": " two people sitting",
+      "current_time": 47.0
+    },
+    {
+      "text": " on the red sofa, one",
+      "current_time": 48.0
+    },
+    {
+      "text": " wearing",
+      "current_time": 49.0
+    },
+    {
+      "text": " a white top and the",
+      "current_time": 50.0
+    },
+    {
+      "text": " other wearing a blue top,",
+      "current_time": 51.0
+    },
+    {
+      "text": " are strumming",
+      "current_time": 52.0
+    },
+    {
+      "text": " their ukuleles.",
+      "current_time": 53.0
+    },
+    {
+      "text": " Their",
+      "current_time": 54.0
+    },
+    {
+      "text": " performance is very",
+      "current_time": 55.0
+    },
+    {
+      "text": " good indeed. I",
+      "current_time": 56.0
+    },
+    {
+      "text": " think",
+      "current_time": 57.0
+    },
+    {
+      "text": " they must have practiced",
+      "current_time": 58.0
+    },
+    {
+      "text": " many times before",
+      "current_time": 59.0
+    },
+    {
+      "text": " this performance.",
+      "current_time": 60.0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model's response introduces new information ('on a bridge') which is not present in either the user instruction or the reference correction. The model did not address the color of the lady's clothing as specified in the reference correction.\"\n}\n```", "error": null}

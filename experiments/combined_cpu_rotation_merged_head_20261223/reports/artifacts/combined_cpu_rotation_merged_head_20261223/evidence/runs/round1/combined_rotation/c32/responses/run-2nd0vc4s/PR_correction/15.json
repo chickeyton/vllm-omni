@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are only two people playing music, they play the ukulele.",
+      "start": 45.0,
+      "end": 47.0
+    },
+    {
+      "sentence": ".",
+      "start": 47.0,
+      "end": 47.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are only two people playing music,",
+      "current_time": 45.0
+    },
+    {
+      "text": " they play",
+      "current_time": 46.0
+    },
+    {
+      "text": " the ukulele.",
+      "current_time": 47.0
+    }
+  ]
+}

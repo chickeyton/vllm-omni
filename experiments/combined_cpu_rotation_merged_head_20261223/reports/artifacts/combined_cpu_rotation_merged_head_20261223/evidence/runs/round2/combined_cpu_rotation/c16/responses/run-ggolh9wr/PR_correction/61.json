@@ -1,0 +1,62 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's not.",
+      "start": 47.0,
+      "end": 47.0
+    },
+    {
+      "sentence": ". She is playing a stringed instrument with a round body.",
+      "start": 47.0,
+      "end": 50.0
+    },
+    {
+      "sentence": "It looks like a ukulele or similar small lute.",
+      "start": 51.0,
+      "end": 55.0
+    },
+    {
+      "sentence": ".",
+      "start": 55.0,
+      "end": 55.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's not. She",
+      "current_time": 47.0
+    },
+    {
+      "text": " is playing a",
+      "current_time": 48.0
+    },
+    {
+      "text": " stringed instrument with",
+      "current_time": 49.0
+    },
+    {
+      "text": " a round body.",
+      "current_time": 50.0
+    },
+    {
+      "text": " It looks",
+      "current_time": 51.0
+    },
+    {
+      "text": " like a ukulele",
+      "current_time": 52.0
+    },
+    {
+      "text": " or",
+      "current_time": 53.0
+    },
+    {
+      "text": " similar small",
+      "current_time": 54.0
+    },
+    {
+      "text": " lute.",
+      "current_time": 55.0
+    }
+  ]
+}

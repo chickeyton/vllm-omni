@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he is wearing spectacles.",
+      "start": 57.855,
+      "end": 60.855
+    },
+    {
+      "sentence": ". He may have been drinking alcohol, but his actions don't look intoxicated at all.",
+      "start": 60.855,
+      "end": 68.855
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he is wearing",
+      "current_time": 57.855
+    },
+    {
+      "text": " spectacles.",
+      "current_time": 60.855
+    },
+    {
+      "text": " He may have",
+      "current_time": 61.855
+    },
+    {
+      "text": " been drinking alcohol,",
+      "current_time": 63.855
+    },
+    {
+      "text": " but his",
+      "current_time": 65.855
+    },
+    {
+      "text": " actions don't look",
+      "current_time": 66.855
+    },
+    {
+      "text": " intoxicated at",
+      "current_time": 67.855
+    },
+    {
+      "text": " all.",
+      "current_time": 68.855
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, they are playing an American football game.",
+      "start": 3.0,
+      "end": 5.0
+    },
+    {
+      "sentence": ". You can see the players running on a field with numbers marked on it and they're wearing jerseys that's typical of American football games.",
+      "start": 5.0,
+      "end": 13.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, they",
+      "current_time": 3.0
+    },
+    {
+      "text": " are playing an",
+      "current_time": 4.0
+    },
+    {
+      "text": " American football game.",
+      "current_time": 5.0
+    },
+    {
+      "text": " You can",
+      "current_time": 6.0
+    },
+    {
+      "text": " see the players running on",
+      "current_time": 7.0
+    },
+    {
+      "text": " a field with numbers",
+      "current_time": 8.0
+    },
+    {
+      "text": " marked on",
+      "current_time": 9.0
+    },
+    {
+      "text": " it and they're wearing",
+      "current_time": 10.0
+    },
+    {
+      "text": " jerseys that's",
+      "current_time": 11.0
+    },
+    {
+      "text": " typical of American",
+      "current_time": 12.0
+    },
+    {
+      "text": " football games.",
+      "current_time": 13.0
+    }
+  ]
+}

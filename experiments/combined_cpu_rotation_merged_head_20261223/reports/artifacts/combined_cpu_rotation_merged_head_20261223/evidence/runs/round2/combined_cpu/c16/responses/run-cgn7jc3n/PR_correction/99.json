@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the girl in the frame is wearing a white padded suit.",
+      "start": 42.0,
+      "end": 44.0
+    },
+    {
+      "sentence": ".",
+      "start": 44.0,
+      "end": 44.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the girl",
+      "current_time": 42.0
+    },
+    {
+      "text": " in the frame is wearing a",
+      "current_time": 43.0
+    },
+    {
+      "text": " white padded suit.",
+      "current_time": 44.0
+    }
+  ]
+}

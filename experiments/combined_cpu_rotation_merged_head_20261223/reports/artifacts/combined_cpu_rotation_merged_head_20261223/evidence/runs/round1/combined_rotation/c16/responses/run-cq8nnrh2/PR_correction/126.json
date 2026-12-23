@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, only one is wearing white clothes.",
+      "start": 32.0,
+      "end": 35.0
+    },
+    {
+      "sentence": ". The other is wearing a black leather jacket over a white shirt.",
+      "start": 35.0,
+      "end": 39.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, only",
+      "current_time": 32.0
+    },
+    {
+      "text": " one is wearing",
+      "current_time": 33.0
+    },
+    {
+      "text": " white",
+      "current_time": 34.0
+    },
+    {
+      "text": " clothes.",
+      "current_time": 35.0
+    },
+    {
+      "text": " The other is",
+      "current_time": 36.0
+    },
+    {
+      "text": " wearing a black",
+      "current_time": 37.0
+    },
+    {
+      "text": " leather jacket over",
+      "current_time": 38.0
+    },
+    {
+      "text": " a white shirt.",
+      "current_time": 39.0
+    }
+  ]
+}

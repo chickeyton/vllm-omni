@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, they all wear black hats and vests.",
+      "start": 4.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". It looks like a band playing outdoors.",
+      "start": 7.0,
+      "end": 9.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, they",
+      "current_time": 4.0
+    },
+    {
+      "text": " all wear",
+      "current_time": 5.0
+    },
+    {
+      "text": " black hats and",
+      "current_time": 6.0
+    },
+    {
+      "text": " vests. It",
+      "current_time": 7.0
+    },
+    {
+      "text": " looks like a band playing",
+      "current_time": 8.0
+    },
+    {
+      "text": " outdoors.",
+      "current_time": 9.0
+    }
+  ]
+}

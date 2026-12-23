@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's playing the violin with such passion.",
+      "start": 14.0,
+      "end": 16.0
+    },
+    {
+      "sentence": ". The girl on the right is also focused on her instrument, making it look like a harmonious duet.",
+      "start": 16.0,
+      "end": 22.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's playing",
+      "current_time": 14.0
+    },
+    {
+      "text": " the violin",
+      "current_time": 15.0
+    },
+    {
+      "text": " with such passion.",
+      "current_time": 16.0
+    },
+    {
+      "text": " The girl",
+      "current_time": 17.0
+    },
+    {
+      "text": " on the right is also",
+      "current_time": 18.0
+    },
+    {
+      "text": " focused on her instrument,",
+      "current_time": 19.0
+    },
+    {
+      "text": " making",
+      "current_time": 20.0
+    },
+    {
+      "text": " it look like a",
+      "current_time": 21.0
+    },
+    {
+      "text": " harmonious duet.",
+      "current_time": 22.0
+    }
+  ]
+}

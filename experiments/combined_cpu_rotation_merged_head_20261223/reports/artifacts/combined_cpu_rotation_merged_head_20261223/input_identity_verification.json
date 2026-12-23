@@ -1,0 +1,159 @@
+{
+  "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0",
+  "dataset": "Hothan/Omni-DuplexEval@de63329f76daa5e0c604363ef6a2c383dfba45f6",
+  "mix": "question",
+  "fps": 1,
+  "distinct_input_ids": 120,
+  "seed": 42,
+  "shuffle": false,
+  "declared_id_order_sha256": "9f2c5f0931180123020f9ece5ce0920d716d2814b8086ebd7891ec269977e1f8",
+  "verified_replays": 16,
+  "verified_sessions": 1920,
+  "scope": "Executed command pins and actual session identities; not a byte-for-byte capture of every transmitted media frame.",
+  "replays": [
+    {
+      "path": "runs/round1/combined_baseline/c16/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round1/combined_baseline/c32/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round1/combined_cpu/c16/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round1/combined_cpu/c32/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round1/combined_cpu_rotation/c16/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round1/combined_cpu_rotation/c32/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round1/combined_rotation/c16/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round1/combined_rotation/c32/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round2/combined_baseline/c16/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round2/combined_baseline/c32/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round2/combined_cpu/c16/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round2/combined_cpu/c32/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round2/combined_cpu_rotation/c16/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round2/combined_cpu_rotation/c32/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round2/combined_rotation/c16/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    },
+    {
+      "path": "runs/round2/combined_rotation/c32/metrics.json",
+      "actual_sessions": 120,
+      "distinct_sample_ids": 120,
+      "every_expected_id_once": true,
+      "session_result_order_matches_declared_order": true,
+      "executed_input_pins_match": true,
+      "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0"
+    }
+  ]
+}

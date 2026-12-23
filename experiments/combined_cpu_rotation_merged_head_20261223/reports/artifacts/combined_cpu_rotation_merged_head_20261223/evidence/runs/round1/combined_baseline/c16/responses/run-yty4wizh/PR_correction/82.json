@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it's a very striking color.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". It really stands out against her skin tone and pink top.",
+      "start": 36.0,
+      "end": 40.575
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it's a",
+      "current_time": 35.0
+    },
+    {
+      "text": " very striking color.",
+      "current_time": 36.0
+    },
+    {
+      "text": " It really",
+      "current_time": 37.0
+    },
+    {
+      "text": " stands out against",
+      "current_time": 38.0
+    },
+    {
+      "text": " her skin tone and",
+      "current_time": 39.0
+    },
+    {
+      "text": " pink top.",
+      "current_time": 40.575
+    }
+  ]
+}

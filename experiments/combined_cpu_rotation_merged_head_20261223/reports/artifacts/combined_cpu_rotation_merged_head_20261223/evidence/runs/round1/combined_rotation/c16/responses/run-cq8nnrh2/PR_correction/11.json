@@ -1,0 +1,70 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he is wearing spectacles.",
+      "start": 31.0,
+      "end": 32.0
+    },
+    {
+      "sentence": ". He may have some eye problems.",
+      "start": 32.0,
+      "end": 34.0
+    },
+    {
+      "sentence": "His singing voice sounds so smooth and full of passion.",
+      "start": 35.0,
+      "end": 38.0
+    },
+    {
+      "sentence": ". I think his singing performance will be very good.",
+      "start": 38.0,
+      "end": 41.855
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he is wearing",
+      "current_time": 31.0
+    },
+    {
+      "text": " spectacles.",
+      "current_time": 32.0
+    },
+    {
+      "text": " He may have",
+      "current_time": 33.0
+    },
+    {
+      "text": " some eye problems.",
+      "current_time": 34.0
+    },
+    {
+      "text": " His singing",
+      "current_time": 35.0
+    },
+    {
+      "text": " voice sounds so",
+      "current_time": 36.0
+    },
+    {
+      "text": " smooth and full",
+      "current_time": 37.0
+    },
+    {
+      "text": " of passion. I",
+      "current_time": 38.0
+    },
+    {
+      "text": " think his",
+      "current_time": 39.0
+    },
+    {
+      "text": " singing performance will",
+      "current_time": 40.0
+    },
+    {
+      "text": " be very good.",
+      "current_time": 41.855
+    }
+  ]
+}

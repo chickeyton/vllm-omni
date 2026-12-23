@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 49.0,
+      "end": 49.0
+    },
+    {
+      "sentence": ". It's like a stream of light flowing through your heart quietly.",
+      "start": 49.0,
+      "end": 53.0
+    },
+    {
+      "sentence": "I think it's really good that she can play the violin so well at such a young age.",
+      "start": 66.029,
+      "end": 66.029
+    },
+    {
+      "sentence": ".",
+      "start": 66.029,
+      "end": 66.029
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the music is very beautiful.",
+      "current_time": 49.0
+    },
+    {
+      "text": " It's like a",
+      "current_time": 50.0
+    },
+    {
+      "text": " stream of light flowing",
+      "current_time": 51.0
+    },
+    {
+      "text": " through your heart",
+      "current_time": 52.0
+    },
+    {
+      "text": " quietly.",
+      "current_time": 53.0
+    },
+    {
+      "text": " I think it's really good that she can play the violin so well at such a young age.",
+      "current_time": 66.029
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, one of them has blonde hair.",
+      "start": 32.0,
+      "end": 34.6
+    },
+    {
+      "sentence": ".",
+      "start": 34.6,
+      "end": 34.6
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, one",
+      "current_time": 32.0
+    },
+    {
+      "text": " of them has blonde",
+      "current_time": 33.0
+    },
+    {
+      "text": " hair.",
+      "current_time": 34.6
+    }
+  ]
+}

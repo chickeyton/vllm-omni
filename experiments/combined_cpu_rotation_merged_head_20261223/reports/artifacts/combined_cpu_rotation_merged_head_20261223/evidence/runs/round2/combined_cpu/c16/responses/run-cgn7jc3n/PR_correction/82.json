@@ -1,0 +1,45 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it's really pretty.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". It looks like a wig she bought online.",
+      "start": 36.0,
+      "end": 38.0
+    },
+    {
+      "sentence": "She's styling the bangs right now and putting some makeup on her forehead.",
+      "start": 38.0,
+      "end": 40.575
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it's",
+      "current_time": 35.0
+    },
+    {
+      "text": " really pretty. It looks",
+      "current_time": 36.0
+    },
+    {
+      "text": " like a wig she",
+      "current_time": 37.0
+    },
+    {
+      "text": " bought online. She's",
+      "current_time": 38.0
+    },
+    {
+      "text": " styling the bangs",
+      "current_time": 39.0
+    },
+    {
+      "text": " right now and putting some makeup on her forehead.",
+      "current_time": 40.575
+    }
+  ]
+}

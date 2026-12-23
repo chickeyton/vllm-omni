@@ -1,0 +1,62 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he is wearing spectacles.",
+      "start": 31.0,
+      "end": 32.0
+    },
+    {
+      "sentence": ". He is playing the guitar and singing enthusiastically.",
+      "start": 32.0,
+      "end": 35.0
+    },
+    {
+      "sentence": "His expressions are full of passion for music.",
+      "start": 36.0,
+      "end": 39.0
+    },
+    {
+      "sentence": ".",
+      "start": 39.0,
+      "end": 39.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he is wearing",
+      "current_time": 31.0
+    },
+    {
+      "text": " spectacles.",
+      "current_time": 32.0
+    },
+    {
+      "text": " He is playing",
+      "current_time": 33.0
+    },
+    {
+      "text": " the guitar and singing",
+      "current_time": 34.0
+    },
+    {
+      "text": " enthusiastically.",
+      "current_time": 35.0
+    },
+    {
+      "text": " His",
+      "current_time": 36.0
+    },
+    {
+      "text": " expressions are",
+      "current_time": 37.0
+    },
+    {
+      "text": " full of passion",
+      "current_time": 38.0
+    },
+    {
+      "text": " for music.",
+      "current_time": 39.0
+    }
+  ]
+}

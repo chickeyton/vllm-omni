@@ -1,0 +1,32 @@
+{
+  "head": "33ace9941c898adce516abc0b04be4b150d2bee0",
+  "status": "Known hosted CI failures remain; not all CI is green",
+  "amd": {
+    "build": "https://buildkite.com/vllm/vllm-omni-amd-ci/builds/19515",
+    "job": "01a29db9-189c-4595-8155-e3ca7e9db950",
+    "log": "https://buildkite.com/organizations/vllm/pipelines/vllm-omni-amd-ci/builds/19515/jobs/01a29db9-189c-4595-8155-e3ca7e9db950/download.txt",
+    "test": "tests/e2e/online_serving/test_duplex_client_live.py::test_duplex_client_live_session[three-stage-single-gpu]",
+    "observed": "unknown_session error in a native live-client scenario covering audio, forced reconnect, heartbeat and close; protocol smoke passed",
+    "cause": "Unverified; no matched AMD reproduction or fix claimed",
+    "rotation_and_cpu_options": "The test uses the default MiniCPM profile; both new options default off",
+    "coverage_limit": "The L20X performance gates are not this AMD reconnect/close test"
+  },
+  "intel": {
+    "build": "https://buildkite.com/vllm/vllm-omni-intel-ci/builds/15305",
+    "one_card": {
+      "job": "01a29db8-fe78-4ac9-b222-c175d6bbb802",
+      "log": "https://buildkite.com/organizations/vllm/pipelines/vllm-omni-intel-ci/builds/15305/jobs/01a29db8-fe78-4ac9-b222-c175d6bbb802/download.txt",
+      "observed": "ENOSPC while building the image and downloading the Gradio wheel; tests did not execute"
+    },
+    "two_cards": {
+      "job": "01a29db8-fe7d-4d11-b68b-b4f9ef2fa36c",
+      "source": "https://buildkite.com/vllm/vllm-omni-intel-ci/builds/15305/list?jid=01a29db8-fe7d-4d11-b68b-b4f9ef2fa36c&tab=output",
+      "observed": "ENOSPC during git checkout; six clone attempts failed before tests"
+    },
+    "action": "CI runner disk maintenance/retry requires infrastructure owner; no source workaround or successful retest claimed"
+  },
+  "downloaded_public_logs_sha256": {
+    "amd_log.txt": "6fa4e02a368d835615ed3702b84c232fb2220e52a7e4588918735436fdd0d6af",
+    "intel1_log.txt": "d86b0ac0894b58efc9a91cafe71dd869fa087e34875b68bdb83fe7cf25ac8faf"
+  }
+}

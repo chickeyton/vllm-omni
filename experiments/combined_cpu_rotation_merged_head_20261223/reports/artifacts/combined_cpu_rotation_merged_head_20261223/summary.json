@@ -1,0 +1,2142 @@
+{
+  "api": "native /v1/realtime?duplex=1 (alias /v1/duplex)",
+  "scope": "complete MiniCPM-o4.5 pipeline; combined CPU and rotation controls, encoder staging off",
+  "serving_gpu_budget": 1,
+  "comparisons": [
+    {
+      "name": "CPU preprocessing, rotation off",
+      "control": "combined_baseline",
+      "candidate": "combined_cpu",
+      "concurrency": 16,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 384.7798291666667,
+          "p99": 748.03865
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9189294041666667,
+          "p99": 1.4117537599999985
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.6996891625,
+          "p99": 2.1445621899999994
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 22896.8438,
+          "p99": 50313.826
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 690.7230343818665,
+        "paced_session_rps": 0.3474619899056616,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1091.6,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_baseline/c16/metrics.json",
+            "rps": 0.34715144136011405,
+            "append_first_audio_ms": 396.892,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_baseline/c16/metrics.json",
+            "rps": 0.34777309455864125,
+            "append_first_audio_ms": 372.668,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8416666666666667,
+          "per_run_means": [
+            0.8333333333333334,
+            0.85
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 376.0838416666667,
+          "p99": 730.4967499999999
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.8862507333333334,
+          "p99": 1.2166192099999995
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.6427802583333333,
+          "p99": 1.930492759999999
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 22897.228270833333,
+          "p99": 50345.17443
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 693.6742557696998,
+        "paced_session_rps": 0.3459837207504499,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1099.48,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_cpu/c16/metrics.json",
+            "rps": 0.34755341614095403,
+            "append_first_audio_ms": 359.214,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_cpu/c16/metrics.json",
+            "rps": 0.3444281404015319,
+            "append_first_audio_ms": 392.953,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8375,
+          "per_run_means": [
+            0.8416666666666667,
+            0.8333333333333334
+          ]
+        }
+      },
+      "rps_change_pct": -0.4254477318837102,
+      "append_first_audio_change_pct": -2.2599904778878965,
+      "stream_first_audio_change_pct": 0.0016791433644414155,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 240,
+          "mean": 0.6996891625,
+          "p99": 2.1445621899999994
+        },
+        "on": {
+          "samples": 240,
+          "mean": 0.6427802583333333,
+          "p99": 1.930492759999999
+        },
+        "change_pct": -8.133455142184898,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -8.133455142184898
+    },
+    {
+      "name": "CPU preprocessing, rotation off",
+      "control": "combined_baseline",
+      "candidate": "combined_cpu",
+      "concurrency": 32,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 546.269075,
+          "p99": 980.2766
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9997011208333333,
+          "p99": 2.1539608799999983
+        },
+        "busy_rtf": {
+          "samples": 211,
+          "mean": 1.8525769052132701,
+          "p99": 7.758027900000011
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 29436.9779125,
+          "p99": 80261.17929999995
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 459.8926031552255,
+        "paced_session_rps": 0.5218609700469434,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1086.04,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_baseline/c32/metrics.json",
+            "rps": 0.5834742675584158,
+            "append_first_audio_ms": 529.723,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_baseline/c32/metrics.json",
+            "rps": 0.4720172326255836,
+            "append_first_audio_ms": 562.815,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8333333333333334,
+          "per_run_means": [
+            0.8333333333333334,
+            0.8333333333333334
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 509.294775,
+          "p99": 962.2785799999998
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9165421625,
+          "p99": 1.3539388599999997
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 1.5460299166666667,
+          "p99": 5.528673309999997
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23204.769195833334,
+          "p99": 50429.78427
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 417.86006024107337,
+        "paced_session_rps": 0.5743549643426996,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1110.28,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_cpu/c32/metrics.json",
+            "rps": 0.5883974726151217,
+            "append_first_audio_ms": 524.805,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_cpu/c32/metrics.json",
+            "rps": 0.5609671006650487,
+            "append_first_audio_ms": 493.784,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8416666666666667,
+          "per_run_means": [
+            0.8416666666666667,
+            0.8416666666666667
+          ]
+        }
+      },
+      "rps_change_pct": 10.058999869454532,
+      "append_first_audio_change_pct": -6.768514216185495,
+      "stream_first_audio_change_pct": -21.171360508512816,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 211,
+          "mean": 1.8525769052132701,
+          "p99": 7.758027900000011
+        },
+        "on": {
+          "samples": 211,
+          "mean": 1.526051440758294,
+          "p99": 4.226039800000001
+        },
+        "change_pct": -17.625474199538637,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 91,
+            "off_unavailable": [
+              [
+                "0",
+                0
+              ],
+              [
+                "2",
+                0
+              ],
+              [
+                "3",
+                0
+              ],
+              [
+                "4",
+                0
+              ],
+              [
+                "7",
+                0
+              ],
+              [
+                "8",
+                0
+              ],
+              [
+                "10",
+                0
+              ],
+              [
+                "11",
+                0
+              ],
+              [
+                "12",
+                0
+              ],
+              [
+                "13",
+                0
+              ],
+              [
+                "14",
+                0
+              ],
+              [
+                "15",
+                0
+              ],
+              [
+                "16",
+                0
+              ],
+              [
+                "17",
+                0
+              ],
+              [
+                "18",
+                0
+              ],
+              [
+                "20",
+                0
+              ],
+              [
+                "21",
+                0
+              ],
+              [
+                "22",
+                0
+              ],
+              [
+                "23",
+                0
+              ],
+              [
+                "24",
+                0
+              ],
+              [
+                "25",
+                0
+              ],
+              [
+                "26",
+                0
+              ],
+              [
+                "27",
+                0
+              ],
+              [
+                "28",
+                0
+              ],
+              [
+                "29",
+                0
+              ],
+              [
+                "32",
+                0
+              ],
+              [
+                "33",
+                0
+              ],
+              [
+                "34",
+                0
+              ],
+              [
+                "35",
+                0
+              ]
+            ],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -16.547058731217067
+    },
+    {
+      "name": "CPU preprocessing, rotation on",
+      "control": "combined_rotation",
+      "candidate": "combined_cpu_rotation",
+      "concurrency": 16,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 394.56952083333334,
+          "p99": 729.4923199999995
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.8995745583333333,
+          "p99": 1.3215655499999999
+        },
+        "busy_rtf": {
+          "samples": 233,
+          "mean": 0.6117470858369098,
+          "p99": 1.9622084400000004
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 25032.586733333334,
+          "p99": 87915.99929999998
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 738.3107796646655,
+        "paced_session_rps": 0.3250663631228654,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1068.48,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_rotation/c16/metrics.json",
+            "rps": 0.3480024531577991,
+            "append_first_audio_ms": 394.138,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_rotation/c16/metrics.json",
+            "rps": 0.30496666868900707,
+            "append_first_audio_ms": 395.001,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8458333333333333,
+          "per_run_means": [
+            0.8583333333333333,
+            0.8333333333333334
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 383.9511416666667,
+          "p99": 714.8703299999993
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9095197625,
+          "p99": 1.6171216599999985
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.5554508375,
+          "p99": 1.7375774999999938
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23001.051737499998,
+          "p99": 50433.35418
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 692.9622910246253,
+        "paced_session_rps": 0.34633919205781327,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1127.12,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_cpu_rotation/c16/metrics.json",
+            "rps": 0.3446333118976111,
+            "append_first_audio_ms": 404.388,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_cpu_rotation/c16/metrics.json",
+            "rps": 0.34806204389687023,
+            "append_first_audio_ms": 363.514,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.85,
+          "per_run_means": [
+            0.85,
+            0.85
+          ]
+        }
+      },
+      "rps_change_pct": 6.5441495485976775,
+      "append_first_audio_change_pct": -2.6911301066135485,
+      "stream_first_audio_change_pct": -8.115561597668009,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 233,
+          "mean": 0.6117470858369098,
+          "p99": 1.9622084400000004
+        },
+        "on": {
+          "samples": 233,
+          "mean": 0.5551745278969957,
+          "p99": 1.7667640000000029
+        },
+        "change_pct": -9.247703707900657,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 113,
+            "off_unavailable": [
+              [
+                "11",
+                0
+              ],
+              [
+                "12",
+                0
+              ],
+              [
+                "14",
+                0
+              ],
+              [
+                "16",
+                0
+              ],
+              [
+                "17",
+                0
+              ],
+              [
+                "18",
+                0
+              ],
+              [
+                "20",
+                0
+              ]
+            ],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -9.202536414193608
+    },
+    {
+      "name": "CPU preprocessing, rotation on",
+      "control": "combined_rotation",
+      "candidate": "combined_cpu_rotation",
+      "concurrency": 32,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 239,
+          "mean": 565.778129707113,
+          "p99": 980.8331000000001
+        },
+        "client_rtf": {
+          "samples": 239,
+          "mean": 0.9600187154811716,
+          "p99": 2.8886028600000024
+        },
+        "busy_rtf": {
+          "samples": 239,
+          "mean": 1.1961768326359832,
+          "p99": 3.6270223400000003
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 239,
+          "mean": 23225.527962343098,
+          "p99": 50609.78968
+        },
+        "sessions": 240,
+        "request_rows": 239,
+        "timed_seconds": 414.94946126267314,
+        "paced_session_rps": 0.5783836886296718,
+        "sessions_with_audio": 239,
+        "output_audio_coverage_sessions": 239,
+        "output_audio_seconds": null,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_rotation/c32/metrics.json",
+            "rps": 0.5725791741926359,
+            "append_first_audio_ms": 553.841,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_rotation/c32/metrics.json",
+            "rps": 0.5843070947188654,
+            "append_first_audio_ms": 577.615,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8541666666666666,
+          "per_run_means": [
+            0.85,
+            0.8583333333333333
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 516.9355416666667,
+          "p99": 946.0332699999998
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9005420625,
+          "p99": 1.2907231699999986
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.9629019583333334,
+          "p99": 2.8181547499999997
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23127.044995833334,
+          "p99": 50415.06009
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 411.7393672131002,
+        "paced_session_rps": 0.582893012209312,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1111.16,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_cpu_rotation/c32/metrics.json",
+            "rps": 0.5896484083183309,
+            "append_first_audio_ms": 536.713,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_cpu_rotation/c32/metrics.json",
+            "rps": 0.5762906512628825,
+            "append_first_audio_ms": 497.158,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8583333333333334,
+          "per_run_means": [
+            0.8333333333333334,
+            0.8833333333333333
+          ]
+        }
+      },
+      "rps_change_pct": 0.779642245846146,
+      "append_first_audio_change_pct": -8.632816554031642,
+      "stream_first_audio_change_pct": -0.4240289679073861,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 239,
+          "mean": 1.1961768326359832,
+          "p99": 3.6270223400000003
+        },
+        "on": {
+          "samples": 239,
+          "mean": 0.9618463640167364,
+          "p99": 2.8183665
+        },
+        "change_pct": -19.589952106233234,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 119,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -19.501704759536942
+    },
+    {
+      "name": "Rotation, CPU preprocessing off",
+      "control": "combined_baseline",
+      "candidate": "combined_rotation",
+      "concurrency": 16,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 384.7798291666667,
+          "p99": 748.03865
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9189294041666667,
+          "p99": 1.4117537599999985
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.6996891625,
+          "p99": 2.1445621899999994
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 22896.8438,
+          "p99": 50313.826
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 690.7230343818665,
+        "paced_session_rps": 0.3474619899056616,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1091.6,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_baseline/c16/metrics.json",
+            "rps": 0.34715144136011405,
+            "append_first_audio_ms": 396.892,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_baseline/c16/metrics.json",
+            "rps": 0.34777309455864125,
+            "append_first_audio_ms": 372.668,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8416666666666667,
+          "per_run_means": [
+            0.8333333333333334,
+            0.85
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 394.56952083333334,
+          "p99": 729.4923199999995
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.8995745583333333,
+          "p99": 1.3215655499999999
+        },
+        "busy_rtf": {
+          "samples": 233,
+          "mean": 0.6117470858369098,
+          "p99": 1.9622084400000004
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 25032.586733333334,
+          "p99": 87915.99929999998
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 738.3107796646655,
+        "paced_session_rps": 0.3250663631228654,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1068.48,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_rotation/c16/metrics.json",
+            "rps": 0.3480024531577991,
+            "append_first_audio_ms": 394.138,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_rotation/c16/metrics.json",
+            "rps": 0.30496666868900707,
+            "append_first_audio_ms": 395.001,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8458333333333333,
+          "per_run_means": [
+            0.8583333333333333,
+            0.8333333333333334
+          ]
+        }
+      },
+      "rps_change_pct": -6.445489703456985,
+      "append_first_audio_change_pct": 2.5442320320866685,
+      "stream_first_audio_change_pct": 9.327673944883763,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 233,
+          "mean": 0.6795481072961373,
+          "p99": 2.1029323200000007
+        },
+        "on": {
+          "samples": 233,
+          "mean": 0.6117470858369098,
+          "p99": 1.9622084400000004
+        },
+        "change_pct": -9.977368891365446,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 113,
+            "off_unavailable": [],
+            "on_unavailable": [
+              [
+                "11",
+                0
+              ],
+              [
+                "12",
+                0
+              ],
+              [
+                "14",
+                0
+              ],
+              [
+                "16",
+                0
+              ],
+              [
+                "17",
+                0
+              ],
+              [
+                "18",
+                0
+              ],
+              [
+                "20",
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -12.568735000678277
+    },
+    {
+      "name": "Rotation, CPU preprocessing off",
+      "control": "combined_baseline",
+      "candidate": "combined_rotation",
+      "concurrency": 32,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 546.269075,
+          "p99": 980.2766
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9997011208333333,
+          "p99": 2.1539608799999983
+        },
+        "busy_rtf": {
+          "samples": 211,
+          "mean": 1.8525769052132701,
+          "p99": 7.758027900000011
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 29436.9779125,
+          "p99": 80261.17929999995
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 459.8926031552255,
+        "paced_session_rps": 0.5218609700469434,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1086.04,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_baseline/c32/metrics.json",
+            "rps": 0.5834742675584158,
+            "append_first_audio_ms": 529.723,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_baseline/c32/metrics.json",
+            "rps": 0.4720172326255836,
+            "append_first_audio_ms": 562.815,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8333333333333334,
+          "per_run_means": [
+            0.8333333333333334,
+            0.8333333333333334
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 239,
+          "mean": 565.778129707113,
+          "p99": 980.8331000000001
+        },
+        "client_rtf": {
+          "samples": 239,
+          "mean": 0.9600187154811716,
+          "p99": 2.8886028600000024
+        },
+        "busy_rtf": {
+          "samples": 239,
+          "mean": 1.1961768326359832,
+          "p99": 3.6270223400000003
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 239,
+          "mean": 23225.527962343098,
+          "p99": 50609.78968
+        },
+        "sessions": 240,
+        "request_rows": 239,
+        "timed_seconds": 414.94946126267314,
+        "paced_session_rps": 0.5783836886296718,
+        "sessions_with_audio": 239,
+        "output_audio_coverage_sessions": 239,
+        "output_audio_seconds": null,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_rotation/c32/metrics.json",
+            "rps": 0.5725791741926359,
+            "append_first_audio_ms": 553.841,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_rotation/c32/metrics.json",
+            "rps": 0.5843070947188654,
+            "append_first_audio_ms": 577.615,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8541666666666666,
+          "per_run_means": [
+            0.85,
+            0.8583333333333333
+          ]
+        }
+      },
+      "rps_change_pct": 10.830991744342167,
+      "append_first_audio_change_pct": 3.5713269522190894,
+      "stream_first_audio_change_pct": -21.10084115502664,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 210,
+          "mean": 1.846676776190476,
+          "p99": 7.7768963099999935
+        },
+        "on": {
+          "samples": 210,
+          "mean": 1.2220768333333334,
+          "p99": 3.64841187
+        },
+        "change_pct": -33.822916436174324,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 119,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 91,
+            "off_unavailable": [
+              [
+                "0",
+                0
+              ],
+              [
+                "2",
+                0
+              ],
+              [
+                "3",
+                0
+              ],
+              [
+                "4",
+                0
+              ],
+              [
+                "7",
+                0
+              ],
+              [
+                "8",
+                0
+              ],
+              [
+                "10",
+                0
+              ],
+              [
+                "11",
+                0
+              ],
+              [
+                "12",
+                0
+              ],
+              [
+                "13",
+                0
+              ],
+              [
+                "14",
+                0
+              ],
+              [
+                "15",
+                0
+              ],
+              [
+                "16",
+                0
+              ],
+              [
+                "17",
+                0
+              ],
+              [
+                "18",
+                0
+              ],
+              [
+                "20",
+                0
+              ],
+              [
+                "21",
+                0
+              ],
+              [
+                "22",
+                0
+              ],
+              [
+                "23",
+                0
+              ],
+              [
+                "24",
+                0
+              ],
+              [
+                "25",
+                0
+              ],
+              [
+                "26",
+                0
+              ],
+              [
+                "27",
+                0
+              ],
+              [
+                "28",
+                0
+              ],
+              [
+                "29",
+                0
+              ],
+              [
+                "32",
+                0
+              ],
+              [
+                "33",
+                0
+              ],
+              [
+                "34",
+                0
+              ],
+              [
+                "35",
+                0
+              ]
+            ],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -35.43173137536883
+    },
+    {
+      "name": "Rotation, CPU preprocessing on",
+      "control": "combined_cpu",
+      "candidate": "combined_cpu_rotation",
+      "concurrency": 16,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 376.0838416666667,
+          "p99": 730.4967499999999
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.8862507333333334,
+          "p99": 1.2166192099999995
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.6427802583333333,
+          "p99": 1.930492759999999
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 22897.228270833333,
+          "p99": 50345.17443
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 693.6742557696998,
+        "paced_session_rps": 0.3459837207504499,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1099.48,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_cpu/c16/metrics.json",
+            "rps": 0.34755341614095403,
+            "append_first_audio_ms": 359.214,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_cpu/c16/metrics.json",
+            "rps": 0.3444281404015319,
+            "append_first_audio_ms": 392.953,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8375,
+          "per_run_means": [
+            0.8416666666666667,
+            0.8333333333333334
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 383.9511416666667,
+          "p99": 714.8703299999993
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9095197625,
+          "p99": 1.6171216599999985
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.5554508375,
+          "p99": 1.7375774999999938
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23001.051737499998,
+          "p99": 50433.35418
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 692.9622910246253,
+        "paced_session_rps": 0.34633919205781327,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1127.12,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_cpu_rotation/c16/metrics.json",
+            "rps": 0.3446333118976111,
+            "append_first_audio_ms": 404.388,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_cpu_rotation/c16/metrics.json",
+            "rps": 0.34806204389687023,
+            "append_first_audio_ms": 363.514,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.85,
+          "per_run_means": [
+            0.85,
+            0.85
+          ]
+        }
+      },
+      "rps_change_pct": 0.10274220607615625,
+      "append_first_audio_change_pct": 2.0919005626870213,
+      "stream_first_audio_change_pct": 0.4534324654434929,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 240,
+          "mean": 0.6427802583333333,
+          "p99": 1.930492759999999
+        },
+        "on": {
+          "samples": 240,
+          "mean": 0.5554508375,
+          "p99": 1.7375774999999938
+        },
+        "change_pct": -13.586201458608882,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -13.586201458608882
+    },
+    {
+      "name": "Rotation, CPU preprocessing on",
+      "control": "combined_cpu",
+      "candidate": "combined_cpu_rotation",
+      "concurrency": 32,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 509.294775,
+          "p99": 962.2785799999998
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9165421625,
+          "p99": 1.3539388599999997
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 1.5460299166666667,
+          "p99": 5.528673309999997
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23204.769195833334,
+          "p99": 50429.78427
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 417.86006024107337,
+        "paced_session_rps": 0.5743549643426996,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1110.28,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_cpu/c32/metrics.json",
+            "rps": 0.5883974726151217,
+            "append_first_audio_ms": 524.805,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_cpu/c32/metrics.json",
+            "rps": 0.5609671006650487,
+            "append_first_audio_ms": 493.784,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8416666666666667,
+          "per_run_means": [
+            0.8416666666666667,
+            0.8416666666666667
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 516.9355416666667,
+          "p99": 946.0332699999998
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9005420625,
+          "p99": 1.2907231699999986
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.9629019583333334,
+          "p99": 2.8181547499999997
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23127.044995833334,
+          "p99": 50415.06009
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 411.7393672131002,
+        "paced_session_rps": 0.582893012209312,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1111.16,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_cpu_rotation/c32/metrics.json",
+            "rps": 0.5896484083183309,
+            "append_first_audio_ms": 536.713,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_cpu_rotation/c32/metrics.json",
+            "rps": 0.5762906512628825,
+            "append_first_audio_ms": 497.158,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8583333333333334,
+          "per_run_means": [
+            0.8333333333333334,
+            0.8833333333333333
+          ]
+        }
+      },
+      "rps_change_pct": 1.4865454982849302,
+      "append_first_audio_change_pct": 1.5002640988544869,
+      "stream_first_audio_change_pct": -0.3349492483379568,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 240,
+          "mean": 1.5460299166666667,
+          "p99": 5.528673309999997
+        },
+        "on": {
+          "samples": 240,
+          "mean": 0.9629019583333334,
+          "p99": 2.8181547499999997
+        },
+        "change_pct": -37.71776678103307,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -37.71776678103307
+    },
+    {
+      "name": "CPU + rotation versus baseline",
+      "control": "combined_baseline",
+      "candidate": "combined_cpu_rotation",
+      "concurrency": 16,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 384.7798291666667,
+          "p99": 748.03865
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9189294041666667,
+          "p99": 1.4117537599999985
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.6996891625,
+          "p99": 2.1445621899999994
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 22896.8438,
+          "p99": 50313.826
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 690.7230343818665,
+        "paced_session_rps": 0.3474619899056616,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1091.6,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_baseline/c16/metrics.json",
+            "rps": 0.34715144136011405,
+            "append_first_audio_ms": 396.892,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_baseline/c16/metrics.json",
+            "rps": 0.34777309455864125,
+            "append_first_audio_ms": 372.668,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8416666666666667,
+          "per_run_means": [
+            0.8333333333333334,
+            0.85
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 383.9511416666667,
+          "p99": 714.8703299999993
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9095197625,
+          "p99": 1.6171216599999985
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.5554508375,
+          "p99": 1.7375774999999938
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23001.051737499998,
+          "p99": 50433.35418
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 692.9622910246253,
+        "paced_session_rps": 0.34633919205781327,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1127.12,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_cpu_rotation/c16/metrics.json",
+            "rps": 0.3446333118976111,
+            "append_first_audio_ms": 404.388,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_cpu_rotation/c16/metrics.json",
+            "rps": 0.34806204389687023,
+            "append_first_audio_ms": 363.514,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.85,
+          "per_run_means": [
+            0.85,
+            0.85
+          ]
+        }
+      },
+      "rps_change_pct": -0.3231426401930082,
+      "append_first_audio_change_pct": -0.2153666687244815,
+      "stream_first_audio_change_pct": 0.45511922258909543,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 240,
+          "mean": 0.6996891625,
+          "p99": 2.1445621899999994
+        },
+        "on": {
+          "samples": 240,
+          "mean": 0.5554508375,
+          "p99": 1.7375774999999938
+        },
+        "change_pct": -20.61462899963096,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -20.61462899963096
+    },
+    {
+      "name": "CPU + rotation versus baseline",
+      "control": "combined_baseline",
+      "candidate": "combined_cpu_rotation",
+      "concurrency": 32,
+      "rounds": [
+        1,
+        2
+      ],
+      "both_start_orders": true,
+      "off": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 546.269075,
+          "p99": 980.2766
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9997011208333333,
+          "p99": 2.1539608799999983
+        },
+        "busy_rtf": {
+          "samples": 211,
+          "mean": 1.8525769052132701,
+          "p99": 7.758027900000011
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 29436.9779125,
+          "p99": 80261.17929999995
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 459.8926031552255,
+        "paced_session_rps": 0.5218609700469434,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1086.04,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_baseline/c32/metrics.json",
+            "rps": 0.5834742675584158,
+            "append_first_audio_ms": 529.723,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_baseline/c32/metrics.json",
+            "rps": 0.4720172326255836,
+            "append_first_audio_ms": 562.815,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8333333333333334,
+          "per_run_means": [
+            0.8333333333333334,
+            0.8333333333333334
+          ]
+        }
+      },
+      "on": {
+        "append_first_audio_ms": {
+          "samples": 240,
+          "mean": 516.9355416666667,
+          "p99": 946.0332699999998
+        },
+        "client_rtf": {
+          "samples": 240,
+          "mean": 0.9005420625,
+          "p99": 1.2907231699999986
+        },
+        "busy_rtf": {
+          "samples": 240,
+          "mean": 0.9629019583333334,
+          "p99": 2.8181547499999997
+        },
+        "stream_start_first_audio_ms": {
+          "samples": 240,
+          "mean": 23127.044995833334,
+          "p99": 50415.06009
+        },
+        "sessions": 240,
+        "request_rows": 240,
+        "timed_seconds": 411.7393672131002,
+        "paced_session_rps": 0.582893012209312,
+        "sessions_with_audio": 240,
+        "output_audio_coverage_sessions": 240,
+        "output_audio_seconds": 1111.16,
+        "stats_counter_coverage_sessions": 240,
+        "dropped_stats_turns": 0,
+        "dropped_stats_spans": 0,
+        "runs": [
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_cpu_rotation/c32/metrics.json",
+            "rps": 0.5896484083183309,
+            "append_first_audio_ms": 536.713,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          },
+          {
+            "path": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_cpu_rotation/c32/metrics.json",
+            "rps": 0.5762906512628825,
+            "append_first_audio_ms": 497.158,
+            "preemptions": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "later_process_failed": false
+          }
+        ],
+        "quality": {
+          "status": "complete",
+          "samples": 240,
+          "mean_all_success": 0.8583333333333334,
+          "per_run_means": [
+            0.8333333333333334,
+            0.8833333333333333
+          ]
+        }
+      },
+      "rps_change_pct": 11.69507697747132,
+      "append_first_audio_change_pct": -5.369795706142311,
+      "stream_first_audio_change_pct": -21.43539644396458,
+      "paired_busy_rtf": {
+        "off": {
+          "samples": 211,
+          "mean": 1.8525769052132701,
+          "p99": 7.758027900000011
+        },
+        "on": {
+          "samples": 211,
+          "mean": 0.978650028436019,
+          "p99": 2.7971309000000004
+        },
+        "change_pct": -47.17358152948818,
+        "coverage": [
+          {
+            "matched_run_index": 1,
+            "paired_responses": 120,
+            "off_unavailable": [],
+            "on_unavailable": []
+          },
+          {
+            "matched_run_index": 2,
+            "paired_responses": 91,
+            "off_unavailable": [
+              [
+                "0",
+                0
+              ],
+              [
+                "2",
+                0
+              ],
+              [
+                "3",
+                0
+              ],
+              [
+                "4",
+                0
+              ],
+              [
+                "7",
+                0
+              ],
+              [
+                "8",
+                0
+              ],
+              [
+                "10",
+                0
+              ],
+              [
+                "11",
+                0
+              ],
+              [
+                "12",
+                0
+              ],
+              [
+                "13",
+                0
+              ],
+              [
+                "14",
+                0
+              ],
+              [
+                "15",
+                0
+              ],
+              [
+                "16",
+                0
+              ],
+              [
+                "17",
+                0
+              ],
+              [
+                "18",
+                0
+              ],
+              [
+                "20",
+                0
+              ],
+              [
+                "21",
+                0
+              ],
+              [
+                "22",
+                0
+              ],
+              [
+                "23",
+                0
+              ],
+              [
+                "24",
+                0
+              ],
+              [
+                "25",
+                0
+              ],
+              [
+                "26",
+                0
+              ],
+              [
+                "27",
+                0
+              ],
+              [
+                "28",
+                0
+              ],
+              [
+                "29",
+                0
+              ],
+              [
+                "32",
+                0
+              ],
+              [
+                "33",
+                0
+              ],
+              [
+                "34",
+                0
+              ],
+              [
+                "35",
+                0
+              ]
+            ],
+            "on_unavailable": []
+          }
+        ]
+      },
+      "busy_rtf_change_pct": -48.02364449088912
+    }
+  ],
+  "case_status": {
+    "round1/combined_cpu_rotation": {
+      "accepted": true
+    },
+    "round1/combined_cpu": {
+      "accepted": true
+    },
+    "round1/combined_rotation": {
+      "accepted": true
+    },
+    "round1/combined_baseline": {
+      "accepted": true
+    },
+    "round2/combined_baseline": {
+      "accepted": true
+    },
+    "round2/combined_rotation": {
+      "accepted": true
+    },
+    "round2/combined_cpu": {
+      "accepted": true
+    },
+    "round2/combined_cpu_rotation": {
+      "accepted": true
+    }
+  },
+  "quality_evaluation": "PR correction judging complete for plotted comparisons; waveform WER not evaluated",
+  "point_exclusions": {},
+  "eligible_points": [
+    "round1/combined_cpu_rotation/c16",
+    "round1/combined_cpu_rotation/c32",
+    "round1/combined_cpu/c16",
+    "round1/combined_cpu/c32",
+    "round1/combined_rotation/c16",
+    "round1/combined_rotation/c32",
+    "round1/combined_baseline/c16",
+    "round1/combined_baseline/c32",
+    "round2/combined_baseline/c16",
+    "round2/combined_baseline/c32",
+    "round2/combined_rotation/c16",
+    "round2/combined_rotation/c32",
+    "round2/combined_cpu/c16",
+    "round2/combined_cpu/c32",
+    "round2/combined_cpu_rotation/c16",
+    "round2/combined_cpu_rotation/c32"
+  ]
+}

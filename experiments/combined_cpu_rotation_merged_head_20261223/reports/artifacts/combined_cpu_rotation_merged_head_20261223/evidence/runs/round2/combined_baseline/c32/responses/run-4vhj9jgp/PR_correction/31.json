@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's wearing a blue short-sleeved shirt.",
+      "start": 60.0,
+      "end": 65.107
+    },
+    {
+      "sentence": ".",
+      "start": 65.107,
+      "end": 65.107
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's",
+      "current_time": 60.0
+    },
+    {
+      "text": " wearing a blue",
+      "current_time": 62.107
+    },
+    {
+      "text": " short-sleeved shirt.",
+      "current_time": 65.107
+    }
+  ]
+}

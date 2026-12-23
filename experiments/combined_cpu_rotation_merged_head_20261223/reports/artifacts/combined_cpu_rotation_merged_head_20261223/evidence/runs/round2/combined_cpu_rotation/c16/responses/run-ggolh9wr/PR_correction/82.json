@@ -1,0 +1,58 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it's really pretty.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". It looks like a wig she bought online.",
+      "start": 36.0,
+      "end": 38.0
+    },
+    {
+      "sentence": "She's wearing a pink top too.",
+      "start": 38.0,
+      "end": 40.575
+    },
+    {
+      "sentence": "And look at those earrings, they're so cool.",
+      "start": 40.575,
+      "end": 42.575
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it's really",
+      "current_time": 35.0
+    },
+    {
+      "text": " pretty. It looks",
+      "current_time": 36.0
+    },
+    {
+      "text": " like a wig she",
+      "current_time": 37.0
+    },
+    {
+      "text": " bought online. She's",
+      "current_time": 38.0
+    },
+    {
+      "text": " wearing a pink",
+      "current_time": 39.0
+    },
+    {
+      "text": " top too. And look at those",
+      "current_time": 40.575
+    },
+    {
+      "text": " earrings, they're",
+      "current_time": 41.575
+    },
+    {
+      "text": " so cool.",
+      "current_time": 42.575
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's actually wearing a blue dress.",
+      "start": 72.417,
+      "end": 76.417
+    },
+    {
+      "sentence": ". Her posture is really neat and she plays the violin with great focus.",
+      "start": 76.417,
+      "end": 86.417
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's actually",
+      "current_time": 72.417
+    },
+    {
+      "text": " wearing a",
+      "current_time": 74.417
+    },
+    {
+      "text": " blue dress. Her",
+      "current_time": 76.417
+    },
+    {
+      "text": " posture is",
+      "current_time": 78.417
+    },
+    {
+      "text": " really neat and",
+      "current_time": 80.417
+    },
+    {
+      "text": " she plays the",
+      "current_time": 82.417
+    },
+    {
+      "text": " violin with",
+      "current_time": 85.417
+    },
+    {
+      "text": " great focus.",
+      "current_time": 86.417
+    }
+  ]
+}

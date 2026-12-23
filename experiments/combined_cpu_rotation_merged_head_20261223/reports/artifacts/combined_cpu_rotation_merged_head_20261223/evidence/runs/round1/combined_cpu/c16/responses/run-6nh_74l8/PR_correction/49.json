@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is talking in front of the camera.",
+      "start": 18.0,
+      "end": 20.0
+    },
+    {
+      "sentence": ". And her clothes do have three sevens printed on them.",
+      "start": 20.0,
+      "end": 23.804
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 18.0
+    },
+    {
+      "text": " is talking in front",
+      "current_time": 19.0
+    },
+    {
+      "text": " of the camera. And",
+      "current_time": 20.0
+    },
+    {
+      "text": " her clothes",
+      "current_time": 21.0
+    },
+    {
+      "text": " do have three",
+      "current_time": 22.0
+    },
+    {
+      "text": " sevens printed on them.",
+      "current_time": 23.804
+    }
+  ]
+}

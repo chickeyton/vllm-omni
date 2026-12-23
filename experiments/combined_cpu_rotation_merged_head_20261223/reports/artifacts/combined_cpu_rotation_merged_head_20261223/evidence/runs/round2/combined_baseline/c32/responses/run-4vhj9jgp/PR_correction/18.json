@@ -1,0 +1,24 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's playing a guitar.",
+      "start": 64.137,
+      "end": 65.137
+    },
+    {
+      "sentence": ".",
+      "start": 65.137,
+      "end": 65.137
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's",
+      "current_time": 64.137
+    },
+    {
+      "text": " playing a guitar.",
+      "current_time": 65.137
+    }
+  ]
+}

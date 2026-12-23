@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 1,\n  \"reasoning\": \"The model correctly identified the error in the user instruction and provided the correct information from the reference correction. The subject (the lady), the action (playing), and the object (a flute) were all accurately corrected.\"\n}\n```", "error": null}

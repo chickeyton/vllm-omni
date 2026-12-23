@@ -1,0 +1,24 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she is wearing orange clothes.",
+      "start": 18.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ". I can't see her trousers.",
+      "start": 18.0,
+      "end": 19.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she is wearing orange clothes. I",
+      "current_time": 18.0
+    },
+    {
+      "text": " can't see her trousers.",
+      "current_time": 19.0
+    }
+  ]
+}

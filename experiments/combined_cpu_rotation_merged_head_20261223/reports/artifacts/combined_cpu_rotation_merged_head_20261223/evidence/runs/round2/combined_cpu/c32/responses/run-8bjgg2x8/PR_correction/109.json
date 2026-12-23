@@ -1,0 +1,24 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, he looks really cool in that hoodie.",
+      "start": 38.0,
+      "end": 40.0
+    },
+    {
+      "sentence": ".",
+      "start": 40.0,
+      "end": 40.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, he",
+      "current_time": 38.0
+    },
+    {
+      "text": " looks really cool in that hoodie.",
+      "current_time": 40.0
+    }
+  ]
+}

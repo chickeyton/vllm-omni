@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's playing the pipa.",
+      "start": 13.0,
+      "end": 14.0
+    },
+    {
+      "sentence": ". The lady on the right is tuning her guzheng.",
+      "start": 14.0,
+      "end": 16.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's playing",
+      "current_time": 13.0
+    },
+    {
+      "text": " the pipa.",
+      "current_time": 14.0
+    },
+    {
+      "text": " The lady on the right",
+      "current_time": 15.0
+    },
+    {
+      "text": " is tuning her guzheng.",
+      "current_time": 16.0
+    }
+  ]
+}

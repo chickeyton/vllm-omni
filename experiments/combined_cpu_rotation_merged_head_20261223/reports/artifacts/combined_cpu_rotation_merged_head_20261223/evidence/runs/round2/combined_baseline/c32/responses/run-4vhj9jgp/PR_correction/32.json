@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, it's not.",
+      "start": 72.04,
+      "end": 72.04
+    },
+    {
+      "sentence": ". The bear is wearing a black top hat.",
+      "start": 72.04,
+      "end": 77.04
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, it's not.",
+      "current_time": 72.04
+    },
+    {
+      "text": " The bear is",
+      "current_time": 74.04
+    },
+    {
+      "text": " wearing a black top",
+      "current_time": 76.04
+    },
+    {
+      "text": " hat.",
+      "current_time": 77.04
+    }
+  ]
+}

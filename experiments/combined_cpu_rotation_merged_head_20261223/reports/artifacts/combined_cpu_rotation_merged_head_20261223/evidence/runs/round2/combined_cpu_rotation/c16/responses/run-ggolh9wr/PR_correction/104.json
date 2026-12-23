@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he is playing music outdoors.",
+      "start": 24.0,
+      "end": 25.0
+    },
+    {
+      "sentence": ". The background features a white house and mountains.",
+      "start": 25.0,
+      "end": 27.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he is playing music",
+      "current_time": 24.0
+    },
+    {
+      "text": " outdoors. The",
+      "current_time": 25.0
+    },
+    {
+      "text": " background features a",
+      "current_time": 26.0
+    },
+    {
+      "text": " white house and mountains.",
+      "current_time": 27.0
+    }
+  ]
+}

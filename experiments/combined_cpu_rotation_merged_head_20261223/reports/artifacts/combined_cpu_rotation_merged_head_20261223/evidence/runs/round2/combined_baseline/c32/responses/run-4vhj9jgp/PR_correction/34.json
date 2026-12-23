@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, they are paddling through the water.",
+      "start": 68.808,
+      "end": 72.808
+    },
+    {
+      "sentence": ".",
+      "start": 72.808,
+      "end": 72.808
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, they are paddling",
+      "current_time": 68.808
+    },
+    {
+      "text": " through the",
+      "current_time": 70.808
+    },
+    {
+      "text": " water.",
+      "current_time": 72.808
+    }
+  ]
+}

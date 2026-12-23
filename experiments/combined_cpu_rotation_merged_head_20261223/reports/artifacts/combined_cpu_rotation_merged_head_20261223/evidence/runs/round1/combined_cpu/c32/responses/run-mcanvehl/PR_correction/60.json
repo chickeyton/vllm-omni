@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is playing the violin with great focus and passion.",
+      "start": 31.0,
+      "end": 35.0
+    },
+    {
+      "sentence": ".",
+      "start": 35.0,
+      "end": 35.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 31.0
+    },
+    {
+      "text": " is playing the",
+      "current_time": 32.0
+    },
+    {
+      "text": " violin with",
+      "current_time": 33.0
+    },
+    {
+      "text": " great focus",
+      "current_time": 34.0
+    },
+    {
+      "text": " and passion.",
+      "current_time": 35.0
+    }
+  ]
+}

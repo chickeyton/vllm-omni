@@ -1,0 +1,9 @@
+{
+  "CUDA_VISIBLE_DEVICES": "3",
+  "HF_HOME": "/workspace/models",
+  "VIRTUAL_ENV": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/.venv",
+  "PYTHONPATH": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/source",
+  "TMPDIR": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/tmp",
+  "CUDA_MPS_PIPE_DIRECTORY": null,
+  "CUDA_MPS_ACTIVE_THREAD_PERCENTAGE": null
+}

@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she doesn't seem to be smiling right now.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". She's wiping her eyes with her hand.",
+      "start": 22.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she doesn't seem",
+      "current_time": 21.0
+    },
+    {
+      "text": " to be smiling right now.",
+      "current_time": 22.0
+    },
+    {
+      "text": " She's wiping",
+      "current_time": 23.0
+    },
+    {
+      "text": " her eyes with her hand.",
+      "current_time": 24.0
+    }
+  ]
+}

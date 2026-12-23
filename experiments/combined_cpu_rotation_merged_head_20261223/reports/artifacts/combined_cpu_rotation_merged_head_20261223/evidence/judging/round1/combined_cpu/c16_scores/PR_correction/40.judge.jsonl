@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model's response does not address the core issue of the user instruction being incorrect about the location (street vs. room). Instead, it introduces a new element (dancing) which is not mentioned in either the original instruction or the reference correction.\"\n}\n```", "error": null}

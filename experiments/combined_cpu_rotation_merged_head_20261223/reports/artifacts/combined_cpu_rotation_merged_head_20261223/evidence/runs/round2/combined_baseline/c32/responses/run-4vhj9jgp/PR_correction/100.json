@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, she's got a colorful saree on.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". And look at those bangles on her wrist.",
+      "start": 22.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, she's got a",
+      "current_time": 21.0
+    },
+    {
+      "text": " colorful saree on.",
+      "current_time": 22.0
+    },
+    {
+      "text": " And look at those",
+      "current_time": 23.0
+    },
+    {
+      "text": " bangles on her wrist.",
+      "current_time": 24.0
+    }
+  ]
+}

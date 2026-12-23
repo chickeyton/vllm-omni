@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 48.0,
+      "end": 49.0
+    },
+    {
+      "sentence": ". It's like a stream of light flowing through your heart quietly.",
+      "start": 49.0,
+      "end": 53.0
+    },
+    {
+      "sentence": "The girl playing the violin looks really young and innocent.",
+      "start": 54.0,
+      "end": 56.0
+    },
+    {
+      "sentence": ". I think she must have practiced hard to play so well.",
+      "start": 56.0,
+      "end": 60.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 48.0
+    },
+    {
+      "text": " music is very beautiful.",
+      "current_time": 49.0
+    },
+    {
+      "text": " It's like a",
+      "current_time": 50.0
+    },
+    {
+      "text": " stream of light flowing",
+      "current_time": 51.0
+    },
+    {
+      "text": " through your heart",
+      "current_time": 52.0
+    },
+    {
+      "text": " quietly.",
+      "current_time": 53.0
+    },
+    {
+      "text": " The girl playing",
+      "current_time": 54.0
+    },
+    {
+      "text": " the violin looks really",
+      "current_time": 55.0
+    },
+    {
+      "text": " young and innocent.",
+      "current_time": 56.0
+    },
+    {
+      "text": " I",
+      "current_time": 57.0
+    },
+    {
+      "text": " think she must have",
+      "current_time": 58.0
+    },
+    {
+      "text": " practiced hard to",
+      "current_time": 59.0
+    },
+    {
+      "text": " play so well.",
+      "current_time": 60.0
+    }
+  ]
+}

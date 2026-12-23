@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the woman is in a car.",
+      "start": 23.0,
+      "end": 25.0
+    },
+    {
+      "sentence": ". You can see the brown leather seats behind her.",
+      "start": 25.0,
+      "end": 28.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the",
+      "current_time": 23.0
+    },
+    {
+      "text": " woman is in a",
+      "current_time": 24.0
+    },
+    {
+      "text": " car. You can",
+      "current_time": 25.0
+    },
+    {
+      "text": " see the brown leather",
+      "current_time": 26.0
+    },
+    {
+      "text": " seats behind",
+      "current_time": 27.0
+    },
+    {
+      "text": " her.",
+      "current_time": 28.0
+    }
+  ]
+}

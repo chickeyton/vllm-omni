@@ -1,0 +1,86 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are only two people playing music in the video.",
+      "start": 44.0,
+      "end": 46.0
+    },
+    {
+      "sentence": ". The two people sitting on the red sofa, one wearing a white top and the other wearing a blue top, are strumming their ukuleles.",
+      "start": 46.0,
+      "end": 53.0
+    },
+    {
+      "sentence": "Their performance is very skillful and the music they play is also very beautiful.",
+      "start": 54.0,
+      "end": 58.0
+    },
+    {
+      "sentence": ".",
+      "start": 58.0,
+      "end": 58.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are only two",
+      "current_time": 44.0
+    },
+    {
+      "text": " people playing music in",
+      "current_time": 45.0
+    },
+    {
+      "text": " the video. The",
+      "current_time": 46.0
+    },
+    {
+      "text": " two people sitting",
+      "current_time": 47.0
+    },
+    {
+      "text": " on the red sofa, one",
+      "current_time": 48.0
+    },
+    {
+      "text": " wearing",
+      "current_time": 49.0
+    },
+    {
+      "text": " a white top and the",
+      "current_time": 50.0
+    },
+    {
+      "text": " other wearing a blue top,",
+      "current_time": 51.0
+    },
+    {
+      "text": " are strumming",
+      "current_time": 52.0
+    },
+    {
+      "text": " their ukuleles.",
+      "current_time": 53.0
+    },
+    {
+      "text": " Their",
+      "current_time": 54.0
+    },
+    {
+      "text": " performance is very",
+      "current_time": 55.0
+    },
+    {
+      "text": " skillful and the",
+      "current_time": 56.0
+    },
+    {
+      "text": " music they play is",
+      "current_time": 57.0
+    },
+    {
+      "text": " also very beautiful.",
+      "current_time": 58.0
+    }
+  ]
+}

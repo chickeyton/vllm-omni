@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's not wearing a blue shirt.",
+      "start": 69.045,
+      "end": 71.045
+    },
+    {
+      "sentence": ". He's actually wearing a white one.",
+      "start": 71.045,
+      "end": 76.045
+    },
+    {
+      "sentence": "And he is speaking to us right now.",
+      "start": 78.045,
+      "end": 81.045
+    },
+    {
+      "sentence": ".",
+      "start": 81.045,
+      "end": 81.045
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's not",
+      "current_time": 69.045
+    },
+    {
+      "text": " wearing a blue shirt.",
+      "current_time": 71.045
+    },
+    {
+      "text": " He's actually wearing",
+      "current_time": 75.045
+    },
+    {
+      "text": " a white one.",
+      "current_time": 76.045
+    },
+    {
+      "text": " And he is speaking",
+      "current_time": 78.045
+    },
+    {
+      "text": " to us right now.",
+      "current_time": 81.045
+    }
+  ]
+}

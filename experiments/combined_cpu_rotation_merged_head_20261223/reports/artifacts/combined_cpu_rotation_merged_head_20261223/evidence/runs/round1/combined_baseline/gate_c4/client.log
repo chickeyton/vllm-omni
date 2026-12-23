@@ -1,0 +1,136 @@
+/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/source/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+ --> vLLM-Omni version 0.1.dev5352+g33ace9941
+ --> vLLM version 0.35.0
+This will likely cause compatibility issues.
+  warn_if_misaligned_vllm_version()
+Module deep_ep was found but failed to import
+Traceback (most recent call last):
+  File "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/utils/import_utils.py", line 415, in _has_module
+    importlib.import_module(module_name)
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/usr/local/lib/python3.12/dist-packages/deep_ep/__init__.py", line 3, in <module>
+    from .utils import EventOverlap
+  File "/usr/local/lib/python3.12/dist-packages/deep_ep/utils.py", line 7, in <module>
+    from deep_ep_cpp import EventHandle
+ImportError: /usr/local/lib/python3.12/dist-packages/deep_ep_cpp.cpython-312-x86_64-linux-gnu.so: undefined symbol: _ZN3c104impl3cow23materialize_cow_storageERNS_11StorageImplE
+Module mooncake.ep was found but failed to import
+Traceback (most recent call last):
+  File "/workspace/ngngaifai/.venv/lib/python3.12/site-packages/mooncake/ep.py", line 10, in <module>
+    backend_module = importlib.import_module("mooncake.ep" + version_suffix)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'mooncake.ep_2_14_0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/utils/import_utils.py", line 415, in _has_module
+    importlib.import_module(module_name)
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/workspace/ngngaifai/.venv/lib/python3.12/site-packages/mooncake/ep.py", line 12, in <module>
+    raise ImportError(
+ImportError: Mooncake EP was not built against torch==2.14.0.
+Open an issue at https://github.com/kvcache-ai/Mooncake/issues.
+/workspace/ngngaifai/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Ignoring corrupted tree cache file /workspace/models/hub/models--openbmb--MiniCPM-o-4_5/trees/fb09628e98b1f55d8d5b863e0eccfcdd11bff499.json: [Errno 13] Permission denied: '/workspace/models/hub/models--openbmb--MiniCPM-o-4_5/trees/fb09628e98b1f55d8d5b863e0eccfcdd11bff499.json'
+Using the latest cached version of the dataset since Hothan/Omni-DuplexEval couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /workspace/models/datasets/Hothan___omni-duplex_eval/default/0.0.0/de63329f76daa5e0c604363ef6a2c383dfba45f6 (last modified on Wed Oct 21 09:50:34 2026).
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function OmniBenchmarkServingSubcommand.cmd at 0x7f1c90b86480>, omni=True, trust_remote_code=True, seed=42, num_prompts=4, dataset_name='omni-duplex-eval', no_stream=False, dataset_path='Hothan/Omni-DuplexEval@de63329f76daa5e0c604363ef6a2c383dfba45f6', no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=True, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, random_mm_video_encode_fps=30.0, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai-realtime-duplex', base_url='http://127.0.0.1:19982', host='127.0.0.1', port=8000, endpoint='/v1/realtime', header=None, max_concurrency=4, model='openbmb/MiniCPM-o-4_5', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=None, result_dir='/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_baseline/gate_c4', result_filename='metrics.json', ignore_eos=False, self_timed=None, percentile_metrics='ttft,audio_ttfp,audio_rtf,e2el,audio_duration', metric_percentiles='50,99', goodput=None, request_id_prefix='bench-6fa1b652-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body={}, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, daily_omni_qa_json=None, daily_omni_video_dir=None, daily_omni_inline_local_video=False, daily_omni_input_mode='all', daily_omni_pack_mode='qwen', daily_omni_save_eval_items=False, c3_language='all', c3_scope='automatic', c3_mini=False, c3_categories=None, c3_max_instances_per_subtask=None, c3_model_profile='auto', c3_enable_thinking='auto', c3_modalities='text', c3_audio_wire_format='audio_url', c3_system_prompt=None, c3_max_tokens=4096, c3_output_dir=None, c3_no_retain_audio=False, c3_allow_truncated=False, c3_no_strict_checksums=False, c3_asr_base_url=None, c3_asr_model='Qwen/Qwen3-ASR-1.7B', c3_asr_api_key='EMPTY', c3_evaluate=False, c3_judge_config=None, c3_judge_name='c3_judge', c3_judge_base_url='http://127.0.0.1:30000/v1', c3_judge_model=None, c3_judge_api_key='EMPTY', c3_judge_profile='auto', c3_judge_enable_thinking='auto', c3_judge_max_tokens=2048, c3_judge_timeout_s=180.0, c3_eval_workers=8, c3_manual_annotations=None, videomme_parquet=None, videomme_video_dir=None, videomme_subtitle_dir=None, videomme_pack_mode='minicpm-frames', videomme_max_frames=None, videomme_duration='all', videomme_use_subtitle=False, videomme_inline_local_video=False, videomme_save_eval_items=False, sovbench_jsonl=None, sovbench_video_dir=None, sovbench_reference_mode='sample_level_multi_turn', sovbench_use_audio=False, sovbench_fps=1.0, sovbench_max_frames=None, sovbench_save_eval_items=False, long_video_media_root=None, long_video_annotation_sha256=None, long_video_ids=None, long_video_fps=1.0, long_video_max_edge=336, long_video_timeout_s=180.0, long_video_output_dir=PosixPath('long-video-output'), omniinteract_subsets=['1q1a', '1q1a_math', '1qna'], omniinteract_scenario_tags=None, omniinteract_scenario_focus=False, omniinteract_video_list=None, omniinteract_timeout_s=900.0, omniinteract_media_timeout_s=600.0, omniinteract_max_video_duration_s=3600.0, omniinteract_ref_audio=None, omniinteract_turn_detection='none', omniinteract_instructions=None, omniinteract_require_response=False, omniinteract_output_dir=PosixPath('omniinteract-output'), omniinteract_evaluate=False, omniinteract_judge_base_url='http://127.0.0.1:8000', omniinteract_judge_model=None, omniinteract_judge_api_key='EMPTY', omniinteract_judge_timeout_s=60.0, omniinteract_judge_max_tokens=512, omniinteract_eval_workers=8, omniinteract_eval_output_dir=None, omniinteract_eval_skip_existing=False, duplex_eval_split='PR_correction', duplex_eval_family='all', duplex_eval_ids=['0', '2', '3', '4'], duplex_eval_media_root=None, duplex_eval_ref_audio=None, duplex_eval_turn_detection='none', duplex_eval_instructions=None, duplex_eval_fps=1.0, duplex_eval_mix='question', duplex_eval_response_root=PosixPath('/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_baseline/gate_c4/responses'), duplex_eval_evaluate=False, duplex_eval_judge_base_url='http://127.0.0.1:8001/v1', duplex_eval_judge_model=None, duplex_eval_judge_api_key='EMPTY', duplex_eval_judge_timeout_s=600.0, duplex_eval_judge_video_mode='video_url', duplex_eval_judge_fps=2, duplex_eval_judge_frame_max_side=1920, duplex_eval_window_size=10.0, duplex_eval_eval_workers=1, duplex_metric_aggregation='response', duplex_sample_pool_size=None, seed_tts_reference_as_input=False, seed_tts_locale='en', seed_tts_turns_per_session=1, seed_tts_root=None, seed_tts_file_ref_audio=False, seed_tts_inline_ref_audio=False, seed_tts_system_prompt=None, seed_tts_wer_eval=False, seed_tts_wer_save_items=False, omni_isolate_prefix_cache=False, print_stage=False, omni_request_timeout_s=None, omni_fail_fast_on_timeout=False, bot_task='think', realtime_video_image=None, realtime_video_prompt=None, realtime_video_negative_prompt=None, realtime_video_num_chunks=16, realtime_video_camera_pattern='forward', realtime_video_width=None, realtime_video_height=None, realtime_video_fps=None, realtime_video_seed=None, realtime_video_flow_shift=None, realtime_video_warmup_num_chunks=None, realtime_video_warmup_chunks=6, realtime_video_chunk_slo_ms=None, realtime_video_target_fps=None, realtime_video_playback_buffer_chunks=1, realtime_video_first_chunk_timeout=900.0, realtime_video_chunk_timeout=300.0, realtime_video_ping_interval=20.0, realtime_video_save_video=None, realtime_video_print_chunks=False, realtime_video_evaluate=None, realtime_video_candidate=None, realtime_video_eval_output_dir=PosixPath('realtime-video-evaluation'), realtime_video_evaluator_root=None, realtime_video_evaluator_python=None, realtime_video_evaluator_requirements=None, mixed_omni_config=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+[0;36m(MainProcess pid=3914388)[0;0m [32mINFO[0m [90m12-23 12:38:06[0m [90m[omni_duplex_eval_serving.py:103][0m Omni-DuplexEval response directory: /workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round1/combined_baseline/gate_c4/responses/run-7xmgbob0
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Per-request timeout: 900s
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 4
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:30<01:30, 30.33s/it] 50%|█████     | 2/4 [00:30<00:25, 12.61s/it] 75%|███████▌  | 3/4 [00:35<00:09,  9.05s/it]100%|██████████| 4/4 [00:36<00:00,  5.89s/it]100%|██████████| 4/4 [00:36<00:00,  9.10s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     4         
+Failed requests:                         0         
+Maximum request concurrency:             4         
+Benchmark duration (s):                  36.41     
+Request throughput (req/s):              0.11      
+Peak concurrent requests:                4.00      
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          30433.20  
+Median E2EL (ms):                        30700.66  
+P50 E2EL (ms):                           30700.66  
+P99 E2EL (ms):                           32167.46  
+================== Text Result ===================
+Total input tokens:                      0         
+Total generated tokens:                  62        
+Output token throughput (tok/s):         1.70      
+Peak output token throughput (tok/s):    nan       
+Peak concurrent requests:                4.00      
+Total Token throughput (tok/s):          1.70      
+---------------Time to First Token----------------
+Mean TTFT (ms):                          273.87    
+Median TTFT (ms):                        341.78    
+P50 TTFT (ms):                           341.78    
+P99 TTFT (ms):                           382.95    
+================== Audio Result ==================
+Total audio duration generated(s):       11.24     
+Total audio frames generated:            269760    
+Audio throughput(audio duration/s):      0.31      
+Streaming continuity OK rate:            100.00%   
+---------------Time to First Packet---------------
+Mean AUDIO_TTFP (ms):                    273.87    
+Median AUDIO_TTFP (ms):                  341.78    
+P50 AUDIO_TTFP (ms):                     341.78    
+P99 AUDIO_TTFP (ms):                     382.95    
+-----------------Real Time Factor-----------------
+Mean AUDIO_RTF:                          0.74      
+Median AUDIO_RTF:                        0.62      
+P50 AUDIO_RTF:                           0.62      
+P99 AUDIO_RTF:                           1.39      
+------------------Audio Duration------------------
+Mean AUDIO_DURATION (s):                 2.81      
+Median AUDIO_DURATION (s):               2.68      
+P50 AUDIO_DURATION (s):                  2.68      
+P99 AUDIO_DURATION (s):                  3.66      
+==================================================
+========== Duplex Per-Response Latency ===========
+Mean server TTFT (ms):                   273.87    
+Median server TTFT (ms):                 314.88    
+P99 server TTFT (ms):                    383.39    
+Mean server TTFP (ms):                   273.87    
+Median server TTFP (ms):                 314.88    
+P99 server TTFP (ms):                    383.39    
+Mean client append TTFP (ms):            282.17    
+Median client append TTFP (ms):          321.82    
+P99 client append TTFP (ms):             392.27    
+Mean client append RTF:                  0.857067  
+Median client append RTF:                0.545539  
+P99 client append RTF:                   1.513322  
+Mean busy RTF:                           0.962594  
+Median busy RTF:                         0.877276  
+P99 busy RTF:                            1.252807  
+Mean stall ratio:                        0.170423  
+Median stall ratio:                      0.078989  
+P99 stall ratio:                         0.358243  
+==================================================

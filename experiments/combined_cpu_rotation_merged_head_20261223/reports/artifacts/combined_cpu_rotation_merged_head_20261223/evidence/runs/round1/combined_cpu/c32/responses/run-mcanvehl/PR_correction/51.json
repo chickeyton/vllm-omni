@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's riding a motorcycle.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". You can see the engine sound and the way it moves clearly indicate s that this is a motorcycle.",
+      "start": 36.0,
+      "end": 41.62
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's riding",
+      "current_time": 35.0
+    },
+    {
+      "text": " a motorcycle. You",
+      "current_time": 36.0
+    },
+    {
+      "text": " can see the engine",
+      "current_time": 37.0
+    },
+    {
+      "text": " sound and the way",
+      "current_time": 38.0
+    },
+    {
+      "text": " it moves clearly indicate",
+      "current_time": 39.0
+    },
+    {
+      "text": " s that this is",
+      "current_time": 40.0
+    },
+    {
+      "text": " a motorcycle.",
+      "current_time": 41.62
+    }
+  ]
+}

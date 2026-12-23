@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the instrument on the left is red and black while the one on the right is yellow.",
+      "start": 38.0,
+      "end": 41.217
+    },
+    {
+      "sentence": ".",
+      "start": 41.217,
+      "end": 41.217
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the instrument",
+      "current_time": 38.0
+    },
+    {
+      "text": " on the",
+      "current_time": 39.0
+    },
+    {
+      "text": " left is red and",
+      "current_time": 40.0
+    },
+    {
+      "text": " black while the one on the right is yellow.",
+      "current_time": 41.217
+    }
+  ]
+}

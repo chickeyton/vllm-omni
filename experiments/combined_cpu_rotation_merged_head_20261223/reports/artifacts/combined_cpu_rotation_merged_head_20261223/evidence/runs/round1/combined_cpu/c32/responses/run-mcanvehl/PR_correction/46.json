@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the dog wearing red is leading the pack.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". The crowd seems really excited about it too.",
+      "start": 22.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the dog wearing red",
+      "current_time": 21.0
+    },
+    {
+      "text": " is leading the pack. The crowd seems",
+      "current_time": 22.0
+    },
+    {
+      "text": " really excited about",
+      "current_time": 23.0
+    },
+    {
+      "text": " it too.",
+      "current_time": 24.0
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the four people are sitting at their desks attentively listening to the man's lecture.",
+      "start": 7.0,
+      "end": 12.0
+    },
+    {
+      "sentence": ". And now the camera is zooming in on him.",
+      "start": 12.0,
+      "end": 15.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 7.0
+    },
+    {
+      "text": " four people are",
+      "current_time": 8.0
+    },
+    {
+      "text": " sitting at their desks",
+      "current_time": 9.0
+    },
+    {
+      "text": " attentively",
+      "current_time": 10.0
+    },
+    {
+      "text": " listening to the",
+      "current_time": 11.0
+    },
+    {
+      "text": " man's lecture. And",
+      "current_time": 12.0
+    },
+    {
+      "text": " now the camera is",
+      "current_time": 13.0
+    },
+    {
+      "text": " zooming in on",
+      "current_time": 14.0
+    },
+    {
+      "text": " him.",
+      "current_time": 15.0
+    }
+  ]
+}

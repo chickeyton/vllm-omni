@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, they're not.",
+      "start": 24.0,
+      "end": 24.0
+    },
+    {
+      "sentence": ". The three women are dressed in black playing string instruments outdoors.",
+      "start": 24.0,
+      "end": 27.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, they're not. The",
+      "current_time": 24.0
+    },
+    {
+      "text": " three women are dressed",
+      "current_time": 25.0
+    },
+    {
+      "text": " in black playing",
+      "current_time": 26.0
+    },
+    {
+      "text": " string instruments outdoors.",
+      "current_time": 27.0
+    }
+  ]
+}

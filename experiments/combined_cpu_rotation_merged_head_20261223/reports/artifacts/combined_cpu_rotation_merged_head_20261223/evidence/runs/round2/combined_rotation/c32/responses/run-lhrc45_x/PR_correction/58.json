@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, it's not five pointed stars.",
+      "start": 8.0,
+      "end": 8.0
+    },
+    {
+      "sentence": ". It's Christmas balls of different colors hanging on the tree.",
+      "start": 8.0,
+      "end": 12.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, it's not five pointed stars.",
+      "current_time": 8.0
+    },
+    {
+      "text": " It's Christmas balls of different",
+      "current_time": 10.0
+    },
+    {
+      "text": " colors hanging on the tree.",
+      "current_time": 12.0
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is wearing a white short-sleeved shirt.",
+      "start": 18.0,
+      "end": 20.0
+    },
+    {
+      "sentence": ". There are three pink 6s printed on the front of her shirt.",
+      "start": 20.0,
+      "end": 24.804
+    },
+    {
+      "sentence": "The color contrast makes it very eye-catching.",
+      "start": 24.804,
+      "end": 27.804
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she is wearing",
+      "current_time": 18.0
+    },
+    {
+      "text": " a white",
+      "current_time": 19.0
+    },
+    {
+      "text": " short-sleeved shirt.",
+      "current_time": 20.0
+    },
+    {
+      "text": " There",
+      "current_time": 21.0
+    },
+    {
+      "text": " are three pink",
+      "current_time": 22.0
+    },
+    {
+      "text": " 6s printed on the front of",
+      "current_time": 23.804
+    },
+    {
+      "text": " her shirt. The",
+      "current_time": 24.804
+    },
+    {
+      "text": " color contrast makes",
+      "current_time": 25.804
+    },
+    {
+      "text": " it very",
+      "current_time": 26.804
+    },
+    {
+      "text": " eye-catching.",
+      "current_time": 27.804
+    }
+  ]
+}

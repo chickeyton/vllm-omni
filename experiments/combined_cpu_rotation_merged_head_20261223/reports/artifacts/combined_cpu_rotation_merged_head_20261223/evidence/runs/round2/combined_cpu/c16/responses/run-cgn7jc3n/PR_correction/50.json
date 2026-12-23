@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's not.",
+      "start": 27.0,
+      "end": 27.0
+    },
+    {
+      "sentence": ". The lady in the suit is actually walking out of the door right now.",
+      "start": 27.0,
+      "end": 32.999
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's not. The",
+      "current_time": 27.0
+    },
+    {
+      "text": " lady in the",
+      "current_time": 28.0
+    },
+    {
+      "text": " suit is",
+      "current_time": 29.0
+    },
+    {
+      "text": " actually walking",
+      "current_time": 30.0
+    },
+    {
+      "text": " out of the door right",
+      "current_time": 31.0
+    },
+    {
+      "text": " now.",
+      "current_time": 32.999
+    }
+  ]
+}

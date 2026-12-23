@@ -1,0 +1,96 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 49.0,
+      "end": 50.0
+    },
+    {
+      "sentence": ". It's like a stream of light flowing through your heart quietly.",
+      "start": 50.0,
+      "end": 53.0
+    },
+    {
+      "sentence": "The girl's playing style is also very natural.",
+      "start": 54.0,
+      "end": 56.0
+    },
+    {
+      "sentence": ". She sometimes smiles while playing, and her expression seems to be full of joy.",
+      "start": 56.0,
+      "end": 62.029
+    },
+    {
+      "sentence": "I guess she really loves this instrument.",
+      "start": 62.029,
+      "end": 64.029
+    },
+    {
+      "sentence": ".",
+      "start": 64.029,
+      "end": 64.029
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 49.0
+    },
+    {
+      "text": " music is very beautiful. It's like a",
+      "current_time": 50.0
+    },
+    {
+      "text": " stream of light flowing through your heart",
+      "current_time": 52.0
+    },
+    {
+      "text": " quietly.",
+      "current_time": 53.0
+    },
+    {
+      "text": " The girl's",
+      "current_time": 54.0
+    },
+    {
+      "text": " playing style is also",
+      "current_time": 55.0
+    },
+    {
+      "text": " very natural.",
+      "current_time": 56.0
+    },
+    {
+      "text": " She",
+      "current_time": 57.0
+    },
+    {
+      "text": " sometimes smiles",
+      "current_time": 58.0
+    },
+    {
+      "text": " while playing, and",
+      "current_time": 59.0
+    },
+    {
+      "text": " her expression seems",
+      "current_time": 60.0
+    },
+    {
+      "text": " to be full",
+      "current_time": 61.029
+    },
+    {
+      "text": " of joy. I guess she",
+      "current_time": 62.029
+    },
+    {
+      "text": " really loves this",
+      "current_time": 63.029
+    },
+    {
+      "text": " instrument.",
+      "current_time": 64.029
+    }
+  ]
+}

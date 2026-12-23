@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "sentence": "I think it's the theme from The But terfly Lovers.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ". It's a classical Chinese piece that has been adapted into many different forms, including Western classical music.",
+      "start": 18.0,
+      "end": 25.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " I think it's the",
+      "current_time": 16.0
+    },
+    {
+      "text": " theme from The But",
+      "current_time": 17.0
+    },
+    {
+      "text": " terfly Lovers. It's",
+      "current_time": 18.0
+    },
+    {
+      "text": " a classical",
+      "current_time": 19.0
+    },
+    {
+      "text": " Chinese piece",
+      "current_time": 20.0
+    },
+    {
+      "text": " that has",
+      "current_time": 21.0
+    },
+    {
+      "text": " been adapted into",
+      "current_time": 22.0
+    },
+    {
+      "text": " many different forms, including",
+      "current_time": 23.0
+    },
+    {
+      "text": " Western",
+      "current_time": 24.0
+    },
+    {
+      "text": " classical music.",
+      "current_time": 25.0
+    }
+  ]
+}

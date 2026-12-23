@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the cruise ship is white with some black parts on it.",
+      "start": 67.958,
+      "end": 73.958
+    },
+    {
+      "sentence": ". Look, a man and a woman are standing by the sea talking to each other.",
+      "start": 73.958,
+      "end": 82.958
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the cruise",
+      "current_time": 67.958
+    },
+    {
+      "text": " ship is white",
+      "current_time": 70.958
+    },
+    {
+      "text": " with some black parts",
+      "current_time": 71.958
+    },
+    {
+      "text": " on it. Look,",
+      "current_time": 73.958
+    },
+    {
+      "text": " a man and a woman are",
+      "current_time": 76.958
+    },
+    {
+      "text": " standing by the sea talking",
+      "current_time": 79.958
+    },
+    {
+      "text": " to each other.",
+      "current_time": 82.958
+    }
+  ]
+}

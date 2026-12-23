@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the dog wearing the red vest with the number one is leading the race.",
+      "start": 20.0,
+      "end": 23.0
+    },
+    {
+      "sentence": ". It looks like it's going to win this competition.",
+      "start": 23.0,
+      "end": 26.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the dog wearing",
+      "current_time": 20.0
+    },
+    {
+      "text": " the red vest",
+      "current_time": 21.0
+    },
+    {
+      "text": " with the number one is",
+      "current_time": 22.0
+    },
+    {
+      "text": " leading the race.",
+      "current_time": 23.0
+    },
+    {
+      "text": " It looks like",
+      "current_time": 24.0
+    },
+    {
+      "text": " it's going to win this",
+      "current_time": 25.0
+    },
+    {
+      "text": " competition.",
+      "current_time": 26.0
+    }
+  ]
+}

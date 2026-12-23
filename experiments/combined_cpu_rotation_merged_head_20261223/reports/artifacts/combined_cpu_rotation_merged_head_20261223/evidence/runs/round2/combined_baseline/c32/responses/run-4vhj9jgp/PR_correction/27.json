@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's wearing yellow shoes and the color of her hair is also red but not quite the same.",
+      "start": 58.889,
+      "end": 67.889
+    },
+    {
+      "sentence": ".",
+      "start": 67.889,
+      "end": 67.889
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's",
+      "current_time": 58.889
+    },
+    {
+      "text": " wearing yellow shoes",
+      "current_time": 59.889
+    },
+    {
+      "text": " and the color of",
+      "current_time": 61.889
+    },
+    {
+      "text": " her hair is also red",
+      "current_time": 64.889
+    },
+    {
+      "text": " but not quite the same.",
+      "current_time": 67.889
+    }
+  ]
+}

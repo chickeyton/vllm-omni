@@ -1,0 +1,61 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she draws a green frog with an LSD card.",
+      "start": 39.0,
+      "end": 43.0
+    },
+    {
+      "sentence": ". And two people seem to be doctors.",
+      "start": 43.0,
+      "end": 46.0
+    },
+    {
+      "sentence": "They're probably discussing the use of psychedelics in medicine.",
+      "start": 46.0,
+      "end": 50.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 39.0
+    },
+    {
+      "text": " draws a",
+      "current_time": 40.0
+    },
+    {
+      "text": " green frog with",
+      "current_time": 41.0
+    },
+    {
+      "text": " an LSD card. And two",
+      "current_time": 43.0
+    },
+    {
+      "text": " people seem to",
+      "current_time": 44.0
+    },
+    {
+      "text": " be doctors. They're",
+      "current_time": 46.0
+    },
+    {
+      "text": " probably discussing",
+      "current_time": 47.0
+    },
+    {
+      "text": " the",
+      "current_time": 48.0
+    },
+    {
+      "text": " use of psychedelics",
+      "current_time": 49.0
+    },
+    {
+      "text": " in medicine.",
+      "current_time": 50.0
+    }
+  ]
+}

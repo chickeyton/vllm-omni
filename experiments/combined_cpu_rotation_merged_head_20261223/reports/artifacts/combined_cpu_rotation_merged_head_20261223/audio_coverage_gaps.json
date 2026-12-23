@@ -1,0 +1,23 @@
+{
+  "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0",
+  "timed_sessions": 1920,
+  "sessions_without_received_audio_metric": 1,
+  "gaps": [
+    {
+      "sample_id": "40",
+      "round": "round1",
+      "configuration": "combined_rotation",
+      "concurrency": 32,
+      "audio_turn_count": 0,
+      "response_sentences": [],
+      "response_chunks": [],
+      "judge_all_success": false,
+      "server_errors": [],
+      "session_stats_errors": [],
+      "metrics_path": "runs/round1/combined_rotation/c32/metrics.json",
+      "response_path": "runs/round1/combined_rotation/c32/responses/run-2nd0vc4s/PR_correction/40.json",
+      "judge_path": "judging/round1/combined_rotation/c32_scores/PR_correction/40.json",
+      "cause": "Unverified; no exclusion or retry performed"
+    }
+  ]
+}

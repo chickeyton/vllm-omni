@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's not playing a piano.",
+      "start": 45.0,
+      "end": 47.0
+    },
+    {
+      "sentence": ". He's playing a saxophone along with the other man.",
+      "start": 47.0,
+      "end": 50.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's",
+      "current_time": 45.0
+    },
+    {
+      "text": " not playing a",
+      "current_time": 46.0
+    },
+    {
+      "text": " piano. He's",
+      "current_time": 47.0
+    },
+    {
+      "text": " playing a saxophone",
+      "current_time": 48.0
+    },
+    {
+      "text": " along with the other",
+      "current_time": 49.0
+    },
+    {
+      "text": " man.",
+      "current_time": 50.0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's not.",
+      "start": 72.04,
+      "end": 72.04
+    },
+    {
+      "sentence": ". She's standing on the grass barefoot.",
+      "start": 72.04,
+      "end": 78.04
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's not.",
+      "current_time": 72.04
+    },
+    {
+      "text": " She's standing on the",
+      "current_time": 75.04
+    },
+    {
+      "text": " grass barefoot.",
+      "current_time": 78.04
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, two women are chatting in front of the door.",
+      "start": 35.0,
+      "end": 37.0
+    },
+    {
+      "sentence": ".",
+      "start": 37.0,
+      "end": 37.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, two women are",
+      "current_time": 35.0
+    },
+    {
+      "text": " chatting in front of",
+      "current_time": 36.0
+    },
+    {
+      "text": " the door.",
+      "current_time": 37.0
+    }
+  ]
+}

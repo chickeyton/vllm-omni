@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she has.",
+      "start": 22.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". Her lips are so bright and vivid in red.",
+      "start": 22.0,
+      "end": 25.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she has. Her lips",
+      "current_time": 22.0
+    },
+    {
+      "text": " are so bright and vivid in",
+      "current_time": 24.0
+    },
+    {
+      "text": " red.",
+      "current_time": 25.0
+    }
+  ]
+}

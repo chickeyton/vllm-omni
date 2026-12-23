@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the four people are sitting facing the man in front.",
+      "start": 7.0,
+      "end": 10.0
+    },
+    {
+      "sentence": ". Their body language suggests that they're listening carefully to what he's saying.",
+      "start": 10.0,
+      "end": 14.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 7.0
+    },
+    {
+      "text": " four people are",
+      "current_time": 8.0
+    },
+    {
+      "text": " sitting facing the",
+      "current_time": 9.0
+    },
+    {
+      "text": " man in front. Their",
+      "current_time": 10.0
+    },
+    {
+      "text": " body language suggests that they're listening carefully to what he's",
+      "current_time": 13.0
+    },
+    {
+      "text": " saying.",
+      "current_time": 14.0
+    }
+  ]
+}

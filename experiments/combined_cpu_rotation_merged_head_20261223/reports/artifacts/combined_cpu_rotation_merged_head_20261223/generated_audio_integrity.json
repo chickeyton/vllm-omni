@@ -1,0 +1,90 @@
+[
+  {
+    "path": "runs/round1/combined_baseline/gate_c1/audio_artifacts/collector0/response0.wav",
+    "response_id": "resp-duplex-973b46e809554cbd9684cea39723d962-0-acd61ccf",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "chunks": 4,
+    "chunk_concatenation_exact": true,
+    "nonzero_frames": 96493,
+    "rms_normalized": 0.08773133133627797,
+    "peak_normalized": 0.4755859375
+  },
+  {
+    "path": "runs/round1/combined_cpu/gate_c1/audio_artifacts/collector0/response0.wav",
+    "response_id": "resp-duplex-a2ba6eb0d9f34923b6c76e6d9ea8ec60-0-ccf5b656",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "chunks": 4,
+    "chunk_concatenation_exact": true,
+    "nonzero_frames": 96493,
+    "rms_normalized": 0.08773133133627797,
+    "peak_normalized": 0.4755859375
+  },
+  {
+    "path": "runs/round1/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "response_id": "resp-duplex-d07cdc20fdfe41078d04588b018d7556-0-f10a4950",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "chunks": 4,
+    "chunk_concatenation_exact": true,
+    "nonzero_frames": 96493,
+    "rms_normalized": 0.08773133133627797,
+    "peak_normalized": 0.4755859375
+  },
+  {
+    "path": "runs/round1/combined_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "response_id": "resp-duplex-31a21ea51f834223ab6ebd67ed4d5dd5-0-bb7ebcc9",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "chunks": 4,
+    "chunk_concatenation_exact": true,
+    "nonzero_frames": 96493,
+    "rms_normalized": 0.08773133133627797,
+    "peak_normalized": 0.4755859375
+  },
+  {
+    "path": "runs/round2/combined_baseline/gate_c1/audio_artifacts/collector0/response0.wav",
+    "response_id": "resp-duplex-8e0f88fd0d134e29bdb4cef78c80f36c-0-0adb0940",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "chunks": 4,
+    "chunk_concatenation_exact": true,
+    "nonzero_frames": 96493,
+    "rms_normalized": 0.08773133133627797,
+    "peak_normalized": 0.4755859375
+  },
+  {
+    "path": "runs/round2/combined_cpu/gate_c1/audio_artifacts/collector0/response0.wav",
+    "response_id": "resp-duplex-47f4e6eb05514e3a802961fa7e789b44-0-7535a5af",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "chunks": 4,
+    "chunk_concatenation_exact": true,
+    "nonzero_frames": 96493,
+    "rms_normalized": 0.08773133133627797,
+    "peak_normalized": 0.4755859375
+  },
+  {
+    "path": "runs/round2/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "response_id": "resp-duplex-122b5b013909499d8de180c97bf54d0e-0-bfad03c6",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "chunks": 4,
+    "chunk_concatenation_exact": true,
+    "nonzero_frames": 96493,
+    "rms_normalized": 0.08773133133627797,
+    "peak_normalized": 0.4755859375
+  },
+  {
+    "path": "runs/round2/combined_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "response_id": "resp-duplex-423c4bb2fd704649ad99a7058b2eee49-0-50647f82",
+    "sample_rate_hz": 24000,
+    "frames": 96960,
+    "chunks": 4,
+    "chunk_concatenation_exact": true,
+    "nonzero_frames": 96493,
+    "rms_normalized": 0.08773133133627797,
+    "peak_normalized": 0.4755859375
+  }
+]

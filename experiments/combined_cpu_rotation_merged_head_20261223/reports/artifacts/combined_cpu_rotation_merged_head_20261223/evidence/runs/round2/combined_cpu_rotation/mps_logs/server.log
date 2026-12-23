@@ -1,0 +1,61 @@
+[2026-12-23 14:41:46.830 Other 562033] Startup
+[2026-12-23 14:41:46.830 Other 562033] Connecting to control daemon on socket: /dev/shm/ngngaifai-pr17-mps-wz255ebf/pipe/control
+[2026-12-23 14:41:46.830 Other 562033] Initializing server process
+[2026-12-23 14:41:46.922 Server 562033] Creating server context on device 0 (NVIDIA L20X)
+[2026-12-23 14:41:47.031 Server 562033] Created anonymous shared memory region mps.shm.1006.562033
+[2026-12-23 14:41:47.031 Server 562033] CUDA MPS Server for Linux/Unix. Binary version: 12080
+[2026-12-23 14:41:47.031 Server 562033] Display Driver version: 570
+[2026-12-23 14:41:47.031 Server 562033] Active Threads Percentage set to 100.0
+[2026-12-23 14:41:47.031 Server 562033] Server Priority set to 0
+[2026-12-23 14:41:47.031 Server 562033] Server has started
+[2026-12-23 14:41:47.031 Server 562033] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-23 14:41:47.031 Server 562033] Client {PID: 560324, Context ID: 0} connected
+[2026-12-23 14:41:47.031 Server 562033] Creating worker thread for client {PID: 560324, Context ID: 0}
+[2026-12-23 14:42:29.141 Server 562033] Received new client request for {PID: 560324, Context ID: 0}
+[2026-12-23 14:42:29.141 Server 562033] Client {PID: 560324, Context ID: 1} connected
+[2026-12-23 14:42:29.142 Server 562033] Creating worker thread for client {PID: 560324, Context ID: 1}
+[2026-12-23 14:42:29.142 Server 562033] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 14:42:29.142 Server 562033] Status of client {PID: 560324, Context ID: 1} is ACTIVE
+[2026-12-23 14:45:58.067 Server 562033] Received new client request for {PID: 560324, Context ID: 1}
+[2026-12-23 14:45:58.067 Server 562033] Client {PID: 568264, Context ID: 0} connected
+[2026-12-23 14:45:58.067 Server 562033] Creating worker thread for client {PID: 568264, Context ID: 0}
+[2026-12-23 14:46:32.911 Server 562033] Received new client request for {PID: 568264, Context ID: 0}
+[2026-12-23 14:46:32.938 Server 562033] Client {PID: 568264, Context ID: 1} connected
+[2026-12-23 14:46:32.938 Server 562033] Creating worker thread for client {PID: 568264, Context ID: 1}
+[2026-12-23 14:46:32.938 Server 562033] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 14:46:32.938 Server 562033] Status of client {PID: 568264, Context ID: 1} is ACTIVE
+[2026-12-23 14:48:54.740 Server 562033] Received new client request for {PID: 568264, Context ID: 1}
+[2026-12-23 14:48:54.740 Server 562033] Client {PID: 573958, Context ID: 0} connected
+[2026-12-23 14:48:54.740 Server 562033] Creating worker thread for client {PID: 573958, Context ID: 0}
+[2026-12-23 14:49:29.060 Server 562033] Received new client request for {PID: 573958, Context ID: 0}
+[2026-12-23 14:49:29.061 Server 562033] Client {PID: 573958, Context ID: 1} connected
+[2026-12-23 14:49:29.061 Server 562033] Creating worker thread for client {PID: 573958, Context ID: 1}
+[2026-12-23 14:49:29.061 Server 562033] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 14:49:29.061 Server 562033] Status of client {PID: 573958, Context ID: 1} is ACTIVE
+[2026-12-23 14:53:02.213 Server 562033] Received new client request for {PID: 573958, Context ID: 1}
+[2026-12-23 14:53:02.213 Server 562033] Client {PID: 578023, Context ID: 0} connected
+[2026-12-23 14:53:02.213 Server 562033] Creating worker thread for client {PID: 578023, Context ID: 0}
+[2026-12-23 14:53:50.871 Server 562033] Received new client request for {PID: 578023, Context ID: 0}
+[2026-12-23 14:53:50.871 Server 562033] Client {PID: 578023, Context ID: 1} connected
+[2026-12-23 14:53:50.871 Server 562033] Creating worker thread for client {PID: 578023, Context ID: 1}
+[2026-12-23 14:53:50.871 Server 562033] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 14:53:50.871 Server 562033] Status of client {PID: 578023, Context ID: 1} is ACTIVE
+[2026-12-23 15:13:45.018 Server 562033] Server failed to recevie command with status 806, assuming client {PID: 578023, Context ID: 1} exit
+[2026-12-23 15:13:45.018 Server 562033] Client {PID: 578023, Context ID: 1} exiting. Number of active client contexts is 3.
+[2026-12-23 15:13:45.040 Server 562033] Server failed to recevie command with status 806, assuming client {PID: 578023, Context ID: 0} exit
+[2026-12-23 15:13:45.040 Server 562033] Client process 578023 disconnected
+[2026-12-23 15:13:45.596 Server 562033] Server failed to recevie command with status 806, assuming client {PID: 568264, Context ID: 1} exit
+[2026-12-23 15:13:45.596 Server 562033] Client {PID: 568264, Context ID: 1} exiting. Number of active client contexts is 2.
+[2026-12-23 15:13:45.596 Server 562033] Server failed to recevie command with status 806, assuming client {PID: 560324, Context ID: 1} exit
+[2026-12-23 15:13:45.596 Server 562033] Client {PID: 560324, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-23 15:13:45.636 Server 562033] Server failed to recevie command with status 806, assuming client {PID: 568264, Context ID: 0} exit
+[2026-12-23 15:13:45.636 Server 562033] Client process 568264 disconnected
+[2026-12-23 15:13:45.637 Server 562033] Server failed to recevie command with status 806, assuming client {PID: 560324, Context ID: 0} exit
+[2026-12-23 15:13:45.637 Server 562033] Client process 560324 disconnected
+[2026-12-23 15:13:51.073 Server 562033] Server failed to recevie command with status 806, assuming client {PID: 573958, Context ID: 1} exit
+[2026-12-23 15:13:51.073 Server 562033] Client {PID: 573958, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-23 15:13:51.101 Server 562033] Server failed to recevie command with status 806, assuming client {PID: 573958, Context ID: 0} exit
+[2026-12-23 15:13:51.101 Server 562033] Client process 573958 disconnected
+[2026-12-23 15:13:54.645 Server 562033] Server has been notified to shutdown
+[2026-12-23 15:13:54.645 Server 562033] Waiting for current clients to finish
+[2026-12-23 15:13:54.645 Server 562033] Exiting

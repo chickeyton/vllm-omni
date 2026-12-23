@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 1,\n  \"reasoning\": \"The model correctly identified that the person on the left was standing and playing, which aligns with the reference correction. It also correctly stated that only the person on the right was sitting, preserving the context of the video's content.\"\n}\n```", "error": null}

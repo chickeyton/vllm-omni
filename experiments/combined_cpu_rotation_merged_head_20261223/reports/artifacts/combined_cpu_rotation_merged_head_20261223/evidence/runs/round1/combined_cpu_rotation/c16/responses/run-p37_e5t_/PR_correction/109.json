@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, no one is sitting in the car.",
+      "start": 39.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". It's actually a man wearing black who is driving and another man wearing white talking to him outside of the vehicle.",
+      "start": 41.0,
+      "end": 47.209
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, no",
+      "current_time": 39.0
+    },
+    {
+      "text": " one is sitting",
+      "current_time": 40.0
+    },
+    {
+      "text": " in the car. It's",
+      "current_time": 41.0
+    },
+    {
+      "text": " actually a man",
+      "current_time": 42.0
+    },
+    {
+      "text": " wearing black who",
+      "current_time": 43.0
+    },
+    {
+      "text": " is driving and another",
+      "current_time": 44.0
+    },
+    {
+      "text": " man wearing",
+      "current_time": 45.0
+    },
+    {
+      "text": " white talking to him outside of the",
+      "current_time": 46.209
+    },
+    {
+      "text": " vehicle.",
+      "current_time": 47.209
+    }
+  ]
+}

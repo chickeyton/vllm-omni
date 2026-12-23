@@ -1,0 +1,7 @@
+{
+  "completed": 4,
+  "sessions_with_client_audio": 4,
+  "mean_first_audio_ms": 301.245,
+  "paced_session_rps": 0.1095453867205652,
+  "gate": true
+}

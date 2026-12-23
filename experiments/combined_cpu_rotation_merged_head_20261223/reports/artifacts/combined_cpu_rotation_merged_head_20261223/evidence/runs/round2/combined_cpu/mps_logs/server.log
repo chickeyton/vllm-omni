@@ -1,0 +1,61 @@
+[2026-12-23 14:08:46.772 Other 329119] Startup
+[2026-12-23 14:08:46.772 Other 329119] Connecting to control daemon on socket: /dev/shm/ngngaifai-pr17-mps-jfev82lk/pipe/control
+[2026-12-23 14:08:46.773 Other 329119] Initializing server process
+[2026-12-23 14:08:46.881 Server 329119] Creating server context on device 0 (NVIDIA L20X)
+[2026-12-23 14:08:46.993 Server 329119] Created anonymous shared memory region mps.shm.1006.329119
+[2026-12-23 14:08:46.993 Server 329119] CUDA MPS Server for Linux/Unix. Binary version: 12080
+[2026-12-23 14:08:46.993 Server 329119] Display Driver version: 570
+[2026-12-23 14:08:46.993 Server 329119] Active Threads Percentage set to 100.0
+[2026-12-23 14:08:46.993 Server 329119] Server Priority set to 0
+[2026-12-23 14:08:46.993 Server 329119] Server has started
+[2026-12-23 14:08:46.993 Server 329119] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-23 14:08:46.993 Server 329119] Client {PID: 327925, Context ID: 0} connected
+[2026-12-23 14:08:46.993 Server 329119] Creating worker thread for client {PID: 327925, Context ID: 0}
+[2026-12-23 14:09:24.341 Server 329119] Received new client request for {PID: 327925, Context ID: 0}
+[2026-12-23 14:09:24.341 Server 329119] Client {PID: 327925, Context ID: 1} connected
+[2026-12-23 14:09:24.341 Server 329119] Creating worker thread for client {PID: 327925, Context ID: 1}
+[2026-12-23 14:09:24.341 Server 329119] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 14:09:24.341 Server 329119] Status of client {PID: 327925, Context ID: 1} is ACTIVE
+[2026-12-23 14:12:21.512 Server 329119] Received new client request for {PID: 327925, Context ID: 1}
+[2026-12-23 14:12:21.512 Server 329119] Client {PID: 333242, Context ID: 0} connected
+[2026-12-23 14:12:21.512 Server 329119] Creating worker thread for client {PID: 333242, Context ID: 0}
+[2026-12-23 14:12:58.788 Server 329119] Received new client request for {PID: 333242, Context ID: 0}
+[2026-12-23 14:12:58.805 Server 329119] Client {PID: 333242, Context ID: 1} connected
+[2026-12-23 14:12:58.805 Server 329119] Creating worker thread for client {PID: 333242, Context ID: 1}
+[2026-12-23 14:12:58.805 Server 329119] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 14:12:58.805 Server 329119] Status of client {PID: 333242, Context ID: 1} is ACTIVE
+[2026-12-23 14:15:06.613 Server 329119] Received new client request for {PID: 333242, Context ID: 1}
+[2026-12-23 14:15:06.613 Server 329119] Client {PID: 338771, Context ID: 0} connected
+[2026-12-23 14:15:06.613 Server 329119] Creating worker thread for client {PID: 338771, Context ID: 0}
+[2026-12-23 14:15:45.491 Server 329119] Received new client request for {PID: 338771, Context ID: 0}
+[2026-12-23 14:15:45.491 Server 329119] Client {PID: 338771, Context ID: 1} connected
+[2026-12-23 14:15:45.492 Server 329119] Creating worker thread for client {PID: 338771, Context ID: 1}
+[2026-12-23 14:15:45.492 Server 329119] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 14:15:45.492 Server 329119] Status of client {PID: 338771, Context ID: 1} is ACTIVE
+[2026-12-23 14:17:25.072 Server 329119] Received new client request for {PID: 338771, Context ID: 1}
+[2026-12-23 14:17:25.072 Server 329119] Client {PID: 343004, Context ID: 0} connected
+[2026-12-23 14:17:25.072 Server 329119] Creating worker thread for client {PID: 343004, Context ID: 0}
+[2026-12-23 14:18:03.109 Server 329119] Received new client request for {PID: 343004, Context ID: 0}
+[2026-12-23 14:18:03.109 Server 329119] Client {PID: 343004, Context ID: 1} connected
+[2026-12-23 14:18:03.109 Server 329119] Creating worker thread for client {PID: 343004, Context ID: 1}
+[2026-12-23 14:18:03.109 Server 329119] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 14:18:03.110 Server 329119] Status of client {PID: 343004, Context ID: 1} is ACTIVE
+[2026-12-23 14:37:38.817 Server 329119] Server failed to recevie command with status 806, assuming client {PID: 343004, Context ID: 1} exit
+[2026-12-23 14:37:38.817 Server 329119] Client {PID: 343004, Context ID: 1} exiting. Number of active client contexts is 3.
+[2026-12-23 14:37:38.837 Server 329119] Server failed to recevie command with status 806, assuming client {PID: 343004, Context ID: 0} exit
+[2026-12-23 14:37:38.837 Server 329119] Client process 343004 disconnected
+[2026-12-23 14:37:39.304 Server 329119] Server failed to recevie command with status 806, assuming client {PID: 333242, Context ID: 1} exit
+[2026-12-23 14:37:39.304 Server 329119] Client {PID: 333242, Context ID: 1} exiting. Number of active client contexts is 2.
+[2026-12-23 14:37:39.343 Server 329119] Server failed to recevie command with status 806, assuming client {PID: 333242, Context ID: 0} exit
+[2026-12-23 14:37:39.343 Server 329119] Client process 333242 disconnected
+[2026-12-23 14:37:39.587 Server 329119] Server failed to recevie command with status 806, assuming client {PID: 327925, Context ID: 1} exit
+[2026-12-23 14:37:39.587 Server 329119] Client {PID: 327925, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-23 14:37:39.627 Server 329119] Server failed to recevie command with status 806, assuming client {PID: 327925, Context ID: 0} exit
+[2026-12-23 14:37:39.627 Server 329119] Client process 327925 disconnected
+[2026-12-23 14:37:44.602 Server 329119] Server failed to recevie command with status 806, assuming client {PID: 338771, Context ID: 1} exit
+[2026-12-23 14:37:44.602 Server 329119] Client {PID: 338771, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-23 14:37:44.624 Server 329119] Server failed to recevie command with status 806, assuming client {PID: 338771, Context ID: 0} exit
+[2026-12-23 14:37:44.624 Server 329119] Client process 338771 disconnected
+[2026-12-23 14:37:47.783 Server 329119] Server has been notified to shutdown
+[2026-12-23 14:37:47.783 Server 329119] Waiting for current clients to finish
+[2026-12-23 14:37:47.783 Server 329119] Exiting

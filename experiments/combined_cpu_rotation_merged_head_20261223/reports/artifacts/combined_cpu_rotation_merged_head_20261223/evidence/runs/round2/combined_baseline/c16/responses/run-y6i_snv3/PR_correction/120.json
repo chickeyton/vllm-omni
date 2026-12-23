@@ -1,0 +1,64 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, they are playing different instruments.",
+      "start": 28.0,
+      "end": 29.0
+    },
+    {
+      "sentence": ". The person on the left is playing a violin, the middle one is playing an accordion, and the person on the right seems to be playing a guitar-like instrument.",
+      "start": 29.0,
+      "end": 39.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, they are playing",
+      "current_time": 28.0
+    },
+    {
+      "text": " different instruments.",
+      "current_time": 29.0
+    },
+    {
+      "text": " The",
+      "current_time": 30.0
+    },
+    {
+      "text": " person on the left",
+      "current_time": 31.0
+    },
+    {
+      "text": " is playing a violin,",
+      "current_time": 32.0
+    },
+    {
+      "text": " the middle one",
+      "current_time": 33.0
+    },
+    {
+      "text": " is playing an accordion,",
+      "current_time": 34.0
+    },
+    {
+      "text": " and",
+      "current_time": 35.0
+    },
+    {
+      "text": " the person on the right",
+      "current_time": 36.0
+    },
+    {
+      "text": " seems to be playing",
+      "current_time": 37.0
+    },
+    {
+      "text": " a guitar-like",
+      "current_time": 38.0
+    },
+    {
+      "text": " instrument.",
+      "current_time": 39.0
+    }
+  ]
+}

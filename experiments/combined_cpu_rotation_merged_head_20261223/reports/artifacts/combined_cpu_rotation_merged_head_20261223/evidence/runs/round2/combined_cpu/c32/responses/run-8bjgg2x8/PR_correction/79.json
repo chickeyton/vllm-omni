@@ -1,0 +1,58 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, they are facing the teacher and listening to him attentively.",
+      "start": 7.0,
+      "end": 10.0
+    },
+    {
+      "sentence": ". The camera is focusing on the teacher's face now.",
+      "start": 10.0,
+      "end": 13.0
+    },
+    {
+      "sentence": "He looks very serious as he explains something.",
+      "start": 14.0,
+      "end": 16.0
+    },
+    {
+      "sentence": ".",
+      "start": 16.0,
+      "end": 16.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, they",
+      "current_time": 7.0
+    },
+    {
+      "text": " are facing the",
+      "current_time": 8.0
+    },
+    {
+      "text": " teacher and listening to him attentively.",
+      "current_time": 10.0
+    },
+    {
+      "text": " The camera is",
+      "current_time": 11.0
+    },
+    {
+      "text": " focusing on the teacher's face now.",
+      "current_time": 13.0
+    },
+    {
+      "text": " He looks very",
+      "current_time": 14.0
+    },
+    {
+      "text": " serious as he explains",
+      "current_time": 15.0
+    },
+    {
+      "text": " something.",
+      "current_time": 16.0
+    }
+  ]
+}

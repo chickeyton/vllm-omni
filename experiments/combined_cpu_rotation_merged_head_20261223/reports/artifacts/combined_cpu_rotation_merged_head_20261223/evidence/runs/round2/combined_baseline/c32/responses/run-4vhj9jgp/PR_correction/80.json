@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, both of them are playing the violin with great skill.",
+      "start": 30.0,
+      "end": 34.227
+    },
+    {
+      "sentence": ". Their movements and coordination are really impressive.",
+      "start": 34.227,
+      "end": 36.227
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, both of",
+      "current_time": 30.0
+    },
+    {
+      "text": " them are playing",
+      "current_time": 31.0
+    },
+    {
+      "text": " the violin",
+      "current_time": 32.0
+    },
+    {
+      "text": " with great",
+      "current_time": 33.0
+    },
+    {
+      "text": " skill. Their movements and",
+      "current_time": 34.227
+    },
+    {
+      "text": " coordination are",
+      "current_time": 35.227
+    },
+    {
+      "text": " really impressive.",
+      "current_time": 36.227
+    }
+  ]
+}

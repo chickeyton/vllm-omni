@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, only one is wearing white clothes.",
+      "start": 32.0,
+      "end": 35.0
+    },
+    {
+      "sentence": ". The other one's top is black.",
+      "start": 35.0,
+      "end": 37.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, only",
+      "current_time": 32.0
+    },
+    {
+      "text": " one is wearing",
+      "current_time": 33.0
+    },
+    {
+      "text": " white",
+      "current_time": 34.0
+    },
+    {
+      "text": " clothes.",
+      "current_time": 35.0
+    },
+    {
+      "text": " The other one's",
+      "current_time": 36.0
+    },
+    {
+      "text": " top is black.",
+      "current_time": 37.0
+    }
+  ]
+}

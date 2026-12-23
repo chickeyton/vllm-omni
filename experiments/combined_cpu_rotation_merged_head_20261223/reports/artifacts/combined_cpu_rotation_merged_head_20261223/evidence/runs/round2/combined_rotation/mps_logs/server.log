@@ -1,0 +1,61 @@
+[2026-12-23 13:28:33.732 Other 115422] Startup
+[2026-12-23 13:28:33.732 Other 115422] Connecting to control daemon on socket: /dev/shm/ngngaifai-pr17-mps-xxby1_6x/pipe/control
+[2026-12-23 13:28:33.732 Other 115422] Initializing server process
+[2026-12-23 13:28:33.842 Server 115422] Creating server context on device 0 (NVIDIA L20X)
+[2026-12-23 13:28:33.964 Server 115422] Created anonymous shared memory region mps.shm.1006.115422
+[2026-12-23 13:28:33.964 Server 115422] CUDA MPS Server for Linux/Unix. Binary version: 12080
+[2026-12-23 13:28:33.964 Server 115422] Display Driver version: 570
+[2026-12-23 13:28:33.964 Server 115422] Active Threads Percentage set to 100.0
+[2026-12-23 13:28:33.964 Server 115422] Server Priority set to 0
+[2026-12-23 13:28:33.964 Server 115422] Server has started
+[2026-12-23 13:28:33.964 Server 115422] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-23 13:28:33.964 Server 115422] Client {PID: 114316, Context ID: 0} connected
+[2026-12-23 13:28:33.964 Server 115422] Creating worker thread for client {PID: 114316, Context ID: 0}
+[2026-12-23 13:29:09.370 Server 115422] Received new client request for {PID: 114316, Context ID: 0}
+[2026-12-23 13:29:09.370 Server 115422] Client {PID: 114316, Context ID: 1} connected
+[2026-12-23 13:29:09.370 Server 115422] Creating worker thread for client {PID: 114316, Context ID: 1}
+[2026-12-23 13:29:09.370 Server 115422] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 13:29:09.370 Server 115422] Status of client {PID: 114316, Context ID: 1} is ACTIVE
+[2026-12-23 13:32:02.016 Server 115422] Received new client request for {PID: 114316, Context ID: 1}
+[2026-12-23 13:32:02.016 Server 115422] Client {PID: 119835, Context ID: 0} connected
+[2026-12-23 13:32:02.016 Server 115422] Creating worker thread for client {PID: 119835, Context ID: 0}
+[2026-12-23 13:32:39.136 Server 115422] Received new client request for {PID: 119835, Context ID: 0}
+[2026-12-23 13:32:39.149 Server 115422] Client {PID: 119835, Context ID: 1} connected
+[2026-12-23 13:32:39.149 Server 115422] Creating worker thread for client {PID: 119835, Context ID: 1}
+[2026-12-23 13:32:39.149 Server 115422] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 13:32:39.149 Server 115422] Status of client {PID: 119835, Context ID: 1} is ACTIVE
+[2026-12-23 13:41:14.313 Server 115422] Received new client request for {PID: 119835, Context ID: 1}
+[2026-12-23 13:41:14.313 Server 115422] Client {PID: 124728, Context ID: 0} connected
+[2026-12-23 13:41:14.313 Server 115422] Creating worker thread for client {PID: 124728, Context ID: 0}
+[2026-12-23 13:43:13.149 Server 115422] Received new client request for {PID: 124728, Context ID: 0}
+[2026-12-23 13:43:13.150 Server 115422] Client {PID: 124728, Context ID: 1} connected
+[2026-12-23 13:43:13.150 Server 115422] Creating worker thread for client {PID: 124728, Context ID: 1}
+[2026-12-23 13:43:13.150 Server 115422] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 13:43:13.150 Server 115422] Status of client {PID: 124728, Context ID: 1} is ACTIVE
+[2026-12-23 13:44:48.697 Server 115422] Received new client request for {PID: 124728, Context ID: 1}
+[2026-12-23 13:44:48.697 Server 115422] Client {PID: 140355, Context ID: 0} connected
+[2026-12-23 13:44:48.697 Server 115422] Creating worker thread for client {PID: 140355, Context ID: 0}
+[2026-12-23 13:45:21.053 Server 115422] Received new client request for {PID: 140355, Context ID: 0}
+[2026-12-23 13:45:21.053 Server 115422] Client {PID: 140355, Context ID: 1} connected
+[2026-12-23 13:45:21.053 Server 115422] Creating worker thread for client {PID: 140355, Context ID: 1}
+[2026-12-23 13:45:21.053 Server 115422] Device NVIDIA L20X (uuid GPU-712b0057-e00a-8705-40e1-6ef88f1426c1) is associated
+[2026-12-23 13:45:21.053 Server 115422] Status of client {PID: 140355, Context ID: 1} is ACTIVE
+[2026-12-23 14:04:44.920 Server 115422] Server failed to recevie command with status 806, assuming client {PID: 140355, Context ID: 1} exit
+[2026-12-23 14:04:44.921 Server 115422] Client {PID: 140355, Context ID: 1} exiting. Number of active client contexts is 3.
+[2026-12-23 14:04:44.953 Server 115422] Server failed to recevie command with status 806, assuming client {PID: 140355, Context ID: 0} exit
+[2026-12-23 14:04:44.953 Server 115422] Client process 140355 disconnected
+[2026-12-23 14:04:45.598 Server 115422] Server failed to recevie command with status 806, assuming client {PID: 119835, Context ID: 1} exit
+[2026-12-23 14:04:45.598 Server 115422] Client {PID: 119835, Context ID: 1} exiting. Number of active client contexts is 2.
+[2026-12-23 14:04:45.618 Server 115422] Server failed to recevie command with status 806, assuming client {PID: 119835, Context ID: 0} exit
+[2026-12-23 14:04:45.618 Server 115422] Client process 119835 disconnected
+[2026-12-23 14:04:45.859 Server 115422] Server failed to recevie command with status 806, assuming client {PID: 114316, Context ID: 1} exit
+[2026-12-23 14:04:45.859 Server 115422] Client {PID: 114316, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-23 14:04:45.887 Server 115422] Server failed to recevie command with status 806, assuming client {PID: 114316, Context ID: 0} exit
+[2026-12-23 14:04:45.887 Server 115422] Client process 114316 disconnected
+[2026-12-23 14:04:50.869 Server 115422] Server failed to recevie command with status 806, assuming client {PID: 124728, Context ID: 1} exit
+[2026-12-23 14:04:50.869 Server 115422] Client {PID: 124728, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-23 14:04:50.894 Server 115422] Server failed to recevie command with status 806, assuming client {PID: 124728, Context ID: 0} exit
+[2026-12-23 14:04:50.894 Server 115422] Client process 124728 disconnected
+[2026-12-23 14:04:53.918 Server 115422] Server has been notified to shutdown
+[2026-12-23 14:04:53.918 Server 115422] Waiting for current clients to finish
+[2026-12-23 14:04:53.918 Server 115422] Exiting

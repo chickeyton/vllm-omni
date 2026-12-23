@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the dog wearing red is leading the pack right now.",
+      "start": 22.0,
+      "end": 23.0
+    },
+    {
+      "sentence": ". It's running at top speed.",
+      "start": 23.0,
+      "end": 25.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the dog wearing red is leading",
+      "current_time": 22.0
+    },
+    {
+      "text": " the pack right now.",
+      "current_time": 23.0
+    },
+    {
+      "text": " It's running at",
+      "current_time": 24.0
+    },
+    {
+      "text": " top speed.",
+      "current_time": 25.0
+    }
+  ]
+}

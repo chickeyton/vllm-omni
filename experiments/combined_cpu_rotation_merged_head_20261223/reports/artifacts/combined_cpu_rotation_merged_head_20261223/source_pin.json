@@ -1,0 +1,9 @@
+{
+  "commit": "33ace9941c898adce516abc0b04be4b150d2bee0",
+  "base": "74020ac95d254af3e4977832dadc4e5db9c2a2a7",
+  "target": "535bf7a32e05fdd20bf2d6006009f5dc9589cb09",
+  "squash_merge_commit": "757073bb9a9f1284b251ed7f858253a7eb4d38c3",
+  "upstream_seen_at_rerun": "7dce07a1017217c4ff36acc6bb25e3e243d175ef",
+  "pr": "https://github.com/vllm-project/vllm-omni/pull/12632",
+  "meaning": "Exact final PR head, not the distinct unmerged A5 experiment. Baseline and all toggles use this same head."
+}

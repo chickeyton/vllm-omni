@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, the person who is talking now is a man.",
+      "start": 11.0,
+      "end": 14.0
+    },
+    {
+      "sentence": ". He has short hair and is wearing a light blue shirt.",
+      "start": 14.0,
+      "end": 18.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, the",
+      "current_time": 11.0
+    },
+    {
+      "text": " person who is",
+      "current_time": 12.0
+    },
+    {
+      "text": " talking now is",
+      "current_time": 13.0
+    },
+    {
+      "text": " a man. He",
+      "current_time": 14.0
+    },
+    {
+      "text": " has short hair and",
+      "current_time": 15.0
+    },
+    {
+      "text": " is wearing a",
+      "current_time": 16.0
+    },
+    {
+      "text": " light blue",
+      "current_time": 17.0
+    },
+    {
+      "text": " shirt.",
+      "current_time": 18.0
+    }
+  ]
+}

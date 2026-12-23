@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 82.029,
+      "end": 84.029
+    },
+    {
+      "sentence": ". It's like a stream of light flowing through your heart, making people feel calm and comfortable.",
+      "start": 84.029,
+      "end": 91.029
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 82.029
+    },
+    {
+      "text": " music is very beautiful.",
+      "current_time": 84.029
+    },
+    {
+      "text": " It's like",
+      "current_time": 85.029
+    },
+    {
+      "text": " a stream of light flowing",
+      "current_time": 87.029
+    },
+    {
+      "text": " through your",
+      "current_time": 88.029
+    },
+    {
+      "text": " heart, making",
+      "current_time": 89.029
+    },
+    {
+      "text": " people feel calm",
+      "current_time": 90.029
+    },
+    {
+      "text": " and comfortable.",
+      "current_time": 91.029
+    }
+  ]
+}

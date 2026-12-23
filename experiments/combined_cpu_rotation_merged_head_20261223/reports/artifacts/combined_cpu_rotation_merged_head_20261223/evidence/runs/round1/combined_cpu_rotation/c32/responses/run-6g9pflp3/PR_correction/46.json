@@ -1,0 +1,20 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, it's running at a great speed.",
+      "start": 21.0,
+      "end": 21.0
+    },
+    {
+      "sentence": ".",
+      "start": 21.0,
+      "end": 21.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, it's running at a great speed.",
+      "current_time": 21.0
+    }
+  ]
+}

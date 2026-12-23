@@ -1,0 +1,8 @@
+{
+  "boot_id": "66e4a267-a3fb-4208-9dcf-cedc1e35d977",
+  "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0",
+  "physical_gpu": "3",
+  "harness_sha256": "fb690cc3fdc7d18b8352694cf92b44a3e4c7a650606cb46b2462e4ab35c44ed0",
+  "owner_sha256": "c29f7fc5b788088f2a92fb31fb8955c6d0f4e3a371cbf9f75e116c90394fae81",
+  "mps_helper_sha256": "01669f6774b0c38e60be758f8cc912381cb6240e41f8718365d816500ceead8a"
+}

@@ -1,0 +1,63 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, no no, the man in white isn't sitting in the car.",
+      "start": 39.0,
+      "end": 42.0
+    },
+    {
+      "sentence": ". He's just standing outside.",
+      "start": 42.0,
+      "end": 43.0
+    },
+    {
+      "sentence": "And handsome is subjective.",
+      "start": 43.0,
+      "end": 44.0
+    },
+    {
+      "sentence": "I think it depends on personal preference.",
+      "start": 45.0,
+      "end": 46.209
+    },
+    {
+      "sentence": ".",
+      "start": 46.209,
+      "end": 46.209
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, no",
+      "current_time": 39.0
+    },
+    {
+      "text": " no, the man",
+      "current_time": 40.0
+    },
+    {
+      "text": " in white isn't sitting",
+      "current_time": 41.0
+    },
+    {
+      "text": " in the car. He's just",
+      "current_time": 42.0
+    },
+    {
+      "text": " standing outside. And",
+      "current_time": 43.0
+    },
+    {
+      "text": " handsome is subjective.",
+      "current_time": 44.0
+    },
+    {
+      "text": " I",
+      "current_time": 45.0
+    },
+    {
+      "text": " think it depends on personal preference.",
+      "current_time": 46.209
+    }
+  ]
+}

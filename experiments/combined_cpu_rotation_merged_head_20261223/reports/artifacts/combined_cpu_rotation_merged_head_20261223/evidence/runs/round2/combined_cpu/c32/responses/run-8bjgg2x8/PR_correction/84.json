@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, only two of them are wearing glasses.",
+      "start": 6.0,
+      "end": 8.0
+    },
+    {
+      "sentence": ". The man in the middle and the one on the left side are wearing glasses while the man on the right side is not.",
+      "start": 8.0,
+      "end": 13.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, only two of them are wearing",
+      "current_time": 6.0
+    },
+    {
+      "text": " glasses. The man",
+      "current_time": 8.0
+    },
+    {
+      "text": " in the middle and the",
+      "current_time": 9.0
+    },
+    {
+      "text": " one on the left side are wearing glasses while",
+      "current_time": 10.0
+    },
+    {
+      "text": " the man",
+      "current_time": 11.0
+    },
+    {
+      "text": " on the right side is",
+      "current_time": 12.0
+    },
+    {
+      "text": " not.",
+      "current_time": 13.0
+    }
+  ]
+}

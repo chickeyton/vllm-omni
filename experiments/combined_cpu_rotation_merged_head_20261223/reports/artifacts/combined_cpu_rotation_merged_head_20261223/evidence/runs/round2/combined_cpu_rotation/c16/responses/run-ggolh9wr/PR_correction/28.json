@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's playing the violin with such passion.",
+      "start": 14.0,
+      "end": 16.0
+    },
+    {
+      "sentence": ".",
+      "start": 16.0,
+      "end": 16.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's playing",
+      "current_time": 14.0
+    },
+    {
+      "text": " the violin",
+      "current_time": 15.0
+    },
+    {
+      "text": " with such passion.",
+      "current_time": 16.0
+    }
+  ]
+}

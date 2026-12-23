@@ -1,0 +1,90 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, he is wearing a ring on his right hand.",
+      "start": 9.0,
+      "end": 12.0
+    },
+    {
+      "sentence": ". The man in the suit is speaking seriously at the microphone.",
+      "start": 12.0,
+      "end": 15.0
+    },
+    {
+      "sentence": "Now we can see people holding signs and shouting.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ". There are many people gathered together, and some of them are holding cameras to record this moment.",
+      "start": 18.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, he",
+      "current_time": 9.0
+    },
+    {
+      "text": " is wearing a",
+      "current_time": 10.0
+    },
+    {
+      "text": " ring on his",
+      "current_time": 11.0
+    },
+    {
+      "text": " right hand. The",
+      "current_time": 12.0
+    },
+    {
+      "text": " man in the suit is",
+      "current_time": 13.0
+    },
+    {
+      "text": " speaking seriously",
+      "current_time": 14.0
+    },
+    {
+      "text": " at the microphone.",
+      "current_time": 15.0
+    },
+    {
+      "text": " Now we",
+      "current_time": 16.0
+    },
+    {
+      "text": " can see people holding",
+      "current_time": 17.0
+    },
+    {
+      "text": " signs and shouting.",
+      "current_time": 18.0
+    },
+    {
+      "text": " There",
+      "current_time": 19.0
+    },
+    {
+      "text": " are many people gathered",
+      "current_time": 20.0
+    },
+    {
+      "text": " together, and some",
+      "current_time": 21.0
+    },
+    {
+      "text": " of them are holding cameras",
+      "current_time": 22.0
+    },
+    {
+      "text": " to record this",
+      "current_time": 23.0
+    },
+    {
+      "text": " moment.",
+      "current_time": 24.0
+    }
+  ]
+}

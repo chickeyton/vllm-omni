@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is drawing a green frog and two people.",
+      "start": 38.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". The person beside the frog looks like a doctor wearing a lab coat holding an object with light bulb above her head.",
+      "start": 41.0,
+      "end": 47.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 38.0
+    },
+    {
+      "text": " is drawing a",
+      "current_time": 39.0
+    },
+    {
+      "text": " green frog and two",
+      "current_time": 40.0
+    },
+    {
+      "text": " people. The person",
+      "current_time": 41.0
+    },
+    {
+      "text": " beside",
+      "current_time": 42.0
+    },
+    {
+      "text": " the frog looks like",
+      "current_time": 43.0
+    },
+    {
+      "text": " a doctor wearing a",
+      "current_time": 44.0
+    },
+    {
+      "text": " lab coat holding an",
+      "current_time": 45.0
+    },
+    {
+      "text": " object with light bulb",
+      "current_time": 46.0
+    },
+    {
+      "text": " above her head.",
+      "current_time": 47.0
+    }
+  ]
+}

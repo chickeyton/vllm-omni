@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "sentence": "That's not right.",
+      "start": 32.0,
+      "end": 32.0
+    },
+    {
+      "sentence": ". The woman on the left is wearing a black coat over her white top, while the other one wears an all-white outfit with small dots.",
+      "start": 32.0,
+      "end": 41.217
+    }
+  ],
+  "chunks": [
+    {
+      "text": " That's not right.",
+      "current_time": 32.0
+    },
+    {
+      "text": " The woman on",
+      "current_time": 33.0
+    },
+    {
+      "text": " the left is wearing",
+      "current_time": 34.0
+    },
+    {
+      "text": " a black",
+      "current_time": 35.0
+    },
+    {
+      "text": " coat over",
+      "current_time": 36.0
+    },
+    {
+      "text": " her white top, while",
+      "current_time": 37.0
+    },
+    {
+      "text": " the other",
+      "current_time": 38.0
+    },
+    {
+      "text": " one wears an",
+      "current_time": 39.0
+    },
+    {
+      "text": " all-white outfit",
+      "current_time": 40.0
+    },
+    {
+      "text": " with small dots.",
+      "current_time": 41.217
+    }
+  ]
+}

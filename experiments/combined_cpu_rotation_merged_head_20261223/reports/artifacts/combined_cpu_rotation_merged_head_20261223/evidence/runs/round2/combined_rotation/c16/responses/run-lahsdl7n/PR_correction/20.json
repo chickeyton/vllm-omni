@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, he is wearing a ring on his right hand.",
+      "start": 68.346,
+      "end": 72.346
+    },
+    {
+      "sentence": ".",
+      "start": 72.346,
+      "end": 72.346
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, he",
+      "current_time": 68.346
+    },
+    {
+      "text": " is wearing a",
+      "current_time": 69.346
+    },
+    {
+      "text": " ring on his",
+      "current_time": 71.346
+    },
+    {
+      "text": " right hand.",
+      "current_time": 72.346
+    }
+  ]
+}

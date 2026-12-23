@@ -1,0 +1,45 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it's really pretty.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". It's a very vibrant shade of purple.",
+      "start": 36.0,
+      "end": 38.0
+    },
+    {
+      "sentence": "She's putting some hair product on her bangs now.",
+      "start": 38.0,
+      "end": 40.575
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it's",
+      "current_time": 35.0
+    },
+    {
+      "text": " really pretty. It's",
+      "current_time": 36.0
+    },
+    {
+      "text": " a very vibrant",
+      "current_time": 37.0
+    },
+    {
+      "text": " shade of purple. She's",
+      "current_time": 38.0
+    },
+    {
+      "text": " putting some hair",
+      "current_time": 39.0
+    },
+    {
+      "text": " product on her bangs now.",
+      "current_time": 40.575
+    }
+  ]
+}

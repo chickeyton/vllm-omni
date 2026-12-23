@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, the motorcycle isn't moving.",
+      "start": 25.0,
+      "end": 26.0
+    },
+    {
+      "sentence": ". It's parked on a paved area next to some houses.",
+      "start": 26.0,
+      "end": 29.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, the motorcycle",
+      "current_time": 25.0
+    },
+    {
+      "text": " isn't moving.",
+      "current_time": 26.0
+    },
+    {
+      "text": " It's parked on",
+      "current_time": 27.0
+    },
+    {
+      "text": " a paved area next",
+      "current_time": 28.0
+    },
+    {
+      "text": " to some houses.",
+      "current_time": 29.0
+    }
+  ]
+}

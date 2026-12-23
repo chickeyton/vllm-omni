@@ -1,0 +1,108 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is drawing a green frog and two people.",
+      "start": 38.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". The person next to the frog looks like a doctor.",
+      "start": 41.0,
+      "end": 44.0
+    },
+    {
+      "sentence": "I guess she wants to draw some plants around them.",
+      "start": 44.0,
+      "end": 48.0
+    },
+    {
+      "sentence": "Look, she drew colorful plants near the frog.",
+      "start": 48.0,
+      "end": 51.0
+    },
+    {
+      "sentence": "And there are also mushrooms.",
+      "start": 51.0,
+      "end": 53.271
+    },
+    {
+      "sentence": "I wonder if those plants have any special meaning.",
+      "start": 53.271,
+      "end": 55.271
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 38.0
+    },
+    {
+      "text": " is drawing a",
+      "current_time": 39.0
+    },
+    {
+      "text": " green frog and two",
+      "current_time": 40.0
+    },
+    {
+      "text": " people. The person",
+      "current_time": 41.0
+    },
+    {
+      "text": " next",
+      "current_time": 42.0
+    },
+    {
+      "text": " to the frog looks",
+      "current_time": 43.0
+    },
+    {
+      "text": " like a doctor. I",
+      "current_time": 44.0
+    },
+    {
+      "text": " guess",
+      "current_time": 45.0
+    },
+    {
+      "text": " she wants to draw some",
+      "current_time": 46.0
+    },
+    {
+      "text": " plants around",
+      "current_time": 47.0
+    },
+    {
+      "text": " them. Look,",
+      "current_time": 48.0
+    },
+    {
+      "text": " she drew",
+      "current_time": 49.0
+    },
+    {
+      "text": " colorful plants near",
+      "current_time": 50.0
+    },
+    {
+      "text": " the frog. And",
+      "current_time": 51.0
+    },
+    {
+      "text": " there are also",
+      "current_time": 52.0
+    },
+    {
+      "text": " mushrooms. I wonder if",
+      "current_time": 53.271
+    },
+    {
+      "text": " those plants have any",
+      "current_time": 54.271
+    },
+    {
+      "text": " special meaning.",
+      "current_time": 55.271
+    }
+  ]
+}

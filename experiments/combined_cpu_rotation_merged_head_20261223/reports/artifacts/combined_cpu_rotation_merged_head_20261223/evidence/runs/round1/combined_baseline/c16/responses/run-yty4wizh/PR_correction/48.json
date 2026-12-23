@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, it's not moving.",
+      "start": 25.0,
+      "end": 25.0
+    },
+    {
+      "sentence": ". It's parked on the side of the road right now.",
+      "start": 25.0,
+      "end": 28.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, it's not moving.",
+      "current_time": 25.0
+    },
+    {
+      "text": " It's parked",
+      "current_time": 26.0
+    },
+    {
+      "text": " on the side of",
+      "current_time": 27.0
+    },
+    {
+      "text": " the road right now.",
+      "current_time": 28.0
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "head": "33ace9941c898adce516abc0b04be4b150d2bee0",
+  "groups": [
+    {
+      "name": "cpu_cuda_branches",
+      "command": [
+        "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-rs",
+        "--run-level=core_model",
+        "-o",
+        "cache_dir=/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/cache/pytest_cpu_cuda",
+        "tests/model_executor/models/minicpmo_4_5/test_code2wav_batching.py::test_active_prompt_setup_expires_with_the_last_request_prefix",
+        "tests/model_executor/models/minicpmo_4_5/test_duplex_action_capture.py::test_capture_generators_live_on_the_logits_device",
+        "tests/model_executor/models/minicpmo_4_5/test_minicpmo_duplex_sampling.py::test_thinker_decode_reuses_deferred_samples_without_device_ledger_reads",
+        "tests/model_executor/models/minicpmo_4_5/test_minicpmo_duplex_sampling.py::test_thinker_histories_and_rng_follow_requests_across_reorder_and_slot_reuse",
+        "tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_output.py::test_codec_penalty_carries_previous_segment_through_reordered_slots",
+        "tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_output.py::test_codec_penalty_window_includes_the_steps_earlier_drafts",
+        "tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_output.py::test_draft_verification_at_forced_rows_with_the_rejection_kernels",
+        "tests/model_executor/models/minicpmo_4_5/test_native_duplex_sampling.py::test_candidate_sampling_reads_nothing_back_to_the_host",
+        "tests/model_executor/models/minicpmo_4_5/test_talker_batching.py::test_cpu_codec_transport_preserves_embedding_and_owns_delta",
+        "tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py::test_cuda_advance_matches_eager_across_frames",
+        "tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py::test_native_model_graph_eos_restores_request_rng",
+        "tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py::test_native_prelude_capture_warmup_is_rejected",
+        "tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py::test_native_prelude_launch_failure_is_not_retried_eager",
+        "tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py::test_native_sampling_matches_independent_generators_and_history"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gpu_preflight",
+      "command": [
+        "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-rs",
+        "-m",
+        "core_model and cuda and L4",
+        "--run-level=core_model",
+        "-o",
+        "cache_dir=/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/cache/pytest_gpu",
+        "tests/model_executor/models/minicpmo_4_5",
+        "tests/worker_v2/test_minicpmo_duplex_block_table.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "exit_code": 0,
+  "CUDA_VISIBLE_DEVICES": "3",
+  "cpu_cuda_functions": [
+    "tests/model_executor/models/minicpmo_4_5/test_code2wav_batching.py::test_active_prompt_setup_expires_with_the_last_request_prefix",
+    "tests/model_executor/models/minicpmo_4_5/test_duplex_action_capture.py::test_capture_generators_live_on_the_logits_device",
+    "tests/model_executor/models/minicpmo_4_5/test_minicpmo_duplex_sampling.py::test_thinker_decode_reuses_deferred_samples_without_device_ledger_reads",
+    "tests/model_executor/models/minicpmo_4_5/test_minicpmo_duplex_sampling.py::test_thinker_histories_and_rng_follow_requests_across_reorder_and_slot_reuse",
+    "tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_output.py::test_codec_penalty_carries_previous_segment_through_reordered_slots",
+    "tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_output.py::test_codec_penalty_window_includes_the_steps_earlier_drafts",
+    "tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_output.py::test_draft_verification_at_forced_rows_with_the_rejection_kernels",
+    "tests/model_executor/models/minicpmo_4_5/test_native_duplex_sampling.py::test_candidate_sampling_reads_nothing_back_to_the_host",
+    "tests/model_executor/models/minicpmo_4_5/test_talker_batching.py::test_cpu_codec_transport_preserves_embedding_and_owns_delta",
+    "tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py::test_cuda_advance_matches_eager_across_frames",
+    "tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py::test_native_model_graph_eos_restores_request_rng",
+    "tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py::test_native_prelude_capture_warmup_is_rejected",
+    "tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py::test_native_prelude_launch_failure_is_not_retried_eager",
+    "tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py::test_native_sampling_matches_independent_generators_and_history"
+  ],
+  "selection_reference": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/logs/cpu_preflight.log",
+  "selection_reference_receipt": {
+    "source_commit": "33ace9941c898adce516abc0b04be4b150d2bee0",
+    "exit_code": 0
+  }
+}

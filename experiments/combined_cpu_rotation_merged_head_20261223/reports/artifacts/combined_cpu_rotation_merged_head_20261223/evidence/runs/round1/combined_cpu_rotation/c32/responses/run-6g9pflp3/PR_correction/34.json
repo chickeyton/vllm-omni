@@ -1,0 +1,69 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, there are three people in the boat.",
+      "start": 14.0,
+      "end": 16.0
+    },
+    {
+      "sentence": ". They seem to be paddling along a river or lake surrounded by palm trees and tropical scenery.",
+      "start": 16.0,
+      "end": 21.0
+    },
+    {
+      "sentence": "It looks like they're exploring an island or navigating through waterways.",
+      "start": 21.0,
+      "end": 25.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, there are three",
+      "current_time": 14.0
+    },
+    {
+      "text": " people in the",
+      "current_time": 15.0
+    },
+    {
+      "text": " boat. They seem to",
+      "current_time": 16.0
+    },
+    {
+      "text": " be paddling along a",
+      "current_time": 17.0
+    },
+    {
+      "text": " river or lake surrounded",
+      "current_time": 18.0
+    },
+    {
+      "text": " by palm",
+      "current_time": 19.0
+    },
+    {
+      "text": " trees and tropical",
+      "current_time": 20.0
+    },
+    {
+      "text": " scenery. It",
+      "current_time": 21.0
+    },
+    {
+      "text": " looks like they're",
+      "current_time": 22.0
+    },
+    {
+      "text": " exploring an island",
+      "current_time": 23.0
+    },
+    {
+      "text": " or navigating through",
+      "current_time": 24.0
+    },
+    {
+      "text": " waterways.",
+      "current_time": 25.0
+    }
+  ]
+}

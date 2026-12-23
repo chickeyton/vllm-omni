@@ -1,0 +1,8 @@
+{
+  "base_config": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/profiles/combined_baseline.yaml",
+  "base_sha256": "3d8e0b0bad4dc650fd4549a53861183cc270b28a7d4ccdcbe9ba3ed82e49bd0c",
+  "worker_environment": {
+    "CUDA_MPS_PIPE_DIRECTORY": "/dev/shm/ngngaifai-pr17-mps-90rsd24e/pipe",
+    "CUDA_MPS_LOG_DIRECTORY": "/workspace/ngngaifai/combined_cpu_rotation_merged_head_20261223/runs/round2/combined_baseline/mps_logs"
+  }
+}

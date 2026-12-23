@@ -1,0 +1,64 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are actually two people performing on stage, one playing the piano and another playing the guzheng The performance is indeed wonderful.",
+      "start": 15.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". The two musicians' coordination and skills are really impressive.",
+      "start": 22.0,
+      "end": 26.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are actually two people performing on",
+      "current_time": 15.0
+    },
+    {
+      "text": " stage,",
+      "current_time": 16.0
+    },
+    {
+      "text": " one playing the piano and",
+      "current_time": 17.0
+    },
+    {
+      "text": " another playing",
+      "current_time": 18.0
+    },
+    {
+      "text": " the guzheng",
+      "current_time": 19.0
+    },
+    {
+      "text": " The performance",
+      "current_time": 20.0
+    },
+    {
+      "text": " is indeed",
+      "current_time": 21.0
+    },
+    {
+      "text": " wonderful. The",
+      "current_time": 22.0
+    },
+    {
+      "text": " two musicians'",
+      "current_time": 23.0
+    },
+    {
+      "text": " coordination and",
+      "current_time": 24.0
+    },
+    {
+      "text": " skills are",
+      "current_time": 25.0
+    },
+    {
+      "text": " really impressive.",
+      "current_time": 26.0
+    }
+  ]
+}

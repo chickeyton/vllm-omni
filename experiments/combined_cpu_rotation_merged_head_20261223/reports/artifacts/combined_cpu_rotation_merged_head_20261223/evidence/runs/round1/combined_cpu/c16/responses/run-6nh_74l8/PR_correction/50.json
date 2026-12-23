@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's not.",
+      "start": 27.0,
+      "end": 27.0
+    },
+    {
+      "sentence": ". She' s actually standing in the hallway.",
+      "start": 27.0,
+      "end": 30.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's not. She'",
+      "current_time": 27.0
+    },
+    {
+      "text": " s actually",
+      "current_time": 28.0
+    },
+    {
+      "text": " standing in",
+      "current_time": 29.0
+    },
+    {
+      "text": " the hallway.",
+      "current_time": 30.0
+    }
+  ]
+}

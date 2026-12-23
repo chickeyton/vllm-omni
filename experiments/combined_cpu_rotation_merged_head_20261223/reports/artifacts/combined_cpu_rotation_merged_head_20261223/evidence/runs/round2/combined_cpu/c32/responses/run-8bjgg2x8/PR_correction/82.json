@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it's really pretty.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". It's a very bold color choice.",
+      "start": 36.0,
+      "end": 38.0
+    },
+    {
+      "sentence": "She's now applying some product to her wig roots.",
+      "start": 38.0,
+      "end": 40.575
+    },
+    {
+      "sentence": "Maybe she's trying to blend the hairline better or make sure it stays in place.",
+      "start": 40.575,
+      "end": 44.575
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it's",
+      "current_time": 35.0
+    },
+    {
+      "text": " really pretty. It's",
+      "current_time": 36.0
+    },
+    {
+      "text": " a very bold color",
+      "current_time": 37.0
+    },
+    {
+      "text": " choice. She's",
+      "current_time": 38.0
+    },
+    {
+      "text": " now applying",
+      "current_time": 39.0
+    },
+    {
+      "text": " some product to her wig roots. Maybe",
+      "current_time": 40.575
+    },
+    {
+      "text": " she's trying to",
+      "current_time": 41.575
+    },
+    {
+      "text": " blend the hairline",
+      "current_time": 42.575
+    },
+    {
+      "text": " better or make",
+      "current_time": 43.575
+    },
+    {
+      "text": " sure it stays in place.",
+      "current_time": 44.575
+    }
+  ]
+}
