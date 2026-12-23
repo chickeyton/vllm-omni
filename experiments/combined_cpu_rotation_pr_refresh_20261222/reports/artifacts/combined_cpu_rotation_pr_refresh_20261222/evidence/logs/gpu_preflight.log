@@ -1,0 +1,103 @@
+Running 222 items in this shard
+........................................................................ [ 32%]
+........................................................................ [ 64%]
+.....................................................................sss [ 97%]
+s.....                                                                   [100%]
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+vllm_omni/version.py:55
+  /workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/source/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+   --> vLLM-Omni version 0.1.dev5312+ga5edd87bb
+   --> vLLM version 0.35.0
+  This will likely cause compatibility issues.
+    warn_if_misaligned_vllm_version()
+
+../../.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491
+  /workspace/ngngaifai/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+vllm_omni/protocol/realtime/audio.py:17
+  /workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/source/vllm_omni/protocol/realtime/audio.py:17: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    from audioop import alaw2lin, lin2alaw, lin2ulaw, ulaw2lin
+
+tests/model_executor/models/minicpmo_4_5/test_encoder_cuda_graph.py::test_vision_graph_handles_changed_mask_and_retained_embeddings
+  /workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/transformers/modeling_attn_mask_utils.py:202: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+    warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3459: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2639: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    epi_layout: utils.LayoutEnum,
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:103: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_talker_sampler_supports_upstream_dummy_sampler_profiling
+  /workspace/ngngaifai/epd_test/.venv/lib/python3.12/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_sampling_cuda.py::test_mrv2_talker_sampler_follows_v1_streams_across_preemption_without_host_sync
+  /workspace/ngngaifai/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:1395: UserWarning: Synchronization debug mode is a prototype feature and does not yet detect all synchronizing operations (Triggered internally at /__w/pytorch/pytorch/torch/csrc/cuda/Module.cpp:1080.)
+    torch._C._cuda_set_sync_debug_mode(debug_mode)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+=========================== short test summary info ============================
+SKIPPED [4] tests/model_executor/models/minicpmo_4_5/test_vision_flash_attention.py:224: Transformers reports that FlashAttention 2 is unavailable
+218 passed, 4 skipped, 2435 deselected, 24 warnings in 160.44s (0:02:40)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

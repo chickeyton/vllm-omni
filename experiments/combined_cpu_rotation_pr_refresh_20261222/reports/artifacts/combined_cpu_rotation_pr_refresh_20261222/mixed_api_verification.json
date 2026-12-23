@@ -1,0 +1,66 @@
+[
+  {
+    "path": "runs/round1/combined_baseline/http_mixed_gate.json",
+    "concurrent_http_responses": 11,
+    "actual_native_timed_window_start": 1797923663.891784,
+    "actual_native_timed_window_end": 1797923699.288777,
+    "naive_benchmark_timestamp_zone": "UTC+08:00 (test server local time)",
+    "chat_choices_have_content": true
+  },
+  {
+    "path": "runs/round1/combined_cpu/http_mixed_gate.json",
+    "concurrent_http_responses": 10,
+    "actual_native_timed_window_start": 1797919974.6480148,
+    "actual_native_timed_window_end": 1797920009.241737,
+    "naive_benchmark_timestamp_zone": "UTC+08:00 (test server local time)",
+    "chat_choices_have_content": true
+  },
+  {
+    "path": "runs/round1/combined_cpu_rotation/http_mixed_gate.json",
+    "concurrent_http_responses": 10,
+    "actual_native_timed_window_start": 1797917772.978689,
+    "actual_native_timed_window_end": 1797917807.491763,
+    "naive_benchmark_timestamp_zone": "UTC+08:00 (test server local time)",
+    "chat_choices_have_content": true
+  },
+  {
+    "path": "runs/round1/combined_rotation/http_mixed_gate.json",
+    "concurrent_http_responses": 11,
+    "actual_native_timed_window_start": 1797921786.178051,
+    "actual_native_timed_window_end": 1797921821.596614,
+    "naive_benchmark_timestamp_zone": "UTC+08:00 (test server local time)",
+    "chat_choices_have_content": true
+  },
+  {
+    "path": "runs/round2/combined_baseline/http_mixed_gate.json",
+    "concurrent_http_responses": 11,
+    "actual_native_timed_window_start": 1797925574.5745766,
+    "actual_native_timed_window_end": 1797925610.787715,
+    "naive_benchmark_timestamp_zone": "UTC+08:00 (test server local time)",
+    "chat_choices_have_content": true
+  },
+  {
+    "path": "runs/round2/combined_cpu/http_mixed_gate.json",
+    "concurrent_http_responses": 11,
+    "actual_native_timed_window_start": 1797929209.672792,
+    "actual_native_timed_window_end": 1797929245.879215,
+    "naive_benchmark_timestamp_zone": "UTC+08:00 (test server local time)",
+    "chat_choices_have_content": true
+  },
+  {
+    "path": "runs/round2/combined_cpu_rotation/http_mixed_gate.json",
+    "concurrent_http_responses": 11,
+    "actual_native_timed_window_start": 1797930969.2865345,
+    "actual_native_timed_window_end": 1797931005.516246,
+    "naive_benchmark_timestamp_zone": "UTC+08:00 (test server local time)",
+    "chat_choices_have_content": true
+  },
+  {
+    "path": "runs/round2/combined_rotation/http_mixed_gate.json",
+    "concurrent_http_responses": 11,
+    "actual_native_timed_window_start": 1797927420.4839342,
+    "actual_native_timed_window_end": 1797927456.603608,
+    "naive_benchmark_timestamp_zone": "UTC+08:00 (test server local time)",
+    "chat_choices_have_content": true
+  }
+]

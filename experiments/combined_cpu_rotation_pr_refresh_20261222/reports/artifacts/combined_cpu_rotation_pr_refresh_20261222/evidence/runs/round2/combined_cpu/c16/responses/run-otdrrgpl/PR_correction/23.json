@@ -1,0 +1,90 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 48.0,
+      "end": 49.0
+    },
+    {
+      "sentence": ". It's like a stream of light flowing into our hearts gently.",
+      "start": 49.0,
+      "end": 53.0
+    },
+    {
+      "sentence": "I also heard that the girl in this video is only 1 2 years old.",
+      "start": 54.0,
+      "end": 57.0
+    },
+    {
+      "sentence": ". She has been playing the violin since she was five years old and has already gained quite a reputation on social media platforms.",
+      "start": 57.0,
+      "end": 63.029
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 48.0
+    },
+    {
+      "text": " music is very beautiful.",
+      "current_time": 49.0
+    },
+    {
+      "text": " It's like a",
+      "current_time": 50.0
+    },
+    {
+      "text": " stream of light flowing into",
+      "current_time": 51.0
+    },
+    {
+      "text": " our hearts",
+      "current_time": 52.0
+    },
+    {
+      "text": " gently.",
+      "current_time": 53.0
+    },
+    {
+      "text": " I also heard",
+      "current_time": 54.0
+    },
+    {
+      "text": " that the girl in",
+      "current_time": 55.0
+    },
+    {
+      "text": " this video is only 1",
+      "current_time": 56.0
+    },
+    {
+      "text": " 2 years old.",
+      "current_time": 57.0
+    },
+    {
+      "text": " She has",
+      "current_time": 58.0
+    },
+    {
+      "text": " been playing the violin",
+      "current_time": 59.0
+    },
+    {
+      "text": " since she was five years",
+      "current_time": 60.0
+    },
+    {
+      "text": " old and has already gained quite",
+      "current_time": 61.029
+    },
+    {
+      "text": " a reputation on",
+      "current_time": 62.029
+    },
+    {
+      "text": " social media platforms.",
+      "current_time": 63.029
+    }
+  ]
+}

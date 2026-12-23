@@ -1,0 +1,6 @@
+{
+  "python": "/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/.venv/bin/python",
+  "omni": "/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/source/vllm_omni/__init__.py",
+  "vllm": "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/__init__.py",
+  "CUDA_VISIBLE_DEVICES": ""
+}

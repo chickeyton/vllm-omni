@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, he's not sitting.",
+      "start": 25.0,
+      "end": 25.0
+    },
+    {
+      "sentence": ". He is squatting and dancing in front of a wall.",
+      "start": 25.0,
+      "end": 28.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, he's not sitting.",
+      "current_time": 25.0
+    },
+    {
+      "text": " He is squatting and",
+      "current_time": 26.0
+    },
+    {
+      "text": " dancing in",
+      "current_time": 27.0
+    },
+    {
+      "text": " front of a wall.",
+      "current_time": 28.0
+    }
+  ]
+}

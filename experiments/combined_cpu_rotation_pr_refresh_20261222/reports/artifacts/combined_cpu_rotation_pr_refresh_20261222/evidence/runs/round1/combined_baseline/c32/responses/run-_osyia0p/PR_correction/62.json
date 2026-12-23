@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the color of the background behind the girl who is speaking in the video is purple.",
+      "start": 51.0,
+      "end": 55.0
+    },
+    {
+      "sentence": ".",
+      "start": 55.0,
+      "end": 55.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the color",
+      "current_time": 51.0
+    },
+    {
+      "text": " of the background behind",
+      "current_time": 52.0
+    },
+    {
+      "text": " the girl",
+      "current_time": 53.0
+    },
+    {
+      "text": " who is speaking in",
+      "current_time": 54.0
+    },
+    {
+      "text": " the video is purple.",
+      "current_time": 55.0
+    }
+  ]
+}

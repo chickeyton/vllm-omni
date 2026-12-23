@@ -1,0 +1,70 @@
+{
+  "sentences": [
+    {
+      "sentence": "That's right.",
+      "start": 8.0,
+      "end": 8.0
+    },
+    {
+      "sentence": ". The downward one is black, the upward one is blue and the rightward arrow is also black.",
+      "start": 8.0,
+      "end": 14.0
+    },
+    {
+      "sentence": "Now we can see three bottles in a lab setting.",
+      "start": 14.0,
+      "end": 17.0
+    },
+    {
+      "sentence": "One of them has been labeled as T initial.",
+      "start": 17.0,
+      "end": 19.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " That's right. The",
+      "current_time": 8.0
+    },
+    {
+      "text": " downward one is",
+      "current_time": 9.0
+    },
+    {
+      "text": " black, the",
+      "current_time": 10.0
+    },
+    {
+      "text": " upward one is blue",
+      "current_time": 11.0
+    },
+    {
+      "text": " and the rightward arrow is also",
+      "current_time": 12.0
+    },
+    {
+      "text": " black. Now",
+      "current_time": 14.0
+    },
+    {
+      "text": " we can see",
+      "current_time": 15.0
+    },
+    {
+      "text": " three bottles in",
+      "current_time": 16.0
+    },
+    {
+      "text": " a lab setting. One",
+      "current_time": 17.0
+    },
+    {
+      "text": " of them has been labeled",
+      "current_time": 18.0
+    },
+    {
+      "text": " as T initial.",
+      "current_time": 19.0
+    }
+  ]
+}

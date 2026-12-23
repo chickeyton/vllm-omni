@@ -1,0 +1,49 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's wearing spectacles.",
+      "start": 97.855,
+      "end": 99.855
+    },
+    {
+      "sentence": ". He may have a cold or something.",
+      "start": 99.855,
+      "end": 103.855
+    },
+    {
+      "sentence": "His nose looks a bit red and swollen.",
+      "start": 103.855,
+      "end": 107.855
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's wearing",
+      "current_time": 97.855
+    },
+    {
+      "text": " spectacles. He",
+      "current_time": 99.855
+    },
+    {
+      "text": " may have a",
+      "current_time": 101.855
+    },
+    {
+      "text": " cold or something. His",
+      "current_time": 103.855
+    },
+    {
+      "text": " nose",
+      "current_time": 104.855
+    },
+    {
+      "text": " looks a bit red and",
+      "current_time": 106.855
+    },
+    {
+      "text": " swollen.",
+      "current_time": 107.855
+    }
+  ]
+}

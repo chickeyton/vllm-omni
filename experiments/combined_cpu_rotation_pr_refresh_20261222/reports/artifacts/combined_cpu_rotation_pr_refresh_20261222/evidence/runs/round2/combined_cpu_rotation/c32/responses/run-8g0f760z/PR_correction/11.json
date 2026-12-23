@@ -1,0 +1,61 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's wearing spectacles.",
+      "start": 31.0,
+      "end": 32.0
+    },
+    {
+      "sentence": ". He may have a visual impairment and is singing passionately while strumming the guitar.",
+      "start": 32.0,
+      "end": 38.0
+    },
+    {
+      "sentence": "I can feel his enthusiasm from here.",
+      "start": 38.0,
+      "end": 40.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's wearing",
+      "current_time": 31.0
+    },
+    {
+      "text": " spectacles. He",
+      "current_time": 32.0
+    },
+    {
+      "text": " may have a",
+      "current_time": 33.0
+    },
+    {
+      "text": " visual impairment and",
+      "current_time": 34.0
+    },
+    {
+      "text": " is singing",
+      "current_time": 35.0
+    },
+    {
+      "text": " passionately while",
+      "current_time": 36.0
+    },
+    {
+      "text": " strumming the",
+      "current_time": 37.0
+    },
+    {
+      "text": " guitar. I can",
+      "current_time": 38.0
+    },
+    {
+      "text": " feel his enthusiasm",
+      "current_time": 39.0
+    },
+    {
+      "text": " from here.",
+      "current_time": 40.0
+    }
+  ]
+}

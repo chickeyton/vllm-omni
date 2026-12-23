@@ -1,0 +1,5 @@
+{
+  "early_cpu_preprocessing": false,
+  "local_pd_rotation": false,
+  "encoder_staging": false
+}

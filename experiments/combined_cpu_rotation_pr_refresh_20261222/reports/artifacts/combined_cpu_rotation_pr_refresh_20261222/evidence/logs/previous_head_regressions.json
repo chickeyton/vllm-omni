@@ -1,0 +1,36 @@
+{
+  "head": "092daed59abbfc7f9776338d965f0214a583be20",
+  "test_module_from_candidate": "1b375e52512992a1e09d554fd45a5696245c7082",
+  "command": [
+    "/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-rs",
+    "-m",
+    "cpu",
+    "--junitxml",
+    "/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/logs/previous_head_regressions.xml",
+    "-o",
+    "cache_dir=/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/cache/pytest_previous",
+    "tests/core/sched/test_ar_generation_coalescing.py"
+  ],
+  "exit_code": 1,
+  "failed_cases": [
+    "test_constructor_activates_native_rotation_from_additional_config[True-duplex-0-MiniCPMO45OmniForConditionalGeneration-True]",
+    "test_constructor_activates_native_rotation_from_additional_config[True-duplex-0-FishOmniModel-True]",
+    "test_constructor_rejects_nonboolean_rotation_config[true]",
+    "test_constructor_rejects_nonboolean_rotation_config[1]",
+    "test_constructor_rejects_nonboolean_rotation_config[None]",
+    "test_native_rotation_preserves_chat_only_and_mixed_admission[False-False-False]",
+    "test_native_rotation_preserves_chat_only_and_mixed_admission[False-True-False]",
+    "test_native_rotation_preserves_chat_only_and_mixed_admission[False-False-True]",
+    "test_native_rotation_preserves_chat_only_and_mixed_admission[True-False-False]",
+    "test_native_rotation_preserves_chat_only_and_mixed_admission[True-True-False]",
+    "test_native_rotation_preserves_chat_only_and_mixed_admission[True-False-True]"
+  ],
+  "test_cases": 114,
+  "source_changes": [
+    "tests/core/sched/test_ar_generation_coalescing.py"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "sentences": [
+    {
+      "sentence": "That's right.",
+      "start": 7.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". The downward one is black, and the upward one is blue.",
+      "start": 7.0,
+      "end": 11.0
+    },
+    {
+      "sentence": "Now we're seeing a lab setup with two transparent bottles containing clear liquid.",
+      "start": 11.0,
+      "end": 16.0
+    },
+    {
+      "sentence": "Each bottle has text above it indicating its contents: the left one labeled \"1.0 M HCI\" and the right one labeled \"1.",
+      "start": 16.0,
+      "end": 24.244
+    },
+    {
+      "sentence": "0 M NaOH\".",
+      "start": 26.244,
+      "end": 26.244
+    },
+    {
+      "sentence": ".",
+      "start": 26.244,
+      "end": 26.244
+    }
+  ],
+  "chunks": [
+    {
+      "text": " That's right. The",
+      "current_time": 7.0
+    },
+    {
+      "text": " downward one is",
+      "current_time": 8.0
+    },
+    {
+      "text": " black, and",
+      "current_time": 9.0
+    },
+    {
+      "text": " the upward one is",
+      "current_time": 10.0
+    },
+    {
+      "text": " blue. Now we're",
+      "current_time": 11.0
+    },
+    {
+      "text": " seeing a lab setup",
+      "current_time": 12.0
+    },
+    {
+      "text": " with two",
+      "current_time": 13.0
+    },
+    {
+      "text": " transparent bottles",
+      "current_time": 14.0
+    },
+    {
+      "text": " containing clear liquid. Each",
+      "current_time": 16.0
+    },
+    {
+      "text": " bottle has text",
+      "current_time": 17.0
+    },
+    {
+      "text": " above it indicating",
+      "current_time": 18.0
+    },
+    {
+      "text": " its",
+      "current_time": 19.0
+    },
+    {
+      "text": " contents: the",
+      "current_time": 20.0
+    },
+    {
+      "text": " left one",
+      "current_time": 21.244
+    },
+    {
+      "text": " labeled \"1.0 M HCI\" and",
+      "current_time": 22.244
+    },
+    {
+      "text": " the right one",
+      "current_time": 23.244
+    },
+    {
+      "text": " labeled \"1.",
+      "current_time": 24.244
+    },
+    {
+      "text": " 0 M NaOH\".",
+      "current_time": 26.244
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's playing the violin with such passion, her movements are really fluid.",
+      "start": 75.417,
+      "end": 83.417
+    },
+    {
+      "sentence": ".",
+      "start": 83.417,
+      "end": 83.417
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's playing",
+      "current_time": 75.417
+    },
+    {
+      "text": " the violin",
+      "current_time": 77.417
+    },
+    {
+      "text": " with such passion,",
+      "current_time": 79.417
+    },
+    {
+      "text": " her movements",
+      "current_time": 81.417
+    },
+    {
+      "text": " are really fluid.",
+      "current_time": 83.417
+    }
+  ]
+}

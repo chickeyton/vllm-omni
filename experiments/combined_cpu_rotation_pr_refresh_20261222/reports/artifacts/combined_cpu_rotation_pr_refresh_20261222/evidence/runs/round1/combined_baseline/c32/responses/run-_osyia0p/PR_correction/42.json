@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's playing the guzheng, and it sounds so good.",
+      "start": 23.0,
+      "end": 24.0
+    },
+    {
+      "sentence": ". The music is really soothing and matches the scenery perfectly.",
+      "start": 24.0,
+      "end": 27.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's playing the guzheng,",
+      "current_time": 23.0
+    },
+    {
+      "text": " and it sounds so good. The",
+      "current_time": 24.0
+    },
+    {
+      "text": " music is really soothing",
+      "current_time": 25.0
+    },
+    {
+      "text": " and matches",
+      "current_time": 26.0
+    },
+    {
+      "text": " the scenery perfectly.",
+      "current_time": 27.0
+    }
+  ]
+}

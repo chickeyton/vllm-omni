@@ -1,0 +1,1561 @@
+{
+  "endpoint": "/v1/chat/completions",
+  "native_endpoint": "/v1/realtime?duplex=1",
+  "excluded_from_performance": true,
+  "chat_only": [
+    {
+      "start": 1797930894.7126935,
+      "end": 1797930894.8383448,
+      "response": {
+        "id": "chatcmpl-b86a769902d8c071",
+        "object": "chat.completion",
+        "created": 1797930894,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ],
+  "chat_during_native": [
+    {
+      "start": 1797930897.838606,
+      "end": 1797930897.929948,
+      "response": {
+        "id": "chatcmpl-afff8d3e31e6eab9",
+        "object": "chat.completion",
+        "created": 1797930897,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930900.930037,
+      "end": 1797930901.0216868,
+      "response": {
+        "id": "chatcmpl-a55b2cf0674475f2",
+        "object": "chat.completion",
+        "created": 1797930900,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930904.0217776,
+      "end": 1797930904.1142595,
+      "response": {
+        "id": "chatcmpl-9d5ef2fde2328597",
+        "object": "chat.completion",
+        "created": 1797930904,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930907.1143456,
+      "end": 1797930907.2072062,
+      "response": {
+        "id": "chatcmpl-8bb1b941f533e040",
+        "object": "chat.completion",
+        "created": 1797930907,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930910.207298,
+      "end": 1797930910.2985106,
+      "response": {
+        "id": "chatcmpl-94917a6530bc8fe4",
+        "object": "chat.completion",
+        "created": 1797930910,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930913.2986004,
+      "end": 1797930913.3897357,
+      "response": {
+        "id": "chatcmpl-9cd7a8a29d51503a",
+        "object": "chat.completion",
+        "created": 1797930913,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930916.3898213,
+      "end": 1797930916.4809752,
+      "response": {
+        "id": "chatcmpl-bed977e052610911",
+        "object": "chat.completion",
+        "created": 1797930916,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930919.4810665,
+      "end": 1797930919.572555,
+      "response": {
+        "id": "chatcmpl-9aa63ef732dfd58e",
+        "object": "chat.completion",
+        "created": 1797930919,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930922.5726442,
+      "end": 1797930922.6642094,
+      "response": {
+        "id": "chatcmpl-aec483e13681c386",
+        "object": "chat.completion",
+        "created": 1797930922,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930925.6642966,
+      "end": 1797930925.755125,
+      "response": {
+        "id": "chatcmpl-85948a6eb08494a6",
+        "object": "chat.completion",
+        "created": 1797930925,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930928.7552166,
+      "end": 1797930928.8465111,
+      "response": {
+        "id": "chatcmpl-88c17491c6b933d9",
+        "object": "chat.completion",
+        "created": 1797930928,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930931.8466082,
+      "end": 1797930931.9370093,
+      "response": {
+        "id": "chatcmpl-8326cf6858e27099",
+        "object": "chat.completion",
+        "created": 1797930931,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930934.9370966,
+      "end": 1797930935.028775,
+      "response": {
+        "id": "chatcmpl-bf1b009e3fda4ab6",
+        "object": "chat.completion",
+        "created": 1797930934,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930938.028865,
+      "end": 1797930938.1197774,
+      "response": {
+        "id": "chatcmpl-82738636a2af4cd2",
+        "object": "chat.completion",
+        "created": 1797930938,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930941.1198707,
+      "end": 1797930941.2105262,
+      "response": {
+        "id": "chatcmpl-b182c90a6c0b93c3",
+        "object": "chat.completion",
+        "created": 1797930941,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930944.210613,
+      "end": 1797930944.3016298,
+      "response": {
+        "id": "chatcmpl-b1b50880cdfc0b4f",
+        "object": "chat.completion",
+        "created": 1797930944,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930947.301721,
+      "end": 1797930947.3924913,
+      "response": {
+        "id": "chatcmpl-bfb329cce93f33b1",
+        "object": "chat.completion",
+        "created": 1797930947,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930950.3925796,
+      "end": 1797930950.484001,
+      "response": {
+        "id": "chatcmpl-ad81b4f96a000542",
+        "object": "chat.completion",
+        "created": 1797930950,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930953.484093,
+      "end": 1797930953.5756388,
+      "response": {
+        "id": "chatcmpl-97fdb9dab6bb2943",
+        "object": "chat.completion",
+        "created": 1797930953,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930956.575728,
+      "end": 1797930956.6664402,
+      "response": {
+        "id": "chatcmpl-8e63ad09f1515eaf",
+        "object": "chat.completion",
+        "created": 1797930956,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930959.6665423,
+      "end": 1797930959.7579608,
+      "response": {
+        "id": "chatcmpl-97d9f1c352f69268",
+        "object": "chat.completion",
+        "created": 1797930959,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930962.7580485,
+      "end": 1797930962.8494024,
+      "response": {
+        "id": "chatcmpl-b931d3d9189986a0",
+        "object": "chat.completion",
+        "created": 1797930962,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930965.8494713,
+      "end": 1797930965.9401913,
+      "response": {
+        "id": "chatcmpl-b0cd4fd4fb55d5f5",
+        "object": "chat.completion",
+        "created": 1797930965,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930968.9402807,
+      "end": 1797930969.031497,
+      "response": {
+        "id": "chatcmpl-94b9f6bb6d31d8c7",
+        "object": "chat.completion",
+        "created": 1797930968,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930972.0315912,
+      "end": 1797930972.219605,
+      "response": {
+        "id": "chatcmpl-853e86cc7c489dcc",
+        "object": "chat.completion",
+        "created": 1797930972,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930975.2196949,
+      "end": 1797930975.9494224,
+      "response": {
+        "id": "chatcmpl-a2dd2eea496e84ec",
+        "object": "chat.completion",
+        "created": 1797930975,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930978.9495153,
+      "end": 1797930979.1403692,
+      "response": {
+        "id": "chatcmpl-a0250fec0e50b0db",
+        "object": "chat.completion",
+        "created": 1797930978,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930982.1404634,
+      "end": 1797930982.3316598,
+      "response": {
+        "id": "chatcmpl-9f4a1c603040a09f",
+        "object": "chat.completion",
+        "created": 1797930982,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930985.3317475,
+      "end": 1797930985.667724,
+      "response": {
+        "id": "chatcmpl-8c8e8bc1b6bc5924",
+        "object": "chat.completion",
+        "created": 1797930985,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930988.6678119,
+      "end": 1797930988.9102137,
+      "response": {
+        "id": "chatcmpl-88d833cceeead3ad",
+        "object": "chat.completion",
+        "created": 1797930988,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930991.9103005,
+      "end": 1797930992.0996904,
+      "response": {
+        "id": "chatcmpl-b3c81d10617dff17",
+        "object": "chat.completion",
+        "created": 1797930991,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930995.099775,
+      "end": 1797930995.2909377,
+      "response": {
+        "id": "chatcmpl-9ff98e2e4a5da685",
+        "object": "chat.completion",
+        "created": 1797930995,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797930998.2910237,
+      "end": 1797930998.5627062,
+      "response": {
+        "id": "chatcmpl-be6391eaa2f07c22",
+        "object": "chat.completion",
+        "created": 1797930998,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797931001.5628037,
+      "end": 1797931001.7697132,
+      "response": {
+        "id": "chatcmpl-8920f0254e73ba81",
+        "object": "chat.completion",
+        "created": 1797931001,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "start": 1797931004.769805,
+      "end": 1797931004.9680579,
+      "response": {
+        "id": "chatcmpl-ab0c848c0cb61e5b",
+        "object": "chat.completion",
+        "created": 1797931004,
+        "model": "openbmb/MiniCPM-o-4_5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<think>\nGot it, let me see. The user just said \"Reply with",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 14,
+          "total_tokens": 30,
+          "completion_tokens": 16,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ],
+  "mixed_start": 1797930894.8383813,
+  "mixed_end": 1797931006.2806778,
+  "errors": [],
+  "http_thread_joined": true
+}

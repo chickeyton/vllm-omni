@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she looks really sad.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". She keeps wiping her eyes as if she is crying.",
+      "start": 22.0,
+      "end": 26.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she looks really",
+      "current_time": 21.0
+    },
+    {
+      "text": " sad.",
+      "current_time": 22.0
+    },
+    {
+      "text": " She keeps wiping",
+      "current_time": 23.0
+    },
+    {
+      "text": " her eyes as",
+      "current_time": 24.0
+    },
+    {
+      "text": " if she",
+      "current_time": 25.0
+    },
+    {
+      "text": " is crying.",
+      "current_time": 26.0
+    }
+  ]
+}

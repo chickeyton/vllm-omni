@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, no cars.",
+      "start": 49.0,
+      "end": 49.0
+    },
+    {
+      "sentence": ". There are some bicycles behind him.",
+      "start": 49.0,
+      "end": 51.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, no cars.",
+      "current_time": 49.0
+    },
+    {
+      "text": " There are some",
+      "current_time": 50.0
+    },
+    {
+      "text": " bicycles behind him.",
+      "current_time": 51.0
+    }
+  ]
+}

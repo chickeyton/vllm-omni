@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, only two of them are wearing glasses.",
+      "start": 5.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". The man on the left and the one in the middle wear glasses, but the older gentleman on the right doesn't have any glasses.",
+      "start": 7.0,
+      "end": 13.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, only two of",
+      "current_time": 5.0
+    },
+    {
+      "text": " them are wearing",
+      "current_time": 6.0
+    },
+    {
+      "text": " glasses. The man",
+      "current_time": 7.0
+    },
+    {
+      "text": " on the left and the one in the middle wear glasses,",
+      "current_time": 9.0
+    },
+    {
+      "text": " but the",
+      "current_time": 10.0
+    },
+    {
+      "text": " older gentleman",
+      "current_time": 11.0
+    },
+    {
+      "text": " on the right doesn't",
+      "current_time": 12.0
+    },
+    {
+      "text": " have any glasses.",
+      "current_time": 13.0
+    }
+  ]
+}

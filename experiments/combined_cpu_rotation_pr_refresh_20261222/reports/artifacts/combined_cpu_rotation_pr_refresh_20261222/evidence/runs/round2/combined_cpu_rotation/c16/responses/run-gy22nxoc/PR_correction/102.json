@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's playing a flute.",
+      "start": 23.0,
+      "end": 24.0
+    },
+    {
+      "sentence": ". The lady on the left is playing an erhu and the one on the right is playing a sheng.",
+      "start": 24.0,
+      "end": 29.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's playing",
+      "current_time": 23.0
+    },
+    {
+      "text": " a flute. The",
+      "current_time": 24.0
+    },
+    {
+      "text": " lady on",
+      "current_time": 25.0
+    },
+    {
+      "text": " the left is playing",
+      "current_time": 26.0
+    },
+    {
+      "text": " an erhu and",
+      "current_time": 27.0
+    },
+    {
+      "text": " the one on the right is playing",
+      "current_time": 28.0
+    },
+    {
+      "text": " a sheng.",
+      "current_time": 29.0
+    }
+  ]
+}

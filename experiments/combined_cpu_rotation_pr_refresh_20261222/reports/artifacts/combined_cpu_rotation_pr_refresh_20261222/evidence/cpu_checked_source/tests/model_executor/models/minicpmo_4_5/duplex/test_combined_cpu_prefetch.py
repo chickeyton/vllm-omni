@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+
+from concurrent.futures import ThreadPoolExecutor
+from threading import get_ident
+
+import pytest
+import torch
+from vllm.config import ModelConfig, VllmConfig
+
+from tests.model_executor.models.minicpmo_4_5.duplex.test_stage0_runtime_load import _StageModel
+from vllm_omni.model_executor.models.minicpmo_4_5 import config as model_config
+from vllm_omni.model_executor.models.minicpmo_4_5 import minicpmo_4_5_omni
+from vllm_omni.model_executor.models.minicpmo_4_5.duplex import stage0
+from vllm_omni.model_executor.models.minicpmo_4_5.duplex.stage0 import MiniCPMO45Stage0DuplexRuntime
+from vllm_omni.model_executor.models.minicpmo_4_5.minicpmo_4_5_omni import MiniCPMO45OmniForConditionalGeneration
+
+pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
+
+
+def test_combined_prefetch_prepares_and_reuses_frames_on_a_cpu_thread(monkeypatch, mocker):
+    monkeypatch.setattr(stage0, "_vision_cpu_budget", lambda: 8)
+    model = torch.nn.Module()
+    model.thinker = torch.nn.Linear(1, 1)
+    runtime = MiniCPMO45Stage0DuplexRuntime(model, device="cpu", early_cpu_preprocessing=True)
+    caller_thread = get_ident()
+    prepared = object()
+    threads = []
+
+    def prepare(frames):
+        threads.append(get_ident())
+        assert frames == ("frame",)
+        return [prepared]
+
+    runtime._prepare_vision_payload = mocker.Mock(side_effect=prepare)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        monkeypatch.setattr(stage0, "_frame_preprocess_pool", lambda *args, **kwargs: pool)
+        append = {
+            "duplex": {
+                "data_plane": True,
+                "session_id": "s",
+                "epoch": 0,
+                "seq": 1,
+                "payload": {"video_frames": ["frame"]},
+            }
+        }
+        runtime.prefetch_vision_cpu(append)
+        runtime.prefetch_vision_cpu(append)
+        future = runtime._early_vision_frames[("s", 0, 1)][1]
+        assert future.result(timeout=5) == [prepared]
+        assert runtime._take_early_vision_frames(("s", 0, 1), ("frame",)) is future
+        assert runtime._take_early_vision_frames(("s", 0, 1), ("frame",)) is None
+    runtime._prepare_vision_payload.assert_called_once()
+    assert len(threads) == 1 and threads[0] != caller_thread
+    assert not getattr(runtime.thinker, "uses_encoder_worker", False)
+
+
+def test_combined_prefetch_with_small_cpu_budget_keeps_scheduled_preparation(monkeypatch, mocker):
+    monkeypatch.setattr(stage0, "_vision_cpu_budget", lambda: 3)
+    runtime = MiniCPMO45Stage0DuplexRuntime(torch.nn.Module(), device="cpu", early_cpu_preprocessing=True)
+    runtime._prepare_vision_payload = mocker.Mock()
+    runtime.prefetch_vision_cpu(
+        {"duplex": {"data_plane": True, "session_id": "s", "seq": 0, "payload": {"video_frames": ["frame"]}}}
+    )
+    assert not runtime._early_vision_frames
+    assert runtime._vision_cpu_workers == 3
+    runtime._prepare_vision_payload.assert_not_called()
+
+
+def test_combined_default_does_not_start_early_frame_work(mocker):
+    runtime = MiniCPMO45Stage0DuplexRuntime(torch.nn.Module(), device="cpu")
+    runtime._prepare_vision_payload = mocker.Mock()
+    runtime.prefetch_vision_cpu(
+        {"duplex": {"data_plane": True, "session_id": "s", "seq": 0, "payload": {"video_frames": ["frame"]}}}
+    )
+    assert not runtime._early_vision_frames
+    runtime._prepare_vision_payload.assert_not_called()
+
+
+@pytest.mark.parametrize("backend", ["uni", "mp"])
+def test_combined_prefetch_requires_in_process_executor(monkeypatch, mocker, backend):
+    monkeypatch.setattr(stage0, "_vision_cpu_budget", lambda: 4)
+    monkeypatch.setattr(minicpmo_4_5_omni, "init_vllm_registered_model", lambda **kwargs: _StageModel())
+    monkeypatch.setattr(model_config, "patch_minicpmo_remote_config", lambda config: None)
+    config = VllmConfig()
+    config.parallel_config.distributed_executor_backend = backend
+    config.additional_config = {"minicpmo_duplex_early_cpu_preprocessing": True}
+    config.cache_config.enable_prefix_caching = False
+    config.model_config = mocker.Mock(
+        spec=ModelConfig,
+        model=None,
+        model_stage="llm",
+        session_mode="duplex",
+        max_model_len=8192,
+        hf_config=None,
+        multimodal_config=None,
+    )
+    model = MiniCPMO45OmniForConditionalGeneration(vllm_config=config)
+    helper = model._duplex_data_plane_helper()
+    assert model._duplex_data_plane_helper() is helper
+    assert not getattr(model.thinker, "uses_encoder_worker", False)
+    if backend == "uni":
+        assert model.early_input_prefetch == helper.prefetch_vision_cpu
+        assert (helper._vision_prefetch_workers, helper._vision_cpu_workers) == (2, 2)
+    else:
+        assert not hasattr(model, "early_input_prefetch")
+        assert (helper._vision_prefetch_workers, helper._vision_cpu_workers) == (0, None)

@@ -1,0 +1,29 @@
+{
+  "head": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+  "cases": [
+    {
+      "full_input_reservation": false,
+      "cached_prefix_tokens": 32,
+      "free_blocks_before": 2,
+      "scheduled": {
+        "prompt": 1
+      },
+      "expected": {
+        "prompt": 1
+      },
+      "matches": true
+    },
+    {
+      "full_input_reservation": true,
+      "cached_prefix_tokens": 32,
+      "free_blocks_before": 2,
+      "scheduled": {
+        "prompt": 1
+      },
+      "expected": {
+        "prompt": 1
+      },
+      "matches": true
+    }
+  ]
+}

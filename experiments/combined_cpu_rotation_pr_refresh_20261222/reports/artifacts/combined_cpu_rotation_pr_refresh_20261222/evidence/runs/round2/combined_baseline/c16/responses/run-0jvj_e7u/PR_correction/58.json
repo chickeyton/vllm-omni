@@ -1,0 +1,79 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it looks so festive and joyful.",
+      "start": 7.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ". The family is sitting together, sharing the excitement of Christmas.",
+      "start": 9.0,
+      "end": 13.0
+    },
+    {
+      "sentence": "Look, they're unwrapping gifts now.",
+      "start": 13.0,
+      "end": 15.0
+    },
+    {
+      "sentence": "Everyone's so happy to see what they got.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ".",
+      "start": 18.0,
+      "end": 18.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it",
+      "current_time": 7.0
+    },
+    {
+      "text": " looks so festive",
+      "current_time": 8.0
+    },
+    {
+      "text": " and joyful. The",
+      "current_time": 9.0
+    },
+    {
+      "text": " family is",
+      "current_time": 10.0
+    },
+    {
+      "text": " sitting together, sharing",
+      "current_time": 11.0
+    },
+    {
+      "text": " the excitement of",
+      "current_time": 12.0
+    },
+    {
+      "text": " Christmas. Look,",
+      "current_time": 13.0
+    },
+    {
+      "text": " they're",
+      "current_time": 14.0
+    },
+    {
+      "text": " unwrapping gifts now.",
+      "current_time": 15.0
+    },
+    {
+      "text": " Everyone's",
+      "current_time": 16.0
+    },
+    {
+      "text": " so happy to",
+      "current_time": 17.0
+    },
+    {
+      "text": " see what they got.",
+      "current_time": 18.0
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, it's not gray.",
+      "start": 16.0,
+      "end": 17.0
+    },
+    {
+      "sentence": ". It's yellow.",
+      "start": 17.0,
+      "end": 18.0
+    },
+    {
+      "sentence": "He looks very energetic wearing this color.",
+      "start": 18.0,
+      "end": 20.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, it's not",
+      "current_time": 16.0
+    },
+    {
+      "text": " gray. It's",
+      "current_time": 17.0
+    },
+    {
+      "text": " yellow. He looks",
+      "current_time": 18.0
+    },
+    {
+      "text": " very energetic wearing",
+      "current_time": 19.0
+    },
+    {
+      "text": " this color.",
+      "current_time": 20.0
+    }
+  ]
+}

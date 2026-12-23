@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, the instrument they are playing is not a pipa.",
+      "start": 37.0,
+      "end": 39.0
+    },
+    {
+      "sentence": ". The woman holds an erhu, and the man plays an instrument with strings and a bow, which looks like an erhu or similar stringed instrument.",
+      "start": 39.0,
+      "end": 46.101
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, the",
+      "current_time": 37.0
+    },
+    {
+      "text": " instrument they are playing",
+      "current_time": 38.0
+    },
+    {
+      "text": " is not a pipa.",
+      "current_time": 39.0
+    },
+    {
+      "text": " The woman holds",
+      "current_time": 40.0
+    },
+    {
+      "text": " an erhu, and the man plays an",
+      "current_time": 41.101
+    },
+    {
+      "text": " instrument with",
+      "current_time": 42.101
+    },
+    {
+      "text": " strings and a bow,",
+      "current_time": 43.101
+    },
+    {
+      "text": " which looks",
+      "current_time": 44.101
+    },
+    {
+      "text": " like an erhu or",
+      "current_time": 45.101
+    },
+    {
+      "text": " similar stringed instrument.",
+      "current_time": 46.101
+    }
+  ]
+}

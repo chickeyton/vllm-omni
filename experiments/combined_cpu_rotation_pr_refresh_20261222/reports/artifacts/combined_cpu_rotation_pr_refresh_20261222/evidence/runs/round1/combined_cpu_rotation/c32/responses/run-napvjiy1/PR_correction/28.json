@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's actually wearing a blue dress.",
+      "start": 14.0,
+      "end": 16.0
+    },
+    {
+      "sentence": ". It's a beautiful color, isn't it?",
+      "start": 16.0,
+      "end": 18.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's actually",
+      "current_time": 14.0
+    },
+    {
+      "text": " wearing a",
+      "current_time": 15.0
+    },
+    {
+      "text": " blue dress. It's",
+      "current_time": 16.0
+    },
+    {
+      "text": " a beautiful color, isn't",
+      "current_time": 17.0
+    },
+    {
+      "text": " it?",
+      "current_time": 18.0
+    }
+  ]
+}

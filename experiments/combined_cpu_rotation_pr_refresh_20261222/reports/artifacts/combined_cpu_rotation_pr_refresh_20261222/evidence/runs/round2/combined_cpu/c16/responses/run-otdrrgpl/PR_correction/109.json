@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, he is really handsome and has a very unique style.",
+      "start": 38.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". I think it's his choice of clothing that makes him stand out among others.",
+      "start": 41.0,
+      "end": 45.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, he",
+      "current_time": 38.0
+    },
+    {
+      "text": " is really handsome",
+      "current_time": 39.0
+    },
+    {
+      "text": " and has a very",
+      "current_time": 40.0
+    },
+    {
+      "text": " unique style. I",
+      "current_time": 41.0
+    },
+    {
+      "text": " think it's his choice",
+      "current_time": 42.0
+    },
+    {
+      "text": " of clothing that makes",
+      "current_time": 43.0
+    },
+    {
+      "text": " him stand out",
+      "current_time": 44.0
+    },
+    {
+      "text": " among others.",
+      "current_time": 45.0
+    }
+  ]
+}

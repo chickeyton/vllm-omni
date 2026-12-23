@@ -1,0 +1,172 @@
+/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/source/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+ --> vLLM-Omni version 0.1.dev5311+g42c94a7f5
+ --> vLLM version 0.35.0
+This will likely cause compatibility issues.
+  warn_if_misaligned_vllm_version()
+W1222 12:34:44.878000 3483102 torch/utils/cpp_extension.py:183] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Module deep_ep was found but failed to import
+Traceback (most recent call last):
+  File "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/utils/import_utils.py", line 415, in _has_module
+    importlib.import_module(module_name)
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/usr/local/lib/python3.12/dist-packages/deep_ep/__init__.py", line 3, in <module>
+    from .utils import EventOverlap
+  File "/usr/local/lib/python3.12/dist-packages/deep_ep/utils.py", line 7, in <module>
+    from deep_ep_cpp import EventHandle
+ImportError: /usr/local/lib/python3.12/dist-packages/deep_ep_cpp.cpython-312-x86_64-linux-gnu.so: undefined symbol: _ZN3c104impl3cow23materialize_cow_storageERNS_11StorageImplE
+Module mooncake.ep was found but failed to import
+Traceback (most recent call last):
+  File "/workspace/ngngaifai/.venv/lib/python3.12/site-packages/mooncake/ep.py", line 10, in <module>
+    backend_module = importlib.import_module("mooncake.ep" + version_suffix)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'mooncake.ep_2_14_0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/utils/import_utils.py", line 415, in _has_module
+    importlib.import_module(module_name)
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/workspace/ngngaifai/.venv/lib/python3.12/site-packages/mooncake/ep.py", line 12, in <module>
+    raise ImportError(
+ImportError: Mooncake EP was not built against torch==2.14.0.
+Open an issue at https://github.com/kvcache-ai/Mooncake/issues.
+/workspace/ngngaifai/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Running 3667 items in this shard
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+.........s.............................................................. [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+....s................................................................... [ 64%]
+......................................s................................. [ 66%]
+........................................................................ [ 68%]
+...............................................s.s...................... [ 70%]
+.......s.s.s.s......s.s.s....s.......................................... [ 72%]
+........................................................................ [ 74%]
+.....s.................................................................. [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+..................s.s.s.s.s.s........................................... [ 86%]
+.s.s.s.s.ss...sss..s.................................................... [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+...................................................................      [100%]
+=============================== warnings summary ===============================
+../../.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1345
+../../.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1345
+  /workspace/ngngaifai/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1345: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+../../../../usr/local/lib/python3.12/dist-packages/bitsandbytes/backends/cpu/ops.py:234
+  /usr/local/lib/python3.12/dist-packages/bitsandbytes/backends/cpu/ops.py:234: UserWarning: Skipping publisher trust check for 'kernels-community/quantization_bitsandbytes' because Hugging Face Hub is in offline mode.
+    gemm_4bit_forward_kernel = get_kernel("kernels-community/quantization_bitsandbytes").gemm_4bit_forward
+
+vllm_omni/protocol/realtime/audio.py:17
+  /workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/source/vllm_omni/protocol/realtime/audio.py:17: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    from audioop import alaw2lin, lin2alaw, lin2ulaw, ulaw2lin
+
+tests/core/sched/test_dtps_scheduler.py::TestDitLoadStateEviction::test_dirty_retry_after_failed_push
+  /workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/source/tests/core/sched/test_dtps_scheduler.py:596: DeprecationWarning: There is no current event loop
+    loop = _asyncio.get_event_loop()
+
+tests/model_executor/models/minicpmo_4_5/test_code2wav_backend.py::test_reference_graphs_respect_selected_backend[trt-speaker-cuda]
+tests/model_executor/models/minicpmo_4_5/test_code2wav_backend.py::test_cpu_reference_speaker_accepts_the_default_six_second_window
+tests/model_executor/models/minicpmo_4_5/test_code2wav_backend.py::test_cpu_reference_speaker_rejects_a_31_second_window
+tests/model_executor/models/minicpmo_4_5/test_code2wav_backend.py::test_cpu_reference_speaker_is_explicit_cuda_opt_in[True]
+tests/model_executor/models/minicpmo_4_5/test_code2wav_backend.py::test_cpu_reference_speaker_is_explicit_cuda_opt_in[true]
+tests/model_executor/models/minicpmo_4_5/test_code2wav_backend.py::test_cpu_reference_speaker_is_explicit_cuda_opt_in[1]
+tests/model_executor/models/minicpmo_4_5/test_code2wav_backend.py::test_full_dit_trt_overrides_cpu_reference_speaker[key-false-beats-env]
+  /workspace/ngngaifai/.venv/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)
+    torch._C._set_onednn_allow_tf32(_allow_tf32)
+
+tests/model_executor/models/minicpmo_4_5/test_pipeline.py::TestPipelineTopology::test_three_stages
+tests/model_executor/models/minicpmo_4_5/test_pipeline.py::TestArchAliases::test_shared_minicpmo_alias_present
+tests/model_executor/models/minicpmo_4_5/test_pipeline.py::TestHfConfigPredicate::test_accepts_4_5_string
+  /workspace/ngngaifai/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:1313: PytestRemovedIn10Warning: Class-scoped fixture defined as instance method is deprecated.
+  Instance attributes set in this fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use @classmethod decorator and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+
+tests/engine/test_stage_engine_core_proc.py::test_shutdown_survives_repeated_termination_signal[15]
+tests/engine/test_stage_engine_core_proc.py::test_shutdown_survives_repeated_termination_signal[2]
+  /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=3483102) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+=========================== short test summary info ============================
+SKIPPED [1] tests/model_executor/models/minicpmo_4_5/test_code2wav_backend.py:778: could not import 'vllm_omni.platforms.npu.worker.base': No module named 'vllm_ascend'
+SKIPPED [1] tests/model_executor/models/minicpmo_4_5/test_code2wav_batching.py:3014: CUDA prompt history
+SKIPPED [1] tests/model_executor/models/minicpmo_4_5/test_duplex_action_capture.py:335: CUDA required
+SKIPPED [1] tests/model_executor/models/minicpmo_4_5/test_minicpmo_duplex_sampling.py:169: CUDA required
+SKIPPED [1] tests/model_executor/models/minicpmo_4_5/test_minicpmo_duplex_sampling.py:221: CUDA required
+SKIPPED [4] tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_output.py:407: CUDA required
+SKIPPED [3] tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_output.py:548: CUDA required
+SKIPPED [1] tests/model_executor/models/minicpmo_4_5/test_minicpmo_talker_output.py:682: the rejection kernels need CUDA
+SKIPPED [1] tests/model_executor/models/minicpmo_4_5/test_native_duplex_sampling.py:219: CUDA required
+SKIPPED [6] tests/model_executor/models/minicpmo_4_5/test_talker_batching.py:303: requires CUDA embedding
+SKIPPED [4] tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py:232: CUDA unavailable
+SKIPPED [1] tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py:318: CUDA unavailable
+SKIPPED [1] tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py:327: CUDA unavailable
+SKIPPED [3] tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py:527: CUDA unavailable
+SKIPPED [1] tests/model_executor/models/minicpmo_4_5/test_talker_cuda_state.py:687: requires NVIDIA CUDA
+3637 passed, 30 skipped, 288 deselected, 17 warnings in 1233.97s (0:20:33)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

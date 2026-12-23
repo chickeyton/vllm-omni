@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "It's actually a black motorcycle parked on the side of the road.",
+      "start": 25.0,
+      "end": 28.0
+    },
+    {
+      "sentence": ".",
+      "start": 28.0,
+      "end": 28.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " It's actually a black",
+      "current_time": 25.0
+    },
+    {
+      "text": " motorcycle parked",
+      "current_time": 26.0
+    },
+    {
+      "text": " on the side of the",
+      "current_time": 27.0
+    },
+    {
+      "text": " road.",
+      "current_time": 28.0
+    }
+  ]
+}

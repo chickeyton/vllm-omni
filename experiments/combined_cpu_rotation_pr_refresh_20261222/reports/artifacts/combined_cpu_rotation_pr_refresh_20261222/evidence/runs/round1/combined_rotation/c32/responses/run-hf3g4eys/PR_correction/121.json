@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, the person on the right has black hair.",
+      "start": 32.0,
+      "end": 34.6
+    },
+    {
+      "sentence": ".",
+      "start": 34.6,
+      "end": 34.6
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, the person",
+      "current_time": 32.0
+    },
+    {
+      "text": " on the right has",
+      "current_time": 33.0
+    },
+    {
+      "text": " black hair.",
+      "current_time": 34.6
+    }
+  ]
+}

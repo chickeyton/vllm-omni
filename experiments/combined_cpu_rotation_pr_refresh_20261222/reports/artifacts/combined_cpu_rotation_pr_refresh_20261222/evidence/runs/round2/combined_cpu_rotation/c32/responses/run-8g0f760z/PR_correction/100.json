@@ -1,0 +1,45 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, she's got a colorful saree on.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". And look at those bangles she's wearing too.",
+      "start": 22.0,
+      "end": 25.0
+    },
+    {
+      "sentence": "It really makes her stand out.",
+      "start": 25.0,
+      "end": 26.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, she's got a",
+      "current_time": 21.0
+    },
+    {
+      "text": " colorful saree on.",
+      "current_time": 22.0
+    },
+    {
+      "text": " And look at those",
+      "current_time": 23.0
+    },
+    {
+      "text": " bangles she's wearing",
+      "current_time": 24.0
+    },
+    {
+      "text": " too. It really",
+      "current_time": 25.0
+    },
+    {
+      "text": " makes her stand out.",
+      "current_time": 26.0
+    }
+  ]
+}

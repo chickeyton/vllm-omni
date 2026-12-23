@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the cruise ship is white with a black stripe along its side.",
+      "start": 6.0,
+      "end": 10.0
+    },
+    {
+      "sentence": ". It's sailing in the sea under partly cloudy skies.",
+      "start": 10.0,
+      "end": 12.0
+    },
+    {
+      "sentence": "The scene then cuts to two people standing by the water, talking.",
+      "start": 13.0,
+      "end": 15.0
+    },
+    {
+      "sentence": ".",
+      "start": 15.0,
+      "end": 15.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the cruise",
+      "current_time": 6.0
+    },
+    {
+      "text": " ship is white",
+      "current_time": 7.0
+    },
+    {
+      "text": " with a black stripe",
+      "current_time": 8.0
+    },
+    {
+      "text": " along its",
+      "current_time": 9.0
+    },
+    {
+      "text": " side. It's sailing",
+      "current_time": 10.0
+    },
+    {
+      "text": " in the sea under",
+      "current_time": 11.0
+    },
+    {
+      "text": " partly cloudy skies.",
+      "current_time": 12.0
+    },
+    {
+      "text": " The scene then",
+      "current_time": 13.0
+    },
+    {
+      "text": " cuts to two people",
+      "current_time": 14.0
+    },
+    {
+      "text": " standing by the water, talking.",
+      "current_time": 15.0
+    }
+  ]
+}

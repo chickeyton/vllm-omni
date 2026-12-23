@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 48.0,
+      "end": 49.0
+    },
+    {
+      "sentence": ". It's like a gentle stream flowing through my heart.",
+      "start": 49.0,
+      "end": 52.0
+    },
+    {
+      "sentence": "She plays with such passion and skill.",
+      "start": 53.0,
+      "end": 55.0
+    },
+    {
+      "sentence": ". I wonder how long she has been practicing.",
+      "start": 55.0,
+      "end": 57.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 48.0
+    },
+    {
+      "text": " music is very beautiful.",
+      "current_time": 49.0
+    },
+    {
+      "text": " It's like a",
+      "current_time": 50.0
+    },
+    {
+      "text": " gentle stream flowing",
+      "current_time": 51.0
+    },
+    {
+      "text": " through my heart.",
+      "current_time": 52.0
+    },
+    {
+      "text": " She plays",
+      "current_time": 53.0
+    },
+    {
+      "text": " with such passion",
+      "current_time": 54.0
+    },
+    {
+      "text": " and skill. I",
+      "current_time": 55.0
+    },
+    {
+      "text": " wonder how long",
+      "current_time": 56.0
+    },
+    {
+      "text": " she has been practicing.",
+      "current_time": 57.0
+    }
+  ]
+}

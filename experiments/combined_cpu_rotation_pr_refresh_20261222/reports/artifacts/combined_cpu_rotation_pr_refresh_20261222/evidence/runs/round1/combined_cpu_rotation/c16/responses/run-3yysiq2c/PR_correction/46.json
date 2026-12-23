@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the dog in red vest with number 1 is running very fast.",
+      "start": 20.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". It seems like it's leading the race right now.",
+      "start": 22.0,
+      "end": 25.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the dog in red",
+      "current_time": 20.0
+    },
+    {
+      "text": " vest with number 1 is",
+      "current_time": 21.0
+    },
+    {
+      "text": " running very fast. It",
+      "current_time": 22.0
+    },
+    {
+      "text": " seems like it's",
+      "current_time": 23.0
+    },
+    {
+      "text": " leading the race right",
+      "current_time": 24.0
+    },
+    {
+      "text": " now.",
+      "current_time": 25.0
+    }
+  ]
+}

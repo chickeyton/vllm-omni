@@ -1,0 +1,41 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, it's not five pointed stars.",
+      "start": 7.0,
+      "end": 8.0
+    },
+    {
+      "sentence": ". It's Christmas balls.",
+      "start": 8.0,
+      "end": 9.0
+    },
+    {
+      "sentence": "Look, they are unwrapping the gift now.",
+      "start": 9.0,
+      "end": 12.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, it's not",
+      "current_time": 7.0
+    },
+    {
+      "text": " five pointed stars.",
+      "current_time": 8.0
+    },
+    {
+      "text": " It's Christmas balls. Look,",
+      "current_time": 9.0
+    },
+    {
+      "text": " they are",
+      "current_time": 10.0
+    },
+    {
+      "text": " unwrapping the gift now.",
+      "current_time": 12.0
+    }
+  ]
+}

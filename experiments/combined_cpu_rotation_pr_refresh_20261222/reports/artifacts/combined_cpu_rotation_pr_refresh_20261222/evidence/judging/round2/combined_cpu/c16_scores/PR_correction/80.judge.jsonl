@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not correct the main error in the user instruction, which was the claim that only one of the men is wearing glasses. Instead, the model introduced new information (black suits) that is not mentioned in either the user instruction or the reference correction.\"\n}\n```", "error": null}

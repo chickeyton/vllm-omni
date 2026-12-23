@@ -1,0 +1,83 @@
+{
+  "sentences": [
+    {
+      "sentence": "That's right.",
+      "start": 7.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". The upward one is blue, and the rightward one is black.",
+      "start": 7.0,
+      "end": 11.0
+    },
+    {
+      "sentence": "Now we can see two transparent bottles with liquid inside placed on a white surface.",
+      "start": 11.0,
+      "end": 16.0
+    },
+    {
+      "sentence": "There are also tubes inserted into each bottle.",
+      "start": 17.0,
+      "end": 19.0
+    },
+    {
+      "sentence": ".",
+      "start": 19.0,
+      "end": 19.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " That's right. The",
+      "current_time": 7.0
+    },
+    {
+      "text": " upward one is",
+      "current_time": 8.0
+    },
+    {
+      "text": " blue, and",
+      "current_time": 9.0
+    },
+    {
+      "text": " the rightward one",
+      "current_time": 10.0
+    },
+    {
+      "text": " is black. Now we",
+      "current_time": 11.0
+    },
+    {
+      "text": " can see two transparent",
+      "current_time": 12.0
+    },
+    {
+      "text": " bottles with",
+      "current_time": 13.0
+    },
+    {
+      "text": " liquid inside",
+      "current_time": 14.0
+    },
+    {
+      "text": " placed on",
+      "current_time": 15.0
+    },
+    {
+      "text": " a white surface.",
+      "current_time": 16.0
+    },
+    {
+      "text": " There are also",
+      "current_time": 17.0
+    },
+    {
+      "text": " tubes inserted",
+      "current_time": 18.0
+    },
+    {
+      "text": " into each bottle.",
+      "current_time": 19.0
+    }
+  ]
+}

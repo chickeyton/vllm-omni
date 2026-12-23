@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 1,\n  \"reasoning\": \"The model correctly identified the error in the user instruction by noting that one of the women is wearing a black jacket over a white shirt, while the other is dressed entirely in white. This aligns with the reference correction and preserves the correct context.\"\n}\n```", "error": null}

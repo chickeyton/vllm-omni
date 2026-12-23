@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, it's red and black.",
+      "start": 8.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ". Look, he's starting the motorcycle.",
+      "start": 9.0,
+      "end": 10.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, it's red",
+      "current_time": 8.0
+    },
+    {
+      "text": " and black. Look,",
+      "current_time": 9.0
+    },
+    {
+      "text": " he's starting the motorcycle.",
+      "current_time": 10.0
+    }
+  ]
+}

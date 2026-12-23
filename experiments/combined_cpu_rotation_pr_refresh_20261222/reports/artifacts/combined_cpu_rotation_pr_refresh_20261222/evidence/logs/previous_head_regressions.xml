@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="114" time="2.338" timestamp="2026-12-22T12:11:04.298423+08:00" hostname="dedicated-developjob-infermatrix-hk2-91rzf-b9865d6c9-wcmlk"><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_activates_native_rotation_from_additional_config[None-duplex-0-MiniCPMO45OmniForConditionalGeneration-False]" time="0.068" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_activates_native_rotation_from_additional_config[False-duplex-0-MiniCPMO45OmniForConditionalGeneration-False]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_activates_native_rotation_from_additional_config[True-duplex-0-MiniCPMO45OmniForConditionalGeneration-True]" time="0.009"><failure message="AssertionError: assert False is True&#10; +  where False = &lt;vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27fa5d00&gt;._split_prefill_decode&#10; +    where &lt;vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27fa5d00&gt; = OmniARScheduler(VllmConfig(model_config=namespace(supports_native_mrv2_data_plane=True, retains_state_across_chunks=True, async_chunk=..._transfer_config=None, watchdog_config=WatchdogConfig(timeout=300, check_interval=10, dump_dir=''), shutdown_timeout=0))">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f6f27f9ca70&gt;
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x7f6f27f9cb90&gt;
+value = True, session_mode = 'duplex', stage_id = 0
+model_arch = 'MiniCPMO45OmniForConditionalGeneration', expected = True
+
+    @pytest.mark.parametrize(
+        "value,session_mode,stage_id,model_arch,expected",
+        [
+            (None, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (False, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (True, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", True),
+            (True, "duplex", 0, "FishOmniModel", True),
+            (None, "duplex", 0, "FishOmniModel", False),
+            (True, "turn", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (True, "duplex", 1, "MiniCPMO45OmniForConditionalGeneration", False),
+        ],
+    )
+    def test_constructor_activates_native_rotation_from_additional_config(
+        monkeypatch, mocker, value, session_mode, stage_id, model_arch, expected
+    ):
+        def upstream_init(self, config):
+            self.vllm_config = config
+            self.max_num_running_reqs = config.scheduler_config.max_num_seqs
+            self.kv_cache_manager = mocker.Mock(spec=KVCacheManager)
+    
+        monkeypatch.setattr(VLLMScheduler, "__init__", upstream_init)
+        mocker.patch("vllm_omni.core.sched.omni_ar_scheduler.install_decode_allocate_fast_path")
+        config = VllmConfig()
+        config.model_config = _config(native=True).model_config
+        config.model_config.session_mode = session_mode
+        config.model_config.stage_id = stage_id
+        config.model_config.model_arch = model_arch
+        config.additional_config = {} if value is None else {"duplex_split_prefill_decode": value}
+&gt;       assert OmniARScheduler(config)._split_prefill_decode is expected
+E       AssertionError: assert False is True
+E        +  where False = &lt;vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27fa5d00&gt;._split_prefill_decode
+E        +    where &lt;vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27fa5d00&gt; = OmniARScheduler(VllmConfig(model_config=namespace(supports_native_mrv2_data_plane=True, retains_state_across_chunks=True, async_chunk=..._transfer_config=None, watchdog_config=WatchdogConfig(timeout=300, check_interval=10, dump_dir=''), shutdown_timeout=0))
+
+tests/core/sched/test_ar_generation_coalescing.py:113: AssertionError</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_activates_native_rotation_from_additional_config[True-duplex-0-FishOmniModel-True]" time="0.009"><failure message="AssertionError: assert False is True&#10; +  where False = &lt;vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27faa120&gt;._split_prefill_decode&#10; +    where &lt;vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27faa120&gt; = OmniARScheduler(VllmConfig(model_config=namespace(supports_native_mrv2_data_plane=True, retains_state_across_chunks=True, async_chunk=..._transfer_config=None, watchdog_config=WatchdogConfig(timeout=300, check_interval=10, dump_dir=''), shutdown_timeout=0))">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f6f27f9c680&gt;
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x7f6f27f9c9e0&gt;
+value = True, session_mode = 'duplex', stage_id = 0
+model_arch = 'FishOmniModel', expected = True
+
+    @pytest.mark.parametrize(
+        "value,session_mode,stage_id,model_arch,expected",
+        [
+            (None, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (False, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (True, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", True),
+            (True, "duplex", 0, "FishOmniModel", True),
+            (None, "duplex", 0, "FishOmniModel", False),
+            (True, "turn", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (True, "duplex", 1, "MiniCPMO45OmniForConditionalGeneration", False),
+        ],
+    )
+    def test_constructor_activates_native_rotation_from_additional_config(
+        monkeypatch, mocker, value, session_mode, stage_id, model_arch, expected
+    ):
+        def upstream_init(self, config):
+            self.vllm_config = config
+            self.max_num_running_reqs = config.scheduler_config.max_num_seqs
+            self.kv_cache_manager = mocker.Mock(spec=KVCacheManager)
+    
+        monkeypatch.setattr(VLLMScheduler, "__init__", upstream_init)
+        mocker.patch("vllm_omni.core.sched.omni_ar_scheduler.install_decode_allocate_fast_path")
+        config = VllmConfig()
+        config.model_config = _config(native=True).model_config
+        config.model_config.session_mode = session_mode
+        config.model_config.stage_id = stage_id
+        config.model_config.model_arch = model_arch
+        config.additional_config = {} if value is None else {"duplex_split_prefill_decode": value}
+&gt;       assert OmniARScheduler(config)._split_prefill_decode is expected
+E       AssertionError: assert False is True
+E        +  where False = &lt;vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27faa120&gt;._split_prefill_decode
+E        +    where &lt;vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27faa120&gt; = OmniARScheduler(VllmConfig(model_config=namespace(supports_native_mrv2_data_plane=True, retains_state_across_chunks=True, async_chunk=..._transfer_config=None, watchdog_config=WatchdogConfig(timeout=300, check_interval=10, dump_dir=''), shutdown_timeout=0))
+
+tests/core/sched/test_ar_generation_coalescing.py:113: AssertionError</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_activates_native_rotation_from_additional_config[None-duplex-0-FishOmniModel-False]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_activates_native_rotation_from_additional_config[True-turn-0-MiniCPMO45OmniForConditionalGeneration-False]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_activates_native_rotation_from_additional_config[True-duplex-1-MiniCPMO45OmniForConditionalGeneration-False]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_rejects_nonboolean_rotation_config[true]" time="0.008"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f6f27fadbb0&gt;
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x7f6f27fac6e0&gt;
+value = 'true'
+
+    @pytest.mark.parametrize("value", ["true", 1, None])
+    def test_constructor_rejects_nonboolean_rotation_config(monkeypatch, mocker, value):
+        def upstream_init(self, config):
+            self.vllm_config = config
+            self.max_num_running_reqs = config.scheduler_config.max_num_seqs
+            self.kv_cache_manager = mocker.Mock(spec=KVCacheManager)
+    
+        monkeypatch.setattr(VLLMScheduler, "__init__", upstream_init)
+        mocker.patch("vllm_omni.core.sched.omni_ar_scheduler.install_decode_allocate_fast_path")
+        config = VllmConfig()
+        config.model_config = _config(native=True).model_config
+        config.additional_config = {"duplex_split_prefill_decode": value}
+&gt;       with pytest.raises(ValueError, match="duplex_split_prefill_decode must be a boolean"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/core/sched/test_ar_generation_coalescing.py:128: Failed</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_rejects_nonboolean_rotation_config[1]" time="0.008"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f6f27fa9b80&gt;
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x7f6f27fa8380&gt;, value = 1
+
+    @pytest.mark.parametrize("value", ["true", 1, None])
+    def test_constructor_rejects_nonboolean_rotation_config(monkeypatch, mocker, value):
+        def upstream_init(self, config):
+            self.vllm_config = config
+            self.max_num_running_reqs = config.scheduler_config.max_num_seqs
+            self.kv_cache_manager = mocker.Mock(spec=KVCacheManager)
+    
+        monkeypatch.setattr(VLLMScheduler, "__init__", upstream_init)
+        mocker.patch("vllm_omni.core.sched.omni_ar_scheduler.install_decode_allocate_fast_path")
+        config = VllmConfig()
+        config.model_config = _config(native=True).model_config
+        config.additional_config = {"duplex_split_prefill_decode": value}
+&gt;       with pytest.raises(ValueError, match="duplex_split_prefill_decode must be a boolean"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/core/sched/test_ar_generation_coalescing.py:128: Failed</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_rejects_nonboolean_rotation_config[None]" time="0.008"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f6f27fa51c0&gt;
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x7f6f27fa5250&gt;
+value = None
+
+    @pytest.mark.parametrize("value", ["true", 1, None])
+    def test_constructor_rejects_nonboolean_rotation_config(monkeypatch, mocker, value):
+        def upstream_init(self, config):
+            self.vllm_config = config
+            self.max_num_running_reqs = config.scheduler_config.max_num_seqs
+            self.kv_cache_manager = mocker.Mock(spec=KVCacheManager)
+    
+        monkeypatch.setattr(VLLMScheduler, "__init__", upstream_init)
+        mocker.patch("vllm_omni.core.sched.omni_ar_scheduler.install_decode_allocate_fast_path")
+        config = VllmConfig()
+        config.model_config = _config(native=True).model_config
+        config.additional_config = {"duplex_split_prefill_decode": value}
+&gt;       with pytest.raises(ValueError, match="duplex_split_prefill_decode must be a boolean"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/core/sched/test_ar_generation_coalescing.py:128: Failed</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_initializes_both_policies[generation-False]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_initializes_both_policies[generation-True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_initializes_both_policies[admission-False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_initializes_both_policies[admission-True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_initializes_both_policies[conflict-False]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_constructor_initializes_both_policies[conflict-True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_configuration_supports_both_transports_and_additional_config[False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_configuration_supports_both_transports_and_additional_config[True]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deploy_default_respects_resolved_capacity_and_topology[1-1-1-1]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deploy_default_respects_resolved_capacity_and_topology[2-1-1-1]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deploy_default_respects_resolved_capacity_and_topology[3-1-1-1]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deploy_default_respects_resolved_capacity_and_topology[4-1-1-4]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deploy_default_respects_resolved_capacity_and_topology[8-2-1-1]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deploy_default_respects_resolved_capacity_and_topology[8-1-2-1]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deploy_default_yields_to_explicit_policy[policy0]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deploy_default_yields_to_explicit_policy[policy1]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deploy_default_yields_to_explicit_policy[policy2]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_invalid_configuration[generation_min_batch_size-0-max_num_seqs]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_invalid_configuration[generation_min_batch_size-129-max_num_seqs]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_invalid_configuration[generation_max_wait_ms--1-finite and nonnegative]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_invalid_configuration[generation_max_wait_ms-nan-finite and nonnegative]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_invalid_configuration[generation_max_wait_ms-inf-finite and nonnegative]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_invalid_configuration[generation_always_wait_target_batch-false-boolean]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_invalid_configuration[generation_coalescing_policy-idle_wait-fixed]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_batch_size_upper_bound_applies_even_when_waiting_is_disabled[0]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_batch_size_upper_bound_applies_even_when_waiting_is_disabled[12]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_combining_admission_and_execution_coalescing[old_knobs0]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_combining_admission_and_execution_coalescing[old_knobs1]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_inactive_admission_knobs_do_not_conflict[False]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_inactive_admission_knobs_do_not_conflict[True]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_talker_refill_is_allowed_when_execution_coalescing_is_disabled[1-12]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_talker_refill_is_allowed_when_execution_coalescing_is_disabled[4-0]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_ascend_kstep_refill_requires_opt_in_and_defers_one_near_full_step[extras0-False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_ascend_kstep_refill_requires_opt_in_and_defers_one_near_full_step[extras1-True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_ascend_kstep_refill_requires_opt_in_and_defers_one_near_full_step[extras2-False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deadline_does_not_restart_on_partial_arrivals" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_batch_target_policy[False-4-1-True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_batch_target_policy[False-4-4-False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_batch_target_policy[False-3-1-False]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_batch_target_policy[True-3-1-True]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_batch_target_policy[True-3-3-False]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_batch_target_policy[True-4-0-False]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_candidates_combine_input_prefill_and_continuation_without_duplicates[False]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_candidates_combine_input_prefill_and_continuation_without_duplicates[True]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_only_client_seeded_isolation_bypasses_execution_wait[False-False]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_only_client_seeded_isolation_bypasses_execution_wait[False-True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_only_client_seeded_isolation_bypasses_execution_wait[True-False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_only_client_seeded_isolation_bypasses_execution_wait[True-True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_seeded_admission_drain_keeps_running_work_moving" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_text_starved_request_does_not_fill_batch_and_is_restored[False]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_text_starved_request_does_not_fill_batch_and_is_restored[True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_schedule_defers_before_allocation_and_preserves_control_output[False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_schedule_defers_before_allocation_and_preserves_control_output[True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_schedule_restores_budget_on_upstream_exception" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deferred_step_wraps_commits_cleanup_and_window_operations[False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_deferred_step_wraps_commits_cleanup_and_window_operations[True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_unsupported_topology[2-1]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_rejects_unsupported_topology[1-2]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_unsupported_input_source_disables_waiting[False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_unsupported_input_source_disables_waiting[True]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_pause_clears_coalescing_deadline[2]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_pause_clears_coalescing_deadline[1]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_empty_candidates_clear_deadline" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_disabled_coalescing_keeps_normal_budget[None]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_disabled_coalescing_keeps_normal_budget[extras1]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_disabled_coalescing_keeps_normal_budget[extras2]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_new_ready_requests_release_before_deadline[False]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_new_ready_requests_release_before_deadline[True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_cancellation_during_wait_releases_remaining_request[False]" time="0.009" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_cancellation_during_wait_releases_remaining_request[True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_native_notifications_update_readiness_before_gate" time="0.009" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_orchestrator_readiness_enables_ar_gate[override]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_orchestrator_readiness_enables_ar_gate[stage_zero]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_real_upstream_empty_step_preserves_tokens_and_emits_finished_ids[False-False]" time="0.009" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_real_upstream_empty_step_preserves_tokens_and_emits_finished_ids[False-True]" time="0.010" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_real_upstream_empty_step_preserves_tokens_and_emits_finished_ids[True-False]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_real_upstream_empty_step_preserves_tokens_and_emits_finished_ids[True-True]" time="0.011" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_turn_cuda_thinker_waits_only_for_registered_requests" time="0.046" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_derived_cuda_profile_preserves_explicit_thinker_scheduling[False]" time="0.139" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_derived_cuda_profile_preserves_explicit_thinker_scheduling[True]" time="0.090" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_dispatches_one_phase_at_a_time[False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_dispatches_one_phase_at_a_time[True]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_separates_newly_ready_grammar_from_decode[False-waiting]" time="0.013" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_separates_newly_ready_grammar_from_decode[False-kv_holding_waiting]" time="0.010" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_separates_newly_ready_grammar_from_decode[False-async_kv_waiting]" time="0.009" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_separates_newly_ready_grammar_from_decode[True-waiting]" time="0.010" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_separates_newly_ready_grammar_from_decode[True-kv_holding_waiting]" time="0.009" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_separates_newly_ready_grammar_from_decode[True-async_kv_waiting]" time="0.009" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_respects_upstream_prefill_throttle[False]" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_respects_upstream_prefill_throttle[True]" time="0.006" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_restores_eligibility_and_admission_after_failure" time="0.007" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_skips_exhausted_async_decode[output-limit]" time="0.011" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_skips_exhausted_async_decode[context-limit]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_native_rotation_preserves_chat_only_and_mixed_admission[False-False-False]" time="0.009"><failure message="AssertionError: assert {'prompt': 8} == {'decode': 1, 'prompt': 8}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Right contains 1 more item:&#10;  {'decode': 1}&#10;  Use -v to get more diff">native_decode = False, native_prompt = False, decode_next = False
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+&gt;           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'prompt': 8} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'decode': 1}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_native_rotation_preserves_chat_only_and_mixed_admission[False-True-False]" time="0.008"><failure message="AssertionError: assert {'prompt': 8} == {'decode': 1, 'prompt': 8}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Right contains 1 more item:&#10;  {'decode': 1}&#10;  Use -v to get more diff">native_decode = True, native_prompt = False, decode_next = False
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+&gt;           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'prompt': 8} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'decode': 1}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_native_rotation_preserves_chat_only_and_mixed_admission[False-False-True]" time="0.008"><failure message="AssertionError: assert {'prompt': 8} == {'decode': 1, 'prompt': 8}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Right contains 1 more item:&#10;  {'decode': 1}&#10;  Use -v to get more diff">native_decode = False, native_prompt = True, decode_next = False
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+&gt;           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'prompt': 8} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'decode': 1}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_native_rotation_preserves_chat_only_and_mixed_admission[False-True-True]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_native_rotation_preserves_chat_only_and_mixed_admission[True-False-False]" time="0.008"><failure message="AssertionError: assert {'decode': 1} == {'decode': 1, 'prompt': 8}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Right contains 1 more item:&#10;  {'prompt': 8}&#10;  Use -v to get more diff">native_decode = False, native_prompt = False, decode_next = True
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+&gt;           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'decode': 1} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'prompt': 8}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_native_rotation_preserves_chat_only_and_mixed_admission[True-True-False]" time="0.008"><failure message="AssertionError: assert {'decode': 1} == {'decode': 1, 'prompt': 8}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Right contains 1 more item:&#10;  {'prompt': 8}&#10;  Use -v to get more diff">native_decode = True, native_prompt = False, decode_next = True
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+&gt;           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'decode': 1} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'prompt': 8}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_native_rotation_preserves_chat_only_and_mixed_admission[True-False-True]" time="0.009"><failure message="AssertionError: assert {'decode': 1} == {'decode': 1, 'prompt': 8}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Right contains 1 more item:&#10;  {'prompt': 8}&#10;  Use -v to get more diff">native_decode = False, native_prompt = True, decode_next = True
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+&gt;           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'decode': 1} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'prompt': 8}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError</failure></testcase><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_native_rotation_preserves_chat_only_and_mixed_admission[True-True-True]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_waits_for_kv_capacity[full]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_waits_for_kv_capacity[chunk]" time="0.008" /><testcase classname="tests.core.sched.test_ar_generation_coalescing" name="test_split_prefill_decode_waits_for_kv_capacity[chunk-watermark]" time="0.009" /></testsuite></testsuites>

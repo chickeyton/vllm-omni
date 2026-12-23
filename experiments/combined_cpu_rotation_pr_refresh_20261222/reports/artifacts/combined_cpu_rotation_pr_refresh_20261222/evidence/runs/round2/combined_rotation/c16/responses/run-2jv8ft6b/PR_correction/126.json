@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "The woman on the left is wearing a black leather jacket over her white shirt.",
+      "start": 32.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ".",
+      "start": 36.0,
+      "end": 36.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " The woman on the left",
+      "current_time": 32.0
+    },
+    {
+      "text": " is wearing a",
+      "current_time": 33.0
+    },
+    {
+      "text": " black leather jacket",
+      "current_time": 34.0
+    },
+    {
+      "text": " over her white",
+      "current_time": 35.0
+    },
+    {
+      "text": " shirt.",
+      "current_time": 36.0
+    }
+  ]
+}

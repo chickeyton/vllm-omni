@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he was wearing glasses before.",
+      "start": 26.0,
+      "end": 27.0
+    },
+    {
+      "sentence": ". He's not wearing them now.",
+      "start": 27.0,
+      "end": 29.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he was wearing",
+      "current_time": 26.0
+    },
+    {
+      "text": " glasses before.",
+      "current_time": 27.0
+    },
+    {
+      "text": " He's not",
+      "current_time": 28.0
+    },
+    {
+      "text": " wearing them now.",
+      "current_time": 29.0
+    }
+  ]
+}

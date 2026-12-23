@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, only two of them are wearing glasses.",
+      "start": 6.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". The man on the left and the one in the middle wear glasses.",
+      "start": 7.0,
+      "end": 10.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, only two of them are wearing",
+      "current_time": 6.0
+    },
+    {
+      "text": " glasses. The man",
+      "current_time": 7.0
+    },
+    {
+      "text": " on the left and the",
+      "current_time": 8.0
+    },
+    {
+      "text": " one in the middle wear",
+      "current_time": 9.0
+    },
+    {
+      "text": " glasses.",
+      "current_time": 10.0
+    }
+  ]
+}

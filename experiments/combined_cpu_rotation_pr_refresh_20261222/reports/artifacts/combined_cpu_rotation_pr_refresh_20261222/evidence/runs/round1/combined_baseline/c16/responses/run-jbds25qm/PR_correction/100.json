@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she doesn't seem happy right now.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". She's rubbing her eye and looks really upset.",
+      "start": 22.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she doesn't seem",
+      "current_time": 21.0
+    },
+    {
+      "text": " happy right now. She's",
+      "current_time": 22.0
+    },
+    {
+      "text": " rubbing her eye and",
+      "current_time": 23.0
+    },
+    {
+      "text": " looks really upset.",
+      "current_time": 24.0
+    }
+  ]
+}

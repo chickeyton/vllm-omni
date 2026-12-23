@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, they all wear sunglasses.",
+      "start": 4.0,
+      "end": 6.0
+    },
+    {
+      "sentence": ". They are playing music outdoors, with many people around them.",
+      "start": 6.0,
+      "end": 10.0
+    },
+    {
+      "sentence": "I guess it's a live performance scene.",
+      "start": 11.0,
+      "end": 13.0
+    },
+    {
+      "sentence": ".",
+      "start": 13.0,
+      "end": 13.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, they",
+      "current_time": 4.0
+    },
+    {
+      "text": " all wear",
+      "current_time": 5.0
+    },
+    {
+      "text": " sunglasses.",
+      "current_time": 6.0
+    },
+    {
+      "text": " They",
+      "current_time": 7.0
+    },
+    {
+      "text": " are playing music",
+      "current_time": 8.0
+    },
+    {
+      "text": " outdoors, with",
+      "current_time": 9.0
+    },
+    {
+      "text": " many people around them.",
+      "current_time": 10.0
+    },
+    {
+      "text": " I guess it's a",
+      "current_time": 11.0
+    },
+    {
+      "text": " live performance",
+      "current_time": 12.0
+    },
+    {
+      "text": " scene.",
+      "current_time": 13.0
+    }
+  ]
+}

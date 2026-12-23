@@ -1,0 +1,19 @@
+[
+  "/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/.venv/bin/python",
+  "-m",
+  "vllm.entrypoints.cli.main",
+  "serve",
+  "/workspace/models/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "--served-model-name",
+  "Qwen/Qwen2.5-VL-7B-Instruct",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "19983",
+  "--dtype",
+  "bfloat16",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--allowed-local-media-path",
+  "/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222"
+]

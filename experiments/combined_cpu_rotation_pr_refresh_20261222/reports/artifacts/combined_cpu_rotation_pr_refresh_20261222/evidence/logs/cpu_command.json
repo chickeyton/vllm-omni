@@ -1,0 +1,14 @@
+[
+  "/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/.venv/bin/python",
+  "/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/run_bound_pytest.py",
+  "-q",
+  "-rs",
+  "-m",
+  "core_model and cpu",
+  "-o",
+  "cache_dir=/workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/cache/pytest_cpu_final",
+  "tests/core/sched",
+  "tests/model_executor/models/minicpmo_4_5/duplex/test_combined_cpu_prefetch.py",
+  "tests/config/test_minicpmo_4_5_duplex_deploy.py",
+  "tests/engine/test_stage_engine_core_proc.py"
+]

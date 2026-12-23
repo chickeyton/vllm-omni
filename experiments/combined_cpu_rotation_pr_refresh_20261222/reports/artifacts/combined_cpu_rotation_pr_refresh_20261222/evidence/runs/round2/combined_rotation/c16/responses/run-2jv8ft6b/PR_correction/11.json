@@ -1,0 +1,58 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he is wearing spectacles.",
+      "start": 31.0,
+      "end": 32.0
+    },
+    {
+      "sentence": ". He is playing the guitar and singing enthusiastically.",
+      "start": 32.0,
+      "end": 35.0
+    },
+    {
+      "sentence": "I think he must really like this song.",
+      "start": 36.0,
+      "end": 38.0
+    },
+    {
+      "sentence": ".",
+      "start": 38.0,
+      "end": 38.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he is wearing",
+      "current_time": 31.0
+    },
+    {
+      "text": " spectacles.",
+      "current_time": 32.0
+    },
+    {
+      "text": " He is playing",
+      "current_time": 33.0
+    },
+    {
+      "text": " the guitar and singing",
+      "current_time": 34.0
+    },
+    {
+      "text": " enthusiastically.",
+      "current_time": 35.0
+    },
+    {
+      "text": " I",
+      "current_time": 36.0
+    },
+    {
+      "text": " think he must really",
+      "current_time": 37.0
+    },
+    {
+      "text": " like this song.",
+      "current_time": 38.0
+    }
+  ]
+}

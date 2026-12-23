@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he's wearing spectacles.",
+      "start": 101.855,
+      "end": 103.855
+    },
+    {
+      "sentence": ". He seems to be singing passionately while strumming a guitar.",
+      "start": 103.855,
+      "end": 111.855
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he's wearing",
+      "current_time": 101.855
+    },
+    {
+      "text": " spectacles.",
+      "current_time": 103.855
+    },
+    {
+      "text": " He seems",
+      "current_time": 105.855
+    },
+    {
+      "text": " to be singing",
+      "current_time": 107.855
+    },
+    {
+      "text": " passionately while",
+      "current_time": 109.855
+    },
+    {
+      "text": " strumming a guitar.",
+      "current_time": 111.855
+    }
+  ]
+}

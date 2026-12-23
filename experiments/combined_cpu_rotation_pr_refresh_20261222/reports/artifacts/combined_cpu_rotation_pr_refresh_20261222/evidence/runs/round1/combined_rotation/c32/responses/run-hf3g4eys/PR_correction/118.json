@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "I agree, the melody is very familiar.",
+      "start": 16.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ". It's probably from a famous film score.",
+      "start": 18.0,
+      "end": 20.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " I agree, the",
+      "current_time": 16.0
+    },
+    {
+      "text": " melody is",
+      "current_time": 17.0
+    },
+    {
+      "text": " very familiar. It's",
+      "current_time": 18.0
+    },
+    {
+      "text": " probably from",
+      "current_time": 19.0
+    },
+    {
+      "text": " a famous film score.",
+      "current_time": 20.0
+    }
+  ]
+}

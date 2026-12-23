@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, he is very handsome and has a good sense of humor.",
+      "start": 38.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". I guess you could say that he is also an actor or someone who works in entertainment.",
+      "start": 41.0,
+      "end": 46.209
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, he",
+      "current_time": 38.0
+    },
+    {
+      "text": " is very handsome",
+      "current_time": 39.0
+    },
+    {
+      "text": " and has a good",
+      "current_time": 40.0
+    },
+    {
+      "text": " sense of humor. I",
+      "current_time": 41.0
+    },
+    {
+      "text": " guess you could say",
+      "current_time": 42.0
+    },
+    {
+      "text": " that he is also an",
+      "current_time": 43.0
+    },
+    {
+      "text": " actor or",
+      "current_time": 44.0
+    },
+    {
+      "text": " someone who works",
+      "current_time": 45.0
+    },
+    {
+      "text": " in entertainment.",
+      "current_time": 46.209
+    }
+  ]
+}

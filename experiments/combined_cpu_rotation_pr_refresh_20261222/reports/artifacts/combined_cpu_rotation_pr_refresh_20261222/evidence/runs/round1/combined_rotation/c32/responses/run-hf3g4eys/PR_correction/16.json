@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he was wearing glasses before.",
+      "start": 100.04,
+      "end": 103.04
+    },
+    {
+      "sentence": ". He's probably taken them off to make it easier for himself to speak or because they were uncomfortable.",
+      "start": 103.04,
+      "end": 114.04
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he was wearing",
+      "current_time": 100.04
+    },
+    {
+      "text": " glasses before.",
+      "current_time": 103.04
+    },
+    {
+      "text": " He's probably",
+      "current_time": 104.04
+    },
+    {
+      "text": " taken them off to",
+      "current_time": 107.04
+    },
+    {
+      "text": " make it easier for",
+      "current_time": 110.04
+    },
+    {
+      "text": " himself to speak or",
+      "current_time": 113.04
+    },
+    {
+      "text": " because they were uncomfortable.",
+      "current_time": 114.04
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the dog wearing red vest is running fast.",
+      "start": 20.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". And it looks like it's in first place.",
+      "start": 22.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the dog wearing",
+      "current_time": 20.0
+    },
+    {
+      "text": " red vest is",
+      "current_time": 21.0
+    },
+    {
+      "text": " running fast. And",
+      "current_time": 22.0
+    },
+    {
+      "text": " it looks like",
+      "current_time": 23.0
+    },
+    {
+      "text": " it's in first place.",
+      "current_time": 24.0
+    }
+  ]
+}

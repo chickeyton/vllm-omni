@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, he is wearing a ring on his right hand.",
+      "start": 9.0,
+      "end": 89.346
+    },
+    {
+      "sentence": ". It looks like it's been worn for quite some time.",
+      "start": 89.346,
+      "end": 95.346
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, he",
+      "current_time": 9.0
+    },
+    {
+      "text": " is wearing a",
+      "current_time": 10.0
+    },
+    {
+      "text": " ring on his",
+      "current_time": 11.0
+    },
+    {
+      "text": " right hand. It",
+      "current_time": 89.346
+    },
+    {
+      "text": " looks like it's been",
+      "current_time": 91.346
+    },
+    {
+      "text": " worn for quite some",
+      "current_time": 93.346
+    },
+    {
+      "text": " time.",
+      "current_time": 95.346
+    }
+  ]
+}

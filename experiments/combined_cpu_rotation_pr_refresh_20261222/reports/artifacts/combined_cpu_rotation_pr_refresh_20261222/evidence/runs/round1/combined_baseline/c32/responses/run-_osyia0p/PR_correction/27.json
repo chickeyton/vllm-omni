@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's wearing yellow shoes and the color of her hair is also red as you mentioned.",
+      "start": 78.889,
+      "end": 87.889
+    },
+    {
+      "sentence": ".",
+      "start": 87.889,
+      "end": 87.889
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's",
+      "current_time": 78.889
+    },
+    {
+      "text": " wearing yellow shoes",
+      "current_time": 80.889
+    },
+    {
+      "text": " and the color of",
+      "current_time": 82.889
+    },
+    {
+      "text": " her hair is also red",
+      "current_time": 85.889
+    },
+    {
+      "text": " as you mentioned.",
+      "current_time": 87.889
+    }
+  ]
+}

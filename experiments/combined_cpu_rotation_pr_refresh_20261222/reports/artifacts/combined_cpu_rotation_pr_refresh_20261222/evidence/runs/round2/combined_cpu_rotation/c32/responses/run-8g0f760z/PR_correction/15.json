@@ -1,0 +1,58 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are only two people playing music.",
+      "start": 44.0,
+      "end": 45.0
+    },
+    {
+      "sentence": ". The sound of the instrument is very pleasant and relaxing.",
+      "start": 45.0,
+      "end": 48.0
+    },
+    {
+      "sentence": "It's a great way to enjoy your leisure time.",
+      "start": 49.0,
+      "end": 51.0
+    },
+    {
+      "sentence": ".",
+      "start": 51.0,
+      "end": 51.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are only two",
+      "current_time": 44.0
+    },
+    {
+      "text": " people playing music.",
+      "current_time": 45.0
+    },
+    {
+      "text": " The sound of",
+      "current_time": 46.0
+    },
+    {
+      "text": " the instrument is very",
+      "current_time": 47.0
+    },
+    {
+      "text": " pleasant and relaxing.",
+      "current_time": 48.0
+    },
+    {
+      "text": " It's a",
+      "current_time": 49.0
+    },
+    {
+      "text": " great way to enjoy your",
+      "current_time": 50.0
+    },
+    {
+      "text": " leisure time.",
+      "current_time": 51.0
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is drawing a green frog and two people.",
+      "start": 39.0,
+      "end": 42.0
+    },
+    {
+      "sentence": ". The person holding the mirror seems to be reflecting on something.",
+      "start": 42.0,
+      "end": 45.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 39.0
+    },
+    {
+      "text": " is drawing a",
+      "current_time": 40.0
+    },
+    {
+      "text": " green frog and two",
+      "current_time": 41.0
+    },
+    {
+      "text": " people. The person",
+      "current_time": 42.0
+    },
+    {
+      "text": " holding the",
+      "current_time": 43.0
+    },
+    {
+      "text": " mirror seems to",
+      "current_time": 44.0
+    },
+    {
+      "text": " be reflecting on something.",
+      "current_time": 45.0
+    }
+  ]
+}

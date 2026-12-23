@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's actually wearing a blue dress.",
+      "start": 91.417,
+      "end": 96.417
+    },
+    {
+      "sentence": ". It's a really lovely shade of blue, too.",
+      "start": 96.417,
+      "end": 103.417
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's actually",
+      "current_time": 91.417
+    },
+    {
+      "text": " wearing a",
+      "current_time": 93.417
+    },
+    {
+      "text": " blue dress. It's",
+      "current_time": 96.417
+    },
+    {
+      "text": " a really lovely",
+      "current_time": 98.417
+    },
+    {
+      "text": " shade of blue,",
+      "current_time": 101.417
+    },
+    {
+      "text": " too.",
+      "current_time": 103.417
+    }
+  ]
+}

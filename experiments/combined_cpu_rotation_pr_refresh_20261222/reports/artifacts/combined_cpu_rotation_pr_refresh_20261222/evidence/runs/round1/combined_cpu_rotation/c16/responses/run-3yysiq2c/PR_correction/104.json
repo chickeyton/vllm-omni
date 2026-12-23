@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he is playing music outdoors.",
+      "start": 24.0,
+      "end": 25.0
+    },
+    {
+      "sentence": ". The background features a white house with yellow window frames and distant mountains.",
+      "start": 25.0,
+      "end": 30.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he is playing music",
+      "current_time": 24.0
+    },
+    {
+      "text": " outdoors. The",
+      "current_time": 25.0
+    },
+    {
+      "text": " background features",
+      "current_time": 26.0
+    },
+    {
+      "text": " a white house",
+      "current_time": 27.0
+    },
+    {
+      "text": " with yellow window",
+      "current_time": 28.0
+    },
+    {
+      "text": " frames and",
+      "current_time": 29.0
+    },
+    {
+      "text": " distant mountains.",
+      "current_time": 30.0
+    }
+  ]
+}

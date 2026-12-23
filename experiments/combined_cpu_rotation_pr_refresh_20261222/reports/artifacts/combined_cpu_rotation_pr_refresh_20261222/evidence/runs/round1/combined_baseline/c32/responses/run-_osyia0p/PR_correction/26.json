@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is drawing a green frog and two people.",
+      "start": 83.271,
+      "end": 87.271
+    },
+    {
+      "sentence": ". The person on the left has a light bulb above his head which probably indicates that he's having an idea or insight.",
+      "start": 87.271,
+      "end": 96.271
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 83.271
+    },
+    {
+      "text": " is drawing a",
+      "current_time": 84.271
+    },
+    {
+      "text": " green frog and",
+      "current_time": 86.271
+    },
+    {
+      "text": " two people. The person",
+      "current_time": 87.271
+    },
+    {
+      "text": " on the left has",
+      "current_time": 89.271
+    },
+    {
+      "text": " a light bulb above",
+      "current_time": 90.271
+    },
+    {
+      "text": " his head which",
+      "current_time": 91.271
+    },
+    {
+      "text": " probably indicates",
+      "current_time": 92.271
+    },
+    {
+      "text": " that he's having",
+      "current_time": 93.271
+    },
+    {
+      "text": " an idea or insight.",
+      "current_time": 96.271
+    }
+  ]
+}

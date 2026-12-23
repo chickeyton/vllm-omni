@@ -1,0 +1,95 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, they are playing American football.",
+      "start": 3.0,
+      "end": 5.0
+    },
+    {
+      "sentence": ". The players in white uniforms are trying to score a touchdown by running with the ball and avoiding opponents.",
+      "start": 5.0,
+      "end": 12.0
+    },
+    {
+      "sentence": "Look, the player in red is celebrating.",
+      "start": 12.0,
+      "end": 14.0
+    },
+    {
+      "sentence": "Now it's an aerial shot.",
+      "start": 15.0,
+      "end": 17.0
+    },
+    {
+      "sentence": ". You can see more of the field.",
+      "start": 17.0,
+      "end": 18.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, they",
+      "current_time": 3.0
+    },
+    {
+      "text": " are playing American",
+      "current_time": 4.0
+    },
+    {
+      "text": " football. The",
+      "current_time": 5.0
+    },
+    {
+      "text": " players in",
+      "current_time": 6.0
+    },
+    {
+      "text": " white uniforms are",
+      "current_time": 7.0
+    },
+    {
+      "text": " trying to",
+      "current_time": 8.0
+    },
+    {
+      "text": " score a touchdown by",
+      "current_time": 9.0
+    },
+    {
+      "text": " running with the",
+      "current_time": 10.0
+    },
+    {
+      "text": " ball and avoiding",
+      "current_time": 11.0
+    },
+    {
+      "text": " opponents. Look,",
+      "current_time": 12.0
+    },
+    {
+      "text": " the player",
+      "current_time": 13.0
+    },
+    {
+      "text": " in red is celebrating.",
+      "current_time": 14.0
+    },
+    {
+      "text": " Now",
+      "current_time": 15.0
+    },
+    {
+      "text": " it's an aerial",
+      "current_time": 16.0
+    },
+    {
+      "text": " shot. You can see more",
+      "current_time": 17.0
+    },
+    {
+      "text": " of the field.",
+      "current_time": 18.0
+    }
+  ]
+}

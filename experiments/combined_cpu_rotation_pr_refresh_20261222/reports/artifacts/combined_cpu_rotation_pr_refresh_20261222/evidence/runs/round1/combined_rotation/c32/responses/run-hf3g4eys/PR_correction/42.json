@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "She is playing the guzheng gracefully.",
+      "start": 22.0,
+      "end": 24.0
+    },
+    {
+      "sentence": ". The scene looks so serene, with the lake and mountains in the background.",
+      "start": 24.0,
+      "end": 27.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She is playing the",
+      "current_time": 22.0
+    },
+    {
+      "text": " guzheng gracefully. The scene looks",
+      "current_time": 24.0
+    },
+    {
+      "text": " so serene, with",
+      "current_time": 25.0
+    },
+    {
+      "text": " the lake and mountains",
+      "current_time": 26.0
+    },
+    {
+      "text": " in the background.",
+      "current_time": 27.0
+    }
+  ]
+}

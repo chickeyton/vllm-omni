@@ -1,0 +1,70 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's actually wearing a blue dress.",
+      "start": 14.0,
+      "end": 16.0
+    },
+    {
+      "sentence": ". Her posture is really neat, and she's playing the violin very seriously.",
+      "start": 16.0,
+      "end": 20.0
+    },
+    {
+      "sentence": "It looks like she's been practicing for a long time.",
+      "start": 21.0,
+      "end": 24.0
+    },
+    {
+      "sentence": ".",
+      "start": 24.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's actually",
+      "current_time": 14.0
+    },
+    {
+      "text": " wearing a",
+      "current_time": 15.0
+    },
+    {
+      "text": " blue dress. Her",
+      "current_time": 16.0
+    },
+    {
+      "text": " posture is",
+      "current_time": 17.0
+    },
+    {
+      "text": " really neat, and",
+      "current_time": 18.0
+    },
+    {
+      "text": " she's playing the",
+      "current_time": 19.0
+    },
+    {
+      "text": " violin very seriously.",
+      "current_time": 20.0
+    },
+    {
+      "text": " It",
+      "current_time": 21.0
+    },
+    {
+      "text": " looks like she's",
+      "current_time": 22.0
+    },
+    {
+      "text": " been practicing for",
+      "current_time": 23.0
+    },
+    {
+      "text": " a long time.",
+      "current_time": 24.0
+    }
+  ]
+}

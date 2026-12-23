@@ -1,0 +1,62 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the instrument on the left is a ukulele.",
+      "start": 38.0,
+      "end": 40.0
+    },
+    {
+      "sentence": ". It's red and brown.",
+      "start": 40.0,
+      "end": 41.217
+    },
+    {
+      "sentence": "The one on the right is a guitar which is yellowish-brown.",
+      "start": 41.217,
+      "end": 44.217
+    },
+    {
+      "sentence": "They are not exactly the same color.",
+      "start": 44.217,
+      "end": 46.217
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the instrument",
+      "current_time": 38.0
+    },
+    {
+      "text": " on the",
+      "current_time": 39.0
+    },
+    {
+      "text": " left is a ukulele.",
+      "current_time": 40.0
+    },
+    {
+      "text": " It's red and brown. The",
+      "current_time": 41.217
+    },
+    {
+      "text": " one on the right is",
+      "current_time": 42.217
+    },
+    {
+      "text": " a guitar which is",
+      "current_time": 43.217
+    },
+    {
+      "text": " yellowish-brown. They",
+      "current_time": 44.217
+    },
+    {
+      "text": " are not exactly",
+      "current_time": 45.217
+    },
+    {
+      "text": " the same color.",
+      "current_time": 46.217
+    }
+  ]
+}

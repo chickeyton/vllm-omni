@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it's a really vibrant color.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". It looks so cool.",
+      "start": 36.0,
+      "end": 38.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it's a",
+      "current_time": 35.0
+    },
+    {
+      "text": " really vibrant color.",
+      "current_time": 36.0
+    },
+    {
+      "text": " It looks",
+      "current_time": 37.0
+    },
+    {
+      "text": " so cool.",
+      "current_time": 38.0
+    }
+  ]
+}

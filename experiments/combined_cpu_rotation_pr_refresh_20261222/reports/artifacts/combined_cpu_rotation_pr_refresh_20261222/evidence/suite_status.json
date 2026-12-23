@@ -1,0 +1,26 @@
+{
+  "round1/combined_cpu_rotation": {
+    "accepted": true
+  },
+  "round1/combined_cpu": {
+    "accepted": true
+  },
+  "round1/combined_rotation": {
+    "accepted": true
+  },
+  "round1/combined_baseline": {
+    "accepted": true
+  },
+  "round2/combined_baseline": {
+    "accepted": true
+  },
+  "round2/combined_rotation": {
+    "accepted": true
+  },
+  "round2/combined_cpu": {
+    "accepted": true
+  },
+  "round2/combined_cpu_rotation": {
+    "accepted": true
+  }
+}

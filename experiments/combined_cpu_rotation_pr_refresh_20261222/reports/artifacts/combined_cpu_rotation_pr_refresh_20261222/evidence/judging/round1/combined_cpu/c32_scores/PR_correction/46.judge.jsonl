@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not correct the color of the dog. The user instruction states the dog is white, but the reference correction indicates it is dark-colored (black or dark brown). The model's response does not address this discrepancy.\"\n}\n```", "error": null}

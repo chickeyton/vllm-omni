@@ -1,0 +1,24 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, it's a round frame.",
+      "start": 91.013,
+      "end": 93.013
+    },
+    {
+      "sentence": ".",
+      "start": 93.013,
+      "end": 93.013
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, it's a round",
+      "current_time": 91.013
+    },
+    {
+      "text": " frame.",
+      "current_time": 93.013
+    }
+  ]
+}

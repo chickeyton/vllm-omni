@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are only two people in the video.",
+      "start": 44.0,
+      "end": 45.0
+    },
+    {
+      "sentence": ". They are sitting on a red sofa playing ukulele, accompanied by their music and creating a very pleasant atmosphere.",
+      "start": 45.0,
+      "end": 52.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are only two",
+      "current_time": 44.0
+    },
+    {
+      "text": " people in the video.",
+      "current_time": 45.0
+    },
+    {
+      "text": " They are sitting",
+      "current_time": 46.0
+    },
+    {
+      "text": " on a red sofa",
+      "current_time": 48.0
+    },
+    {
+      "text": " playing ukulele, accompanied by their",
+      "current_time": 49.0
+    },
+    {
+      "text": " music and creating",
+      "current_time": 50.0
+    },
+    {
+      "text": " a very",
+      "current_time": 51.0
+    },
+    {
+      "text": " pleasant atmosphere.",
+      "current_time": 52.0
+    }
+  ]
+}

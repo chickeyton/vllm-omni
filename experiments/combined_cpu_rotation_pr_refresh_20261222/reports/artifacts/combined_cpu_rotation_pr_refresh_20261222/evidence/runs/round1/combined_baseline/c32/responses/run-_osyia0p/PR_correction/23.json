@@ -1,0 +1,58 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 86.029,
+      "end": 87.029
+    },
+    {
+      "sentence": ". She looks so happy while playing the violin.",
+      "start": 87.029,
+      "end": 90.029
+    },
+    {
+      "sentence": "I guess she really likes playing this instrument.",
+      "start": 91.029,
+      "end": 95.029
+    },
+    {
+      "sentence": ".",
+      "start": 95.029,
+      "end": 95.029
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 86.029
+    },
+    {
+      "text": " music is very beautiful.",
+      "current_time": 87.029
+    },
+    {
+      "text": " She",
+      "current_time": 88.029
+    },
+    {
+      "text": " looks so happy",
+      "current_time": 89.029
+    },
+    {
+      "text": " while playing the violin.",
+      "current_time": 90.029
+    },
+    {
+      "text": " I",
+      "current_time": 91.029
+    },
+    {
+      "text": " guess she really",
+      "current_time": 92.029
+    },
+    {
+      "text": " likes playing this instrument.",
+      "current_time": 95.029
+    }
+  ]
+}

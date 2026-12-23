@@ -1,0 +1,46 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, he is wearing a hat.",
+      "start": 25.0,
+      "end": 25.0
+    },
+    {
+      "sentence": ". Look, there are golf bags behind him.",
+      "start": 25.0,
+      "end": 27.0
+    },
+    {
+      "sentence": "He must be preparing to play golf.",
+      "start": 28.0,
+      "end": 29.0
+    },
+    {
+      "sentence": ".",
+      "start": 29.0,
+      "end": 29.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, he is wearing a hat. Look, there",
+      "current_time": 25.0
+    },
+    {
+      "text": " are golf bags",
+      "current_time": 26.0
+    },
+    {
+      "text": " behind him.",
+      "current_time": 27.0
+    },
+    {
+      "text": " He must be preparing",
+      "current_time": 28.0
+    },
+    {
+      "text": " to play golf.",
+      "current_time": 29.0
+    }
+  ]
+}

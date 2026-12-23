@@ -1,0 +1,33 @@
+{
+  "physical_gpu": "3",
+  "gpu_uuid": "GPU-712b0057-e00a-8705-40e1-6ef88f1426c1",
+  "workers": {
+    "(0, 0)": 375600,
+    "(1, 0)": 380465,
+    "(2, 0)": 384836,
+    "(2, 1)": 388623
+  },
+  "private_pipes": {
+    "GPU-712b0057-e00a-8705-40e1-6ef88f1426c1": "/dev/shm/ngngaifai-pr17-mps-n4tri3zh/pipe"
+  },
+  "servers": [
+    {
+      "pid": 376676,
+      "create_time": 1797924777.59,
+      "clients": "375600\n380465\n384836\n388623\n"
+    }
+  ],
+  "daemons": [
+    {
+      "pid": 370038,
+      "name": "nvidia-cuda-mps-control",
+      "create_time": 1797924564.31
+    },
+    {
+      "pid": 376676,
+      "name": "nvidia-cuda-mps-server",
+      "create_time": 1797924777.59
+    }
+  ],
+  "encoder_children": []
+}

@@ -1,0 +1,28 @@
+Running 50 items in this shard
+..................................................                       [100%]
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+vllm_omni/version.py:55
+  /workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/source/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+   --> vLLM-Omni version 0.1.dev5312+ga5edd87bb
+   --> vLLM version 0.35.0
+  This will likely cause compatibility issues.
+    warn_if_misaligned_vllm_version()
+
+../../.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491
+  /workspace/ngngaifai/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+vllm_omni/protocol/realtime/audio.py:17
+  /workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/source/vllm_omni/protocol/realtime/audio.py:17: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    from audioop import alaw2lin, lin2alaw, lin2ulaw, ulaw2lin
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+50 passed, 5 warnings in 16.35s
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

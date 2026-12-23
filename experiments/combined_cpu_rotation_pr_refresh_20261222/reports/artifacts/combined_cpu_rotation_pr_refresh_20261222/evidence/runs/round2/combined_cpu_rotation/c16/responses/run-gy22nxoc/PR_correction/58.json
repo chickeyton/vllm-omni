@@ -1,0 +1,66 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it looks so festive and joyful.",
+      "start": 7.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ". The family is really excited to open the presents together.",
+      "start": 9.0,
+      "end": 12.0
+    },
+    {
+      "sentence": "Look, they're all wearing Santa hats too.",
+      "start": 13.0,
+      "end": 15.0
+    },
+    {
+      "sentence": ". It's a perfect Christmas scene.",
+      "start": 15.0,
+      "end": 16.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it",
+      "current_time": 7.0
+    },
+    {
+      "text": " looks so festive",
+      "current_time": 8.0
+    },
+    {
+      "text": " and joyful. The",
+      "current_time": 9.0
+    },
+    {
+      "text": " family is",
+      "current_time": 10.0
+    },
+    {
+      "text": " really excited to",
+      "current_time": 11.0
+    },
+    {
+      "text": " open the presents together.",
+      "current_time": 12.0
+    },
+    {
+      "text": " Look, they're",
+      "current_time": 13.0
+    },
+    {
+      "text": " all wearing Santa hats",
+      "current_time": 14.0
+    },
+    {
+      "text": " too. It's",
+      "current_time": 15.0
+    },
+    {
+      "text": " a perfect Christmas scene.",
+      "current_time": 16.0
+    }
+  ]
+}

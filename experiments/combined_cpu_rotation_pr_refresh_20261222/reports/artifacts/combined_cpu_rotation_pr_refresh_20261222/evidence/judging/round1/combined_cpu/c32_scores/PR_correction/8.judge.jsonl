@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 1,\n  \"reasoning\": \"The model correctly identified the error in the user instruction by stating that the paint being applied is yellow, which matches the reference correction. The context of the subject (the woman), the action (applying paint), and the attribute (yellow paint) are preserved.\"\n}\n```", "error": null}

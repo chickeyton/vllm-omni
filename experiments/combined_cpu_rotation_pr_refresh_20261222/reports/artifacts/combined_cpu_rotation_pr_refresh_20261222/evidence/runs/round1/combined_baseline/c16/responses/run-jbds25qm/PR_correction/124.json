@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, the instrument is a pipa.",
+      "start": 37.0,
+      "end": 38.0
+    },
+    {
+      "sentence": ". The two people are playing it very well.",
+      "start": 38.0,
+      "end": 41.101
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, the",
+      "current_time": 37.0
+    },
+    {
+      "text": " instrument is a pipa.",
+      "current_time": 38.0
+    },
+    {
+      "text": " The two",
+      "current_time": 39.0
+    },
+    {
+      "text": " people are playing it very",
+      "current_time": 40.0
+    },
+    {
+      "text": " well.",
+      "current_time": 41.101
+    }
+  ]
+}

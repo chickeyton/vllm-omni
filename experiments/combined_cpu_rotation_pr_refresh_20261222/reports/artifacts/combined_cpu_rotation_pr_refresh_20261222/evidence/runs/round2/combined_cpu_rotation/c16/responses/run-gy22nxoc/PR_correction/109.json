@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, he is very handsome and has a good sense of humor.",
+      "start": 38.0,
+      "end": 41.0
+    },
+    {
+      "sentence": ". I guess it's because he is talking with the man in black that makes him so happy",
+      "start": 41.0,
+      "end": 46.209
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, he",
+      "current_time": 38.0
+    },
+    {
+      "text": " is very handsome",
+      "current_time": 39.0
+    },
+    {
+      "text": " and has a good",
+      "current_time": 40.0
+    },
+    {
+      "text": " sense of humor. I",
+      "current_time": 41.0
+    },
+    {
+      "text": " guess it's because",
+      "current_time": 42.0
+    },
+    {
+      "text": " he is talking with",
+      "current_time": 43.0
+    },
+    {
+      "text": " the man in",
+      "current_time": 44.0
+    },
+    {
+      "text": " black that makes",
+      "current_time": 45.0
+    },
+    {
+      "text": " him so happy",
+      "current_time": 46.209
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "source_commit": "42c94a7f5af65145b9ca354b7ace24a694756d8d",
+  "result": "3637 passed, 30 skipped, 288 deselected, 17 warnings in 1233.97s",
+  "cuda_skipped_model_test_sources_identical_to_final_head": true,
+  "purpose": "Select previously CUDA-skipped tests to rerun on actual GPU at final head."
+}

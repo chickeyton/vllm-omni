@@ -1,0 +1,8 @@
+{
+  "package": "vllm",
+  "version": "0.35.0",
+  "installed_path": "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/v1/structured_output/request.py",
+  "wheel_record_matches": true,
+  "sha256": "053066a537c6d0888e002c41481864ce5a0c2294d7b3994ddffd2a47de0e7730",
+  "contract": "grammar getter returns None while Future is pending"
+}

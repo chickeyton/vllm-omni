@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, she's got a real cheerful vibe going.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". Her smile definitely lights up the room.",
+      "start": 22.0,
+      "end": 25.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, she's got a real",
+      "current_time": 21.0
+    },
+    {
+      "text": " cheerful vibe going.",
+      "current_time": 22.0
+    },
+    {
+      "text": " Her smile",
+      "current_time": 23.0
+    },
+    {
+      "text": " definitely lights",
+      "current_time": 24.0
+    },
+    {
+      "text": " up the room.",
+      "current_time": 25.0
+    }
+  ]
+}

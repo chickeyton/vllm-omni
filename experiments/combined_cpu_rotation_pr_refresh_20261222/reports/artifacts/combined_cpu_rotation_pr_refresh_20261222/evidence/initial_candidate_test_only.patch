@@ -1,0 +1,15 @@
+diff --git a/tests/core/sched/test_ar_generation_coalescing.py b/tests/core/sched/test_ar_generation_coalescing.py
+index 59ec1cb1e..1702763b8 100644
+--- a/tests/core/sched/test_ar_generation_coalescing.py
++++ b/tests/core/sched/test_ar_generation_coalescing.py
+@@ -890,8 +890,8 @@ def test_split_prefill_decode_skips_exhausted_async_decode(prompt_len, max_token
+ def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+     s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+     s._split_prefill_decode = True
+-    decode = (_native_request if native_decode else _request)("decode", 8, 4)
+-    prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
++    decode = _native_request("decode", 8, 4) if native_decode else _request("decode", 8, 4)
++    prompt = _native_request("prompt", 8, 4) if native_prompt else _request("prompt", 8, 4)
+     s.add_request(decode)
+     s.update_from_output(s.schedule(), _output(decode))
+     s.add_request(prompt)

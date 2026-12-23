@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she looks a little sad right now.",
+      "start": 21.0,
+      "end": 22.0
+    },
+    {
+      "sentence": ". She's rubbing her eyes with her fingers.",
+      "start": 22.0,
+      "end": 25.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she looks a",
+      "current_time": 21.0
+    },
+    {
+      "text": " little sad right now. She's",
+      "current_time": 22.0
+    },
+    {
+      "text": " rubbing",
+      "current_time": 23.0
+    },
+    {
+      "text": " her eyes with",
+      "current_time": 24.0
+    },
+    {
+      "text": " her fingers.",
+      "current_time": 25.0
+    }
+  ]
+}

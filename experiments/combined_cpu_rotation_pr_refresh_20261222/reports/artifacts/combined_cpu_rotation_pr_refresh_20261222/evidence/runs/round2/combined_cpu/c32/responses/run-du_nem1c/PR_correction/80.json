@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, both of them are wearing black suits and playing the violin with great focus.",
+      "start": 30.0,
+      "end": 34.227
+    },
+    {
+      "sentence": ".",
+      "start": 34.227,
+      "end": 34.227
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, both of",
+      "current_time": 30.0
+    },
+    {
+      "text": " them are wearing",
+      "current_time": 31.0
+    },
+    {
+      "text": " black suits",
+      "current_time": 32.0
+    },
+    {
+      "text": " and playing",
+      "current_time": 33.0
+    },
+    {
+      "text": " the violin with great focus.",
+      "current_time": 34.227
+    }
+  ]
+}

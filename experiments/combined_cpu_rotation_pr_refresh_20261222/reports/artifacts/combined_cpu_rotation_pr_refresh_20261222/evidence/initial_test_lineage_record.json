@@ -1,0 +1,24 @@
+{
+  "initial": "1b375e52512992a1e09d554fd45a5696245c7082",
+  "final": "42c94a7f5af65145b9ca354b7ace24a694756d8d",
+  "runtime_configuration_docs_objects_identical": {
+    "vllm_omni": {
+      "initial": "2527ba7249583974e2bc71e76e740507f60c0675",
+      "final": "2527ba7249583974e2bc71e76e740507f60c0675"
+    },
+    "docs": {
+      "initial": "a6168ea97a7aceddb269a6ca7cf21a2d1bb3df19",
+      "final": "a6168ea97a7aceddb269a6ca7cf21a2d1bb3df19"
+    },
+    "requirements": {
+      "initial": "f31fbadfe4824c1e81328c687fa74de32c7d3fd5",
+      "final": "f31fbadfe4824c1e81328c687fa74de32c7d3fd5"
+    },
+    "pyproject.toml": {
+      "initial": "6f4060de10a56efbb90c253ad9f98322f43a9416",
+      "final": "6f4060de10a56efbb90c253ad9f98322f43a9416"
+    }
+  },
+  "initial_test_module_sha256": "6f7bc8a3239a355e9019de849eb377f7b8d6cb37d69fa57720989e7ec1598334",
+  "test_only_patch_sha256": "7007ebd641fcff89cbca85bfa5d3439f887e0a8f2047011b05d45918b54507ed"
+}

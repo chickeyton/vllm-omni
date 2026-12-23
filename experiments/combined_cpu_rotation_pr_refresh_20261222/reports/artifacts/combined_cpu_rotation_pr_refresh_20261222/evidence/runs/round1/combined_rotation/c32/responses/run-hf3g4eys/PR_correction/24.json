@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, he's not sitting.",
+      "start": 102.548,
+      "end": 102.548
+    },
+    {
+      "sentence": ". He is standing in front of a white wall and making various gestures with his body.",
+      "start": 102.548,
+      "end": 114.548
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, he's not sitting.",
+      "current_time": 102.548
+    },
+    {
+      "text": " He is standing",
+      "current_time": 104.548
+    },
+    {
+      "text": " in front of",
+      "current_time": 106.548
+    },
+    {
+      "text": " a white wall and",
+      "current_time": 109.548
+    },
+    {
+      "text": " making various gestures",
+      "current_time": 111.548
+    },
+    {
+      "text": " with his body.",
+      "current_time": 114.548
+    }
+  ]
+}

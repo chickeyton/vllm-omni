@@ -1,0 +1,21 @@
+{
+  "commit": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+  "base": "d3243b4be656ae30b1fc97c54d41cffb9bf4ed3a",
+  "target": "1d83d18bd8f007a2deb35971969f6fb268bb2832",
+  "previous_pr_head": "092daed59abbfc7f9776338d965f0214a583be20",
+  "initial_candidate": "1b375e52512992a1e09d554fd45a5696245c7082",
+  "pre_prefix_candidate": "42c94a7f5af65145b9ca354b7ace24a694756d8d",
+  "reason_for_prefix_update": "Reproduced cached-prefix admission starvation after removing model-name restriction.",
+  "history": [
+    {
+      "from": "1b375e52512992a1e09d554fd45a5696245c7082",
+      "to": "42c94a7f5af65145b9ca354b7ace24a694756d8d",
+      "scope": "Two test-only callable expressions for mypy; production unchanged."
+    },
+    {
+      "from": "42c94a7f5af65145b9ca354b7ace24a694756d8d",
+      "to": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+      "scope": "Runtime prefix-cache admission fix plus two real KV regressions; full MiniCPM model test sources unchanged."
+    }
+  ]
+}

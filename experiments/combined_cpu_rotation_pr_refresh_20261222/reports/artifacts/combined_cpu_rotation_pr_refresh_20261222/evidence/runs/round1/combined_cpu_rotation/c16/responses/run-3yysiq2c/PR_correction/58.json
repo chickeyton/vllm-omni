@@ -1,0 +1,62 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it looks so festive and joyful.",
+      "start": 7.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ". The family is sitting together, wearing cute Santa hats.",
+      "start": 9.0,
+      "end": 12.0
+    },
+    {
+      "sentence": "They seem to be having a great time opening presents.",
+      "start": 13.0,
+      "end": 15.0
+    },
+    {
+      "sentence": ".",
+      "start": 15.0,
+      "end": 15.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it",
+      "current_time": 7.0
+    },
+    {
+      "text": " looks so festive",
+      "current_time": 8.0
+    },
+    {
+      "text": " and joyful. The",
+      "current_time": 9.0
+    },
+    {
+      "text": " family is",
+      "current_time": 10.0
+    },
+    {
+      "text": " sitting together, wearing",
+      "current_time": 11.0
+    },
+    {
+      "text": " cute Santa hats.",
+      "current_time": 12.0
+    },
+    {
+      "text": " They seem to be",
+      "current_time": 13.0
+    },
+    {
+      "text": " having a great time",
+      "current_time": 14.0
+    },
+    {
+      "text": " opening presents.",
+      "current_time": 15.0
+    }
+  ]
+}

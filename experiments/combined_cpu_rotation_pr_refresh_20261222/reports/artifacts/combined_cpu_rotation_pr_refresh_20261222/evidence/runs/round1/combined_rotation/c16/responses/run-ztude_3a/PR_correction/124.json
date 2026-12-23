@@ -1,0 +1,65 @@
+{
+  "sentences": [
+    {
+      "sentence": "Actually, the instrument on the right is a pipa, and the one on the left is an erhu.",
+      "start": 37.0,
+      "end": 41.101
+    },
+    {
+      "sentence": ". The two people in the video are playing very well indeed.",
+      "start": 41.101,
+      "end": 43.101
+    },
+    {
+      "sentence": "Their movements are graceful and their expressions are focused.",
+      "start": 43.101,
+      "end": 47.101
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Actually, the",
+      "current_time": 37.0
+    },
+    {
+      "text": " instrument on the right",
+      "current_time": 38.0
+    },
+    {
+      "text": " is a pipa, and",
+      "current_time": 39.0
+    },
+    {
+      "text": " the one on the left is",
+      "current_time": 40.0
+    },
+    {
+      "text": " an erhu. The two people in the video",
+      "current_time": 41.101
+    },
+    {
+      "text": " are playing very",
+      "current_time": 42.101
+    },
+    {
+      "text": " well indeed. Their",
+      "current_time": 43.101
+    },
+    {
+      "text": " movements are",
+      "current_time": 44.101
+    },
+    {
+      "text": " graceful and their",
+      "current_time": 45.101
+    },
+    {
+      "text": " expressions are",
+      "current_time": 46.101
+    },
+    {
+      "text": " focused.",
+      "current_time": 47.101
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, it's really pretty.",
+      "start": 35.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ". It's a very bold color choice and the wig looks super full.",
+      "start": 36.0,
+      "end": 39.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, it's",
+      "current_time": 35.0
+    },
+    {
+      "text": " really pretty. It's",
+      "current_time": 36.0
+    },
+    {
+      "text": " a very bold color",
+      "current_time": 37.0
+    },
+    {
+      "text": " choice and the wig",
+      "current_time": 38.0
+    },
+    {
+      "text": " looks super full.",
+      "current_time": 39.0
+    }
+  ]
+}

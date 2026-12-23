@@ -1,0 +1,66 @@
+[
+  {
+    "path": "runs/round1/combined_baseline/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_id": "0",
+    "response_id": "resp-duplex-108e66f1d0da4745a5a35f7bee113f9b-0-bcc2ee66",
+    "source_commit": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+    "returned_transcript": " No, she is wearing orange clothes.",
+    "delta_text_exactly_matches_terminal": true
+  },
+  {
+    "path": "runs/round1/combined_cpu/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_id": "0",
+    "response_id": "resp-duplex-8c2fba28fbbf45a7b63e9b412441be34-0-d14dc4c3",
+    "source_commit": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+    "returned_transcript": " No, she is wearing an orange dress.",
+    "delta_text_exactly_matches_terminal": true
+  },
+  {
+    "path": "runs/round1/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_id": "0",
+    "response_id": "resp-duplex-13b2b99ecd1f41079a76fa5bf60063f2-0-55cf4975",
+    "source_commit": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+    "returned_transcript": " No, she is wearing an orange dress.",
+    "delta_text_exactly_matches_terminal": true
+  },
+  {
+    "path": "runs/round1/combined_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_id": "0",
+    "response_id": "resp-duplex-5be7bf6f70b14a6aa75e6463d4a76930-0-e1fcb748",
+    "source_commit": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+    "returned_transcript": " No, she is wearing orange clothes.",
+    "delta_text_exactly_matches_terminal": true
+  },
+  {
+    "path": "runs/round2/combined_baseline/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_id": "0",
+    "response_id": "resp-duplex-78b951bde43b494ab0523ce84b069da1-0-89b69e25",
+    "source_commit": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+    "returned_transcript": " No, she is wearing an orange dress.",
+    "delta_text_exactly_matches_terminal": true
+  },
+  {
+    "path": "runs/round2/combined_cpu/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_id": "0",
+    "response_id": "resp-duplex-8fd3aefab622489cbc797bc1cf461ad2-0-76a2159d",
+    "source_commit": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+    "returned_transcript": " No, she is wearing an orange dress.",
+    "delta_text_exactly_matches_terminal": true
+  },
+  {
+    "path": "runs/round2/combined_cpu_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_id": "0",
+    "response_id": "resp-duplex-77a8d6b39561413cb7f9c28b3eb0dfbc-0-7bd0065d",
+    "source_commit": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+    "returned_transcript": " No, she is wearing an orange dress.",
+    "delta_text_exactly_matches_terminal": true
+  },
+  {
+    "path": "runs/round2/combined_rotation/gate_c1/audio_artifacts/collector0/response0.wav",
+    "sample_id": "0",
+    "response_id": "resp-duplex-168e03700e8a4cedbaf6e8b882da0780-0-f40187e9",
+    "source_commit": "a5edd87bbd3cfdc84cfe63d941efef5be1b18b5f",
+    "returned_transcript": " No, she is wearing orange clothes.",
+    "delta_text_exactly_matches_terminal": true
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, he is wearing a ring on his right hand.",
+      "start": 9.0,
+      "end": 12.0
+    },
+    {
+      "sentence": ". And there are people behind him holding signs and shouting.",
+      "start": 12.0,
+      "end": 15.0
+    },
+    {
+      "sentence": "It seems like they are protesting.",
+      "start": 16.0,
+      "end": 17.0
+    },
+    {
+      "sentence": ".",
+      "start": 17.0,
+      "end": 17.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, he",
+      "current_time": 9.0
+    },
+    {
+      "text": " is wearing a",
+      "current_time": 10.0
+    },
+    {
+      "text": " ring on his",
+      "current_time": 11.0
+    },
+    {
+      "text": " right hand. And",
+      "current_time": 12.0
+    },
+    {
+      "text": " there are people behind him holding signs and shouting.",
+      "current_time": 15.0
+    },
+    {
+      "text": " It seems like",
+      "current_time": 16.0
+    },
+    {
+      "text": " they are protesting.",
+      "current_time": 17.0
+    }
+  ]
+}

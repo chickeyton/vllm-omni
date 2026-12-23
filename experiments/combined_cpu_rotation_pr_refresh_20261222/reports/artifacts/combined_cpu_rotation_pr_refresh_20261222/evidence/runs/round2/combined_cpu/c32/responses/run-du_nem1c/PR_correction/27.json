@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she's wearing yellow shoes and the color of her hair matches.",
+      "start": 6.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ". Look, she's now using a green pen to draw something behind the girl.",
+      "start": 9.0,
+      "end": 13.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she's",
+      "current_time": 6.0
+    },
+    {
+      "text": " wearing yellow shoes",
+      "current_time": 7.0
+    },
+    {
+      "text": " and the color of",
+      "current_time": 8.0
+    },
+    {
+      "text": " her hair matches.",
+      "current_time": 9.0
+    },
+    {
+      "text": " Look, she's now using",
+      "current_time": 10.0
+    },
+    {
+      "text": " a green pen to",
+      "current_time": 11.0
+    },
+    {
+      "text": " draw something",
+      "current_time": 12.0
+    },
+    {
+      "text": " behind the girl.",
+      "current_time": 13.0
+    }
+  ]
+}

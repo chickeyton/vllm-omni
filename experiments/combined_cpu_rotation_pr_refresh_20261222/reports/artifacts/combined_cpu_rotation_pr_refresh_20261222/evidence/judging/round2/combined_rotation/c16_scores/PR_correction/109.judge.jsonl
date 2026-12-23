@@ -1,0 +1,1 @@
+{"raw_response": "```json\n{\n  \"success_score\": 0,\n  \"reasoning\": \"The model did not correct the error that the man in the car is wearing black clothes instead of white. Additionally, the model introduced new information (he looks really cool in that hoodie) which is not aligned with the reference correction.\"\n}\n```", "error": null}

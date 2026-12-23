@@ -1,0 +1,19 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, it's not gray It's yellow",
+      "start": 19.0,
+      "end": 20.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, it's not",
+      "current_time": 19.0
+    },
+    {
+      "text": " gray It's yellow",
+      "current_time": 20.0
+    }
+  ]
+}

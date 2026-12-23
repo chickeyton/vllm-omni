@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the person singing and moving in the focus of the frame is wearing a white hat.",
+      "start": 31.0,
+      "end": 36.0
+    },
+    {
+      "sentence": ".",
+      "start": 36.0,
+      "end": 36.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the person",
+      "current_time": 31.0
+    },
+    {
+      "text": " singing and",
+      "current_time": 32.0
+    },
+    {
+      "text": " moving in",
+      "current_time": 33.0
+    },
+    {
+      "text": " the focus of",
+      "current_time": 34.0
+    },
+    {
+      "text": " the frame is",
+      "current_time": 35.0
+    },
+    {
+      "text": " wearing a white hat.",
+      "current_time": 36.0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "sentence": "She's playing the guzheng, her hands moving gracefully over the strings.",
+      "start": 22.0,
+      "end": 24.0
+    },
+    {
+      "sentence": ".",
+      "start": 24.0,
+      "end": 24.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She's playing the guzheng,",
+      "current_time": 22.0
+    },
+    {
+      "text": " her hands moving gracefully over",
+      "current_time": 23.0
+    },
+    {
+      "text": " the strings.",
+      "current_time": 24.0
+    }
+  ]
+}

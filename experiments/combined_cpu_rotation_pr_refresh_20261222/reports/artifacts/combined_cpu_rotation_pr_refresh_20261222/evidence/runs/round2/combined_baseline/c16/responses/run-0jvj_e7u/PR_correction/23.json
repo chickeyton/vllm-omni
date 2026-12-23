@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, the music is very beautiful.",
+      "start": 48.0,
+      "end": 49.0
+    },
+    {
+      "sentence": ". It's paired with the saxophone played by a man in white, creating a wonderful harmony.",
+      "start": 49.0,
+      "end": 56.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, the",
+      "current_time": 48.0
+    },
+    {
+      "text": " music is very beautiful.",
+      "current_time": 49.0
+    },
+    {
+      "text": " It's paired",
+      "current_time": 50.0
+    },
+    {
+      "text": " with",
+      "current_time": 51.0
+    },
+    {
+      "text": " the saxophone played",
+      "current_time": 52.0
+    },
+    {
+      "text": " by a",
+      "current_time": 53.0
+    },
+    {
+      "text": " man in white, creating",
+      "current_time": 54.0
+    },
+    {
+      "text": " a wonderful",
+      "current_time": 55.0
+    },
+    {
+      "text": " harmony.",
+      "current_time": 56.0
+    }
+  ]
+}

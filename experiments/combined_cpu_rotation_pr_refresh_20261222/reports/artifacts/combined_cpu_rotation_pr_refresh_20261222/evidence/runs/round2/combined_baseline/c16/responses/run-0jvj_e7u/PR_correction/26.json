@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, the green frog is holding a card with LSD written on it.",
+      "start": 38.0,
+      "end": 42.0
+    },
+    {
+      "sentence": ". It looks like she's trying to say that psychedelics might have some medical uses.",
+      "start": 42.0,
+      "end": 47.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, the",
+      "current_time": 38.0
+    },
+    {
+      "text": " green frog is",
+      "current_time": 39.0
+    },
+    {
+      "text": " holding a card with",
+      "current_time": 40.0
+    },
+    {
+      "text": " LSD written",
+      "current_time": 41.0
+    },
+    {
+      "text": " on it.",
+      "current_time": 42.0
+    },
+    {
+      "text": " It looks like",
+      "current_time": 43.0
+    },
+    {
+      "text": " she's trying to say that",
+      "current_time": 44.0
+    },
+    {
+      "text": " psychedelics might",
+      "current_time": 45.0
+    },
+    {
+      "text": " have some medical",
+      "current_time": 46.0
+    },
+    {
+      "text": " uses.",
+      "current_time": 47.0
+    }
+  ]
+}

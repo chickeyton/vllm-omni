@@ -1,0 +1,61 @@
+{
+  "sentences": [
+    {
+      "sentence": "She is playing the guzheng gracefully, and her movements are very fluid.",
+      "start": 24.0,
+      "end": 25.0
+    },
+    {
+      "sentence": ". The music she plays sounds gentle and elegant, blending beautifully with the natural scenery around her.",
+      "start": 25.0,
+      "end": 31.641
+    },
+    {
+      "sentence": "It really creates a tranquil atmosphere.",
+      "start": 31.641,
+      "end": 33.641
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She is playing the guzheng gracefully, and her movements",
+      "current_time": 24.0
+    },
+    {
+      "text": " are very fluid.",
+      "current_time": 25.0
+    },
+    {
+      "text": " The music",
+      "current_time": 26.0
+    },
+    {
+      "text": " she plays sounds",
+      "current_time": 27.0
+    },
+    {
+      "text": " gentle and",
+      "current_time": 28.0
+    },
+    {
+      "text": " elegant, blending",
+      "current_time": 29.0
+    },
+    {
+      "text": " beautifully with",
+      "current_time": 30.0
+    },
+    {
+      "text": " the natural scenery around her. It",
+      "current_time": 31.641
+    },
+    {
+      "text": " really creates",
+      "current_time": 32.641
+    },
+    {
+      "text": " a tranquil atmosphere.",
+      "current_time": 33.641
+    }
+  ]
+}

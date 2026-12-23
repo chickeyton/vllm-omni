@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is talking in front of the camera.",
+      "start": 18.0,
+      "end": 21.0
+    },
+    {
+      "sentence": ". It's very clear that there are three sevens printed on her white top.",
+      "start": 21.0,
+      "end": 24.804
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 18.0
+    },
+    {
+      "text": " is talking in front",
+      "current_time": 19.0
+    },
+    {
+      "text": " of the camera. It's very clear that",
+      "current_time": 21.0
+    },
+    {
+      "text": " there are",
+      "current_time": 22.0
+    },
+    {
+      "text": " three sevens printed",
+      "current_time": 23.804
+    },
+    {
+      "text": " on her white top.",
+      "current_time": 24.804
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "72",
+  "family": "pr",
+  "task_type": "correction",
+  "protocol_pin": "ca3c122b4d4bf67afd6b18ea5e724b4561bdde48",
+  "response_meta": {
+    "id": "72",
+    "split": "PR_correction",
+    "clock": "media",
+    "pace": "realtime",
+    "mix": "question",
+    "fps": 1.0,
+    "unit_ms": 1000,
+    "model": "openbmb/MiniCPM-o-4_5",
+    "backend": "openai-realtime-duplex",
+    "turn_detection": "none",
+    "frame_transport": "append",
+    "admission_retry_count": 0,
+    "admission_wait_ms": 23.58322963118553,
+    "instructions": "Streaming Omni Conversation.",
+    "response_done": true,
+    "input_committed": true,
+    "input_timeout": null,
+    "commit_timeout": null,
+    "drain_timeout": null,
+    "close_timeout": null,
+    "ack_timeout": null,
+    "server_errors": [],
+    "session_stats_errors": [],
+    "ref_audio_sha256": null,
+    "unfinished_response_ids": [],
+    "retry_count": 0
+  },
+  "judge_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "judge_video_mode": "video_url",
+  "judge_frame_max_side": 1920,
+  "pr_score_version": 1,
+  "pr": {
+    "events": [
+      {
+        "success_score": 0,
+        "reasoning": "The model did not correctly identify the error in the user instruction. The user instruction states 'This black motorcycle is so cool,' which is incorrect according to the reference correction that states 'It's not a black motorcycle; it's a red one.' The model's response 'No, it's red and black. Look, he's starting the motorcycle.' does not address the specific error of the color being incorrect. Instead, it introduces new information about the color being red and black, which is not relevant to the task of correcting the color mentioned in the user instruction.",
+        "response_segment": "No, it's red and black. Look, he's starting the motorcycle."
+      }
+    ],
+    "all_success": false,
+    "total_score": 0
+  }
+}

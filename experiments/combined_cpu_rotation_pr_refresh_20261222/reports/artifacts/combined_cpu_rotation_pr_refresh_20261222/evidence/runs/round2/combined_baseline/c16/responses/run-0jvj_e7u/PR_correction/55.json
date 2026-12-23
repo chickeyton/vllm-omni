@@ -1,0 +1,64 @@
+{
+  "sentences": [
+    {
+      "sentence": "Okay, now there are three beakers.",
+      "start": 7.0,
+      "end": 10.0
+    },
+    {
+      "sentence": ". The first one is black, the second one has HCl solution in it, and the third one contains NaOH solution.",
+      "start": 10.0,
+      "end": 18.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Okay,",
+      "current_time": 7.0
+    },
+    {
+      "text": " now",
+      "current_time": 8.0
+    },
+    {
+      "text": " there are three",
+      "current_time": 9.0
+    },
+    {
+      "text": " beakers.",
+      "current_time": 10.0
+    },
+    {
+      "text": " The first one is",
+      "current_time": 11.0
+    },
+    {
+      "text": " black, the second",
+      "current_time": 12.0
+    },
+    {
+      "text": " one has HCl",
+      "current_time": 13.0
+    },
+    {
+      "text": " solution in",
+      "current_time": 14.0
+    },
+    {
+      "text": " it, and the",
+      "current_time": 15.0
+    },
+    {
+      "text": " third one contains",
+      "current_time": 16.0
+    },
+    {
+      "text": " NaOH",
+      "current_time": 17.0
+    },
+    {
+      "text": " solution.",
+      "current_time": 18.0
+    }
+  ]
+}

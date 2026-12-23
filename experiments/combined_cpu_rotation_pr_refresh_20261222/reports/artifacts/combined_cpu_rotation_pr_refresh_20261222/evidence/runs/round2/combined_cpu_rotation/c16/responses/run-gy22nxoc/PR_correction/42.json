@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "sentence": "She is playing the guzheng on a wooden platform surrounded by lush green hills and a tranquil lake.",
+      "start": 22.0,
+      "end": 27.0
+    },
+    {
+      "sentence": ". The scene is very peaceful, with clear skies and abundant natural beauty.",
+      "start": 27.0,
+      "end": 31.641
+    }
+  ],
+  "chunks": [
+    {
+      "text": " She is playing the",
+      "current_time": 22.0
+    },
+    {
+      "text": " guzheng on a wooden",
+      "current_time": 23.0
+    },
+    {
+      "text": " platform surrounded",
+      "current_time": 24.0
+    },
+    {
+      "text": " by lush green",
+      "current_time": 25.0
+    },
+    {
+      "text": " hills and a",
+      "current_time": 26.0
+    },
+    {
+      "text": " tranquil lake.",
+      "current_time": 27.0
+    },
+    {
+      "text": " The scene",
+      "current_time": 28.0
+    },
+    {
+      "text": " is very peaceful, with",
+      "current_time": 29.0
+    },
+    {
+      "text": " clear skies",
+      "current_time": 30.0
+    },
+    {
+      "text": " and abundant natural beauty.",
+      "current_time": 31.641
+    }
+  ]
+}

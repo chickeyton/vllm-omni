@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, the woman in red coat isn't playing anything at all right now.",
+      "start": 23.0,
+      "end": 28.0
+    },
+    {
+      "sentence": ".",
+      "start": 28.0,
+      "end": 28.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, the",
+      "current_time": 23.0
+    },
+    {
+      "text": " woman in",
+      "current_time": 24.0
+    },
+    {
+      "text": " red coat isn't",
+      "current_time": 25.0
+    },
+    {
+      "text": " playing anything",
+      "current_time": 26.0
+    },
+    {
+      "text": " at all",
+      "current_time": 27.0
+    },
+    {
+      "text": " right now.",
+      "current_time": 28.0
+    }
+  ]
+}

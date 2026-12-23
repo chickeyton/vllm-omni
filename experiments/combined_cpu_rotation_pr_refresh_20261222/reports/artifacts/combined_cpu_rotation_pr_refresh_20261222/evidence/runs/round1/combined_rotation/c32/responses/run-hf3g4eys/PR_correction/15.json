@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "sentence": "There are only two people playing music in the video, not three.",
+      "start": 95.029,
+      "end": 98.029
+    },
+    {
+      "sentence": ". They're sitting on a red sofa, and they're both strumming their ukuleles rhythmically to create a pleasant sound.",
+      "start": 98.029,
+      "end": 104.029
+    }
+  ],
+  "chunks": [
+    {
+      "text": " There are only two",
+      "current_time": 95.029
+    },
+    {
+      "text": " people playing music in",
+      "current_time": 96.029
+    },
+    {
+      "text": " the video, not",
+      "current_time": 97.029
+    },
+    {
+      "text": " three. They're",
+      "current_time": 98.029
+    },
+    {
+      "text": " sitting on a red sofa,",
+      "current_time": 99.029
+    },
+    {
+      "text": " and they're",
+      "current_time": 100.029
+    },
+    {
+      "text": " both strumming",
+      "current_time": 101.029
+    },
+    {
+      "text": " their ukuleles rhythmically",
+      "current_time": 102.029
+    },
+    {
+      "text": " to create",
+      "current_time": 103.029
+    },
+    {
+      "text": " a pleasant sound.",
+      "current_time": 104.029
+    }
+  ]
+}

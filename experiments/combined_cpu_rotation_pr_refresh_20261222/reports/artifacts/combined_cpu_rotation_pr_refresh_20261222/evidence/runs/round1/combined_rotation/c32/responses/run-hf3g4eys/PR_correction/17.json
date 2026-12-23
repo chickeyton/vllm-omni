@@ -1,0 +1,32 @@
+{
+  "sentences": [
+    {
+      "sentence": "No, she is barefoot.",
+      "start": 97.04,
+      "end": 100.04
+    },
+    {
+      "sentence": ". She's playing outdoors in the grass without shoes.",
+      "start": 100.04,
+      "end": 106.04
+    }
+  ],
+  "chunks": [
+    {
+      "text": " No, she is",
+      "current_time": 97.04
+    },
+    {
+      "text": " barefoot. She's",
+      "current_time": 100.04
+    },
+    {
+      "text": " playing outdoors in",
+      "current_time": 103.04
+    },
+    {
+      "text": " the grass without shoes.",
+      "current_time": 106.04
+    }
+  ]
+}

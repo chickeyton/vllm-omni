@@ -1,0 +1,61 @@
+{
+  "sentences": [
+    {
+      "sentence": "That's right.",
+      "start": 7.0,
+      "end": 7.0
+    },
+    {
+      "sentence": ". The downward one is black, the upward one is blue and the rightward arrow is also black.",
+      "start": 7.0,
+      "end": 13.0
+    },
+    {
+      "sentence": "Now we can see three bottles of liquid in a lab.",
+      "start": 13.0,
+      "end": 16.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " That's right. The",
+      "current_time": 7.0
+    },
+    {
+      "text": " downward one is",
+      "current_time": 8.0
+    },
+    {
+      "text": " black, the",
+      "current_time": 9.0
+    },
+    {
+      "text": " upward one is blue",
+      "current_time": 10.0
+    },
+    {
+      "text": " and the rightward arrow",
+      "current_time": 11.0
+    },
+    {
+      "text": " is also",
+      "current_time": 12.0
+    },
+    {
+      "text": " black. Now",
+      "current_time": 13.0
+    },
+    {
+      "text": " we can see",
+      "current_time": 14.0
+    },
+    {
+      "text": " three bottles of",
+      "current_time": 15.0
+    },
+    {
+      "text": " liquid in a lab.",
+      "current_time": 16.0
+    }
+  ]
+}

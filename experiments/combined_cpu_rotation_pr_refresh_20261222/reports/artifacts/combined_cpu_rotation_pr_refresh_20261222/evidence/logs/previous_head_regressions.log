@@ -1,0 +1,377 @@
+Running 114 items in this shard
+..FF...FFF.............................................................. [ 63%]
+...............................FFF.FFF....                               [100%]
+=================================== FAILURES ===================================
+_ test_constructor_activates_native_rotation_from_additional_config[True-duplex-0-MiniCPMO45OmniForConditionalGeneration-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6f27f9ca70>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x7f6f27f9cb90>
+value = True, session_mode = 'duplex', stage_id = 0
+model_arch = 'MiniCPMO45OmniForConditionalGeneration', expected = True
+
+    @pytest.mark.parametrize(
+        "value,session_mode,stage_id,model_arch,expected",
+        [
+            (None, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (False, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (True, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", True),
+            (True, "duplex", 0, "FishOmniModel", True),
+            (None, "duplex", 0, "FishOmniModel", False),
+            (True, "turn", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (True, "duplex", 1, "MiniCPMO45OmniForConditionalGeneration", False),
+        ],
+    )
+    def test_constructor_activates_native_rotation_from_additional_config(
+        monkeypatch, mocker, value, session_mode, stage_id, model_arch, expected
+    ):
+        def upstream_init(self, config):
+            self.vllm_config = config
+            self.max_num_running_reqs = config.scheduler_config.max_num_seqs
+            self.kv_cache_manager = mocker.Mock(spec=KVCacheManager)
+    
+        monkeypatch.setattr(VLLMScheduler, "__init__", upstream_init)
+        mocker.patch("vllm_omni.core.sched.omni_ar_scheduler.install_decode_allocate_fast_path")
+        config = VllmConfig()
+        config.model_config = _config(native=True).model_config
+        config.model_config.session_mode = session_mode
+        config.model_config.stage_id = stage_id
+        config.model_config.model_arch = model_arch
+        config.additional_config = {} if value is None else {"duplex_split_prefill_decode": value}
+>       assert OmniARScheduler(config)._split_prefill_decode is expected
+E       AssertionError: assert False is True
+E        +  where False = <vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27fa5d00>._split_prefill_decode
+E        +    where <vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27fa5d00> = OmniARScheduler(VllmConfig(model_config=namespace(supports_native_mrv2_data_plane=True, retains_state_across_chunks=True, async_chunk=..._transfer_config=None, watchdog_config=WatchdogConfig(timeout=300, check_interval=10, dump_dir=''), shutdown_timeout=0))
+
+tests/core/sched/test_ar_generation_coalescing.py:113: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_constructor_activates_native_rotation_from_additional_config[True-duplex-0-MiniCPMO45OmniForConditionalGeneration-True]
+_ test_constructor_activates_native_rotation_from_additional_config[True-duplex-0-FishOmniModel-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6f27f9c680>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x7f6f27f9c9e0>
+value = True, session_mode = 'duplex', stage_id = 0
+model_arch = 'FishOmniModel', expected = True
+
+    @pytest.mark.parametrize(
+        "value,session_mode,stage_id,model_arch,expected",
+        [
+            (None, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (False, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (True, "duplex", 0, "MiniCPMO45OmniForConditionalGeneration", True),
+            (True, "duplex", 0, "FishOmniModel", True),
+            (None, "duplex", 0, "FishOmniModel", False),
+            (True, "turn", 0, "MiniCPMO45OmniForConditionalGeneration", False),
+            (True, "duplex", 1, "MiniCPMO45OmniForConditionalGeneration", False),
+        ],
+    )
+    def test_constructor_activates_native_rotation_from_additional_config(
+        monkeypatch, mocker, value, session_mode, stage_id, model_arch, expected
+    ):
+        def upstream_init(self, config):
+            self.vllm_config = config
+            self.max_num_running_reqs = config.scheduler_config.max_num_seqs
+            self.kv_cache_manager = mocker.Mock(spec=KVCacheManager)
+    
+        monkeypatch.setattr(VLLMScheduler, "__init__", upstream_init)
+        mocker.patch("vllm_omni.core.sched.omni_ar_scheduler.install_decode_allocate_fast_path")
+        config = VllmConfig()
+        config.model_config = _config(native=True).model_config
+        config.model_config.session_mode = session_mode
+        config.model_config.stage_id = stage_id
+        config.model_config.model_arch = model_arch
+        config.additional_config = {} if value is None else {"duplex_split_prefill_decode": value}
+>       assert OmniARScheduler(config)._split_prefill_decode is expected
+E       AssertionError: assert False is True
+E        +  where False = <vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27faa120>._split_prefill_decode
+E        +    where <vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler object at 0x7f6f27faa120> = OmniARScheduler(VllmConfig(model_config=namespace(supports_native_mrv2_data_plane=True, retains_state_across_chunks=True, async_chunk=..._transfer_config=None, watchdog_config=WatchdogConfig(timeout=300, check_interval=10, dump_dir=''), shutdown_timeout=0))
+
+tests/core/sched/test_ar_generation_coalescing.py:113: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_constructor_activates_native_rotation_from_additional_config[True-duplex-0-FishOmniModel-True]
+__________ test_constructor_rejects_nonboolean_rotation_config[true] ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6f27fadbb0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x7f6f27fac6e0>
+value = 'true'
+
+    @pytest.mark.parametrize("value", ["true", 1, None])
+    def test_constructor_rejects_nonboolean_rotation_config(monkeypatch, mocker, value):
+        def upstream_init(self, config):
+            self.vllm_config = config
+            self.max_num_running_reqs = config.scheduler_config.max_num_seqs
+            self.kv_cache_manager = mocker.Mock(spec=KVCacheManager)
+    
+        monkeypatch.setattr(VLLMScheduler, "__init__", upstream_init)
+        mocker.patch("vllm_omni.core.sched.omni_ar_scheduler.install_decode_allocate_fast_path")
+        config = VllmConfig()
+        config.model_config = _config(native=True).model_config
+        config.additional_config = {"duplex_split_prefill_decode": value}
+>       with pytest.raises(ValueError, match="duplex_split_prefill_decode must be a boolean"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/core/sched/test_ar_generation_coalescing.py:128: Failed
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_constructor_rejects_nonboolean_rotation_config[true]
+____________ test_constructor_rejects_nonboolean_rotation_config[1] ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6f27fa9b80>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x7f6f27fa8380>, value = 1
+
+    @pytest.mark.parametrize("value", ["true", 1, None])
+    def test_constructor_rejects_nonboolean_rotation_config(monkeypatch, mocker, value):
+        def upstream_init(self, config):
+            self.vllm_config = config
+            self.max_num_running_reqs = config.scheduler_config.max_num_seqs
+            self.kv_cache_manager = mocker.Mock(spec=KVCacheManager)
+    
+        monkeypatch.setattr(VLLMScheduler, "__init__", upstream_init)
+        mocker.patch("vllm_omni.core.sched.omni_ar_scheduler.install_decode_allocate_fast_path")
+        config = VllmConfig()
+        config.model_config = _config(native=True).model_config
+        config.additional_config = {"duplex_split_prefill_decode": value}
+>       with pytest.raises(ValueError, match="duplex_split_prefill_decode must be a boolean"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/core/sched/test_ar_generation_coalescing.py:128: Failed
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_constructor_rejects_nonboolean_rotation_config[1]
+__________ test_constructor_rejects_nonboolean_rotation_config[None] ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6f27fa51c0>
+mocker = <pytest_mock.plugin.MockerFixture object at 0x7f6f27fa5250>
+value = None
+
+    @pytest.mark.parametrize("value", ["true", 1, None])
+    def test_constructor_rejects_nonboolean_rotation_config(monkeypatch, mocker, value):
+        def upstream_init(self, config):
+            self.vllm_config = config
+            self.max_num_running_reqs = config.scheduler_config.max_num_seqs
+            self.kv_cache_manager = mocker.Mock(spec=KVCacheManager)
+    
+        monkeypatch.setattr(VLLMScheduler, "__init__", upstream_init)
+        mocker.patch("vllm_omni.core.sched.omni_ar_scheduler.install_decode_allocate_fast_path")
+        config = VllmConfig()
+        config.model_config = _config(native=True).model_config
+        config.additional_config = {"duplex_split_prefill_decode": value}
+>       with pytest.raises(ValueError, match="duplex_split_prefill_decode must be a boolean"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/core/sched/test_ar_generation_coalescing.py:128: Failed
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_constructor_rejects_nonboolean_rotation_config[None]
+_ test_native_rotation_preserves_chat_only_and_mixed_admission[False-False-False] _
+
+native_decode = False, native_prompt = False, decode_next = False
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+>           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'prompt': 8} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'decode': 1}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_native_rotation_preserves_chat_only_and_mixed_admission[False-False-False]
+_ test_native_rotation_preserves_chat_only_and_mixed_admission[False-True-False] _
+
+native_decode = True, native_prompt = False, decode_next = False
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+>           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'prompt': 8} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'decode': 1}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_native_rotation_preserves_chat_only_and_mixed_admission[False-True-False]
+_ test_native_rotation_preserves_chat_only_and_mixed_admission[False-False-True] _
+
+native_decode = False, native_prompt = True, decode_next = False
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+>           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'prompt': 8} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'decode': 1}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_native_rotation_preserves_chat_only_and_mixed_admission[False-False-True]
+_ test_native_rotation_preserves_chat_only_and_mixed_admission[True-False-False] _
+
+native_decode = False, native_prompt = False, decode_next = True
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+>           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'decode': 1} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'prompt': 8}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_native_rotation_preserves_chat_only_and_mixed_admission[True-False-False]
+_ test_native_rotation_preserves_chat_only_and_mixed_admission[True-True-False] _
+
+native_decode = True, native_prompt = False, decode_next = True
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+>           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'decode': 1} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'prompt': 8}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_native_rotation_preserves_chat_only_and_mixed_admission[True-True-False]
+_ test_native_rotation_preserves_chat_only_and_mixed_admission[True-False-True] _
+
+native_decode = False, native_prompt = True, decode_next = True
+
+    @pytest.mark.parametrize("native_decode,native_prompt", [(False, False), (True, False), (False, True), (True, True)])
+    @pytest.mark.parametrize("decode_next", [False, True])
+    def test_native_rotation_preserves_chat_only_and_mixed_admission(native_decode, native_prompt, decode_next):
+        s = _real_scheduler(mode="allow", num_blocks=8, max_num_seqs=4)
+        s._split_prefill_decode = True
+        decode = (_native_request if native_decode else _request)("decode", 8, 4)
+        prompt = (_native_request if native_prompt else _request)("prompt", 8, 4)
+        s.add_request(decode)
+        s.update_from_output(s.schedule(), _output(decode))
+        s.add_request(prompt)
+        s._decode_next = decode_next
+    
+        scheduled = s.schedule().num_scheduled_tokens
+    
+        if native_decode and native_prompt:
+            assert scheduled == ({"decode": 1} if decode_next else {"prompt": 8})
+        else:
+>           assert scheduled == {"decode": 1, "prompt": 8}
+E           AssertionError: assert {'decode': 1} == {'decode': 1, 'prompt': 8}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 1 more item:
+E             {'prompt': 8}
+E             Use -v to get more diff
+
+tests/core/sched/test_ar_generation_coalescing.py:905: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_native_rotation_preserves_chat_only_and_mixed_admission[True-False-True]
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+vllm_omni/version.py:55
+  /workspace/ngngaifai/combined_cpu_rotation_pr_refresh_20261222/reproduction/source/vllm_omni/version.py:55: RuntimeWarning: vLLM and vLLM-Omni appear to have mismatched major/minor versions:
+   --> vLLM-Omni version 0.1.dev5311+g1b375e525
+   --> vLLM version 0.35.0
+  This will likely cause compatibility issues.
+    warn_if_misaligned_vllm_version()
+
+../../../.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491
+  /workspace/ngngaifai/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+11 failed, 103 passed, 4 warnings in 2.57s

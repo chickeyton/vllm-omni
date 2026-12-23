@@ -1,0 +1,70 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yeah, they all wear black hats.",
+      "start": 4.0,
+      "end": 6.0
+    },
+    {
+      "sentence": ". But only the man on the left wears sunglasses.",
+      "start": 6.0,
+      "end": 9.0
+    },
+    {
+      "sentence": "They're playing in a park with lots of trees around them.",
+      "start": 10.0,
+      "end": 14.0
+    },
+    {
+      "sentence": ".",
+      "start": 14.0,
+      "end": 14.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yeah, they",
+      "current_time": 4.0
+    },
+    {
+      "text": " all wear",
+      "current_time": 5.0
+    },
+    {
+      "text": " black hats.",
+      "current_time": 6.0
+    },
+    {
+      "text": " But only",
+      "current_time": 7.0
+    },
+    {
+      "text": " the man on",
+      "current_time": 8.0
+    },
+    {
+      "text": " the left wears sunglasses.",
+      "current_time": 9.0
+    },
+    {
+      "text": " They're",
+      "current_time": 10.0
+    },
+    {
+      "text": " playing in",
+      "current_time": 11.0
+    },
+    {
+      "text": " a park with",
+      "current_time": 12.0
+    },
+    {
+      "text": " lots of trees",
+      "current_time": 13.0
+    },
+    {
+      "text": " around them.",
+      "current_time": 14.0
+    }
+  ]
+}

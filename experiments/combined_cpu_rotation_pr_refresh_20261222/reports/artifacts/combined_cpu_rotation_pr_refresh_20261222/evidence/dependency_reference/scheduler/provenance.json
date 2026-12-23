@@ -1,0 +1,35 @@
+{
+  "version": "0.35.0",
+  "files": {
+    "vllm/v1/core/sched/scheduler.py": {
+      "installed_path": "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py",
+      "sha256": "8a16b4f3f01c341efb5944aaf35dc62a7d97eb7394fa81e28cb52ddb69ef548b",
+      "wheel_record_matches": true
+    },
+    "vllm/v1/core/kv_cache_manager.py": {
+      "installed_path": "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_manager.py",
+      "sha256": "ff998bba692660098811f3ae9f84e0ee2233a67fe3822b6861e18e5f655edee3",
+      "wheel_record_matches": true
+    },
+    "vllm/v1/core/kv_cache_coordinator.py": {
+      "installed_path": "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_coordinator.py",
+      "sha256": "60a65ff574724eca2d8541be3251f74da7c83d6d168cf10991b3a47494abd973",
+      "wheel_record_matches": true
+    },
+    "vllm/v1/core/block_pool.py": {
+      "installed_path": "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/v1/core/block_pool.py",
+      "sha256": "6717b51af568b2257dc9ab3e35ad7340d262d062f9a2f1d6a155bce967e0da15",
+      "wheel_record_matches": true
+    },
+    "vllm/v1/request.py": {
+      "installed_path": "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/v1/request.py",
+      "sha256": "462b356b603c5da5bcf685d2bd62822bcf0bf1a9a82b89234bbbe89b4da7955c",
+      "wheel_record_matches": true
+    },
+    "vllm/v1/structured_output/request.py": {
+      "installed_path": "/workspace/ngngaifai/pr_epd_reproduction_20261217/.venv/lib/python3.12/site-packages/vllm/v1/structured_output/request.py",
+      "sha256": "053066a537c6d0888e002c41481864ce5a0c2294d7b3994ddffd2a47de0e7730",
+      "wheel_record_matches": true
+    }
+  }
+}

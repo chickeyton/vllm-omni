@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, they are facing the teacher attentively.",
+      "start": 7.0,
+      "end": 9.0
+    },
+    {
+      "sentence": ". I guess that's a sign of good classroom management.",
+      "start": 9.0,
+      "end": 12.0
+    },
+    {
+      "sentence": "The teacher is explaining something while gesturing with his hands and holding a pen in his other hand.",
+      "start": 13.0,
+      "end": 18.0
+    },
+    {
+      "sentence": ".",
+      "start": 18.0,
+      "end": 18.0
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, they",
+      "current_time": 7.0
+    },
+    {
+      "text": " are facing the",
+      "current_time": 8.0
+    },
+    {
+      "text": " teacher attentively.",
+      "current_time": 9.0
+    },
+    {
+      "text": " I",
+      "current_time": 10.0
+    },
+    {
+      "text": " guess that's a sign of",
+      "current_time": 11.0
+    },
+    {
+      "text": " good classroom management.",
+      "current_time": 12.0
+    },
+    {
+      "text": " The teacher is",
+      "current_time": 13.0
+    },
+    {
+      "text": " explaining something while gesturing",
+      "current_time": 14.0
+    },
+    {
+      "text": " with",
+      "current_time": 15.0
+    },
+    {
+      "text": " his hands and holding",
+      "current_time": 16.0
+    },
+    {
+      "text": " a pen in",
+      "current_time": 17.0
+    },
+    {
+      "text": " his other hand.",
+      "current_time": 18.0
+    }
+  ]
+}

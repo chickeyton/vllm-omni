@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "sentence": "Yes, she is talking in front of the camera.",
+      "start": 18.0,
+      "end": 20.0
+    },
+    {
+      "sentence": ". It's possible that these numbers have some special meaning to her.",
+      "start": 20.0,
+      "end": 23.804
+    }
+  ],
+  "chunks": [
+    {
+      "text": " Yes, she",
+      "current_time": 18.0
+    },
+    {
+      "text": " is talking in front",
+      "current_time": 19.0
+    },
+    {
+      "text": " of the camera. It's",
+      "current_time": 20.0
+    },
+    {
+      "text": " possible",
+      "current_time": 21.0
+    },
+    {
+      "text": " that these numbers",
+      "current_time": 22.0
+    },
+    {
+      "text": " have some special meaning to her.",
+      "current_time": 23.804
+    }
+  ]
+}
