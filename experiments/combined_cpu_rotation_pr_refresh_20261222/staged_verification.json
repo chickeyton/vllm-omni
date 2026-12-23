@@ -33,8 +33,8 @@
     },
     {
       "path": "experiments/combined_cpu_rotation_pr_refresh_20261222/public_manifest.json",
-      "sha256": "e5170be891e75fb119fefa18abc2bca9c5633aa31d42c54cf3c37cc955d56ad1",
-      "bytes": 3441502
+      "sha256": "c075bc7da4abd644778706f608c55ef126919c14e9917cd5b9bfb8f6f64541de",
+      "bytes": 3441959
     },
     {
       "path": "experiments/combined_cpu_rotation_pr_refresh_20261222/reports/artifacts/combined_cpu_rotation_pr_refresh_20261222/checks/precommit.json",
@@ -41570,5 +41570,6 @@
     "experiments/combined_cpu_rotation_pr_refresh_20261222/reports/artifacts/combined_cpu_rotation_pr_refresh_20261222/local_verification.json"
   ],
   "all_raw_timings_and_outputs_byte_identical": true,
-  "raw_timed_metrics": 16
+  "raw_timed_metrics": 16,
+  "publication_note": "Manifest metadata corrected to describe the already committed LF bytes; original publication dbeb60d735669615cff954cadc0e7cc0111835d2 remains available."
 }

@@ -70,24 +70,27 @@
     },
     {
       "path": "reports/artifacts/combined_cpu_rotation_pr_refresh_20261222/local_verification.json",
-      "bytes": 1058,
-      "sha256": "511bb36d7955b81f3230f837f58d19fdb874f62243b1d0901ed01164b8301d9c",
+      "bytes": 1016,
+      "sha256": "e340897bdac872089eece8233e37f650a00df92dbaadb82fa8f0f1fb7a3660ee",
       "original_sha256": "511bb36d7955b81f3230f837f58d19fdb874f62243b1d0901ed01164b8301d9c",
-      "measurement_payload_unchanged": true
+      "measurement_payload_unchanged": false,
+      "nonmeasurement_line_endings_normalized": true
     },
     {
       "path": "reports/artifacts/combined_cpu_rotation_pr_refresh_20261222/generated_audio_verification.json",
-      "bytes": 7436,
-      "sha256": "1e5d1471927ad820b581aad8d9b61d602fc043843652301ac422760829642dd5",
+      "bytes": 7195,
+      "sha256": "e5e0c4883bdd2321f5957c592d26a44375b15ee1249804bc8a7f82040bfe566a",
       "original_sha256": "1e5d1471927ad820b581aad8d9b61d602fc043843652301ac422760829642dd5",
-      "measurement_payload_unchanged": true
+      "measurement_payload_unchanged": false,
+      "nonmeasurement_line_endings_normalized": true
     },
     {
       "path": "reports/artifacts/combined_cpu_rotation_pr_refresh_20261222/generated_audio_integrity.json",
-      "bytes": 3259,
-      "sha256": "dc8f0ad11e5efdc33dd94f7de0b27effe1d6d85da07cb31c0cef0684f468fcb3",
+      "bytes": 3170,
+      "sha256": "4dc6af96f756c47794f0a2492bfeb9cd73622b303dc60f3142fc1e80a31e1289",
       "original_sha256": "dc8f0ad11e5efdc33dd94f7de0b27effe1d6d85da07cb31c0cef0684f468fcb3",
-      "measurement_payload_unchanged": true
+      "measurement_payload_unchanged": false,
+      "nonmeasurement_line_endings_normalized": true
     },
     {
       "path": "reports/artifacts/combined_cpu_rotation_pr_refresh_20261222/output_identity_verification.json",
@@ -119,10 +122,11 @@
     },
     {
       "path": "reports/artifacts/combined_cpu_rotation_pr_refresh_20261222/comparison.svg",
-      "bytes": 125867,
-      "sha256": "ca39ef46da0c243ecbc9cb1fcd72c76f00c847cdc70c57e92b28a88f560093cc",
+      "bytes": 122595,
+      "sha256": "4bc746882c2fc3739ecdaf999447ea2f20141046e83b6cac9daf48cc7c763867",
       "original_sha256": "ca39ef46da0c243ecbc9cb1fcd72c76f00c847cdc70c57e92b28a88f560093cc",
-      "measurement_payload_unchanged": true
+      "measurement_payload_unchanged": false,
+      "nonmeasurement_line_endings_normalized": true
     },
     {
       "path": "reports/artifacts/combined_cpu_rotation_pr_refresh_20261222/checks/precommit.json",
@@ -147,10 +151,11 @@
     },
     {
       "path": "reports/artifacts/combined_cpu_rotation_pr_refresh_20261222/checks/precommit_initial_1b375.log",
-      "bytes": 3274,
-      "sha256": "ce67130723646668c65961822da7c914e374bbb8241586aec9e8ef41c4c7905f",
+      "bytes": 3269,
+      "sha256": "514f9647dd13cccf5cc97747e0794946d7f7c969456e46dfbe31181c7fdd5b91",
       "original_sha256": "ce67130723646668c65961822da7c914e374bbb8241586aec9e8ef41c4c7905f",
-      "measurement_payload_unchanged": true
+      "measurement_payload_unchanged": false,
+      "nonmeasurement_line_endings_normalized": true
     },
     {
       "path": "reports/artifacts/combined_cpu_rotation_pr_refresh_20261222/checks/precommit_validated_42.json",
@@ -58161,5 +58166,6 @@
       "original_sha256": "8a16b4f3f01c341efb5944aaf35dc62a7d97eb7394fa81e28cb52ddb69ef548b",
       "measurement_payload_unchanged": true
     }
-  ]
+  ],
+  "publication_note": "Five nonmeasurement text files use Git-normalized LF bytes; original_sha256 retains the private original. Raw timing, outputs and audio bytes are unchanged."
 }
